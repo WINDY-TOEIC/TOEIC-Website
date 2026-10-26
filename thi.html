@@ -87,7 +87,8 @@
         .passage-content img { max-width: 100%; height: auto; border: 1px solid #ddd; margin-bottom: 15px; display: block; }
         
         /* Chỉnh thanh Audio và Hướng dẫn phím tắt */
-        .audio-wrapper { margin-bottom: 0; }
+        .audio-wrapper { margin-bottom: 0; position: sticky; top: -8px; z-index: 100; background: white; padding-top: 8px; padding-bottom: 5px; }
+
         .audio-wrapper audio { width: 100%; outline: none; margin-bottom: 3px; height: 35px; }
         .shortcut-hints { background: #e3f2fd; color: #043b5c; padding: 10px 15px; border-radius: 6px; font-size: 13px; font-weight: 600; border: 1px dashed #5ba4e5; line-height: 1.6; text-align: center; }
 
@@ -197,7 +198,9 @@
         body.dark-mode .left-panel, body.dark-mode .right-panel { background: #1e1e1e; border-color: #333; box-shadow: none; }
         body.dark-mode .left-panel-title, body.dark-mode .q-title { color: #e0e0e0; }
         body.dark-mode .q-block { border-bottom-color: #444 !important; }
+        body.dark-mode .audio-wrapper { background: #1e1e1e; }
         body.dark-mode .speed-controls { background: #2a2a2a; }
+
         body.dark-mode .speed-btn { background: #333; color: #e0e0e0; border-color: #555; }
         body.dark-mode .speed-btn.active { background: #5ba4e5; border-color: #5ba4e5; color: #111; }
         body.dark-mode .option-label:hover { background: #2a2a2a; border-color: #444; }
