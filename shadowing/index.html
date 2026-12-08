@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Windy TOEIC - Shadowing &amp; Nghe Từng Câu (Demo)</title>
+    <link rel="icon" href="../logo.png" type="image/x-icon">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+        * { box-sizing: border-box; }
+        body {
+            font-family: 'Inter', Arial, sans-serif;
+            background-color: #f4f6f9;
+            margin: 0;
+            padding: 0;
+            color: #222;
+            line-height: 1.55;
+        }
+        header {
+            background-color: #003366;
+            color: white;
+            padding: 26px 20px;
+            text-align: center;
+            position: relative;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.12);
+        }
+        header img {
+            height: 60px;
+            border-radius: 8px;
+            background: white;
+            padding: 4px;
+            margin-bottom: 8px;
+        }
+        header h1 {
+            margin: 0;
+            font-size: 24px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+        header p {
+            margin: 6px 0 0;
+            font-size: 14px;
+            opacity: 0.9;
+        }
+        .header-actions {
+            position: absolute;
+            top: 16px;
+            left: 20px;
+            display: flex;
+            gap: 8px;
+            align-items: center;
+        }
+        .back-link {
+            position: absolute;
+            top: 16px;
+            right: 20px;
+            background: rgba(255,255,255,0.18);
+            color: white;
+            text-decoration: none;
+            padding: 8px 14px;
+            border-radius: 6px;
+            font-size: 13px;
+            font-weight: 600;
+            transition: 0.2s;
+        }
+        .back-link:hover { background: rgba(255,255,255,0.32); }
+        .dark-btn {
+            background: rgba(255,255,255,0.2);
+            border: none;
+            border-radius: 6px;
+            padding: 8px 12px;
+            cursor: pointer;
+            color: white;
+            font-size: 15px;
+        }
+        .dark-btn:hover { background: rgba(255,255,255,0.35); }
+
+        .container {
+            max-width: 960px;
+            margin: 30px auto;
+            padding: 0 20px 50px;
+        }
+        .card {
+            background: white;
+            border-radius: 10px;
+            padding: 26px;
+            margin-bottom: 22px;
+            border: 1px solid #e1e4e8;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+        }
+        .badge-safe {
+            display: inline-block;
+            background: #e6f4ea;
+            color: #137333;
+            border: 1px solid #ceead6;
+            font-size: 12.5px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 999px;
+            margin-bottom: 12px;
+        }
+        .card h2 {
+            margin: 0 0 8px;
+            color: #043b5c;
+            font-size: 20px;
+        }
+        .subtitle {
+            margin: 0 0 18px;
+            color: #555;
+            font-size: 14.5px;
+        }
+        .mode-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 14px;
+            margin-bottom: 16px;
+        }
+        .mode-box {
+            border: 1px solid #dbe3ec;
+            border-radius: 8px;
+            padding: 16px;
+            background: #f8fafc;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        .mode-box h3 {
+            margin: 0;
+            font-size: 15.5px;
+            color: #043b5c;
+        }
+        .mode-box p {
+            margin: 0;
+            font-size: 13px;
+            color: #555;
+            flex: 1;
+        }
+        .btn {
+            display: inline-block;
+            text-align: center;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 13.5px;
+            padding: 10px 14px;
+            border-radius: 6px;
+            color: white;
+            transition: 0.15s;
+        }
+        .btn:hover { filter: brightness(0.93); }
+        .btn-teacher { background: #0d6efd; }
+        .btn-review { background: #198754; }
+        .btn-outline { background: #34495e; }
+        .btn-row { display: flex; flex-direction: column; gap: 8px; }
+
+        .rule-box {
+            background: #fff8e1;
+            border-left: 4px solid #f59e0b;
+            padding: 14px 16px;
+            border-radius: 6px;
+            font-size: 13.5px;
+            color: #4b3800;
+        }
+        .guide-list {
+            margin: 10px 0 0;
+            padding-left: 20px;
+            font-size: 14px;
+        }
+        .guide-list li { margin-bottom: 8px; }
+        code {
+            background: #eef2f6;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-size: 12.5px;
+        }
+
+        body.dark-mode { background-color: #121212; color: #e0e0e0; }
+        body.dark-mode .card { background: #1e1e1e; border-color: #333; }
+        body.dark-mode .card h2, body.dark-mode .mode-box h3 { color: #5ba4e5; }
+        body.dark-mode .subtitle, body.dark-mode .mode-box p { color: #bbb; }
+        body.dark-mode .mode-box { background: #262626; border-color: #3d3d3d; }
+        body.dark-mode .badge-safe { background: #173620; color: #81c995; border-color: #255233; }
+        body.dark-mode .rule-box { background: #2d2511; color: #fde68a; border-left-color: #fbbf24; }
+        body.dark-mode code { background: #2c2c2c; color: #93c5fd; }
+
+        @media (max-width: 720px) {
+            .back-link { position: static; display: inline-block; margin-top: 12px; }
+            .header-actions { top: 12px; left: 12px; }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="header-actions">
+            <button class="dark-btn" id="dark-btn" onclick="toggleDark()" title="Bật/Tắt Chế độ tối">🌙</button>
+        </div>
+        <a href="../index.html" class="back-link">← Quay lại Web chính</a>
+        <img src="../logo.png" alt="Windy TOEIC">
+        <h1>Windy TOEIC — Shadowing &amp; Nghe Từng Câu</h1>
+        <p>Thư mục thử nghiệm độc lập — không ảnh hưởng tới hệ thống đang chạy</p>
+    </header>
+
+    <div class="container">
+        <div class="card">
+            <span class="badge-safe">✓ Đề Demo: ETS 2024 — Test 3 (Đã đồng bộ 54/54 audio Part 1–4)</span>
+            <h2>Chọn chế độ mở thử nghiệm</h2>
+            <p class="subtitle">
+                Tính năng nghe từng câu, highlight vàng theo audio, nút loa 🔊 cạnh câu hỏi và thanh Shadowing chỉ tự động kích hoạt trong <b>2 tình huống</b>:
+            </p>
+
+            <div class="mode-grid">
+                <div class="mode-box">
+                    <h3>👨‍🏫 1. Chế độ Giáo viên (Sửa bài trên lớp)</h3>
+                    <p>
+                        Mặc định <b>ẩn Transcript &amp; nút 🔊</b> để học viên nghe trước.<br>
+                        • Bấm phím <code>↑</code> lần 1: Hiện Transcript tiếng Anh bấm nghe từng câu (chưa lộ đáp án).<br>
+                        • Bấm <code>↑</code> lần 2 hoặc nút <b>Đáp án</b>: Hiện từ khóa đáp án + nút loa <b>🔊</b> từng câu.
+                    </p>
+                    <div class="btn-row">
+                        <a class="btn btn-teacher" href="thi.html?test=ets-2024-test-3&amp;teacher=1&amp;mode=practice&amp;parts=PART%203,PART%204">Mở Chế độ Giáo viên — Part 3 &amp; 4</a>
+                        <a class="btn btn-outline" href="thi.html?test=ets-2024-test-3&amp;teacher=1&amp;mode=practice&amp;parts=PART%201,PART%202,PART%203,PART%204">Mở Chế độ Giáo viên — Full Part 1–4</a>
+                    </div>
+                </div>
+
+                <div class="mode-box">
+                    <h3>✅ 2. Sau khi Học viên Nộp bài (Nghe lại &amp; Shadowing)</h3>
+                    <p>
+                        Mô phỏng trạng thái học viên vừa bấm <b>Nộp Bài</b> xong: mở khóa sẵn Transcript bấm nghe từng câu, highlight vàng real-time, dịch tiếng Việt, nút loa <b>🔊</b> và thanh Shadowing.
+                    </p>
+                    <div class="btn-row">
+                        <a class="btn btn-review" href="thi.html?test=ets-2024-test-3&amp;submittedPreview=1&amp;parts=PART%203,PART%204">Xem Sau Nộp Bài — Part 3 &amp; 4</a>
+                        <a class="btn btn-outline" href="thi.html?test=ets-2024-test-3&amp;submittedPreview=1&amp;parts=PART%201,PART%202,PART%203,PART%204">Xem Sau Nộp Bài — Full Part 1–4</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="rule-box">
+                <b>🔒 Kiểm chứng khi Học viên đang làm bài:</b> Khi mở đề thi bình thường như học viên (chưa nộp bài), toàn bộ tính năng Shadowing, <code>-3s/+5s</code>, click từng câu và nút <code>🔊</code> sẽ <b>tự ẩn hoàn toàn</b>. Chỉ sau khi bấm <b>Nộp Bài</b>, toàn bộ mới bật lên.<br>
+                👉 <a href="thi.html?test=ets-2024-test-3" style="color: inherit; font-weight: 700;">Thử làm bài như Học viên bình thường (ETS 2024 Test 3)</a>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>Hướng dẫn thao tác nhanh</h2>
+            <ul class="guide-list">
+                <li><b>Nghe từng câu:</b> Rê chuột lên bất kỳ câu tiếng Anh nào ở Part 1, 2, 3, 4 và click vào để phát ngay từ câu đó. Câu đang đọc sẽ tự tô <b>vàng</b> theo audio.</li>
+                <li><b>Nhảy thẳng tới câu chứa đáp án:</b> Bấm biểu tượng loa <b>🔊</b> ngay cạnh tiêu đề câu hỏi (32, 33, 34…) ở cột bên phải để tua thẳng đến đoạn chứa đáp án.</li>
+                <li><b>Chế độ Shadowing:</b> Chọn <code>⏸ Nghe 1 câu</code> (đọc hết câu tự dừng) hoặc <code>🔁 Lặp 1 câu</code> (tự lặp lại câu vừa bấm để nhại theo). Bấm phím <code>R</code> (hoặc <code>Space</code> khi đang bật Shadowing) để nghe lại ngay câu vừa chọn.</li>
+                <li><b>Tua nhanh &amp; Tốc độ:</b> Dùng nút <code>-3s</code> / <code>+5s</code> và dải tốc độ từ <code>-30%</code> đến <code>1.5x</code>.</li>
+            </ul>
+        </div>
+    </div>
+
+    <script>
+        function applyDark() {
+            let isDark = localStorage.getItem('win_dark_mode') === '1';
+            document.body.classList.toggle('dark-mode', isDark);
+            document.getElementById('dark-btn').innerText = isDark ? '☀️' : '🌙';
+        }
+        function toggleDark() {
+            let isDark = !document.body.classList.contains('dark-mode');
+            localStorage.setItem('win_dark_mode', isDark ? '1' : '0');
+            applyDark();
+        }
+        applyDark();
+    </script>
+</body>
+</html>
