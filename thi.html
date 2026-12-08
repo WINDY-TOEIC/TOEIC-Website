@@ -266,6 +266,7 @@
             .score-modal { width: 95%; padding: 15px; }
             .modal-buttons { flex-direction: column; gap: 10px; }
             .btn-modal-blue, .btn-modal-red { width: 100%; }
+            .shadowing-bar { gap: 8px; }
         }
     /* --- CSS CHO TÍNH NĂNG IN PDF --- */
         @media print {
@@ -275,6 +276,7 @@
             .left-panel, .right-panel { width: 100% !important; max-width: 100% !important; border: none !important; box-shadow: none !important; overflow: visible !important; max-height: none !important; padding: 0 !important; margin-bottom: 20px !important;}
             .q-block { break-inside: avoid; }
             .explanation { break-inside: avoid; }
+            .shadowing-bar, .seek-btn, .btn-q-audio { display: none !important; }
         }
 
         /* Focus Mode Styles */
@@ -295,6 +297,64 @@
         body.focus-active .focus-hint { display: flex; }
         body.dark-mode .floating-focus-btn { background: #5ba4e5; color: #111; }
         body.dark-mode .focus-hint { background: #1e1e1e; color: #555; border-color: #333; }
+
+        /* --- SYNCED TRANSCRIPT & SHADOWING STYLES --- */
+        .seek-btn { border: 1px solid #5ba4e5; background: #e3f2fd; color: #043b5c; padding: 4px 8px; border-radius: 4px; cursor: pointer; font-size: 12px; font-weight: 700; transition: 0.15s; }
+        .seek-btn:hover { background: #043b5c; color: #fff; border-color: #043b5c; }
+        .speed-divider { width: 1px; height: 18px; background: #d0d7de; margin: 0 2px; }
+
+        .shadowing-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-bottom: 10px; padding: 6px 12px; background: #eef6ff; border: 1px solid #bfdbfe; border-radius: 6px; font-size: 13px; }
+        .shadowing-label { font-weight: 700; color: #043b5c; }
+        .shadow-toggle-btn { display: inline-flex; align-items: center; gap: 6px; padding: 3px 10px 3px 5px; border-radius: 999px; border: 1px solid transparent; cursor: pointer; font-size: 12px; font-weight: 700; letter-spacing: 0.3px; transition: background 0.18s, border-color 0.18s, color 0.18s; }
+        .shadow-toggle-btn .shadow-toggle-knob { width: 14px; height: 14px; border-radius: 50%; background: #fff; box-shadow: 0 1px 2px rgba(0,0,0,0.25); flex-shrink: 0; }
+        .shadow-toggle-btn.is-on { background: #198754; color: #fff; border-color: #157347; flex-direction: row-reverse; padding: 3px 5px 3px 10px; }
+        .shadow-toggle-btn.is-on:hover { background: #157347; }
+        .shadow-toggle-btn.is-off { background: #cbd5e1; color: #334155; border-color: #94a3b8; }
+        .shadow-toggle-btn.is-off:hover { background: #94a3b8; color: #fff; }
+        body.shadowing-off .sync-line { cursor: text; }
+        body.shadowing-off .sync-line:hover { background: transparent; border-left-color: transparent; }
+        body.shadowing-off .sync-line.sync-active { background: transparent !important; border-left-color: transparent !important; color: inherit !important; }
+
+        .sync-line { display: block; padding: 6px 10px; margin: 3px 0; border-radius: 6px; border-left: 3px solid transparent; cursor: pointer; transition: background 0.15s, border-color 0.15s; line-height: 1.65; }
+        .sync-line:hover { background: #eef5ff; border-left-color: #93c5fd; }
+        .sync-line.sync-active { background: #fef08a !important; border-left-color: #eab308 !important; color: #111 !important; }
+        .sync-turn { display: block; margin: 0 0 8px 0; line-height: 1.65; }
+        .sync-turn:last-child { margin-bottom: 0; }
+        .sync-line.sync-sent { display: inline; padding: 2px 4px; margin: 0; border-radius: 4px; border-left: none; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+        .sync-line.sync-sent:hover { background: #e8f2ff; }
+        .sync-line.sync-sent.sync-active { background: #fef08a !important; color: #111 !important; }
+        .sync-speaker { font-weight: 700; color: #043b5c; margin-right: 2px; }
+        .q-ev-badge { display: inline-block; background: #0d6efd; color: #fff; font-size: 11px; font-weight: 700; padding: 0 5px; border-radius: 4px; margin-right: 5px; vertical-align: 1px; line-height: 1.45; }
+        .pre-submit-text .q-ev-badge, .teacher-no-spoiler .q-ev-badge { display: none !important; }
+        .teacher-no-spoiler strong, .teacher-no-spoiler b { font-weight: normal !important; }
+
+        .btn-q-audio { width: 28px; height: 28px; border-radius: 50%; border: 1px solid #5ba4e5; background: #e3f2fd; color: #043b5c; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; margin-left: 8px; vertical-align: middle; font-size: 14px; transition: 0.15s; padding: 0; }
+        .btn-q-audio:hover { background: #043b5c; color: #fff; border-color: #043b5c; transform: scale(1.06); }
+        .btn-q-audio.is-playing { background: #facc15; color: #111; border-color: #eab308; box-shadow: 0 0 0 3px rgba(250, 204, 21, 0.35); }
+
+        body.dark-mode .seek-btn { background: #1e3a5f; color: #93c5fd; border-color: #3b82f6; }
+        body.dark-mode .seek-btn:hover { background: #3b82f6; color: #fff; }
+        body.dark-mode .speed-divider { background: #444; }
+        body.dark-mode .shadowing-bar { background: #1a2636; border-color: #2f4b6e; }
+        body.dark-mode .shadowing-label { color: #93c5fd; }
+        body.dark-mode .shadow-toggle-btn.is-on { background: #22c55e; color: #0b1a10; border-color: #16a34a; }
+        body.dark-mode .shadow-toggle-btn.is-on:hover { background: #16a34a; color: #fff; }
+        body.dark-mode .shadow-toggle-btn.is-off { background: #334155; color: #cbd5e1; border-color: #475569; }
+        body.dark-mode .shadow-toggle-btn.is-off:hover { background: #475569; color: #fff; }
+        body.dark-mode.shadowing-off .sync-line:hover { background: transparent; border-left-color: transparent; }
+        body.dark-mode.shadowing-off .sync-line.sync-active { background: transparent !important; border-left-color: transparent !important; color: inherit !important; }
+        body.dark-mode .sync-line:hover { background: #26303d; border-left-color: #5ba4e5; }
+        body.dark-mode .sync-line.sync-active { background: #5c4b00 !important; border-left-color: #facc15 !important; color: #fff !important; }
+        body.dark-mode .sync-line.sync-sent:hover { background: #26303d; }
+        body.dark-mode .sync-line.sync-sent.sync-active { background: #5c4b00 !important; color: #fff !important; }
+        body.shadowing-off .sync-line.sync-sent:hover,
+        body.dark-mode.shadowing-off .sync-line.sync-sent:hover { background: transparent; }
+        body.shadowing-off .sync-line.sync-sent.sync-active,
+        body.dark-mode.shadowing-off .sync-line.sync-sent.sync-active { background: transparent !important; color: inherit !important; }
+        body.dark-mode .sync-speaker { color: #7cc4fa; }
+        body.dark-mode .btn-q-audio { background: #1e3a5f; color: #93c5fd; border-color: #3b82f6; }
+        body.dark-mode .btn-q-audio:hover { background: #5ba4e5; color: #111; }
+        body.dark-mode .btn-q-audio.is-playing { background: #eab308; color: #111; border-color: #facc15; }
     </style>
     <script>
         var ua = window.navigator.userAgent.toLowerCase();
@@ -551,6 +611,7 @@
         let testParam = urlParams.get('test');
         let fileParam = urlParams.get('file');
         const fileName = testParam ? (testParam + ".txt") : fileParam;
+        const testSlug = fileName ? fileName.replace(/\.(txt|json)$/i, '') : '';
         
         let fullData = [];      
         let studentName = "";
@@ -574,6 +635,68 @@
         let savedNotes = {};
         let isValidForLeaderboard = false; // Biến đánh giá xem bài này có được lên Bảng xếp hạng không
         let g_selectedParts = []; // Biến lưu trữ danh sách Part đang làm dở
+
+        // Trạng thái Synced Transcript & Shadowing
+        window.testTimestamps = null;
+        window.shadowingEnabled = localStorage.getItem('win_shadow_enabled') !== '0'; // Lưu vĩnh viễn ON/OFF cho tới khi người dùng đổi lại
+        window._lastClickedRange = null;
+        window._syncInterval = null;
+
+        function isTeacherAccount() {
+            return (classCode === "1" && studentName.toLowerCase() === "admin");
+        }
+
+        // Chỉ kích hoạt trong: (1) Chế độ Giáo viên (Practice) hoặc (2) Sau khi Học viên đã nộp bài
+        function isSyncFeatureActive() {
+            return isSubmitted || (isTeacherAccount() && currentMode === 'practice');
+        }
+
+        function isVietnameseLine(plain) {
+            if (/^(?:Lời dịch|Bản dịch|Tóm\s*tắt)\b/i.test(plain)) return true;
+            const vnChars = plain.match(/[ăâđêôơưàáảãạằắẳẵặầấẩẫậèéẻẽẹềếểễệìíỉĩịòóỏõọồốổỗộờớởỡợùúủũụừứửữựỳýỷỹỵ]/gi);
+            const vnStrict = /[ăđơưạảấầẩẫậắằẳẵặẹẻẽếềểễệỉịọỏốồổỗộớờởỡợụủứừửữựỳýỷỹỵ]/i.test(plain);
+            const vnStop = /\b(?:là|của|và|đang|những|người|không|một|được|cho|này|trong|đã|sẽ|có|bạn|tôi|họ|chúng|làm|nói|về|với|khi|nào|ở|đây|đó|nên|vì|tại|sao|bao|nhiêu|vâng|chào|cảm|ơn|cô|anh|ông|bà|ngày|tháng|giờ|tới|đến|đi|hãy|xem|từ|lời dịch|bản dịch|tóm tắt)\b/i.test(plain);
+            if (vnChars && vnChars.length >= 2 && (vnStrict || vnStop)) return true;
+            if (vnStrict && vnStop) return true;
+            return false;
+        }
+
+        function splitEngViTranscript(rawHtml) {
+            let ldMatch = rawHtml.match(/Lời dịch|Bản dịch/i);
+            if (ldMatch) {
+                return {
+                    found: true,
+                    eng: rawHtml.substring(0, ldMatch.index).trim(),
+                    vi: rawHtml.substring(ldMatch.index).trim()
+                };
+            }
+            // Hỗ trợ các đề ETS 2023-2024 không có chữ "Lời dịch" (tiếng Việt nối ngay sau <br> hoặc </p><p>)
+            const sepRe = /<br\s*\/?>|<\/p>\s*<p[^>]*>/gi;
+            let spans = [], pos = 0, m;
+            while ((m = sepRe.exec(rawHtml)) !== null) {
+                spans.push([pos, m.index]);
+                pos = m.index + m[0].length;
+            }
+            spans.push([pos, rawHtml.length]);
+            const strip = s => s.replace(/<[^>]+>/g, '').replace(/&nbsp;/gi, ' ').replace(/\s+/g, ' ').trim();
+            for (let i = 0; i < spans.length; i++) {
+                let plain = strip(rawHtml.substring(spans[i][0], spans[i][1]));
+                if (!plain) continue;
+                if (isVietnameseLine(plain)) {
+                    let j = i;
+                    while (j > 0 && /^\d+\s*[-–]\s*\d+$/.test(strip(rawHtml.substring(spans[j - 1][0], spans[j - 1][1])))) {
+                        j--;
+                    }
+                    if (spans[j][0] > 0) {
+                        let eng = rawHtml.substring(0, spans[j][0]).trim();
+                        let vi = rawHtml.substring(spans[j][0]).trim().replace(/^(?:\s*<\/p>\s*|\s*<br\s*\/?>\s*)+/i, '');
+                        return { found: true, eng, vi };
+                    }
+                    break;
+                }
+            }
+            return { found: false, eng: rawHtml, vi: '' };
+        }
 
         // CÔNG TẮC BẬT/TẮT NÚT HIỆN CHỮ
         // Chỉnh thành "true" nếu muốn nó hiện lại, hiện tại đang "false" (tắt)
@@ -645,6 +768,7 @@
         window.addEventListener('DOMContentLoaded', function() {
             loadBannerBg();
             loadDarkMode();
+            applyShadowingUI();
         });
 
         function toggleDarkMode() {
@@ -708,12 +832,20 @@
             let displayName = fileName.replace(".txt", "").replace(".json", "").replace(/-/g, " ").toUpperCase();
             document.getElementById('setup-title').innerText = displayName;
             
-            fetch('Data/' + encodeURIComponent(fileName))
-            .then(response => {
-                if (!response.ok) throw new Error("Không thể tải file dữ liệu nội bộ.");
-                return response.text();
-            })
-            .then(text => {
+            const dataPromise = fetch('Data/' + encodeURIComponent(fileName))
+                .then(response => {
+                    if (!response.ok) throw new Error("Không thể tải file dữ liệu nội bộ.");
+                    return response.text();
+                });
+            const tsPromise = testSlug
+                ? fetch('timestamps/' + encodeURIComponent(testSlug) + '.json')
+                    .then(r => r.ok ? r.json() : null)
+                    .catch(() => null)
+                : Promise.resolve(null);
+
+            Promise.all([dataPromise, tsPromise])
+            .then(([text, tsJson]) => {
+                window.testTimestamps = tsJson || null;
                 let json = JSON.parse(text);
                 fullData = json.data.data.questions;
                 extractParts();
@@ -964,7 +1096,7 @@
             
             // XÁC ĐỊNH ĐIỀU KIỆN LÊN BẢNG XẾP HẠNG
             // Phải thi thật, đủ 120 phút, đã đăng nhập, làm TOÀN BỘ Part, KHÔNG PHẢI làm tiếp bài dở, và KHÔNG PHẢI Teacher Mode
-            let isTeacherAcc = (classCode === "1" && studentName.toLowerCase() === "admin");
+            let isTeacherAcc = isTeacherAccount();
             if (currentMode === 'exam' && selectedTime === '120' && classCode !== "GUEST" && !isCustom && !resumeData && !isTeacherAcc) {
                 isValidForLeaderboard = true;
             } else {
@@ -1023,9 +1155,9 @@
             document.getElementById('setup-screen').classList.add('hidden');
             document.getElementById('test-screen').classList.remove('hidden');
             
-            // Ẩn nhóm công cụ hỗ trợ nếu đang ở chế độ thi thật
+            // Ẩn nhóm công cụ hỗ trợ nếu đang ở chế độ thi thật và chưa nộp bài
             let practiceTools = document.getElementById('practice-tools');
-            if(practiceTools) practiceTools.style.display = (currentMode === 'exam') ? 'none' : 'flex';
+            if(practiceTools) practiceTools.style.display = (currentMode === 'exam' && !isSubmitted) ? 'none' : 'flex';
             
             buildNavGrid();
 
@@ -1069,7 +1201,7 @@
                 if (!isSubmitted) startTimer(true);
             } else {
                 showQuestion(0);
-                startTimer(false);
+                if (!isSubmitted) startTimer(false);
             }
         }
 
@@ -1117,6 +1249,11 @@
             if (item.groupId !== currentGroupId || index === 0) {
                 
                 teacherRevealStep = 0; // Reset trạng thái Teacher Mode về mức 0 (ẩn) khi qua câu mới
+                window._lastClickedRange = null;
+                if (window._syncInterval) {
+                    clearInterval(window._syncInterval);
+                    window._syncInterval = null;
+                }
                 
                 // --- TỰ ĐỘNG LƯU GHI CHÚ TRƯỚC KHI CHUYỂN SANG NHÓM CÂU HỎI KHÁC ---
                 if (currentGroupId !== -1) {
@@ -1148,24 +1285,32 @@
                 }
 
                 currentGroupId = item.groupId;
+                const syncActive = isSyncFeatureActive();
+                const groupTs = syncActive ? getGroupTimestamps(currentGroupId) : null;
                 
                 // 1. RENDER BÊN TRÁI  (MEDIA)
                 let leftHtml = '';
                 if (item.audio_url && item.audio_url !== "false" && item.audio_url !== "") {
                     let displayStyle = (currentMode === 'exam' && !isSubmitted) ? 'style="display:none;"' : '';
                     
-                    // Teacher Mode không tự động phát Audio
-                    let isTeacher = (classCode === "1" && studentName.toLowerCase() === "admin" && currentMode === 'practice');
+                    // Teacher Mode hoặc chế độ đã nộp không tự động phát Audio
+                    let isTeacher = (isTeacherAccount() && currentMode === 'practice');
                     let autoPlayAttr = (isSubmitted || isTeacher) ? '' : 'autoplay'; 
                     
                     leftHtml += `
                     <div class="audio-wrapper" ${displayStyle}>
-                        <audio id="q-audio" controls controlsList="nodownload" ${autoPlayAttr}><source src="${item.audio_url}" type="audio/mpeg"></audio>
+                        <audio id="q-audio" preload="auto" controls controlsList="nodownload" ${autoPlayAttr}><source src="${item.audio_url}" type="audio/mpeg"></audio>
                     </div>`;
                     
-                    if (currentMode === 'practice') {
+                    if (currentMode === 'practice' || isSubmitted) {
+                        let seekBtnsHtml = syncActive ? `
+                            <button type="button" class="seek-btn" onclick="seekAudioDelta(-3)" title="Tua lùi 3 giây">-3s</button>
+                            <button type="button" class="seek-btn" onclick="seekAudioDelta(5)" title="Tua tới 5 giây">+5s</button>
+                            <span class="speed-divider"></span>` : '';
+                        let speed15Btn = syncActive ? `<button class="speed-btn ${currentAudioSpeed === 1.5 ? 'active' : ''}" id="sp-15" onclick="setSpeed(1.5)">1.5x</button>` : '';
                         leftHtml += `
                         <div class="speed-controls">
+                            ${seekBtnsHtml}
                             <span>Tốc độ: </span>
                             <button class="speed-btn ${currentAudioSpeed === 0.7 ? 'active' : ''}" id="sp-07" onclick="setSpeed(0.7)">-30%</button>
                             <button class="speed-btn ${currentAudioSpeed === 0.8 ? 'active' : ''}" id="sp-08" onclick="setSpeed(0.8)">-20%</button>
@@ -1173,7 +1318,20 @@
                             <button class="speed-btn ${currentAudioSpeed === 1.0 ? 'active' : ''}" id="sp-1" onclick="setSpeed(1.0)">Chuẩn</button>
                             <button class="speed-btn ${currentAudioSpeed === 1.1 ? 'active' : ''}" id="sp-11" onclick="setSpeed(1.1)">+10%</button>
                             <button class="speed-btn ${currentAudioSpeed === 1.25 ? 'active' : ''}" id="sp-125" onclick="setSpeed(1.25)">+25%</button>
+                            ${speed15Btn}
                         </div>`;
+
+                        if (syncActive && groupTs && groupTs.segments && groupTs.segments.length > 0) {
+                            const isOn = window.shadowingEnabled;
+                            leftHtml += `
+                            <div class="shadowing-bar" id="shadowing-bar">
+                                <span class="shadowing-label">🎧 Shadowing:</span>
+                                <button type="button" class="shadow-toggle-btn ${isOn ? 'is-on' : 'is-off'}" id="shadow-toggle-btn" onclick="toggleShadowingEnabled()" aria-pressed="${isOn ? 'true' : 'false'}" title="${isOn ? 'Đang bật: Bấm vào từng câu để nghe & shadowing (Bấm để tắt)' : 'Đang tắt: Chỉ hiện chữ để tự đọc, bấm chữ không phát tiếng (Bấm để bật)'}">
+                                    <span class="shadow-toggle-knob"></span>
+                                    <span class="shadow-toggle-text">${isOn ? 'ON' : 'OFF'}</span>
+                                </button>
+                            </div>`;
+                        }
                     }
                 }
 
@@ -1209,7 +1367,7 @@
                         localStorage.setItem('win_audio_vol', audioEl.volume);
                     });
 
-                    if (currentMode === 'exam') {
+                    if (currentMode === 'exam' && !isSubmitted) {
                         audioEl.onended = function() {
                             autoAdvanceExam(index);
                         };
@@ -1234,7 +1392,7 @@
                     let expToggleBtn = `<button class="btn-transcript btn-exp-toggle" style="background:#e3f2fd; border-color:#5ba4e5; color:#043b5c; ${expToggleBtnDisplay}" onclick="toggleGlobalExp()">${(typeof isExpCollapsed !== 'undefined' && isExpCollapsed) ? 'Giải thích' : 'Thu gọn'}</button>`;
                     
                     // Nút Teacher Mode (Chỉ hiện khi mã lớp 1, tên Admin, chế độ Luyện tập và chưa nộp bài)
-                    let teacherBtn = (classCode === "1" && studentName.toLowerCase() === "admin" && currentMode === 'practice' && !isSubmitted) 
+                    let teacherBtn = (isTeacherAccount() && currentMode === 'practice' && !isSubmitted) 
                         ? `<button class="btn-transcript" style="background:#28a745; color:white; border-color:#218838; font-weight:bold;" onclick="handleTeacherHotkeys('full')">Đáp án</button>` : '';
 
                     let currentPartName = (gSq.term_name || "").toUpperCase();
@@ -1246,7 +1404,7 @@
                     let markBtnDisplay = (isSubmitted || (currentMode === 'exam' && isListeningQ)) ? "display:none;" : "";
                     
                     let isLocked = (window.practiceEvaluated && window.practiceEvaluated[qIdx]);
-                    let isTeacherAcc = (classCode === "1" && studentName.toLowerCase() === "admin");
+                    let isTeacherAcc = isTeacherAccount();
                     
                     let isPart34 = currentPartName.includes("PART 3") || currentPartName.includes("PART 4");
                     let pracEvalDisplay = "none";
@@ -1274,13 +1432,23 @@
                         }
                     }
 
-
-
+                    let qNumMatchHdr = (gSq.title || '').match(/\d+/);
+                    let qNumStr = (gSq.index && groupTs && groupTs.questionTimestamps && groupTs.questionTimestamps[String(gSq.index)])
+                        ? String(gSq.index)
+                        : (qNumMatchHdr ? qNumMatchHdr[0] : (gSq.index ? String(gSq.index) : ''));
+                    let qAudioBtnHtml = '';
+                    if (syncActive && qNumStr && groupTs && groupTs.questionTimestamps && groupTs.questionTimestamps[qNumStr]) {
+                        let showQAudioNow = isSubmitted || (isTeacherAcc && teacherRevealStep === 2);
+                        let btnTooltip = currentPartName.includes("PART 2")
+                            ? `Nghe câu hỏi ${qNumStr}`
+                            : `Nghe đoạn chứa đáp án câu ${qNumStr}`;
+                        qAudioBtnHtml = `<button type="button" class="btn-q-audio" id="btn-q-audio-${qNumStr}" data-qnum="${qNumStr}" style="display:${showQAudioNow ? 'inline-flex' : 'none'};" onclick="playQuestionEvidence(event, '${qNumStr}')" title="${btnTooltip}">🔊</button>`;
+                    }
 
                     rightHtml += `
                         <div class="q-block" id="q-block-${qIdx}" style="padding-bottom: 6px; margin-bottom: 8px; border-bottom: 1px dashed #ccc;">
                             <div class="q-title-wrap">
-                                <h3 class="q-title"><span class="q-number">${gSq.title}</span></h3>
+                                <h3 class="q-title"><span class="q-number">${gSq.title}</span>${qAudioBtnHtml}</h3>
                                 <div class="action-btns-wrap">
                                     <button id="btn-mark-${qIdx}" class="btn-transcript" style="background: ${markBtnBg}; border-color: #ffc107; color: #333; ${markBtnDisplay}" onclick="toggleMark(${qIdx})">&#9873; <span id="mark-text-${qIdx}">${markBtnText}</span></button>
                                     ${transcriptBtn}
@@ -1338,8 +1506,8 @@
                         
                         // Chỉ lấy Transcript ở câu cuối cùng của nhóm trong Part 3 hoặc 4
                         if ((currentPartName.includes("PART 3") || currentPartName.includes("PART 4")) && gItem.idx === groupItems[groupItems.length - 1].idx) {
-                            // Tìm đoạn chứa đáp án D (ví dụ: "D. Một vị trí..." hoặc "(D) Một vị trí...")
-                            let match = finalExplanation.match(/(?:\([Dd]\)|[Dd]\.).*?(?:<br\s*\/?>|<\/p>|<\/div>|\n|$)/i);
+                            // Tìm đoạn chứa đáp án D (ví dụ: "D. Một vị trí...", "(D) ...", hoặc "(Đ) ...")
+                            let match = finalExplanation.match(/(?:\(\s*[DdĐđ]\s*\)|[DdĐđ]\.).*?(?:<br\s*\/?>|<\/p>|<\/div>|\n|$)/i);
                             if (match) {
                                 let splitIndex = match.index + match[0].length;
                                 extractedTranscript = finalExplanation.substring(splitIndex).trim(); // Phần sau D là Transcript
@@ -1357,9 +1525,11 @@
                                     <button onclick="zoomTranscript(-1)" title="Thu nhỏ" style="background: #f8f9fa; border: 1px solid #ccc; border-radius: 4px; cursor: pointer; font-size: 14px; padding: 2px 8px; margin-left: 5px; color: #333; font-weight: bold; box-shadow: 0 1px 2px rgba(0,0,0,0.1);">🔍-</button>
                                 </div>`;
                                 
-                            let qNumMatch = gSq.title.match(/\d+/);
-                            if (qNumMatch) {
-                                let qNum = qNumMatch[0];
+                            let qNumMatch = (gSq.title || '').match(/\d+/);
+                            let qNum = (gSq.index && (!qNumMatch || (groupTs && groupTs.questionTimestamps && groupTs.questionTimestamps[String(gSq.index)])))
+                                ? String(gSq.index)
+                                : (qNumMatch ? qNumMatch[0] : '');
+                            if (qNum) {
 
                                 // Tìm vị trí xuất hiện thứ 2 của số câu hỏi (ví dụ: "6." hoặc "31.")
                                 // Bỏ \s+ thay bằng khoảng trắng hoặc <br> để không bị xịt khi dính thẻ HTML
@@ -1370,6 +1540,11 @@
                                     let splitIndex = matches[1].index;
                                     let engText = finalExplanation.substring(0, splitIndex).trim();
                                     let viText = finalExplanation.substring(splitIndex).trim().replace(/^(?:>|&gt;)\s*/, '');
+                                    if (syncActive && groupTs && groupTs.segments && groupTs.segments.length > 0) {
+                                        engText = groupTs.segments.map(s =>
+                                            `<div class="sync-line" data-seg-id="${s.id}" data-start="${s.start}" data-end="${s.end}" onclick="playSyncSegment(event, ${s.id})" title="Nghe từ câu này">${s.html}</div>`
+                                        ).join('');
+                                    }
                                     finalExplanation = `${zoomBtnsPart12}<div class="eng-transcript trans-content-text" style="font-size: ${currentTransSize}px;">${engText}</div><div class="vi-translation trans-content-text" style="font-size: ${currentTransSize}px; margin-top: 10px;">${viText}</div>`;
                                 } else {
                                     // Dự phòng 1: Tìm xem có chữ (A) xuất hiện lần 2 không (Chắc chắn 100% bắt được)
@@ -1379,7 +1554,12 @@
                                     if (matchesA.length >= 2) {
                                         let splitIndex = matchesA[1].index;
                                         let engText = finalExplanation.substring(0, splitIndex).trim();
-                                    let viText = finalExplanation.substring(splitIndex).trim().replace(/^(?:>|&gt;)\s*/, '');
+                                        let viText = finalExplanation.substring(splitIndex).trim().replace(/^(?:>|&gt;)\s*/, '');
+                                        if (syncActive && groupTs && groupTs.segments && groupTs.segments.length > 0) {
+                                            engText = groupTs.segments.map(s =>
+                                                `<div class="sync-line" data-seg-id="${s.id}" data-start="${s.start}" data-end="${s.end}" onclick="playSyncSegment(event, ${s.id})" title="Nghe từ câu này">${s.html}</div>`
+                                            ).join('');
+                                        }
                                         finalExplanation = `${zoomBtnsPart12}<div class="eng-transcript trans-content-text" style="font-size: ${currentTransSize}px;">${engText}</div><div class="vi-translation trans-content-text" style="font-size: ${currentTransSize}px; margin-top: 10px;">${viText}</div>`;
                                     } else {
                                         // Dự phòng 2: Tìm theo chữ "Lời dịch" nếu định dạng bị lệch
@@ -1387,9 +1567,19 @@
                                         if (viMatch) {
                                             let engText = finalExplanation.substring(0, viMatch.index).trim();
                                             let viText = finalExplanation.substring(viMatch.index).trim().replace(/^(?:>|&gt;)\s*/, '');
+                                            if (syncActive && groupTs && groupTs.segments && groupTs.segments.length > 0) {
+                                                engText = groupTs.segments.map(s =>
+                                                    `<div class="sync-line" data-seg-id="${s.id}" data-start="${s.start}" data-end="${s.end}" onclick="playSyncSegment(event, ${s.id})" title="Nghe từ câu này">${s.html}</div>`
+                                                ).join('');
+                                            }
                                             finalExplanation = `${zoomBtnsPart12}<div class="eng-transcript trans-content-text" style="font-size: ${currentTransSize}px;">${engText}</div><div class="vi-translation trans-content-text" style="font-size: ${currentTransSize}px; margin-top: 10px;">${viText}</div>`;
                                         } else {
-                                            finalExplanation = `${zoomBtnsPart12}<div class="eng-transcript trans-content-text" style="font-size: ${currentTransSize}px;">${finalExplanation}</div>`;
+                                            let engText = (syncActive && groupTs && groupTs.segments && groupTs.segments.length > 0)
+                                                ? groupTs.segments.map(s =>
+                                                    `<div class="sync-line" data-seg-id="${s.id}" data-start="${s.start}" data-end="${s.end}" onclick="playSyncSegment(event, ${s.id})" title="Nghe từ câu này">${s.html}</div>`
+                                                ).join('')
+                                                : finalExplanation;
+                                            finalExplanation = `${zoomBtnsPart12}<div class="eng-transcript trans-content-text" style="font-size: ${currentTransSize}px;">${engText}</div>`;
                                         }
                                     }
                                 }
@@ -1409,7 +1599,7 @@
                     // Gom transcript vào một div ẩn để lát bốc sang trái
                     if (extractedTranscript !== "") {
                         let isNewTest = !fileName.includes('ets-2018') && !fileName.includes('ets-2019') && !fileName.includes('ets-2020');
-                        let transMatch = extractedTranscript.match(/Lời dịch/i);
+                        let splitRes = splitEngViTranscript(extractedTranscript);
                         
                         // Khai báo cụm nút Zoom (Luôn render vào HTML để không bị bốc hơi khi phục hồi bản chụp cũ)
                         let zoomBtns = `
@@ -1418,11 +1608,18 @@
                                 <button onclick="zoomTranscript(-1)" title="Thu nhỏ" style="background: #f8f9fa; border: 1px solid #ccc; border-radius: 4px; cursor: pointer; font-size: 14px; padding: 2px 8px; margin-left: 5px; color: #333; font-weight: bold; box-shadow: 0 1px 2px rgba(0,0,0,0.1);">🔍-</button>
                             </div>`;
 
-                        if (isNewTest && transMatch) {
-                            let splitTransIdx = transMatch.index;
-                            let engPart = extractedTranscript.substring(0, splitTransIdx).trim();
-                            let viPart = extractedTranscript.substring(splitTransIdx).trim();
-                            let engClass = (isSubmitted || isLocked) ? (hideState ? "always-show hidden" : "always-show") : "always-show hidden"; // Ép ẩn nếu chưa nộp bài
+                        let syncedEngHtml = "";
+                        if (syncActive && groupTs && groupTs.segments && groupTs.segments.length > 0) {
+                            syncedEngHtml = renderPart34SyncedHtml(groupTs.segments);
+                        }
+
+                        if (isNewTest && splitRes.found) {
+                            let engPart = syncedEngHtml || splitRes.eng;
+                            let viPart = splitRes.vi;
+                            // Sau khi đã nộp bài, Transcript tiếng Anh luôn hiển thị ở trên dù đang ở trạng thái Thu gọn
+                            let engClass = isSubmitted
+                                ? "always-show"
+                                : (isLocked ? (hideState ? "always-show hidden" : "always-show") : "always-show hidden");
 
                             rightHtml += `<div id="temp-transcript" style="display:none;">
 
@@ -1437,10 +1634,11 @@
                                             </div>
                                           </div>`;
                         } else {
+                            let combinedTrans = syncedEngHtml ? (`${syncedEngHtml}<div style="margin-top:10px;">${extractedTranscript}</div>`) : extractedTranscript;
                             rightHtml += `<div id="temp-transcript" class="explanation ${expClass}" style="display:none;">
                                             ${zoomBtns}
                                             <h4 style="margin-top:0; color:#003366;">Transcript & Lời dịch:</h4>
-                                            <div class="${contentStyle} trans-content-text" style="font-size: ${currentTransSize}px;">${extractedTranscript}</div>
+                                            <div class="${contentStyle} trans-content-text" style="font-size: ${currentTransSize}px;">${combinedTrans}</div>
                                           </div>`;
                         }
                     }
@@ -1478,6 +1676,10 @@
                         }
 
                         document.getElementById('question-content').innerHTML = savedNotes[currentGroupId].right;
+
+                        // Xóa highlight đang phát cũ nếu còn sót trong snapshot
+                        document.querySelectorAll('.sync-line.sync-active').forEach(el => el.classList.remove('sync-active'));
+                        document.querySelectorAll('.btn-q-audio.is-playing').forEach(el => el.classList.remove('is-playing'));
                     
                     // Bồi thêm 1 lệnh ép dừng Audio ngay lập tức cho chắc chắn 100%
                     let tempAudio = document.getElementById('q-audio');
@@ -1489,7 +1691,9 @@
                     // --- ĐỒNG BỘ GIAO DIỆN XANH/ĐỎ NẾU ĐÃ NỘP BÀI ---
                     if (isSubmitted) {
                         document.querySelectorAll('.pre-submit-text').forEach(e => e.classList.remove('pre-submit-text'));
+                        document.querySelectorAll('.teacher-no-spoiler').forEach(e => e.classList.remove('teacher-no-spoiler'));
                         document.querySelectorAll('.always-show.hidden').forEach(e => e.classList.remove('hidden'));
+                        document.querySelectorAll('.btn-q-audio').forEach(btn => btn.style.display = 'inline-flex');
                         
                         groupItems.forEach(gItem => {
                             let qIdx = gItem.idx;
@@ -1538,7 +1742,7 @@
                             }
                             
                             // Ép hiển thị lại nút Teacher Mode nếu bản chụp HTML cũ trong máy bị thiếu
-                            if (classCode === "1" && studentName.toLowerCase() === "admin" && currentMode === 'practice') {
+                            if (isTeacherAccount() && currentMode === 'practice') {
                                 let actionWrap = document.querySelector(`#q-block-${qIdx} .action-btns-wrap`);
                                 if (actionWrap && !actionWrap.innerHTML.includes('Đáp án')) {
                                     actionWrap.insertAdjacentHTML('beforeend', `<button class="btn-transcript" style="background:#28a745; color:white; border-color:#218838; font-weight:bold;" onclick="handleTeacherHotkeys('full')">Đáp án</button>`);
@@ -1557,10 +1761,12 @@
                         audioEl.addEventListener('volumechange', function() {
                             localStorage.setItem('win_audio_vol', audioEl.volume);
                         });
-                        if (currentMode === 'exam') audioEl.onended = function() { autoAdvanceExam(index); };
+                        if (currentMode === 'exam' && !isSubmitted) audioEl.onended = function() { autoAdvanceExam(index); };
                     }
                 }
 
+                applyShadowingUI();
+                bindAudioSync();
                 document.getElementById('right-panel').scrollTop = 0;
             } // Hết khối Render
 
@@ -1918,6 +2124,10 @@
                 if (isExpCollapsed) el.classList.add('hidden');
                 else el.classList.remove('hidden');
             });
+
+            if (isSubmitted && !isExpCollapsed) {
+                document.querySelectorAll('.always-show.hidden').forEach(el => el.classList.remove('hidden'));
+            }
             
             // Đổi tên nút thành "Hiện" hoặc "Thu gọn" cho đồng bộ
             document.querySelectorAll('.btn-exp-toggle').forEach(btn => {
@@ -1927,7 +2137,7 @@
         
         // --- CHỨC NĂNG TEACHER MODE TỪNG BƯỚC ---
         function handleTeacherHotkeys(action) {
-            if (!(classCode === "1" && studentName.toLowerCase() === "admin" && currentMode === 'practice' && !isSubmitted)) return;
+            if (!(isTeacherAccount() && currentMode === 'practice' && !isSubmitted)) return;
 
             if (action === 'up') {
                 if (teacherRevealStep < 2) teacherRevealStep++;
@@ -1947,7 +2157,13 @@
                 
                 // 1. Nếu là định dạng đề cũ (Transcript gom chung Anh-Việt vào 1 cục)
                 let leftT = document.getElementById('left-transcript');
-                if (leftT) { leftT.classList.remove('hidden'); leftT.style.display = 'block'; leftT.querySelectorAll('.pre-submit-text').forEach(e => e.classList.remove('pre-submit-text')); }
+                if (leftT) {
+                    leftT.classList.remove('hidden');
+                    leftT.style.display = 'block';
+                    leftT.querySelectorAll('.pre-submit-text').forEach(e => e.classList.remove('pre-submit-text'));
+                    if (teacherRevealStep === 1) leftT.classList.add('teacher-no-spoiler');
+                    else leftT.classList.remove('teacher-no-spoiler');
+                }
                 
                 // 2. Nếu là định dạng đề mới (Tách riêng Eng và Vi) -> CHỈ MỞ KHÓA ENG
                 let leftTContainer = document.getElementById('left-transcript-container');
@@ -1961,6 +2177,8 @@
                         // Dọn dẹp class hidden rác bị kẹt trong bản chụp Auto-save cũ
                         engPart.querySelectorAll('.hidden').forEach(e => e.classList.remove('hidden'));
                         engPart.querySelectorAll('.pre-submit-text').forEach(e => e.classList.remove('pre-submit-text'));
+                        if (teacherRevealStep === 1) engPart.classList.add('teacher-no-spoiler');
+                        else engPart.classList.remove('teacher-no-spoiler');
                     }
                     
                     // BỔ SUNG: Ép ẩn tuyệt đối khối tiếng Việt để chống lỗi hiện lại sau khi Ctrl+Z
@@ -1978,15 +2196,22 @@
                             expBox.classList.remove('hidden'); 
                             expBox.querySelectorAll('.pre-submit-text').forEach(e => e.classList.remove('pre-submit-text')); 
                             
-                            // Teacher Mode cho Part 1, 2: Ẩn lời dịch tiếng Việt và Xóa in đậm đáp án
+                            // Teacher Mode cho Part 1, 2: Ẩn lời dịch tiếng Việt và Xóa in đậm đáp án ở Bước 1
                             if (currentPartStr.includes("PART 1") || currentPartStr.includes("PART 2")) {
                                 let viTrans = expBox.querySelector('.vi-translation');
                                 if (viTrans) viTrans.style.display = 'none';
                                 
-                                // Ép font chữ bình thường, không in đậm
-                                expBox.querySelectorAll('b, strong').forEach(el => {
-                                    el.style.fontWeight = 'normal';
-                                });
+                                if (teacherRevealStep === 1) {
+                                    expBox.classList.add('teacher-no-spoiler');
+                                    expBox.querySelectorAll('b, strong').forEach(el => {
+                                        el.style.fontWeight = 'normal';
+                                    });
+                                } else {
+                                    expBox.classList.remove('teacher-no-spoiler');
+                                    expBox.querySelectorAll('b, strong').forEach(el => {
+                                        el.style.fontWeight = 'bold';
+                                    });
+                                }
                             }
                         }
                     });
@@ -2002,16 +2227,15 @@
 
                 // Trả về mặc định (Ẩn)
                 let leftT = document.getElementById('left-transcript');
-                if (leftT) { leftT.classList.add('hidden'); leftT.style.display = 'none'; leftT.querySelectorAll('div').forEach(e => e.classList.add('pre-submit-text')); }
+                if (leftT) { leftT.classList.add('hidden'); leftT.classList.remove('teacher-no-spoiler'); leftT.style.display = 'none'; leftT.querySelectorAll('div:not(.sync-line):not(.sync-turn)').forEach(e => e.classList.add('pre-submit-text')); }
                 
                 let leftTContainer = document.getElementById('left-transcript-container');
                 if (leftTContainer) { 
                     leftTContainer.classList.add('hidden'); 
                     leftTContainer.style.display = 'none'; 
                     
-                    // Ẩn nhẹ nhàng các hộp to, tuyệt đối không dùng querySelectorAll add hidden vào ruột nữa
                     let engPart = document.getElementById('left-transcript-eng');
-                    if (engPart) { engPart.classList.add('hidden'); engPart.querySelectorAll('div').forEach(e => e.classList.add('pre-submit-text')); }
+                    if (engPart) { engPart.classList.add('hidden'); engPart.classList.remove('teacher-no-spoiler'); engPart.querySelectorAll('div:not(.sync-line):not(.sync-turn)').forEach(e => e.classList.add('pre-submit-text')); }
                     
                     let viPart = document.getElementById('left-transcript-vi');
                     if (viPart) { viPart.classList.add('hidden'); viPart.querySelectorAll('div').forEach(e => e.classList.add('pre-submit-text')); }
@@ -2022,7 +2246,8 @@
                     let expBox = document.getElementById(`exp-${sqIndex}`);
                     if (expBox) { 
                         expBox.classList.add('hidden'); 
-                        expBox.querySelectorAll('div').forEach(e => e.classList.add('pre-submit-text')); 
+                        expBox.classList.remove('teacher-no-spoiler');
+                        expBox.querySelectorAll('div:not(.sync-line):not(.sync-turn)').forEach(e => e.classList.add('pre-submit-text')); 
                         
                         // Phục hồi lại Lời dịch và in đậm khi ẩn đi (Trả về mặc định)
                         let viTrans = expBox.querySelector('.vi-translation');
@@ -2034,8 +2259,9 @@
                 });
             }
 
-            // Bước 2: Bôi màu Đáp án và Phục hồi in đậm Transcript
+            // Bước 2: Bôi màu Đáp án, mở nút Loa từng câu và Phục hồi in đậm Transcript
             if (teacherRevealStep === 2) {
+                document.querySelectorAll('.btn-q-audio').forEach(btn => { btn.style.display = 'inline-flex'; });
                 groupItems.forEach(qIdx => {
                     let correctObj = flatQuestions[qIdx].sq.choices.find(c => c.choice_right_answer);
                     let correctChoice = correctObj ? correctObj.choice : null;
@@ -2057,6 +2283,7 @@
                     }
                 });
             } else {
+                document.querySelectorAll('.btn-q-audio').forEach(btn => { btn.style.display = 'none'; btn.classList.remove('is-playing'); });
                 groupItems.forEach(qIdx => {
                     document.querySelectorAll(`input[name="q-${qIdx}"]`).forEach(input => {
                         input.parentElement.classList.remove('correct', 'wrong');
@@ -2091,12 +2318,271 @@
                 audioEl.playbackRate = rate;
             }
             document.querySelectorAll('.speed-btn').forEach(btn => btn.classList.remove('active'));
-            if(rate === 0.7) document.getElementById('sp-07').classList.add('active');
-            if(rate === 0.8) document.getElementById('sp-08').classList.add('active');
-            if(rate === 0.9) document.getElementById('sp-09').classList.add('active');
-            if(rate === 1.0) document.getElementById('sp-1').classList.add('active');
-            if(rate === 1.1) document.getElementById('sp-11').classList.add('active');
-            if(rate === 1.25) document.getElementById('sp-125').classList.add('active');
+            if(rate === 0.7 && document.getElementById('sp-07')) document.getElementById('sp-07').classList.add('active');
+            if(rate === 0.8 && document.getElementById('sp-08')) document.getElementById('sp-08').classList.add('active');
+            if(rate === 0.9 && document.getElementById('sp-09')) document.getElementById('sp-09').classList.add('active');
+            if(rate === 1.0 && document.getElementById('sp-1')) document.getElementById('sp-1').classList.add('active');
+            if(rate === 1.1 && document.getElementById('sp-11')) document.getElementById('sp-11').classList.add('active');
+            if(rate === 1.25 && document.getElementById('sp-125')) document.getElementById('sp-125').classList.add('active');
+            if(rate === 1.5 && document.getElementById('sp-15')) document.getElementById('sp-15').classList.add('active');
+        }
+
+        // --- SYNCED TRANSCRIPT & SHADOWING ENGINE ---
+        function getGroupTimestamps(groupId) {
+            if (!window.testTimestamps || !window.testTimestamps.groups) return null;
+            return window.testTimestamps.groups[String(groupId)] || null;
+        }
+
+        function renderPart34SyncedHtml(segments) {
+            if (!Array.isArray(segments) || segments.length === 0) return '';
+            const turns = [];
+            let currentTurn = null;
+            const spFallbackRe = /^(\s*(?:<(?:strong|b)[^>]*>\s*)*)([MW]\s*[-–—]\s*[A-Za-z]{2,4}\s*:?|[MW][1-3]?\s*:|[MW][1-3]?(?=\s*<|\s+[A-Z0-9"'\u201c\u2018(\[]))/;
+
+            segments.forEach(s => {
+                let sp = (s.speaker || '').trim();
+                let segHtml = s.html || '';
+                if (!sp) {
+                    const mSp = segHtml.match(spFallbackRe);
+                    if (mSp) {
+                        sp = mSp[2].replace(/\s+/g, '').replace(/:+$/, '') + ':';
+                        segHtml = (mSp[1] + segHtml.slice(mSp[0].length)).trim();
+                    }
+                }
+                if (sp) {
+                    if (!sp.endsWith(':')) sp += ':';
+                    currentTurn = { speaker: sp, items: [] };
+                    turns.push(currentTurn);
+                } else if (!currentTurn) {
+                    currentTurn = { speaker: '', items: [] };
+                    turns.push(currentTurn);
+                }
+                currentTurn.items.push({ seg: s, html: segHtml });
+            });
+
+            const titleAttr = window.shadowingEnabled ? ' title="Nghe từ câu này"' : '';
+            return turns.map(turn => {
+                const spHtml = turn.speaker ? `<span class="sync-speaker">${turn.speaker}</span> ` : '';
+                const sentsHtml = turn.items.map(it => {
+                    const s = it.seg;
+                    return `<span class="sync-line sync-sent" data-seg-id="${s.id}" data-start="${s.start}" data-end="${s.end}" onclick="playSyncSegment(event, ${s.id})"${titleAttr}>${it.html}</span>`;
+                }).join(' ');
+                return `<div class="sync-turn">${spHtml}${sentsHtml}</div>`;
+            }).join('');
+        }
+
+        function applyShadowingUI() {
+            const isOn = !!window.shadowingEnabled;
+            document.body.classList.toggle('shadowing-off', !isOn);
+            const btn = document.getElementById('shadow-toggle-btn');
+            if (btn) {
+                btn.classList.toggle('is-on', isOn);
+                btn.classList.toggle('is-off', !isOn);
+                btn.setAttribute('aria-pressed', isOn ? 'true' : 'false');
+                btn.setAttribute('title', isOn
+                    ? 'Đang bật: Bấm vào từng câu để nghe & shadowing (Bấm để tắt)'
+                    : 'Đang tắt: Chỉ hiện chữ để tự đọc, bấm chữ không phát tiếng (Bấm để bật)');
+                const txt = btn.querySelector('.shadow-toggle-text');
+                if (txt) txt.innerText = isOn ? 'ON' : 'OFF';
+            }
+            document.querySelectorAll('.sync-line').forEach(el => {
+                if (isOn) {
+                    el.setAttribute('title', 'Nghe từ câu này');
+                } else {
+                    el.removeAttribute('title');
+                    el.classList.remove('sync-active');
+                }
+            });
+            if (isOn) {
+                let audioEl = document.getElementById('q-audio');
+                if (audioEl) syncTranscriptHighlight(audioEl.currentTime || 0);
+            }
+        }
+
+        function toggleShadowingEnabled() {
+            window.shadowingEnabled = !window.shadowingEnabled;
+            localStorage.setItem('win_shadow_enabled', window.shadowingEnabled ? '1' : '0');
+            applyShadowingUI();
+        }
+
+        function seekAudioDelta(deltaSec) {
+            let audioEl = document.getElementById('q-audio');
+            if (!audioEl) return;
+            let target = Math.max(0, (audioEl.currentTime || 0) + deltaSec);
+            if (Number.isFinite(audioEl.duration)) {
+                target = Math.min(audioEl.duration, target);
+            }
+            audioEl.currentTime = target;
+            syncTranscriptHighlight(target);
+        }
+
+        function seekAndPlayAudio(audioEl, targetTime) {
+            window._pendingSeekTarget = targetTime;
+            const applyTarget = () => {
+                if (window._pendingSeekTarget === null || window._pendingSeekTarget === undefined) return;
+                let t = window._pendingSeekTarget;
+                try {
+                    audioEl.currentTime = t;
+                } catch(e) {}
+                if (audioEl.readyState >= 1 && Math.abs((audioEl.currentTime || 0) - t) <= 0.35) {
+                    window._pendingSeekTarget = null;
+                }
+            };
+            if (!audioEl.dataset.seekRetryBound) {
+                audioEl.dataset.seekRetryBound = '1';
+                audioEl.addEventListener('loadedmetadata', applyTarget);
+                audioEl.addEventListener('canplay', applyTarget);
+            }
+            audioEl.playbackRate = currentAudioSpeed;
+            audioEl.play().then(applyTarget).catch(() => {});
+            applyTarget();
+            syncTranscriptHighlight(targetTime);
+        }
+
+        function playSyncSegment(event, segId) {
+            if (!window.shadowingEnabled || !isSyncFeatureActive()) return;
+            if (event) {
+                if (event.target && event.target.closest && event.target.closest('.hl-note-text, .del-note')) return;
+                let sel = window.getSelection();
+                if (sel && sel.toString().trim().length > 0) return;
+                event.stopPropagation();
+            }
+            let groupTs = getGroupTimestamps(currentGroupId);
+            let audioEl = document.getElementById('q-audio');
+            if (!groupTs || !groupTs.segments || !audioEl) return;
+            let seg = groupTs.segments.find(s => s.id === segId);
+            if (!seg) return;
+
+            window._lastClickedRange = { start: seg.start, end: seg.end, segIds: [seg.id] };
+            seekAndPlayAudio(audioEl, seg.start);
+        }
+
+        function playQuestionEvidence(event, qNum) {
+            if (event) event.stopPropagation();
+            if (!isSyncFeatureActive()) return;
+            let groupTs = getGroupTimestamps(currentGroupId);
+            let audioEl = document.getElementById('q-audio');
+            if (!groupTs || !groupTs.questionTimestamps || !audioEl) return;
+            let qt = groupTs.questionTimestamps[String(qNum)];
+            if (!qt) return;
+
+            // Đảm bảo khối Transcript hiện ra nếu đang thu gọn
+            ['left-transcript', 'left-transcript-container', 'left-transcript-eng'].forEach(id => {
+                let el = document.getElementById(id);
+                if (el) { el.classList.remove('hidden'); el.style.display = 'block'; }
+            });
+            document.querySelectorAll('#question-content .explanation.hidden').forEach(el => {
+                if (el.querySelector('.sync-line')) el.classList.remove('hidden');
+            });
+
+            window._lastClickedRange = { start: qt.start, end: qt.end, segIds: qt.segIds || [] };
+            seekAndPlayAudio(audioEl, qt.start);
+
+            if (qt.segIds && qt.segIds.length > 0) {
+                let targetLine = document.querySelector(`.sync-line[data-seg-id="${qt.segIds[0]}"]`);
+                if (targetLine) {
+                    let scrollParent = targetLine.closest('#left-panel') || targetLine.closest('#right-panel');
+                    if (scrollParent) {
+                        let topOffset = targetLine.getBoundingClientRect().top - scrollParent.getBoundingClientRect().top + scrollParent.scrollTop - 160;
+                        scrollParent.scrollTo({ top: Math.max(0, topOffset), behavior: 'smooth' });
+                    }
+                }
+            }
+        }
+
+        function replayActiveSentence() {
+            if (!window.shadowingEnabled) return false;
+            let audioEl = document.getElementById('q-audio');
+            if (!audioEl) return false;
+            if (window._lastClickedRange) {
+                seekAndPlayAudio(audioEl, window._lastClickedRange.start);
+                return true;
+            }
+            return false;
+        }
+
+        function syncTranscriptHighlight(currentTime) {
+            if (!isSyncFeatureActive()) return;
+            let groupTs = getGroupTimestamps(currentGroupId);
+            if (!groupTs || !groupTs.segments) return;
+
+            let activeSeg = null;
+            for (let i = 0; i < groupTs.segments.length; i++) {
+                let s = groupTs.segments[i];
+                if (currentTime >= s.start - 0.04 && currentTime <= s.end + 0.04) {
+                    activeSeg = s;
+                    break;
+                }
+            }
+
+            let lines = document.querySelectorAll('.sync-line');
+            lines.forEach(el => {
+                let isActive = window.shadowingEnabled && activeSeg && parseInt(el.getAttribute('data-seg-id'), 10) === activeSeg.id;
+                if (isActive) {
+                    if (!el.classList.contains('sync-active')) {
+                        el.classList.add('sync-active');
+                        // Cuộn nhẹ trong khung trái nếu câu đang đọc bị khuất
+                        let lp = el.closest('#left-panel');
+                        if (lp) {
+                            let lpRect = lp.getBoundingClientRect();
+                            let elRect = el.getBoundingClientRect();
+                            if (elRect.top < lpRect.top + 110 || elRect.bottom > lpRect.bottom - 30) {
+                                let targetScroll = elRect.top - lpRect.top + lp.scrollTop - 160;
+                                lp.scrollTo({ top: Math.max(0, targetScroll), behavior: 'smooth' });
+                            }
+                        }
+                    }
+                } else {
+                    el.classList.remove('sync-active');
+                }
+            });
+
+            // Highlight nút loa câu hỏi tương ứng đang phát
+            let activeQSet = new Set();
+            if (activeSeg && Array.isArray(activeSeg.qNums)) {
+                activeSeg.qNums.forEach(qn => activeQSet.add(String(qn)));
+            }
+            document.querySelectorAll('.btn-q-audio').forEach(btn => {
+                let qn = btn.getAttribute('data-qnum');
+                btn.classList.toggle('is-playing', activeQSet.has(qn));
+            });
+        }
+
+        function onAudioSyncTick() {
+            let audioEl = document.getElementById('q-audio');
+            if (!audioEl) return;
+            syncTranscriptHighlight(audioEl.currentTime || 0);
+        }
+
+        function bindAudioSync() {
+            if (window._syncInterval) {
+                clearInterval(window._syncInterval);
+                window._syncInterval = null;
+            }
+            let audioEl = document.getElementById('q-audio');
+            if (!audioEl || !isSyncFeatureActive()) return;
+
+            let startTicking = () => {
+                if (!window._syncInterval) {
+                    window._syncInterval = setInterval(onAudioSyncTick, 60);
+                }
+                onAudioSyncTick();
+            };
+            let stopTicking = () => {
+                if (window._syncInterval) {
+                    clearInterval(window._syncInterval);
+                    window._syncInterval = null;
+                }
+                if (audioEl.ended) {
+                    document.querySelectorAll('.btn-q-audio.is-playing').forEach(b => b.classList.remove('is-playing'));
+                }
+            };
+
+            audioEl.addEventListener('play', startTicking);
+            audioEl.addEventListener('pause', stopTicking);
+            audioEl.addEventListener('ended', stopTicking);
+            audioEl.addEventListener('seeked', () => syncTranscriptHighlight(audioEl.currentTime || 0));
+            audioEl.addEventListener('timeupdate', () => syncTranscriptHighlight(audioEl.currentTime || 0));
         }
 
         // Chuyển câu thông minh cho chế độ Thi Thật
@@ -2323,6 +2809,10 @@
                     audioEl.currentTime = 0; 
                     audioEl.play(); 
                 }
+            } else if ((event.key === 'r' || event.key === 'R') && !event.ctrlKey && !event.altKey && !event.metaKey) {
+                if (window.shadowingEnabled && isSyncFeatureActive() && replayActiveSentence()) {
+                    event.preventDefault();
+                }
             } else if (event.code === 'ArrowRight' || event.keyCode === 39) {
                 event.preventDefault();
                 navigateQuestion(1);
@@ -2332,7 +2822,7 @@
             } else if (event.code === 'ArrowUp' || event.keyCode === 38) {
                 event.preventDefault();
                 // 1. Xử lý cho Admin (Bấm lên từng bước)
-                if (classCode === "1" && studentName.toLowerCase() === "admin" && currentMode === 'practice' && !isSubmitted) {
+                if (isTeacherAccount() && currentMode === 'practice' && !isSubmitted) {
                     handleTeacherHotkeys('up');
                     return;
                 }
@@ -2341,7 +2831,7 @@
                 toggleGlobalExp(); // Đồng bộ hoàn toàn với nút bấm chuột "Thu gọn/Giải thích"
             } else if (event.code === 'ArrowDown' || event.keyCode === 40) {
                 // Xử lý cho Admin (Bấm xuống để ẩn hoàn toàn)
-                if (classCode === "1" && studentName.toLowerCase() === "admin" && currentMode === 'practice' && !isSubmitted) {
+                if (isTeacherAccount() && currentMode === 'practice' && !isSubmitted) {
                     event.preventDefault();
                     handleTeacherHotkeys('down');
                 }
@@ -2374,6 +2864,11 @@
 
             let audioEl = document.getElementById('q-audio');
             if(audioEl) audioEl.pause();
+
+            // Nâng cấp ngay giao diện câu hiện tại sang chế độ Xem lại + Synced Transcript + Shadowing
+            savedNotes = {};
+            currentGroupId = -1;
+            showQuestion(currentQIndex);
 
             let totalCorrect = 0, listCorrect = 0, readCorrect = 0;
             let partStats = {}; // Bộ đếm điểm từng Part

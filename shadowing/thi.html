@@ -794,8 +794,8 @@
                     if (!response.ok) throw new Error("Không thể tải file dữ liệu nội bộ.");
                     return response.text();
                 });
-            const tsPromise = fetch('timestamps/' + encodeURIComponent(testSlug) + '.json')
-                .then(r => r.ok ? r.json() : null)
+            const tsPromise = fetch('../timestamps/' + encodeURIComponent(testSlug) + '.json')
+                .then(r => r.ok ? r.json() : fetch('timestamps/' + encodeURIComponent(testSlug) + '.json').then(r2 => r2.ok ? r2.json() : null))
                 .catch(() => null);
 
             Promise.all([dataPromise, tsPromise])

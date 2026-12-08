@@ -1,0 +1,4767 @@
+{
+  "test": "ets-2026-test-10",
+  "generatedAt": "2026-12-08T18:19:20",
+  "model": "base.en",
+  "groupCount": 54,
+  "groups": {
+    "0": {
+      "part": "Part 1",
+      "title": "ETS 2026 TEST 10. Part 1.1",
+      "duration": 23.75,
+      "matchRatio": 0.85,
+      "segments": [
+        {
+          "id": 0,
+          "label": "(A)",
+          "text": "He’s reaching for the ceiling.",
+          "html": "(A) He&#8217;s reaching for the ceiling.",
+          "qNums": [],
+          "isAnswer": false,
+          "start": 7.09,
+          "end": 8.59
+        },
+        {
+          "id": 1,
+          "label": "(B)",
+          "text": "He’s carrying a bucket of paint.",
+          "html": "(B) He&#8217;s carrying a bucket of paint.",
+          "qNums": [],
+          "isAnswer": false,
+          "start": 10.42,
+          "end": 12.28
+        },
+        {
+          "id": 2,
+          "label": "(C)",
+          "text": "He’s fixing a doorway.",
+          "html": "(C) He&#8217;s fixing a doorway.",
+          "qNums": [],
+          "isAnswer": false,
+          "start": 14.08,
+          "end": 15.32
+        },
+        {
+          "id": 3,
+          "label": "(D)",
+          "text": "He’s climbing down a ladder.",
+          "html": "<strong>(D) He&#8217;s climbing down a ladder.",
+          "qNums": [
+            1
+          ],
+          "isAnswer": true,
+          "start": 17.31,
+          "end": 18.93
+        }
+      ],
+      "questionTimestamps": {
+        "1": {
+          "start": 17.31,
+          "end": 18.93,
+          "segIds": [
+            3
+          ]
+        }
+      }
+    },
+    "1": {
+      "part": "Part 1",
+      "title": "ETS 2026 TEST 10. Part 1.2",
+      "duration": 25.03,
+      "matchRatio": 0.84,
+      "segments": [
+        {
+          "id": 0,
+          "label": "(A)",
+          "text": "She’s reading a poster on the wall.",
+          "html": "(A) She’s reading a poster on the wall.",
+          "qNums": [],
+          "isAnswer": false,
+          "start": 7.13,
+          "end": 9.25
+        },
+        {
+          "id": 1,
+          "label": "(B)",
+          "text": "A chair is propped against the door.",
+          "html": "(B) A chair is propped against the door.",
+          "qNums": [],
+          "isAnswer": false,
+          "start": 11.07,
+          "end": 12.93
+        },
+        {
+          "id": 2,
+          "label": "(C)",
+          "text": "A laptop has been left open.",
+          "html": "<strong>(C) A laptop has been left open.</strong>",
+          "qNums": [
+            2
+          ],
+          "isAnswer": true,
+          "start": 14.76,
+          "end": 16.3
+        },
+        {
+          "id": 3,
+          "label": "(D)",
+          "text": "She’s speaking into a microphone.",
+          "html": "(D) She’s speaking into a microphone.",
+          "qNums": [],
+          "isAnswer": false,
+          "start": 18.07,
+          "end": 19.81
+        }
+      ],
+      "questionTimestamps": {
+        "2": {
+          "start": 14.76,
+          "end": 16.3,
+          "segIds": [
+            2
+          ]
+        }
+      }
+    },
+    "2": {
+      "part": "Part 1",
+      "title": "ETS 2026 TEST 10. Part 1.3",
+      "duration": 24.45,
+      "matchRatio": 0.889,
+      "segments": [
+        {
+          "id": 0,
+          "label": "(A)",
+          "text": "They’re strolling in a park.",
+          "html": "(A) They’re strolling in a park.",
+          "qNums": [],
+          "isAnswer": false,
+          "start": 7.29,
+          "end": 8.79
+        },
+        {
+          "id": 1,
+          "label": "(B)",
+          "text": "They’re shaking hands.",
+          "html": "(B) They’re shaking hands.",
+          "qNums": [],
+          "isAnswer": false,
+          "start": 10.55,
+          "end": 12.15
+        },
+        {
+          "id": 2,
+          "label": "(C)",
+          "text": "He’s holding up an umbrella.",
+          "html": "<strong>(C) He’s holding up an umbrella.</strong>",
+          "qNums": [
+            3
+          ],
+          "isAnswer": true,
+          "start": 14.07,
+          "end": 15.63
+        },
+        {
+          "id": 3,
+          "label": "(D)",
+          "text": "She’s handing him a phone.",
+          "html": "(D) She’s handing him a phone.",
+          "qNums": [],
+          "isAnswer": false,
+          "start": 17.69,
+          "end": 19.51
+        }
+      ],
+      "questionTimestamps": {
+        "3": {
+          "start": 14.07,
+          "end": 15.63,
+          "segIds": [
+            2
+          ]
+        }
+      }
+    },
+    "3": {
+      "part": "Part 1",
+      "title": "ETS 2026 TEST 10. Part 1.4",
+      "duration": 26.88,
+      "matchRatio": 0.811,
+      "segments": [
+        {
+          "id": 0,
+          "label": "(A)",
+          "text": "A car is being towed down a street.",
+          "html": "(A) A car is being towed down a street.",
+          "qNums": [],
+          "isAnswer": false,
+          "start": 7.31,
+          "end": 9.17
+        },
+        {
+          "id": 1,
+          "label": "(B)",
+          "text": "Some men are removing a tire from a truck.",
+          "html": "(B) Some men are removing a tire from a truck.",
+          "qNums": [],
+          "isAnswer": false,
+          "start": 10.87,
+          "end": 13.41
+        },
+        {
+          "id": 2,
+          "label": "(C)",
+          "text": "One of the men is unloading equipment from a truck.",
+          "html": "(C) One of the men is unloading equipment from a truck.",
+          "qNums": [],
+          "isAnswer": false,
+          "start": 14.88,
+          "end": 17.88
+        },
+        {
+          "id": 3,
+          "label": "(D)",
+          "text": "A building has a clock tower on top of it.",
+          "html": "<strong>(D) A building has a clock tower on top of it.",
+          "qNums": [
+            4
+          ],
+          "isAnswer": true,
+          "start": 19.79,
+          "end": 22.07
+        }
+      ],
+      "questionTimestamps": {
+        "4": {
+          "start": 19.79,
+          "end": 22.07,
+          "segIds": [
+            3
+          ]
+        }
+      }
+    },
+    "4": {
+      "part": "Part 1",
+      "title": "ETS 2026 TEST 10. Part 1.5",
+      "duration": 26.96,
+      "matchRatio": 0.903,
+      "segments": [
+        {
+          "id": 0,
+          "label": "(A)",
+          "text": "Some of the bicycles are being repaired.",
+          "html": "(A) Some of the bicycles are being repaired.",
+          "qNums": [],
+          "isAnswer": false,
+          "start": 7.25,
+          "end": 9.47
+        },
+        {
+          "id": 1,
+          "label": "(B)",
+          "text": "The bicycles are lined up in a row.",
+          "html": "<strong>(B) The bicycles are lined up in a row.</strong>",
+          "qNums": [
+            5
+          ],
+          "isAnswer": true,
+          "start": 11.49,
+          "end": 13.53
+        },
+        {
+          "id": 2,
+          "label": "(C)",
+          "text": "One of the bicycles is leaning against a traffic sign.",
+          "html": "(C) One of the bicycles is leaning against a traffic sign.",
+          "qNums": [],
+          "isAnswer": false,
+          "start": 15.21,
+          "end": 18.31
+        },
+        {
+          "id": 3,
+          "label": "(D)",
+          "text": "A bicycle path is being painted.",
+          "html": "(D) A bicycle path is being painted.",
+          "qNums": [],
+          "isAnswer": false,
+          "start": 20.27,
+          "end": 22.11
+        }
+      ],
+      "questionTimestamps": {
+        "5": {
+          "start": 11.49,
+          "end": 13.53,
+          "segIds": [
+            1
+          ]
+        }
+      }
+    },
+    "5": {
+      "part": "Part 1",
+      "title": "ETS 2026 TEST 10. Part 1.6",
+      "duration": 27.74,
+      "matchRatio": 0.833,
+      "segments": [
+        {
+          "id": 0,
+          "label": "(A)",
+          "text": "Some ships are moving under a bridge.",
+          "html": "(A) Some ships are moving under a bridge.",
+          "qNums": [],
+          "isAnswer": false,
+          "start": 7.46,
+          "end": 10.06
+        },
+        {
+          "id": 1,
+          "label": "(B)",
+          "text": "Some boats are docked near a shore.",
+          "html": "<strong>(B) Some boats are docked near a shore.</strong>",
+          "qNums": [
+            6
+          ],
+          "isAnswer": true,
+          "start": 11.53,
+          "end": 14.01
+        },
+        {
+          "id": 2,
+          "label": "(C)",
+          "text": "A ferryboat is traveling through a marina.",
+          "html": "(C) A ferryboat is traveling through a marina.",
+          "qNums": [],
+          "isAnswer": false,
+          "start": 16.09,
+          "end": 18.51
+        },
+        {
+          "id": 3,
+          "label": "(D)",
+          "text": "There are buildings along the side of a street.",
+          "html": "(D) There are buildings along the side of a street.",
+          "qNums": [],
+          "isAnswer": false,
+          "start": 20.17,
+          "end": 22.81
+        }
+      ],
+      "questionTimestamps": {
+        "6": {
+          "start": 11.53,
+          "end": 14.01,
+          "segIds": [
+            1
+          ]
+        }
+      }
+    },
+    "6": {
+      "part": "Part 2",
+      "title": "ETS 2026 TEST 10. PART 2.7",
+      "duration": 19.24,
+      "matchRatio": 1.0,
+      "segments": [
+        {
+          "id": 0,
+          "label": "7.",
+          "text": "Would you like me to order some more business cards for you?",
+          "html": "7. Would you like me to order some more business cards for you?",
+          "qNums": [
+            7
+          ],
+          "isQuestion": true,
+          "isAnswer": false,
+          "start": 1.87,
+          "end": 4.69
+        },
+        {
+          "id": 1,
+          "label": "(A)",
+          "text": "Sure, that’d be great.",
+          "html": "<strong>(A) Sure, that&#8217;d be great.</strong>",
+          "qNums": [
+            7
+          ],
+          "isQuestion": false,
+          "isAnswer": true,
+          "start": 6.2,
+          "end": 7.82
+        },
+        {
+          "id": 2,
+          "label": "(B)",
+          "text": "They’ll be busy at that time.",
+          "html": "(B) They&#8217;ll be busy at that time.",
+          "qNums": [],
+          "isQuestion": false,
+          "isAnswer": false,
+          "start": 9.71,
+          "end": 11.63
+        },
+        {
+          "id": 3,
+          "label": "(C)",
+          "text": "No, it wasn’t.",
+          "html": "(C) No, it wasn&#8217;t.",
+          "qNums": [],
+          "isQuestion": false,
+          "isAnswer": false,
+          "start": 13.18,
+          "end": 14.52
+        }
+      ],
+      "questionTimestamps": {
+        "7": {
+          "start": 1.87,
+          "end": 4.69,
+          "segIds": [
+            0
+          ],
+          "answerStart": 6.2,
+          "answerEnd": 7.82,
+          "answerSegId": 1
+        }
+      }
+    },
+    "7": {
+      "part": "Part 2",
+      "title": "ETS 2026 TEST 10. PART 2.8",
+      "duration": 19.71,
+      "matchRatio": 0.962,
+      "segments": [
+        {
+          "id": 0,
+          "label": "8.",
+          "text": "Why don’t you ask Ms. Kim for help?",
+          "html": "8. Why don&#8217;t you ask Ms. Kim for help?",
+          "qNums": [
+            8
+          ],
+          "isQuestion": true,
+          "isAnswer": false,
+          "start": 1.79,
+          "end": 4.09
+        },
+        {
+          "id": 1,
+          "label": "(A)",
+          "text": "Because she’s on a conference call.",
+          "html": "<strong>(A) Because she&#8217;s on a conference call.</strong>",
+          "qNums": [
+            8
+          ],
+          "isQuestion": false,
+          "isAnswer": true,
+          "start": 5.77,
+          "end": 7.85
+        },
+        {
+          "id": 2,
+          "label": "(B)",
+          "text": "There’s no more paper in the cabinet.",
+          "html": "(B) There&#8217;s no more paper in the cabinet.",
+          "qNums": [],
+          "isQuestion": false,
+          "isAnswer": false,
+          "start": 9.51,
+          "end": 11.41
+        },
+        {
+          "id": 3,
+          "label": "(C)",
+          "text": "I’ve already seen that one.",
+          "html": "(C) I&#8217;ve already seen that one.",
+          "qNums": [],
+          "isQuestion": false,
+          "isAnswer": false,
+          "start": 13.14,
+          "end": 14.96
+        }
+      ],
+      "questionTimestamps": {
+        "8": {
+          "start": 1.79,
+          "end": 4.09,
+          "segIds": [
+            0
+          ],
+          "answerStart": 5.77,
+          "answerEnd": 7.85,
+          "answerSegId": 1
+        }
+      }
+    },
+    "8": {
+      "part": "Part 2",
+      "title": "ETS 2026 TEST 10. PART 2.9",
+      "duration": 21.46,
+      "matchRatio": 0.967,
+      "segments": [
+        {
+          "id": 0,
+          "label": "9.",
+          "text": "Do you want to review the report together, or on your own?",
+          "html": "9. Do you want to review the report together, or on your own?",
+          "qNums": [
+            9
+          ],
+          "isQuestion": true,
+          "isAnswer": false,
+          "start": 2.02,
+          "end": 5.26
+        },
+        {
+          "id": 1,
+          "label": "(A)",
+          "text": "No, I don’t need any more copies.",
+          "html": "(A) No, I don’t need any more copies.",
+          "qNums": [],
+          "isQuestion": false,
+          "isAnswer": false,
+          "start": 6.8,
+          "end": 9.16
+        },
+        {
+          "id": 2,
+          "label": "(B)",
+          "text": "I’d prefer to look it over myself.",
+          "html": "<strong>(B) I&#8217;d prefer to look it over myself.</strong>",
+          "qNums": [
+            9
+          ],
+          "isQuestion": false,
+          "isAnswer": true,
+          "start": 10.92,
+          "end": 12.98
+        },
+        {
+          "id": 3,
+          "label": "(C)",
+          "text": "A fifteen-page document.",
+          "html": "(C) A fifteen-page document.",
+          "qNums": [],
+          "isQuestion": false,
+          "isAnswer": false,
+          "start": 15.15,
+          "end": 16.41
+        }
+      ],
+      "questionTimestamps": {
+        "9": {
+          "start": 2.02,
+          "end": 5.26,
+          "segIds": [
+            0
+          ],
+          "answerStart": 10.92,
+          "answerEnd": 12.98,
+          "answerSegId": 2
+        }
+      }
+    },
+    "9": {
+      "part": "Part 2",
+      "title": "ETS 2026 TEST 10. PART 2.10",
+      "duration": 19.01,
+      "matchRatio": 0.889,
+      "segments": [
+        {
+          "id": 0,
+          "label": "10.",
+          "text": "When’s the marketing conference?",
+          "html": "10. When&#8217;s the marketing conference?",
+          "qNums": [
+            10
+          ],
+          "isQuestion": true,
+          "isAnswer": false,
+          "start": 1.9,
+          "end": 3.62
+        },
+        {
+          "id": 1,
+          "label": "(A)",
+          "text": "The convention center downtown.",
+          "html": "(A) The convention center downtown.",
+          "qNums": [],
+          "isQuestion": false,
+          "isAnswer": false,
+          "start": 5.63,
+          "end": 7.31
+        },
+        {
+          "id": 2,
+          "label": "(B)",
+          "text": "Sometime next month.",
+          "html": "<strong>(B) Sometime next month.</strong>",
+          "qNums": [
+            10
+          ],
+          "isQuestion": false,
+          "isAnswer": true,
+          "start": 9.21,
+          "end": 10.65
+        },
+        {
+          "id": 3,
+          "label": "(C)",
+          "text": "I need a room with a projector.",
+          "html": "(C) I need a room with a projector.",
+          "qNums": [],
+          "isQuestion": false,
+          "isAnswer": false,
+          "start": 12.39,
+          "end": 14.07
+        }
+      ],
+      "questionTimestamps": {
+        "10": {
+          "start": 1.9,
+          "end": 3.62,
+          "segIds": [
+            0
+          ],
+          "answerStart": 9.21,
+          "answerEnd": 10.65,
+          "answerSegId": 2
+        }
+      }
+    },
+    "10": {
+      "part": "Part 2",
+      "title": "ETS 2026 TEST 10. PART 2.11",
+      "duration": 20.26,
+      "matchRatio": 1.0,
+      "segments": [
+        {
+          "id": 0,
+          "label": "11.",
+          "text": "Where are the safety goggles kept?",
+          "html": "11. Where are the safety goggles kept?",
+          "qNums": [
+            11
+          ],
+          "isQuestion": true,
+          "isAnswer": false,
+          "start": 2.27,
+          "end": 3.97
+        },
+        {
+          "id": 1,
+          "label": "(A)",
+          "text": "I’m visiting an eye doctor soon.",
+          "html": "(A) I&#8217;m visiting an eye doctor soon.",
+          "qNums": [],
+          "isQuestion": false,
+          "isAnswer": false,
+          "start": 5.9,
+          "end": 7.96
+        },
+        {
+          "id": 2,
+          "label": "(B)",
+          "text": "They’re in the first-floor supply closet.",
+          "html": "<strong>(B) They&#8217;re in the first-floor supply closet.</strong>",
+          "qNums": [
+            11
+          ],
+          "isQuestion": false,
+          "isAnswer": true,
+          "start": 9.69,
+          "end": 12.13
+        },
+        {
+          "id": 3,
+          "label": "(C)",
+          "text": "Sure, I’ll try them on.",
+          "html": "(C) Sure, I&#8217;ll try them on.",
+          "qNums": [],
+          "isQuestion": false,
+          "isAnswer": false,
+          "start": 13.93,
+          "end": 15.45
+        }
+      ],
+      "questionTimestamps": {
+        "11": {
+          "start": 2.27,
+          "end": 3.97,
+          "segIds": [
+            0
+          ],
+          "answerStart": 9.69,
+          "answerEnd": 12.13,
+          "answerSegId": 2
+        }
+      }
+    },
+    "11": {
+      "part": "Part 2",
+      "title": "ETS 2026 TEST 10. PART 2.12",
+      "duration": 19.4,
+      "matchRatio": 1.0,
+      "segments": [
+        {
+          "id": 0,
+          "label": "12.",
+          "text": "When did this restaurant change its name?",
+          "html": "12. When did this restaurant change its name?",
+          "qNums": [
+            12
+          ],
+          "isQuestion": true,
+          "isAnswer": false,
+          "start": 2.32,
+          "end": 4.06
+        },
+        {
+          "id": 1,
+          "label": "(A)",
+          "text": "Yes, it is well-known.",
+          "html": "(A) Yes, it is well-known.",
+          "qNums": [],
+          "isQuestion": false,
+          "isAnswer": false,
+          "start": 5.65,
+          "end": 7.85
+        },
+        {
+          "id": 2,
+          "label": "(B)",
+          "text": "I’m not sure.",
+          "html": "<strong>(B) I&#8217;m not sure.</strong>",
+          "qNums": [
+            12
+          ],
+          "isQuestion": false,
+          "isAnswer": true,
+          "start": 9.73,
+          "end": 10.65
+        },
+        {
+          "id": 3,
+          "label": "(C)",
+          "text": "It’s my favorite type of cuisine.",
+          "html": "(C) It&#8217;s my favorite type of cuisine.",
+          "qNums": [],
+          "isQuestion": false,
+          "isAnswer": false,
+          "start": 12.53,
+          "end": 14.35
+        }
+      ],
+      "questionTimestamps": {
+        "12": {
+          "start": 2.32,
+          "end": 4.06,
+          "segIds": [
+            0
+          ],
+          "answerStart": 9.73,
+          "answerEnd": 10.65,
+          "answerSegId": 2
+        }
+      }
+    },
+    "12": {
+      "part": "Part 2",
+      "title": "ETS 2026 TEST 10. PART 2.13",
+      "duration": 20.88,
+      "matchRatio": 0.955,
+      "segments": [
+        {
+          "id": 0,
+          "label": "13.",
+          "text": "Did we complete the inventory, or is there more to do?",
+          "html": "13. Did we complete the inventory, or is there more to do?",
+          "qNums": [
+            13
+          ],
+          "isQuestion": true,
+          "isAnswer": false,
+          "start": 2.5,
+          "end": 5.26
+        },
+        {
+          "id": 1,
+          "label": "(A)",
+          "text": "OK, that’d be fine.",
+          "html": "(A) OK, that&#8217;d be fine.",
+          "qNums": [],
+          "isQuestion": false,
+          "isAnswer": false,
+          "start": 7.09,
+          "end": 8.87
+        },
+        {
+          "id": 2,
+          "label": "(B)",
+          "text": "We’re not quite finished.",
+          "html": "<strong>(B) We&#8217;re not quite finished.</strong>",
+          "qNums": [
+            13
+          ],
+          "isQuestion": false,
+          "isAnswer": true,
+          "start": 10.72,
+          "end": 12.44
+        },
+        {
+          "id": 3,
+          "label": "(C)",
+          "text": "About 1,000 dollars.",
+          "html": "(C) About 1,000 dollars.",
+          "qNums": [],
+          "isQuestion": false,
+          "isAnswer": false,
+          "start": 14.33,
+          "end": 14.97
+        }
+      ],
+      "questionTimestamps": {
+        "13": {
+          "start": 2.5,
+          "end": 5.26,
+          "segIds": [
+            0
+          ],
+          "answerStart": 10.72,
+          "answerEnd": 12.44,
+          "answerSegId": 2
+        }
+      }
+    },
+    "13": {
+      "part": "Part 2",
+      "title": "ETS 2026 TEST 10. PART 2.14",
+      "duration": 20.68,
+      "matchRatio": 0.938,
+      "segments": [
+        {
+          "id": 0,
+          "label": "14.",
+          "text": "Can you get me a sandwich from the café down the street?",
+          "html": "14. Can you get me a sandwich from the café down the street?",
+          "qNums": [
+            14
+          ],
+          "isQuestion": true,
+          "isAnswer": false,
+          "start": 2.44,
+          "end": 5.14
+        },
+        {
+          "id": 1,
+          "label": "(A)",
+          "text": "He left an hour ago.",
+          "html": "(A) He left an hour ago.",
+          "qNums": [],
+          "isQuestion": false,
+          "isAnswer": false,
+          "start": 6.86,
+          "end": 8.26
+        },
+        {
+          "id": 2,
+          "label": "(B)",
+          "text": "The street signs will be replaced next week.",
+          "html": "(B) The street signs will be replaced next week.",
+          "qNums": [],
+          "isQuestion": false,
+          "isAnswer": false,
+          "start": 9.92,
+          "end": 12.42
+        },
+        {
+          "id": 3,
+          "label": "(C)",
+          "text": "I’m just about to start a meeting.",
+          "html": "<strong>(C) I’m just about to start a meeting.</strong>",
+          "qNums": [
+            14
+          ],
+          "isQuestion": false,
+          "isAnswer": true,
+          "start": 14.07,
+          "end": 15.79
+        }
+      ],
+      "questionTimestamps": {
+        "14": {
+          "start": 2.44,
+          "end": 5.14,
+          "segIds": [
+            0
+          ],
+          "answerStart": 14.07,
+          "answerEnd": 15.79,
+          "answerSegId": 3
+        }
+      }
+    },
+    "14": {
+      "part": "Part 2",
+      "title": "ETS 2026 TEST 10. PART 2.15",
+      "duration": 21.12,
+      "matchRatio": 1.0,
+      "segments": [
+        {
+          "id": 0,
+          "label": "15.",
+          "text": "How can we interest the client in our business?",
+          "html": "15. How can we interest the client in our business?",
+          "qNums": [
+            15
+          ],
+          "isQuestion": true,
+          "isAnswer": false,
+          "start": 2.52,
+          "end": 5.14
+        },
+        {
+          "id": 1,
+          "label": "(A)",
+          "text": "By sharing positive customer reviews.",
+          "html": "<strong>(A) By sharing positive customer reviews.</strong>",
+          "qNums": [
+            15
+          ],
+          "isQuestion": false,
+          "isAnswer": true,
+          "start": 6.9,
+          "end": 9.12
+        },
+        {
+          "id": 2,
+          "label": "(B)",
+          "text": "No, I didn’t go this year.",
+          "html": "(B) No, I didn’t go this year.",
+          "qNums": [],
+          "isQuestion": false,
+          "isAnswer": false,
+          "start": 10.87,
+          "end": 12.97
+        },
+        {
+          "id": 3,
+          "label": "(C)",
+          "text": "At the meeting last Wednesday.",
+          "html": "(C) At the meeting last Wednesday.",
+          "qNums": [],
+          "isQuestion": false,
+          "isAnswer": false,
+          "start": 14.7,
+          "end": 16.22
+        }
+      ],
+      "questionTimestamps": {
+        "15": {
+          "start": 2.52,
+          "end": 5.14,
+          "segIds": [
+            0
+          ],
+          "answerStart": 6.9,
+          "answerEnd": 9.12,
+          "answerSegId": 1
+        }
+      }
+    },
+    "15": {
+      "part": "Part 2",
+      "title": "ETS 2026 TEST 10. PART 2.16",
+      "duration": 20.15,
+      "matchRatio": 1.0,
+      "segments": [
+        {
+          "id": 0,
+          "label": "16.",
+          "text": "Are you planning to work at home tomorrow?",
+          "html": "16. Are you planning to work at home tomorrow?",
+          "qNums": [
+            16
+          ],
+          "isQuestion": true,
+          "isAnswer": false,
+          "start": 2.28,
+          "end": 4.44
+        },
+        {
+          "id": 1,
+          "label": "(A)",
+          "text": "Yes, in the city directory.",
+          "html": "(A) Yes, in the city directory.",
+          "qNums": [],
+          "isQuestion": false,
+          "isAnswer": false,
+          "start": 6.18,
+          "end": 7.92
+        },
+        {
+          "id": 2,
+          "label": "(B)",
+          "text": "Every day at three o’clock.",
+          "html": "(B) Every day at three o’clock.",
+          "qNums": [],
+          "isQuestion": false,
+          "isAnswer": false,
+          "start": 9.81,
+          "end": 11.61
+        },
+        {
+          "id": 3,
+          "label": "(C)",
+          "text": "No, I’ll be going into the office.",
+          "html": "<strong>(C) No, I’ll be going into the office.</strong>",
+          "qNums": [
+            16
+          ],
+          "isQuestion": false,
+          "isAnswer": true,
+          "start": 13.3,
+          "end": 15.28
+        }
+      ],
+      "questionTimestamps": {
+        "16": {
+          "start": 2.28,
+          "end": 4.44,
+          "segIds": [
+            0
+          ],
+          "answerStart": 13.3,
+          "answerEnd": 15.28,
+          "answerSegId": 3
+        }
+      }
+    },
+    "16": {
+      "part": "Part 2",
+      "title": "ETS 2026 TEST 10. PART 2.17",
+      "duration": 20.47,
+      "matchRatio": 1.0,
+      "segments": [
+        {
+          "id": 0,
+          "label": "17.",
+          "text": "Don’t you have the promotional materials with you?",
+          "html": "17. Don’t you have the promotional materials with you?",
+          "qNums": [
+            17
+          ],
+          "isQuestion": true,
+          "isAnswer": false,
+          "start": 2.48,
+          "end": 4.96
+        },
+        {
+          "id": 1,
+          "label": "(A)",
+          "text": "Thanks, that’s great news.",
+          "html": "(A) Thanks, that’s great news.",
+          "qNums": [],
+          "isQuestion": false,
+          "isAnswer": false,
+          "start": 6.67,
+          "end": 8.51
+        },
+        {
+          "id": 2,
+          "label": "(B)",
+          "text": "Yes, they’re in my bag.",
+          "html": "<strong>(B) Yes, they’re in my bag.</strong>",
+          "qNums": [
+            17
+          ],
+          "isQuestion": false,
+          "isAnswer": true,
+          "start": 10.22,
+          "end": 12.06
+        },
+        {
+          "id": 3,
+          "label": "(C)",
+          "text": "It’s lightweight but durable.",
+          "html": "(C) It’s lightweight but durable.",
+          "qNums": [],
+          "isQuestion": false,
+          "isAnswer": false,
+          "start": 13.78,
+          "end": 15.42
+        }
+      ],
+      "questionTimestamps": {
+        "17": {
+          "start": 2.48,
+          "end": 4.96,
+          "segIds": [
+            0
+          ],
+          "answerStart": 10.22,
+          "answerEnd": 12.06,
+          "answerSegId": 2
+        }
+      }
+    },
+    "17": {
+      "part": "Part 2",
+      "title": "ETS 2026 TEST 10. PART 2.18",
+      "duration": 21.72,
+      "matchRatio": 0.96,
+      "segments": [
+        {
+          "id": 0,
+          "label": "18.",
+          "text": "The projector needs to be fixed before our presentation.",
+          "html": "18. The projector needs to be fixed before our presentation.",
+          "qNums": [
+            18
+          ],
+          "isQuestion": true,
+          "isAnswer": false,
+          "start": 2.3,
+          "end": 5.18
+        },
+        {
+          "id": 1,
+          "label": "(A)",
+          "text": "A technician has been notified.",
+          "html": "<strong>(A) A technician has been notified.</strong>",
+          "qNums": [
+            18
+          ],
+          "isQuestion": false,
+          "isAnswer": true,
+          "start": 7.43,
+          "end": 8.99
+        },
+        {
+          "id": 2,
+          "label": "(B)",
+          "text": "The quarterly sales figures.",
+          "html": "(B) The quarterly sales figures.",
+          "qNums": [],
+          "isQuestion": false,
+          "isAnswer": false,
+          "start": 11.11,
+          "end": 12.71
+        },
+        {
+          "id": 3,
+          "label": "(C)",
+          "text": "These pens have our logo on them.",
+          "html": "(C) These pens have our logo on them.",
+          "qNums": [],
+          "isQuestion": false,
+          "isAnswer": false,
+          "start": 14.66,
+          "end": 16.92
+        }
+      ],
+      "questionTimestamps": {
+        "18": {
+          "start": 2.3,
+          "end": 5.18,
+          "segIds": [
+            0
+          ],
+          "answerStart": 7.43,
+          "answerEnd": 8.99,
+          "answerSegId": 1
+        }
+      }
+    },
+    "18": {
+      "part": "Part 2",
+      "title": "ETS 2026 TEST 10. PART 2.19",
+      "duration": 18.56,
+      "matchRatio": 0.95,
+      "segments": [
+        {
+          "id": 0,
+          "label": "19.",
+          "text": "What’s the price of this printer?",
+          "html": "19. What’s the price of this printer?",
+          "qNums": [
+            19
+          ],
+          "isQuestion": true,
+          "isAnswer": false,
+          "start": 2.33,
+          "end": 3.93
+        },
+        {
+          "id": 1,
+          "label": "(A)",
+          "text": "I don’t work here.",
+          "html": "<strong>(A) I don’t work here.</strong>",
+          "qNums": [
+            19
+          ],
+          "isQuestion": false,
+          "isAnswer": true,
+          "start": 5.63,
+          "end": 6.93
+        },
+        {
+          "id": 2,
+          "label": "(B)",
+          "text": "It’s on Washington Avenue.",
+          "html": "(B) It’s on Washington Avenue.",
+          "qNums": [],
+          "isQuestion": false,
+          "isAnswer": false,
+          "start": 8.65,
+          "end": 10.09
+        },
+        {
+          "id": 3,
+          "label": "(C)",
+          "text": "Yes, I like it a lot.",
+          "html": "(C) Yes, I like it a lot.",
+          "qNums": [],
+          "isQuestion": false,
+          "isAnswer": false,
+          "start": 11.91,
+          "end": 13.75
+        }
+      ],
+      "questionTimestamps": {
+        "19": {
+          "start": 2.33,
+          "end": 3.93,
+          "segIds": [
+            0
+          ],
+          "answerStart": 5.63,
+          "answerEnd": 6.93,
+          "answerSegId": 1
+        }
+      }
+    },
+    "19": {
+      "part": "Part 2",
+      "title": "ETS 2026 TEST 10. PART 2.20",
+      "duration": 19.5,
+      "matchRatio": 1.0,
+      "segments": [
+        {
+          "id": 0,
+          "label": "20.",
+          "text": "How many people are attending the orientation session?",
+          "html": "20. How many people are attending the orientation session?",
+          "qNums": [
+            20
+          ],
+          "isQuestion": true,
+          "isAnswer": false,
+          "start": 2.04,
+          "end": 4.68
+        },
+        {
+          "id": 1,
+          "label": "(A)",
+          "text": "There should be 21 people.",
+          "html": "<strong>(A) There should be 21 people.</strong>",
+          "qNums": [
+            20
+          ],
+          "isQuestion": false,
+          "isAnswer": true,
+          "start": 6.47,
+          "end": 8.09
+        },
+        {
+          "id": 2,
+          "label": "(B)",
+          "text": "Maybe next week.",
+          "html": "(B) Maybe next week.",
+          "qNums": [],
+          "isQuestion": false,
+          "isAnswer": false,
+          "start": 9.79,
+          "end": 11.21
+        },
+        {
+          "id": 3,
+          "label": "(C)",
+          "text": "I can’t see the screen.",
+          "html": "(C) I can’t see the screen.",
+          "qNums": [],
+          "isQuestion": false,
+          "isAnswer": false,
+          "start": 12.99,
+          "end": 14.51
+        }
+      ],
+      "questionTimestamps": {
+        "20": {
+          "start": 2.04,
+          "end": 4.68,
+          "segIds": [
+            0
+          ],
+          "answerStart": 6.47,
+          "answerEnd": 8.09,
+          "answerSegId": 1
+        }
+      }
+    },
+    "20": {
+      "part": "Part 2",
+      "title": "ETS 2026 TEST 10. PART 2.21",
+      "duration": 20.94,
+      "matchRatio": 0.958,
+      "segments": [
+        {
+          "id": 0,
+          "label": "21.",
+          "text": "There’s a free shuttle bus to the airport, right?",
+          "html": "21. There’s a free shuttle bus to the airport, right?",
+          "qNums": [
+            21
+          ],
+          "isQuestion": true,
+          "isAnswer": false,
+          "start": 2.19,
+          "end": 5.47
+        },
+        {
+          "id": 1,
+          "label": "(A)",
+          "text": "She has an overnight flight.",
+          "html": "(A) She has an overnight flight.",
+          "qNums": [],
+          "isQuestion": false,
+          "isAnswer": false,
+          "start": 7.26,
+          "end": 8.78
+        },
+        {
+          "id": 2,
+          "label": "(B)",
+          "text": "Yes, it stops right outside.",
+          "html": "<strong>(B) Yes, it stops right outside.</strong>",
+          "qNums": [
+            21
+          ],
+          "isQuestion": false,
+          "isAnswer": true,
+          "start": 10.5,
+          "end": 12.54
+        },
+        {
+          "id": 3,
+          "label": "(C)",
+          "text": "No, I don’t have any.",
+          "html": "(C) No, I don’t have any.",
+          "qNums": [],
+          "isQuestion": false,
+          "isAnswer": false,
+          "start": 14.34,
+          "end": 16.14
+        }
+      ],
+      "questionTimestamps": {
+        "21": {
+          "start": 2.19,
+          "end": 5.47,
+          "segIds": [
+            0
+          ],
+          "answerStart": 10.5,
+          "answerEnd": 12.54,
+          "answerSegId": 2
+        }
+      }
+    },
+    "21": {
+      "part": "Part 2",
+      "title": "ETS 2026 TEST 10. PART 2.22",
+      "duration": 18.77,
+      "matchRatio": 1.0,
+      "segments": [
+        {
+          "id": 0,
+          "label": "22.",
+          "text": "Who has time to edit this article?",
+          "html": "22. Who has time to edit this article?",
+          "qNums": [
+            22
+          ],
+          "isQuestion": true,
+          "isAnswer": false,
+          "start": 2.4,
+          "end": 4.34
+        },
+        {
+          "id": 1,
+          "label": "(A)",
+          "text": "The library is on Walton Street.",
+          "html": "(A) The library is on Walton Street.",
+          "qNums": [],
+          "isQuestion": false,
+          "isAnswer": false,
+          "start": 6.02,
+          "end": 8.38
+        },
+        {
+          "id": 2,
+          "label": "(B)",
+          "text": "To meet the client.",
+          "html": "(B) To meet the client.",
+          "qNums": [],
+          "isQuestion": false,
+          "isAnswer": false,
+          "start": 10.13,
+          "end": 11.27
+        },
+        {
+          "id": 3,
+          "label": "(C)",
+          "text": "It was checked this morning.",
+          "html": "<strong>(C) It was checked this morning.</strong>",
+          "qNums": [
+            22
+          ],
+          "isQuestion": false,
+          "isAnswer": true,
+          "start": 13.32,
+          "end": 14.82
+        }
+      ],
+      "questionTimestamps": {
+        "22": {
+          "start": 2.4,
+          "end": 4.34,
+          "segIds": [
+            0
+          ],
+          "answerStart": 13.32,
+          "answerEnd": 14.82,
+          "answerSegId": 3
+        }
+      }
+    },
+    "22": {
+      "part": "Part 2",
+      "title": "ETS 2026 TEST 10. PART 2.23",
+      "duration": 19.79,
+      "matchRatio": 1.0,
+      "segments": [
+        {
+          "id": 0,
+          "label": "23.",
+          "text": "What time does the factory shift end?",
+          "html": "23 What time does the factory shift end?",
+          "qNums": [
+            23
+          ],
+          "isQuestion": true,
+          "isAnswer": false,
+          "start": 2.33,
+          "end": 4.41
+        },
+        {
+          "id": 1,
+          "label": "(A)",
+          "text": "Because it’s too far.",
+          "html": "(A) Because it’s too far.",
+          "qNums": [],
+          "isQuestion": false,
+          "isAnswer": false,
+          "start": 6.17,
+          "end": 7.71
+        },
+        {
+          "id": 2,
+          "label": "(B)",
+          "text": "I’m glad you like it.",
+          "html": "(B) I’m glad you like it.",
+          "qNums": [],
+          "isQuestion": false,
+          "isAnswer": false,
+          "start": 9.57,
+          "end": 10.95
+        },
+        {
+          "id": 3,
+          "label": "(C)",
+          "text": "The schedule is posted in the break room.",
+          "html": "<strong>(C) The schedule is posted in the break room.</strong>",
+          "qNums": [
+            23
+          ],
+          "isQuestion": false,
+          "isAnswer": true,
+          "start": 12.57,
+          "end": 14.97
+        }
+      ],
+      "questionTimestamps": {
+        "23": {
+          "start": 2.33,
+          "end": 4.41,
+          "segIds": [
+            0
+          ],
+          "answerStart": 12.57,
+          "answerEnd": 14.97,
+          "answerSegId": 3
+        }
+      }
+    },
+    "23": {
+      "part": "Part 2",
+      "title": "ETS 2026 TEST 10. PART 2.24",
+      "duration": 20.34,
+      "matchRatio": 0.952,
+      "segments": [
+        {
+          "id": 0,
+          "label": "24.",
+          "text": "These train tickets are expensive.",
+          "html": "24. These train tickets are expensive.",
+          "qNums": [
+            24
+          ],
+          "isQuestion": true,
+          "isAnswer": false,
+          "start": 2.37,
+          "end": 4.41
+        },
+        {
+          "id": 1,
+          "label": "(A)",
+          "text": "Just a one-way ticket, please.",
+          "html": "(A) Just a one-way ticket, please.",
+          "qNums": [],
+          "isQuestion": false,
+          "isAnswer": false,
+          "start": 6.62,
+          "end": 8.34
+        },
+        {
+          "id": 2,
+          "label": "(B)",
+          "text": "Did you complete the training?",
+          "html": "(B) Did you complete the training?",
+          "qNums": [],
+          "isQuestion": false,
+          "isAnswer": false,
+          "start": 10.15,
+          "end": 11.51
+        },
+        {
+          "id": 3,
+          "label": "(C)",
+          "text": "Yes, it’s an express train.",
+          "html": "<strong>(C) Yes, it’s an express train.</strong>",
+          "qNums": [
+            24
+          ],
+          "isQuestion": false,
+          "isAnswer": true,
+          "start": 13.21,
+          "end": 15.43
+        }
+      ],
+      "questionTimestamps": {
+        "24": {
+          "start": 2.37,
+          "end": 4.41,
+          "segIds": [
+            0
+          ],
+          "answerStart": 13.21,
+          "answerEnd": 15.43,
+          "answerSegId": 3
+        }
+      }
+    },
+    "24": {
+      "part": "Part 2",
+      "title": "ETS 2026 TEST 10. PART 2.25",
+      "duration": 24.17,
+      "matchRatio": 1.0,
+      "segments": [
+        {
+          "id": 0,
+          "label": "25.",
+          "text": "Isn’t this television prototype supposed to have more advanced features?",
+          "html": "25. Isn’t this television prototype supposed to have more advanced features?",
+          "qNums": [
+            25
+          ],
+          "isQuestion": true,
+          "isAnswer": false,
+          "start": 2.5,
+          "end": 6.28
+        },
+        {
+          "id": 1,
+          "label": "(A)",
+          "text": "He has an advanced degree in economics.",
+          "html": "(A) He has an advanced degree in economics.",
+          "qNums": [],
+          "isQuestion": false,
+          "isAnswer": false,
+          "start": 7.99,
+          "end": 10.85
+        },
+        {
+          "id": 2,
+          "label": "(B)",
+          "text": "We’re already over budget.",
+          "html": "<strong>(B) We’re already over budget.</strong>",
+          "qNums": [
+            25
+          ],
+          "isQuestion": false,
+          "isAnswer": true,
+          "start": 12.78,
+          "end": 14.76
+        },
+        {
+          "id": 3,
+          "label": "(C)",
+          "text": "I really enjoyed that television program.",
+          "html": "(C) I really enjoyed that television program.",
+          "qNums": [],
+          "isQuestion": false,
+          "isAnswer": false,
+          "start": 16.42,
+          "end": 19.12
+        }
+      ],
+      "questionTimestamps": {
+        "25": {
+          "start": 2.5,
+          "end": 6.28,
+          "segIds": [
+            0
+          ],
+          "answerStart": 12.78,
+          "answerEnd": 14.76,
+          "answerSegId": 2
+        }
+      }
+    },
+    "25": {
+      "part": "Part 2",
+      "title": "ETS 2026 TEST 10. PART 2.26",
+      "duration": 21.12,
+      "matchRatio": 1.0,
+      "segments": [
+        {
+          "id": 0,
+          "label": "26.",
+          "text": "What should we do to prepare for the sales meeting?",
+          "html": "26. What should we do to prepare for the sales meeting?",
+          "qNums": [
+            26
+          ],
+          "isQuestion": true,
+          "isAnswer": false,
+          "start": 2.44,
+          "end": 5.04
+        },
+        {
+          "id": 1,
+          "label": "(A)",
+          "text": "Let’s discuss it after lunch.",
+          "html": "<strong>(A) Let’s discuss it after lunch.</strong>",
+          "qNums": [
+            26
+          ],
+          "isQuestion": false,
+          "isAnswer": true,
+          "start": 6.69,
+          "end": 8.45
+        },
+        {
+          "id": 2,
+          "label": "(B)",
+          "text": "With the sixteen summer interns.",
+          "html": "(B) With the sixteen summer interns.",
+          "qNums": [],
+          "isQuestion": false,
+          "isAnswer": false,
+          "start": 10.21,
+          "end": 11.99
+        },
+        {
+          "id": 3,
+          "label": "(C)",
+          "text": "The conference center on Mill Street.",
+          "html": "(C) The conference center on Mill Street.",
+          "qNums": [],
+          "isQuestion": false,
+          "isAnswer": false,
+          "start": 13.96,
+          "end": 16.2
+        }
+      ],
+      "questionTimestamps": {
+        "26": {
+          "start": 2.44,
+          "end": 5.04,
+          "segIds": [
+            0
+          ],
+          "answerStart": 6.69,
+          "answerEnd": 8.45,
+          "answerSegId": 1
+        }
+      }
+    },
+    "26": {
+      "part": "Part 2",
+      "title": "ETS 2026 TEST 10. PART 2.27",
+      "duration": 23.13,
+      "matchRatio": 0.97,
+      "segments": [
+        {
+          "id": 0,
+          "label": "27.",
+          "text": "Do you think Ms. Wang would be interested in joining the event planning committee?",
+          "html": "27. Do you think Ms. Wang would be interested in joining the event planning committee?",
+          "qNums": [
+            27
+          ],
+          "isQuestion": true,
+          "isAnswer": false,
+          "start": 2.57,
+          "end": 7.15
+        },
+        {
+          "id": 1,
+          "label": "(A)",
+          "text": "Let’s reserve the hotel ballroom.",
+          "html": "(A) Let’s reserve the hotel ballroom.",
+          "qNums": [],
+          "isQuestion": false,
+          "isAnswer": false,
+          "start": 8.58,
+          "end": 10.94
+        },
+        {
+          "id": 2,
+          "label": "(B)",
+          "text": "She’ll be on vacation for the next month.",
+          "html": "<strong>(B) She’ll be on vacation for the next month.</strong>",
+          "qNums": [
+            27
+          ],
+          "isQuestion": false,
+          "isAnswer": true,
+          "start": 12.58,
+          "end": 15.18
+        },
+        {
+          "id": 3,
+          "label": "(C)",
+          "text": "I’d love a cup of tea.",
+          "html": "(C) I’d love a cup of tea.",
+          "qNums": [],
+          "isQuestion": false,
+          "isAnswer": false,
+          "start": 16.83,
+          "end": 18.29
+        }
+      ],
+      "questionTimestamps": {
+        "27": {
+          "start": 2.57,
+          "end": 7.15,
+          "segIds": [
+            0
+          ],
+          "answerStart": 12.58,
+          "answerEnd": 15.18,
+          "answerSegId": 2
+        }
+      }
+    },
+    "27": {
+      "part": "Part 2",
+      "title": "ETS 2026 TEST 10. PART 2.28",
+      "duration": 21.07,
+      "matchRatio": 1.0,
+      "segments": [
+        {
+          "id": 0,
+          "label": "28.",
+          "text": "Dr. Marino has the survey results on his desk.",
+          "html": "28. Dr. Marino has the survey results on his desk.",
+          "qNums": [
+            28
+          ],
+          "isQuestion": true,
+          "isAnswer": false,
+          "start": 2.31,
+          "end": 5.11
+        },
+        {
+          "id": 1,
+          "label": "(A)",
+          "text": "His office door is locked.",
+          "html": "<strong>(A) His office door is locked.</strong>",
+          "qNums": [
+            28
+          ],
+          "isQuestion": false,
+          "isAnswer": true,
+          "start": 6.75,
+          "end": 8.83
+        },
+        {
+          "id": 2,
+          "label": "(B)",
+          "text": "He passed his driving test.",
+          "html": "(B) He passed his driving test.",
+          "qNums": [],
+          "isQuestion": false,
+          "isAnswer": false,
+          "start": 10.57,
+          "end": 12.49
+        },
+        {
+          "id": 3,
+          "label": "(C)",
+          "text": "The pharmacy on Maple Street.",
+          "html": "(C) The pharmacy on Maple Street.",
+          "qNums": [],
+          "isQuestion": false,
+          "isAnswer": false,
+          "start": 14.33,
+          "end": 16.11
+        }
+      ],
+      "questionTimestamps": {
+        "28": {
+          "start": 2.31,
+          "end": 5.11,
+          "segIds": [
+            0
+          ],
+          "answerStart": 6.75,
+          "answerEnd": 8.83,
+          "answerSegId": 1
+        }
+      }
+    },
+    "28": {
+      "part": "Part 2",
+      "title": "ETS 2026 TEST 10. PART 2.29",
+      "duration": 21.33,
+      "matchRatio": 1.0,
+      "segments": [
+        {
+          "id": 0,
+          "label": "29.",
+          "text": "The keynote speech wasn’t very inspiring, was it?",
+          "html": "29. The keynote speech wasn’t very inspiring, was it?",
+          "qNums": [
+            29
+          ],
+          "isQuestion": true,
+          "isAnswer": false,
+          "start": 2.55,
+          "end": 5.59
+        },
+        {
+          "id": 1,
+          "label": "(A)",
+          "text": "It was too technical.",
+          "html": "<strong>(A) It was too technical.</strong>",
+          "qNums": [
+            29
+          ],
+          "isQuestion": false,
+          "isAnswer": true,
+          "start": 7.39,
+          "end": 8.79
+        },
+        {
+          "id": 2,
+          "label": "(B)",
+          "text": "No, the one on the right side.",
+          "html": "(B) No, the one on the right side.",
+          "qNums": [],
+          "isQuestion": false,
+          "isAnswer": false,
+          "start": 10.76,
+          "end": 12.78
+        },
+        {
+          "id": 3,
+          "label": "(C)",
+          "text": "Some receipts for expenses.",
+          "html": "(C) Some receipts for expenses.",
+          "qNums": [],
+          "isQuestion": false,
+          "isAnswer": false,
+          "start": 14.51,
+          "end": 16.11
+        }
+      ],
+      "questionTimestamps": {
+        "29": {
+          "start": 2.55,
+          "end": 5.59,
+          "segIds": [
+            0
+          ],
+          "answerStart": 7.39,
+          "answerEnd": 8.79,
+          "answerSegId": 1
+        }
+      }
+    },
+    "29": {
+      "part": "Part 2",
+      "title": "ETS 2026 TEST 10. PART 2.30",
+      "duration": 21.87,
+      "matchRatio": 0.931,
+      "segments": [
+        {
+          "id": 0,
+          "label": "30.",
+          "text": "Our company is upgrading its bookkeeping software.",
+          "html": "30. Our company is upgrading its bookkeeping software.",
+          "qNums": [
+            30
+          ],
+          "isQuestion": true,
+          "isAnswer": false,
+          "start": 2.29,
+          "end": 5.27
+        },
+        {
+          "id": 1,
+          "label": "(A)",
+          "text": "No, I took a different flight.",
+          "html": "(A) No, I took a different flight.",
+          "qNums": [],
+          "isQuestion": false,
+          "isAnswer": false,
+          "start": 6.93,
+          "end": 9.07
+        },
+        {
+          "id": 2,
+          "label": "(B)",
+          "text": "How was your business trip to Shanghai?",
+          "html": "(B) How was your business trip to Shanghai?",
+          "qNums": [],
+          "isQuestion": false,
+          "isAnswer": false,
+          "start": 10.75,
+          "end": 12.59
+        },
+        {
+          "id": 3,
+          "label": "(C)",
+          "text": "I signed up for a training session this morning.",
+          "html": "<strong>(C) I signed up for a training session this morning.</strong>",
+          "qNums": [
+            30
+          ],
+          "isQuestion": false,
+          "isAnswer": true,
+          "start": 14.49,
+          "end": 17.09
+        }
+      ],
+      "questionTimestamps": {
+        "30": {
+          "start": 2.29,
+          "end": 5.27,
+          "segIds": [
+            0
+          ],
+          "answerStart": 14.49,
+          "answerEnd": 17.09,
+          "answerSegId": 3
+        }
+      }
+    },
+    "30": {
+      "part": "Part 2",
+      "title": "ETS 2026 TEST 10. PART 2.31",
+      "duration": 23.36,
+      "matchRatio": 0.967,
+      "segments": [
+        {
+          "id": 0,
+          "label": "31.",
+          "text": "Should we set up the buffet table for tomorrow’s luncheon indoors or outdoors?",
+          "html": "31. Should we set up the buffet table for tomorrow’s luncheon indoors or outdoors?",
+          "qNums": [
+            31
+          ],
+          "isQuestion": true,
+          "isAnswer": false,
+          "start": 2.28,
+          "end": 6.58
+        },
+        {
+          "id": 1,
+          "label": "(A)",
+          "text": "I haven’t seen her.",
+          "html": "(A) I haven’t seen her.",
+          "qNums": [],
+          "isQuestion": false,
+          "isAnswer": false,
+          "start": 8.56,
+          "end": 9.88
+        },
+        {
+          "id": 2,
+          "label": "(B)",
+          "text": "We won’t need any more copies.",
+          "html": "(B) We won’t need any more copies.",
+          "qNums": [],
+          "isQuestion": false,
+          "isAnswer": false,
+          "start": 11.59,
+          "end": 13.35
+        },
+        {
+          "id": 3,
+          "label": "(C)",
+          "text": "It’s supposed to be a beautiful day.",
+          "html": "<strong>(C) It’s supposed to be a beautiful day.</strong>",
+          "qNums": [
+            31
+          ],
+          "isQuestion": false,
+          "isAnswer": true,
+          "start": 15.4,
+          "end": 17.5
+        }
+      ],
+      "questionTimestamps": {
+        "31": {
+          "start": 2.28,
+          "end": 6.58,
+          "segIds": [
+            0
+          ],
+          "answerStart": 15.4,
+          "answerEnd": 17.5,
+          "answerSegId": 3
+        }
+      }
+    },
+    "31": {
+      "part": "Part 3",
+      "title": "ETS 2026 TEST 10. PART 3.32-34",
+      "duration": 69.49,
+      "matchRatio": 1.0,
+      "segments": [
+        {
+          "id": 0,
+          "speaker": "M-Au:",
+          "text": "Bianca,the retail space next door to us will become available in June.",
+          "html": "Bianca,<strong><span class=\"q-ev-badge\">32</span> the retail space next door to us will become available in June.</strong>",
+          "qNums": [
+            32
+          ],
+          "start": 5.99,
+          "end": 10.01
+        },
+        {
+          "id": 1,
+          "speaker": "",
+          "text": "That means we can begin the store expansion we’ve been planning.",
+          "html": "<strong>That means we can begin the store expansion we&#8217;ve been planning.</strong>",
+          "qNums": [
+            32
+          ],
+          "start": 10.55,
+          "end": 13.57
+        },
+        {
+          "id": 2,
+          "speaker": "W-Br:",
+          "text": "That’s great news!",
+          "html": "That&#8217;s great news!",
+          "qNums": [],
+          "start": 13.97,
+          "end": 15.03
+        },
+        {
+          "id": 3,
+          "speaker": "",
+          "text": "After we increase our space, we can finally do more than just sell musical instruments.",
+          "html": "After we increase our space, <strong><span class=\"q-ev-badge\">33</span> we can finally do more than just sell musical instruments.</strong>",
+          "qNums": [
+            33
+          ],
+          "start": 15.77,
+          "end": 20.19
+        },
+        {
+          "id": 4,
+          "speaker": "M-Au:",
+          "text": "I knew you’d be happy to hear the news.",
+          "html": "I knew you&#8217;d be happy to hear the news.",
+          "qNums": [],
+          "start": 20.87,
+          "end": 22.67
+        },
+        {
+          "id": 5,
+          "speaker": "",
+          "text": "We’ll be able to add practice rooms so we can offer private music lessons by the end of the year.",
+          "html": "<strong><span class=\"q-ev-badge\">34</span> We&#8217;ll be able to add practice rooms so we can offer private music lessons by the end of the year.</strong>",
+          "qNums": [
+            34
+          ],
+          "start": 22.99,
+          "end": 27.63
+        }
+      ],
+      "questionTimestamps": {
+        "32": {
+          "start": 5.99,
+          "end": 13.57,
+          "segIds": [
+            0,
+            1
+          ]
+        },
+        "33": {
+          "start": 15.77,
+          "end": 20.19,
+          "segIds": [
+            3
+          ]
+        },
+        "34": {
+          "start": 22.99,
+          "end": 27.63,
+          "segIds": [
+            5
+          ]
+        }
+      }
+    },
+    "32": {
+      "part": "Part 3",
+      "title": "ETS 2026 TEST 10. PART 3.35-37",
+      "duration": 82.83,
+      "matchRatio": 1.0,
+      "segments": [
+        {
+          "id": 0,
+          "speaker": "M-Au:",
+          "text": "Hi.",
+          "html": "Hi.",
+          "qNums": [],
+          "start": 5.9,
+          "end": 6.48
+        },
+        {
+          "id": 1,
+          "speaker": "",
+          "text": "I’m working on renovating the lobby of my office, and I’d like to get some paint for the walls.",
+          "html": "<strong><span class=\"q-ev-badge\">35</span> I’m working on renovating the lobby of my office,</strong> and I’d like to get some paint for the walls.",
+          "qNums": [
+            35
+          ],
+          "start": 6.64,
+          "end": 11.98
+        },
+        {
+          "id": 2,
+          "speaker": "W-Am:",
+          "text": "Sure.",
+          "html": "Sure.",
+          "qNums": [],
+          "start": 12.31,
+          "end": 13.03
+        },
+        {
+          "id": 3,
+          "speaker": "",
+          "text": "What do you have in mind?",
+          "html": "What do you have in mind?",
+          "qNums": [],
+          "start": 13.15,
+          "end": 14.21
+        },
+        {
+          "id": 4,
+          "speaker": "M-Au:",
+          "text": "Well, I want to paint the walls with one of the colors from our new logo, either green or red.",
+          "html": "Well, I want to paint the walls with one of the colors from our new logo, either green or red.",
+          "qNums": [],
+          "start": 14.86,
+          "end": 20.46
+        },
+        {
+          "id": 5,
+          "speaker": "W-Am:",
+          "text": "Hmm…I wouldn’t choose red—it will fade too fast.",
+          "html": "Hmm&#8230;<strong><span class=\"q-ev-badge\">36</span> I wouldn’t choose red—it will fade too fast.</strong>",
+          "qNums": [
+            36
+          ],
+          "start": 20.76,
+          "end": 24.94
+        },
+        {
+          "id": 6,
+          "speaker": "M-Au:",
+          "text": "Oh, OK.",
+          "html": "Oh, OK.",
+          "qNums": [],
+          "start": 25.47,
+          "end": 26.35
+        },
+        {
+          "id": 7,
+          "speaker": "",
+          "text": "Then let’s go with green.",
+          "html": "Then let’s go with green.",
+          "qNums": [],
+          "start": 26.75,
+          "end": 27.79
+        },
+        {
+          "id": 8,
+          "speaker": "W-Am:",
+          "text": "Do you have a copy of the logo with you?",
+          "html": "Do you have a copy of the logo with you?",
+          "qNums": [],
+          "start": 28.27,
+          "end": 30.21
+        },
+        {
+          "id": 9,
+          "speaker": "",
+          "text": "If I have the image, I can mix a custom paint to match it.",
+          "html": "If I have the image, I can mix a custom paint to match it.",
+          "qNums": [],
+          "start": 30.21,
+          "end": 34.52
+        },
+        {
+          "id": 10,
+          "speaker": "M-Au:",
+          "text": "Actually, I don’t.",
+          "html": "Actually, I don’t.",
+          "qNums": [],
+          "start": 34.7,
+          "end": 36.2
+        },
+        {
+          "id": 11,
+          "speaker": "W-Am:",
+          "text": "Well, if you e-mail me a picture of the logo, I can have the paint ready for you by Friday.",
+          "html": "Well, <strong><span class=\"q-ev-badge\">37</span> if you e-mail me a picture of the logo, I can have the paint ready for you by Friday.</strong>",
+          "qNums": [
+            37
+          ],
+          "start": 36.3,
+          "end": 41.7
+        }
+      ],
+      "questionTimestamps": {
+        "35": {
+          "start": 6.64,
+          "end": 11.98,
+          "segIds": [
+            1
+          ]
+        },
+        "36": {
+          "start": 20.76,
+          "end": 24.94,
+          "segIds": [
+            5
+          ]
+        },
+        "37": {
+          "start": 36.3,
+          "end": 41.7,
+          "segIds": [
+            11
+          ]
+        }
+      }
+    },
+    "33": {
+      "part": "Part 3",
+      "title": "ETS 2026 TEST 10. PART 3.38-40",
+      "duration": 71.18,
+      "matchRatio": 1.0,
+      "segments": [
+        {
+          "id": 0,
+          "speaker": "W-Br:",
+          "text": "Welcome to the Western Airlines customer service desk.",
+          "html": "Welcome to the Western Airlines customer service desk.",
+          "qNums": [],
+          "start": 5.24,
+          "end": 8.06
+        },
+        {
+          "id": 1,
+          "speaker": "",
+          "text": "How can I assist you?",
+          "html": "How can I assist you?",
+          "qNums": [],
+          "start": 8.34,
+          "end": 9.46
+        },
+        {
+          "id": 2,
+          "speaker": "M-Au:",
+          "text": "Hi.",
+          "html": "Hi.",
+          "qNums": [],
+          "start": 9.8,
+          "end": 10.24
+        },
+        {
+          "id": 3,
+          "speaker": "",
+          "text": "I flew in yesterday from Canada and was told that my luggage was accidentally put on a flight arriving this morning.",
+          "html": "I flew in yesterday from Canada and was told that my luggage was accidentally put on a flight arriving this morning.",
+          "qNums": [],
+          "start": 10.48,
+          "end": 16.96
+        },
+        {
+          "id": 4,
+          "speaker": "W-Br:",
+          "text": "OK.",
+          "html": "OK.",
+          "qNums": [],
+          "start": 17.29,
+          "end": 17.87
+        },
+        {
+          "id": 5,
+          "speaker": "",
+          "text": "Do you have your boarding pass?",
+          "html": "<strong><span class=\"q-ev-badge\">39</span> Do you have your boarding pass?</strong>",
+          "qNums": [
+            39
+          ],
+          "start": 18.11,
+          "end": 19.49
+        },
+        {
+          "id": 6,
+          "speaker": "M-Au:",
+          "text": "Yes — here it is.",
+          "html": "Yes — here it is.",
+          "qNums": [],
+          "start": 19.73,
+          "end": 21.23
+        },
+        {
+          "id": 7,
+          "speaker": "",
+          "text": "Can I go to the unclaimed baggage area and pick up my luggage?",
+          "html": "<strong><span class=\"q-ev-badge\">38</span> Can I go to the unclaimed baggage area and pick up my luggage?</strong>",
+          "qNums": [
+            38
+          ],
+          "start": 21.65,
+          "end": 25.27
+        },
+        {
+          "id": 8,
+          "speaker": "W-Br:",
+          "text": "That area is past security.",
+          "html": "<strong>That area is past security.</strong>",
+          "qNums": [],
+          "start": 25.63,
+          "end": 27.31
+        },
+        {
+          "id": 9,
+          "speaker": "",
+          "text": "I can use information on the boarding pass to locate the luggage for you.",
+          "html": "<strong><span class=\"q-ev-badge\">40</span> I can use information on the boarding pass to locate the luggage for you.</strong>",
+          "qNums": [
+            40
+          ],
+          "start": 27.31,
+          "end": 31.67
+        }
+      ],
+      "questionTimestamps": {
+        "38": {
+          "start": 21.65,
+          "end": 25.27,
+          "segIds": [
+            7
+          ]
+        },
+        "39": {
+          "start": 18.11,
+          "end": 19.49,
+          "segIds": [
+            5
+          ]
+        },
+        "40": {
+          "start": 27.31,
+          "end": 31.67,
+          "segIds": [
+            9
+          ]
+        }
+      }
+    },
+    "34": {
+      "part": "Part 3",
+      "title": "ETS 2026 TEST 10. PART 3.41-43",
+      "duration": 78.93,
+      "matchRatio": 0.99,
+      "segments": [
+        {
+          "id": 0,
+          "speaker": "M-Cn:",
+          "text": "We’re so happy to have you join our office as our new dental hygienist, Maria.",
+          "html": "We&#8217;re so happy to have you join our office as our new dental hygienist, Maria.",
+          "qNums": [],
+          "start": 5.71,
+          "end": 9.91
+        },
+        {
+          "id": 1,
+          "speaker": "",
+          "text": "As you know, you’ll be cleaning our patients’ teeth before I come in to complete the exam.",
+          "html": "As you know, <strong><span class=\"q-ev-badge\">41</span> you&#8217;ll be cleaning our patients&#8217; teeth</strong> before I come in to complete the exam.",
+          "qNums": [
+            41
+          ],
+          "start": 10.22,
+          "end": 15.28
+        },
+        {
+          "id": 2,
+          "speaker": "W-Br:",
+          "text": "I’ll also be responsible for updating the patients’ files and scheduling their next appointments, right?",
+          "html": "I&#8217;ll also be responsible for updating the patients&#8217; files and scheduling their next appointments, right?",
+          "qNums": [],
+          "start": 16.0,
+          "end": 21.48
+        },
+        {
+          "id": 3,
+          "speaker": "M-Cn:",
+          "text": "Yes.",
+          "html": "Yes.",
+          "qNums": [],
+          "start": 21.68,
+          "end": 22.16
+        },
+        {
+          "id": 4,
+          "speaker": "",
+          "text": "We use a software program called DentalX for all our patient records.",
+          "html": "We use a software program called DentalX for all our patient records.",
+          "qNums": [],
+          "start": 22.46,
+          "end": 26.6
+        },
+        {
+          "id": 5,
+          "speaker": "",
+          "text": "Have you used it before?",
+          "html": "Have you used it before?",
+          "qNums": [],
+          "start": 27.14,
+          "end": 28.2
+        },
+        {
+          "id": 6,
+          "speaker": "W-Br:",
+          "text": "Yes,I’m familiar with that software.",
+          "html": "Yes,<strong><span class=\"q-ev-badge\">42</span> I&#8217;m familiar with that software.</strong>",
+          "qNums": [
+            42
+          ],
+          "start": 28.5,
+          "end": 30.52
+        },
+        {
+          "id": 7,
+          "speaker": "M-Cn:",
+          "text": "Great.",
+          "html": "Great.",
+          "qNums": [],
+          "start": 30.9,
+          "end": 31.4
+        },
+        {
+          "id": 8,
+          "speaker": "",
+          "text": "Also, remember that our office closes every day from twelve to one-thirty for lunch, so please be mindful of that when scheduling patients.",
+          "html": "Also, <strong><span class=\"q-ev-badge\">43</span> remember that our office closes every day from twelve to one-thirty for lunch, so please be mindful of that when scheduling patients.</strong>",
+          "qNums": [
+            43
+          ],
+          "start": 31.84,
+          "end": 39.16
+        }
+      ],
+      "questionTimestamps": {
+        "41": {
+          "start": 10.22,
+          "end": 15.28,
+          "segIds": [
+            1
+          ]
+        },
+        "42": {
+          "start": 28.5,
+          "end": 30.52,
+          "segIds": [
+            6
+          ]
+        },
+        "43": {
+          "start": 31.84,
+          "end": 39.16,
+          "segIds": [
+            8
+          ]
+        }
+      }
+    },
+    "35": {
+      "part": "Part 3",
+      "title": "ETS 2026 TEST 10. PART 3.44-46",
+      "duration": 82.6,
+      "matchRatio": 0.991,
+      "segments": [
+        {
+          "id": 0,
+          "speaker": "M-Au:",
+          "text": "Next, I wanted to check with the design team about our water-permeable bricks for walkways.",
+          "html": "Next, I wanted to check with the design team about our water-permeable bricks for walkways.",
+          "qNums": [],
+          "start": 7.28,
+          "end": 12.5
+        },
+        {
+          "id": 1,
+          "speaker": "",
+          "text": "I think the bricks will be popular in areas with water drainage problems.",
+          "html": "I think the bricks will be popular in areas with water drainage problems.",
+          "qNums": [],
+          "start": 12.97,
+          "end": 16.73
+        },
+        {
+          "id": 2,
+          "speaker": "",
+          "text": "But I’m concerned that the final design won’t be ready in time for the trade show.",
+          "html": "But <strong><span class=\"q-ev-badge\">44</span> I&#8217;m concerned that the final design won’t be ready in time for the trade show.</strong>",
+          "qNums": [
+            44
+          ],
+          "start": 17.11,
+          "end": 21.19
+        },
+        {
+          "id": 3,
+          "speaker": "W-Br:",
+          "text": "Right, we still need to finish the durability testing.",
+          "html": "Right, <strong><span class=\"q-ev-badge\">45</span> we still need to finish the durability testing.</strong>",
+          "qNums": [
+            45
+          ],
+          "start": 21.41,
+          "end": 24.67
+        },
+        {
+          "id": 4,
+          "speaker": "",
+          "text": "Camille, how’s that going?",
+          "html": "Camille, how&#8217;s that going?",
+          "qNums": [],
+          "start": 25.38,
+          "end": 26.64
+        },
+        {
+          "id": 5,
+          "speaker": "W-Am:",
+          "text": "So far, they seem to be as durable as we anticipated.",
+          "html": "So far, they seem to be as durable as we anticipated.",
+          "qNums": [],
+          "start": 26.64,
+          "end": 30.22
+        },
+        {
+          "id": 6,
+          "speaker": "",
+          "text": "But we still have a few more tests to run.",
+          "html": "But we still have a few more tests to run.",
+          "qNums": [],
+          "start": 30.86,
+          "end": 33.26
+        },
+        {
+          "id": 7,
+          "speaker": "M-Au:",
+          "text": "Great.",
+          "html": "Great.",
+          "qNums": [],
+          "start": 33.52,
+          "end": 34.06
+        },
+        {
+          "id": 8,
+          "speaker": "",
+          "text": "Please keep me posted on your progress.",
+          "html": "Please keep me posted on your progress.",
+          "qNums": [],
+          "start": 34.36,
+          "end": 36.24
+        },
+        {
+          "id": 9,
+          "speaker": "",
+          "text": "In the meantime, we should start putting together a promotional video to show at our booth at the trade show.",
+          "html": "In the meantime, <strong><span class=\"q-ev-badge\">46</span> we should start putting together a promotional video to show at our booth at the trade show.</strong>",
+          "qNums": [
+            46
+          ],
+          "start": 36.78,
+          "end": 42.46
+        },
+        {
+          "id": 10,
+          "speaker": "",
+          "text": "Who’d like to help me with that project?",
+          "html": "Who&#8217;d like to help me with that project?",
+          "qNums": [],
+          "start": 42.9,
+          "end": 44.46
+        }
+      ],
+      "questionTimestamps": {
+        "44": {
+          "start": 17.11,
+          "end": 21.19,
+          "segIds": [
+            2
+          ]
+        },
+        "45": {
+          "start": 21.41,
+          "end": 24.67,
+          "segIds": [
+            3
+          ]
+        },
+        "46": {
+          "start": 36.78,
+          "end": 42.46,
+          "segIds": [
+            9
+          ]
+        }
+      }
+    },
+    "36": {
+      "part": "Part 3",
+      "title": "ETS 2026 TEST 10. PART 3.47-49",
+      "duration": 79.47,
+      "matchRatio": 1.0,
+      "segments": [
+        {
+          "id": 0,
+          "speaker": "M-Cn:",
+          "text": "Excuse me—officer?",
+          "html": "Excuse me—officer?",
+          "qNums": [],
+          "start": 5.97,
+          "end": 7.31
+        },
+        {
+          "id": 1,
+          "speaker": "",
+          "text": "Do you happen to know where rideshare drivers park to wait for passengers?",
+          "html": "<strong><span class=\"q-ev-badge\">47</span> Do you happen to know where rideshare drivers park to wait for passengers?</strong>",
+          "qNums": [
+            47
+          ],
+          "start": 7.77,
+          "end": 11.47
+        },
+        {
+          "id": 2,
+          "speaker": "",
+          "text": "It’s my first time at this airport.",
+          "html": "<strong>It&#8217;s my first time at this airport.</strong>",
+          "qNums": [
+            47
+          ],
+          "start": 12.01,
+          "end": 13.71
+        },
+        {
+          "id": 3,
+          "speaker": "W-Am:",
+          "text": "Yes.",
+          "html": "Yes.",
+          "qNums": [],
+          "start": 14.11,
+          "end": 14.63
+        },
+        {
+          "id": 4,
+          "speaker": "",
+          "text": "Drive to the pickup area by terminal A.",
+          "html": "Drive to the pickup area by terminal A.",
+          "qNums": [],
+          "start": 15.03,
+          "end": 17.95
+        },
+        {
+          "id": 5,
+          "speaker": "",
+          "text": "Look out for the orange sign that says “rideshare.” I’m sure you’ll see other drivers there.",
+          "html": "Look out for the orange sign that says &#8220;rideshare.&#8221; I&#8217;m sure you&#8217;ll see other drivers there.",
+          "qNums": [],
+          "start": 18.23,
+          "end": 23.79
+        },
+        {
+          "id": 6,
+          "speaker": "",
+          "text": "By the way, I recommend taking the terminal bypass.",
+          "html": "By the way, <strong><span class=\"q-ev-badge\">48</span> I recommend taking the terminal bypass.</strong>",
+          "qNums": [
+            48
+          ],
+          "start": 24.32,
+          "end": 27.14
+        },
+        {
+          "id": 7,
+          "speaker": "",
+          "text": "That bridge will take you there faster.",
+          "html": "<strong>That bridge will take you there faster.</strong>",
+          "qNums": [
+            48
+          ],
+          "start": 27.86,
+          "end": 29.32
+        },
+        {
+          "id": 8,
+          "speaker": "M-Cn:",
+          "text": "Great.",
+          "html": "Great.",
+          "qNums": [],
+          "start": 29.32,
+          "end": 30.34
+        },
+        {
+          "id": 9,
+          "speaker": "",
+          "text": "Thank you.Oh—is there a fuel station near the airport?",
+          "html": "Thank you.<strong><span class=\"q-ev-badge\">49</span> Oh—is there a fuel station near the airport?</strong>",
+          "qNums": [
+            49
+          ],
+          "start": 30.64,
+          "end": 34.15
+        },
+        {
+          "id": 10,
+          "speaker": "",
+          "text": "My tank is almost empty.",
+          "html": "<strong>My tank is almost empty.</strong>",
+          "qNums": [
+            49
+          ],
+          "start": 34.45,
+          "end": 35.87
+        },
+        {
+          "id": 11,
+          "speaker": "W-Am:",
+          "text": "You’ll see one by the rental-car lot on your way out.",
+          "html": "<strong>You&#8217;ll see one by the rental-car lot on your way out.</strong>",
+          "qNums": [],
+          "start": 36.13,
+          "end": 38.97
+        }
+      ],
+      "questionTimestamps": {
+        "47": {
+          "start": 7.77,
+          "end": 13.71,
+          "segIds": [
+            1,
+            2
+          ]
+        },
+        "48": {
+          "start": 24.32,
+          "end": 29.32,
+          "segIds": [
+            6,
+            7
+          ]
+        },
+        "49": {
+          "start": 30.64,
+          "end": 35.87,
+          "segIds": [
+            9,
+            10
+          ]
+        }
+      }
+    },
+    "37": {
+      "part": "Part 3",
+      "title": "ETS 2026 TEST 10. PART 3.50-52",
+      "duration": 70.87,
+      "matchRatio": 1.0,
+      "segments": [
+        {
+          "id": 0,
+          "speaker": "M-Au:",
+          "text": "This traffic is really terrible.",
+          "html": "This traffic is really terrible.",
+          "qNums": [],
+          "start": 5.69,
+          "end": 7.97
+        },
+        {
+          "id": 1,
+          "speaker": "W-Br:",
+          "text": "I know.",
+          "html": "I know.",
+          "qNums": [],
+          "start": 8.09,
+          "end": 8.71
+        },
+        {
+          "id": 2,
+          "speaker": "",
+          "text": "We’ve been stuck in this bus for hours now!",
+          "html": "<strong><span class=\"q-ev-badge\">50</span> <span class=\"q-ev-badge\">51</span> We&#8217;ve been stuck in this bus for hours now!</strong>",
+          "qNums": [
+            50,
+            51
+          ],
+          "start": 8.99,
+          "end": 11.41
+        },
+        {
+          "id": 3,
+          "speaker": "",
+          "text": "It’s frustrating.",
+          "html": "<strong>It&#8217;s frustrating.</strong>",
+          "qNums": [
+            50,
+            51
+          ],
+          "start": 11.55,
+          "end": 12.17
+        },
+        {
+          "id": 4,
+          "speaker": "",
+          "text": "I wonder what’s going on.",
+          "html": "<strong>I wonder what&#8217;s going on.</strong>",
+          "qNums": [
+            50,
+            51
+          ],
+          "start": 12.87,
+          "end": 14.23
+        },
+        {
+          "id": 5,
+          "speaker": "M-Au:",
+          "text": "I heard the Day Street Bridge is being worked on.",
+          "html": "<strong> I heard the Day Street Bridge is being worked on.</strong>",
+          "qNums": [],
+          "start": 14.66,
+          "end": 17.6
+        },
+        {
+          "id": 6,
+          "speaker": "W-Br:",
+          "text": "Oh, really?",
+          "html": "Oh, really?",
+          "qNums": [],
+          "start": 17.82,
+          "end": 18.4
+        },
+        {
+          "id": 7,
+          "speaker": "",
+          "text": "I didn’t know that.",
+          "html": "I didn’t know that.",
+          "qNums": [],
+          "start": 18.84,
+          "end": 19.94
+        },
+        {
+          "id": 8,
+          "speaker": "M-Au:",
+          "text": "Yes.",
+          "html": "Yes.",
+          "qNums": [],
+          "start": 20.2,
+          "end": 20.5
+        },
+        {
+          "id": 9,
+          "speaker": "",
+          "text": "I think it’s down to just one lane for the next couple of weeks.",
+          "html": "I think it’s down to just one lane for the next couple of weeks.",
+          "qNums": [],
+          "start": 20.5,
+          "end": 24.12
+        },
+        {
+          "id": 10,
+          "speaker": "W-Br:",
+          "text": "That’s good to know.I’ll take the train into the city tomorrow instead, so I won’t be late for my appointments.",
+          "html": "That’s good to know.<strong><span class=\"q-ev-badge\">52</span> I’ll take the train into the city tomorrow instead, so I won’t be late for my appointments.</strong>",
+          "qNums": [
+            52
+          ],
+          "start": 24.42,
+          "end": 29.7
+        }
+      ],
+      "questionTimestamps": {
+        "50": {
+          "start": 8.99,
+          "end": 14.23,
+          "segIds": [
+            2,
+            3,
+            4
+          ]
+        },
+        "51": {
+          "start": 8.99,
+          "end": 14.23,
+          "segIds": [
+            2,
+            3,
+            4
+          ]
+        },
+        "52": {
+          "start": 24.42,
+          "end": 29.7,
+          "segIds": [
+            10
+          ]
+        }
+      }
+    },
+    "38": {
+      "part": "Part 3",
+      "title": "ETS 2026 TEST 10. PART 3.53-55",
+      "duration": 78.61,
+      "matchRatio": 0.99,
+      "segments": [
+        {
+          "id": 0,
+          "speaker": "W-Br:",
+          "text": "Girard Electronics.",
+          "html": "Girard Electronics.",
+          "qNums": [],
+          "start": 5.85,
+          "end": 6.73
+        },
+        {
+          "id": 1,
+          "speaker": "",
+          "text": "How can I help you?",
+          "html": "How can I help you?",
+          "qNums": [],
+          "start": 7.31,
+          "end": 8.33
+        },
+        {
+          "id": 2,
+          "speaker": "M-Cn:",
+          "text": "Hi.",
+          "html": "Hi.",
+          "qNums": [],
+          "start": 8.47,
+          "end": 8.99
+        },
+        {
+          "id": 3,
+          "speaker": "",
+          "text": "I bought a camera from your store last week, but I’m having trouble with it now.",
+          "html": "<strong><span class=\"q-ev-badge\">53</span> I bought a camera from your store last week, but I’m having trouble with it now.</strong>",
+          "qNums": [
+            53
+          ],
+          "start": 9.03,
+          "end": 13.53
+        },
+        {
+          "id": 4,
+          "speaker": "W-Br:",
+          "text": "What’s the problem?",
+          "html": "What’s the problem?",
+          "qNums": [],
+          "start": 13.73,
+          "end": 14.57
+        },
+        {
+          "id": 5,
+          "speaker": "M-Cn:",
+          "text": "Well, I changed the lens from the standard to a telephoto one today, and 54 now an error message pops up on the LCD screen.",
+          "html": "Well, I changed the lens from the standard to a telephoto one today, and 54 now an error message pops up on the LCD screen.",
+          "qNums": [],
+          "start": 14.95,
+          "end": 22.79
+        },
+        {
+          "id": 6,
+          "speaker": "W-Br:",
+          "text": "Hmm.",
+          "html": "Hmm.",
+          "qNums": [],
+          "start": 23.03,
+          "end": 23.57
+        },
+        {
+          "id": 7,
+          "speaker": "",
+          "text": "I’m sorry, butI can’t know for sure without looking at it, as it could be caused by a few things.",
+          "html": "I’m sorry, but<strong><span class=\"q-ev-badge\">54</span> I can’t know for sure without looking at it, as it could be caused by a few things.</strong>",
+          "qNums": [
+            54
+          ],
+          "start": 24.13,
+          "end": 29.13
+        },
+        {
+          "id": 8,
+          "speaker": "M-Cn:",
+          "text": "I could come by this afternoon.",
+          "html": "<strong><span class=\"q-ev-badge\">54</span> I could come by this afternoon.</strong>",
+          "qNums": [
+            54
+          ],
+          "start": 29.13,
+          "end": 31.35
+        },
+        {
+          "id": 9,
+          "speaker": "W-Br:",
+          "text": "OK.",
+          "html": "OK.",
+          "qNums": [],
+          "start": 31.95,
+          "end": 32.39
+        },
+        {
+          "id": 10,
+          "speaker": "",
+          "text": "I won’t be here, but one of the other employees can definitely help you.",
+          "html": "I won’t be here, but <strong><span class=\"q-ev-badge\">55</span> one of the other employees can definitely help you.</strong>",
+          "qNums": [
+            55
+          ],
+          "start": 32.49,
+          "end": 36.75
+        },
+        {
+          "id": 11,
+          "speaker": "",
+          "text": "Let me just write a note down.",
+          "html": "<strong>Let me just write a note down.</strong>",
+          "qNums": [
+            55
+          ],
+          "start": 36.93,
+          "end": 38.33
+        },
+        {
+          "id": 12,
+          "speaker": "M-Cn:",
+          "text": "Thanks.",
+          "html": "Thanks.",
+          "qNums": [],
+          "start": 38.61,
+          "end": 39.03
+        }
+      ],
+      "questionTimestamps": {
+        "53": {
+          "start": 9.03,
+          "end": 13.53,
+          "segIds": [
+            3
+          ]
+        },
+        "54": {
+          "start": 24.13,
+          "end": 31.35,
+          "segIds": [
+            7,
+            8
+          ]
+        },
+        "55": {
+          "start": 32.49,
+          "end": 38.33,
+          "segIds": [
+            10,
+            11
+          ]
+        }
+      }
+    },
+    "39": {
+      "part": "Part 3",
+      "title": "ETS 2026 TEST 10. PART 3.56-58",
+      "duration": 72.51,
+      "matchRatio": 0.916,
+      "segments": [
+        {
+          "id": 0,
+          "speaker": "M-Au:",
+          "text": "Hi.I have a delivery of medical supplies addressed to Eun-Mi Park.",
+          "html": "Hi.<strong><span class=\"q-ev-badge\">56</span> I have a delivery of medical supplies addressed to Eun-Mi Park.</strong>",
+          "qNums": [
+            56
+          ],
+          "start": 6.99,
+          "end": 11.09
+        },
+        {
+          "id": 1,
+          "speaker": "W-Br:",
+          "text": "That’s Eun-Mi sitting at the desk over there.",
+          "html": "That’s Eun-Mi sitting at the desk over there.",
+          "qNums": [],
+          "start": 11.49,
+          "end": 13.95
+        },
+        {
+          "id": 2,
+          "speaker": "W-Am:",
+          "text": "I’m Eun-Mi.",
+          "html": "I’m Eun-Mi.",
+          "qNums": [],
+          "start": 14.43,
+          "end": 15.35
+        },
+        {
+          "id": 3,
+          "speaker": "",
+          "text": "I’ve been waiting for these sterile pads and bandages.",
+          "html": "I’ve been waiting for these sterile pads and bandages.",
+          "qNums": [],
+          "start": 15.63,
+          "end": 18.25
+        },
+        {
+          "id": 4,
+          "speaker": "M-Au:",
+          "text": "Great.I just need you to sign here to confirm the delivery.",
+          "html": "Great.<strong><span class=\"q-ev-badge\">57</span> I just need you to sign here to confirm the delivery.</strong>",
+          "qNums": [
+            57
+          ],
+          "start": 18.57,
+          "end": 21.79
+        },
+        {
+          "id": 5,
+          "speaker": "W-Am:",
+          "text": "OK, sure.",
+          "html": "OK, sure.",
+          "qNums": [],
+          "start": 22.15,
+          "end": 23.07
+        },
+        {
+          "id": 6,
+          "speaker": "",
+          "text": "Oh, Claudia, do you have time to help me carry these boxes to the storage closet?",
+          "html": "Oh, <strong><span class=\"q-ev-badge\">58</span> Claudia, do you have time to help me carry these boxes to the storage closet?</strong>",
+          "qNums": [
+            58
+          ],
+          "start": 23.83,
+          "end": 27.77
+        },
+        {
+          "id": 7,
+          "speaker": "W-Br:",
+          "text": "58 Of course.",
+          "html": "58 <strong>Of course.</strong>",
+          "qNums": [],
+          "start": 27.77,
+          "end": 28.89
+        },
+        {
+          "id": 8,
+          "speaker": "",
+          "text": "I have a patient at one o’clock, but I have a few minutes now.",
+          "html": "<strong>I have a patient at one o’clock, but I have a few minutes now.</strong>",
+          "qNums": [],
+          "start": 29.51,
+          "end": 32.67
+        },
+        {
+          "id": 9,
+          "speaker": "W-Am:",
+          "text": "OK, thanks!",
+          "html": "OK, thanks!",
+          "qNums": [],
+          "start": 32.99,
+          "end": 34.19
+        }
+      ],
+      "questionTimestamps": {
+        "56": {
+          "start": 6.99,
+          "end": 11.09,
+          "segIds": [
+            0
+          ]
+        },
+        "57": {
+          "start": 18.57,
+          "end": 21.79,
+          "segIds": [
+            4
+          ]
+        },
+        "58": {
+          "start": 23.83,
+          "end": 27.77,
+          "segIds": [
+            6
+          ]
+        }
+      }
+    },
+    "40": {
+      "part": "Part 3",
+      "title": "ETS 2026 TEST 10. PART 3.59-61",
+      "duration": 78.93,
+      "matchRatio": 1.0,
+      "segments": [
+        {
+          "id": 0,
+          "speaker": "M-Cn:",
+          "text": "Dola Commercial Cleaners.",
+          "html": "Dola Commercial Cleaners.",
+          "qNums": [],
+          "start": 5.73,
+          "end": 7.11
+        },
+        {
+          "id": 1,
+          "speaker": "",
+          "text": "How can I help you?",
+          "html": "How can I help you?",
+          "qNums": [],
+          "start": 7.33,
+          "end": 8.35
+        },
+        {
+          "id": 2,
+          "speaker": "W-Br:",
+          "text": "I manage a new bed-and-breakfast here in town, and I’m looking for a company to wash, dry, and fold our linens.",
+          "html": "I manage a new bed-and-breakfast here in town, and <strong><span class=\"q-ev-badge\">59</span> I’m looking for a company to wash, dry, and fold our linens.</strong>",
+          "qNums": [
+            59
+          ],
+          "start": 8.59,
+          "end": 14.71
+        },
+        {
+          "id": 3,
+          "speaker": "",
+          "text": "I have a few questions for you.",
+          "html": "<strong>I have a few questions for you.</strong>",
+          "qNums": [
+            59
+          ],
+          "start": 15.11,
+          "end": 16.89
+        },
+        {
+          "id": 4,
+          "speaker": "M-Cn:",
+          "text": "Sure.",
+          "html": "Sure.",
+          "qNums": [],
+          "start": 16.95,
+          "end": 17.39
+        },
+        {
+          "id": 5,
+          "speaker": "W-Br:",
+          "text": "How do you work in terms of scheduling?",
+          "html": "How do you work in terms of scheduling?",
+          "qNums": [],
+          "start": 17.77,
+          "end": 19.67
+        },
+        {
+          "id": 6,
+          "speaker": "M-Cn:",
+          "text": "We work around the clock to guarantee a 24-hour turnaround time.",
+          "html": "<strong><span class=\"q-ev-badge\">60</span> We work around the clock to guarantee a 24-hour turnaround time.</strong>",
+          "qNums": [
+            60
+          ],
+          "start": 20.27,
+          "end": 24.19
+        },
+        {
+          "id": 7,
+          "speaker": "",
+          "text": "We run three separate shifts.",
+          "html": "<strong>We run three separate shifts.</strong>",
+          "qNums": [
+            60
+          ],
+          "start": 24.71,
+          "end": 26.25
+        },
+        {
+          "id": 8,
+          "speaker": "W-Br:",
+          "text": "That’s good to hear.",
+          "html": "That’s good to hear.",
+          "qNums": [],
+          "start": 26.55,
+          "end": 27.57
+        },
+        {
+          "id": 9,
+          "speaker": "M-Cn:",
+          "text": "Could I ask where you’re located?",
+          "html": "Could I ask where you’re located?",
+          "qNums": [],
+          "start": 28.02,
+          "end": 29.34
+        },
+        {
+          "id": 10,
+          "speaker": "W-Br:",
+          "text": "Oh, we’re at 647 Pond Street.",
+          "html": "Oh, we’re at 647 Pond Street.",
+          "qNums": [],
+          "start": 29.34,
+          "end": 32.48
+        },
+        {
+          "id": 11,
+          "speaker": "M-Cn:",
+          "text": "In that case, pickup and delivery will not add to your service charge, since you’re within a fifteen-kilometer radius of us.",
+          "html": "<strong><span class=\"q-ev-badge\">61</span> In that case, pickup and delivery will not add to your service charge, since you’re within a fifteen-kilometer radius of us.</strong>",
+          "qNums": [
+            61
+          ],
+          "start": 32.96,
+          "end": 39.68
+        }
+      ],
+      "questionTimestamps": {
+        "59": {
+          "start": 8.59,
+          "end": 16.89,
+          "segIds": [
+            2,
+            3
+          ]
+        },
+        "60": {
+          "start": 20.27,
+          "end": 26.25,
+          "segIds": [
+            6,
+            7
+          ]
+        },
+        "61": {
+          "start": 32.96,
+          "end": 39.68,
+          "segIds": [
+            11
+          ]
+        }
+      }
+    },
+    "41": {
+      "part": "Part 3",
+      "title": "ETS 2026 TEST 10. PART 3.62-64",
+      "duration": 82.6,
+      "matchRatio": 0.979,
+      "segments": [
+        {
+          "id": 0,
+          "speaker": "M-Au:",
+          "text": "Welcome to Centerville Fitness Center.",
+          "html": "<strong><span class=\"q-ev-badge\">62</span> Welcome to Centerville Fitness Center.</strong>",
+          "qNums": [
+            62
+          ],
+          "start": 6.95,
+          "end": 8.63
+        },
+        {
+          "id": 1,
+          "speaker": "W-Br:",
+          "text": "Hi.",
+          "html": "Hi.",
+          "qNums": [],
+          "start": 8.95,
+          "end": 9.55
+        },
+        {
+          "id": 2,
+          "speaker": "",
+          "text": "I hear you’re having a fund-raising campaign.",
+          "html": "I hear you’re having a fund-raising campaign.",
+          "qNums": [],
+          "start": 9.73,
+          "end": 11.87
+        },
+        {
+          "id": 3,
+          "speaker": "M-Au:",
+          "text": "Yes, today’s the start of our annual fund-raiser.",
+          "html": "Yes, today’s the start of our annual fund-raiser.",
+          "qNums": [],
+          "start": 12.23,
+          "end": 14.75
+        },
+        {
+          "id": 4,
+          "speaker": "",
+          "text": "All proceeds go toward the purchase of new sports equipment for the center.",
+          "html": "All proceeds go toward the purchase of new sports equipment for the center.",
+          "qNums": [],
+          "start": 15.43,
+          "end": 18.97
+        },
+        {
+          "id": 5,
+          "speaker": "",
+          "text": "You’ll be entered into a raffle to win a prize based on your donation amount.",
+          "html": "You’ll be entered into a raffle to win a prize based on your donation amount.",
+          "qNums": [],
+          "start": 19.41,
+          "end": 23.25
+        },
+        {
+          "id": 6,
+          "speaker": "W-Br:",
+          "text": "Sounds great.",
+          "html": "Sounds great.",
+          "qNums": [],
+          "start": 23.53,
+          "end": 24.47
+        },
+        {
+          "id": 7,
+          "speaker": "",
+          "text": "I’d like to donate $50.",
+          "html": "<strong><span class=\"q-ev-badge\">63</span> I’d like to donate $50.</strong>",
+          "qNums": [
+            63
+          ],
+          "start": 24.94,
+          "end": 26.44
+        },
+        {
+          "id": 8,
+          "speaker": "M-Au:",
+          "text": "Wonderful!",
+          "html": "Wonderful!",
+          "qNums": [],
+          "start": 26.98,
+          "end": 27.7
+        },
+        {
+          "id": 9,
+          "speaker": "",
+          "text": "Just fill out the donation form, and I’ll get you your raffle ticket.",
+          "html": "Just fill out the donation form, and I’ll get you your raffle ticket.",
+          "qNums": [],
+          "start": 28.24,
+          "end": 31.04
+        },
+        {
+          "id": 10,
+          "speaker": "W-Br:",
+          "text": "How will I find out if I won?",
+          "html": "How will I find out if I won?",
+          "qNums": [],
+          "start": 31.3,
+          "end": 32.96
+        },
+        {
+          "id": 11,
+          "speaker": "M-Au:",
+          "text": "The drawing’s on Friday, and winners will receive a phone call from the organizers.",
+          "html": "The drawing’s on Friday, and <strong><span class=\"q-ev-badge\">64</span> winners will receive a phone call from the organizers.</strong>",
+          "qNums": [
+            64
+          ],
+          "start": 33.22,
+          "end": 37.2
+        }
+      ],
+      "questionTimestamps": {
+        "62": {
+          "start": 6.95,
+          "end": 8.63,
+          "segIds": [
+            0
+          ]
+        },
+        "63": {
+          "start": 24.94,
+          "end": 26.44,
+          "segIds": [
+            7
+          ]
+        },
+        "64": {
+          "start": 33.22,
+          "end": 37.2,
+          "segIds": [
+            11
+          ]
+        }
+      }
+    },
+    "42": {
+      "part": "Part 3",
+      "title": "ETS 2026 TEST 10. PART 3.65-67",
+      "duration": 85.05,
+      "matchRatio": 0.98,
+      "segments": [
+        {
+          "id": 0,
+          "speaker": "W-Am:",
+          "text": "Hi.",
+          "html": "Hi.",
+          "qNums": [],
+          "start": 6.96,
+          "end": 7.64
+        },
+        {
+          "id": 1,
+          "speaker": "",
+          "text": "Some of us at work decided to get together to buy some flowers here.",
+          "html": "Some of us at work decided to get together to <strong><span class=\"q-ev-badge\">65</span> buy some flowers here.</strong>",
+          "qNums": [
+            65
+          ],
+          "start": 8.07,
+          "end": 12.13
+        },
+        {
+          "id": 2,
+          "speaker": "",
+          "text": "They’re for a colleague who just received a promotion.",
+          "html": "<strong>They’re for a colleague who just received a promotion.</strong>",
+          "qNums": [
+            65
+          ],
+          "start": 12.5,
+          "end": 15.08
+        },
+        {
+          "id": 3,
+          "speaker": "M-Cn:",
+          "text": "We have a nice selection of arrangements that are appropriate for an event like that.",
+          "html": "We have a nice selection of arrangements that are appropriate for an event like that.",
+          "qNums": [],
+          "start": 15.46,
+          "end": 19.66
+        },
+        {
+          "id": 4,
+          "speaker": "",
+          "text": "Here’s a list of the most popular, in a range of prices.",
+          "html": "Here’s a list of the most popular, in a range of prices.",
+          "qNums": [],
+          "start": 20.03,
+          "end": 23.03
+        },
+        {
+          "id": 5,
+          "speaker": "W-Am:",
+          "text": "Oh, I have enough money for the Harmony arrangement.",
+          "html": "Oh, <strong><span class=\"q-ev-badge\">66</span> I have enough money for the Harmony arrangement.</strong>",
+          "qNums": [
+            66
+          ],
+          "start": 23.67,
+          "end": 26.61
+        },
+        {
+          "id": 6,
+          "speaker": "",
+          "text": "Can you make that while I wait?",
+          "html": "<strong>Can you make that while I wait?</strong>",
+          "qNums": [
+            66
+          ],
+          "start": 27.37,
+          "end": 28.73
+        },
+        {
+          "id": 7,
+          "speaker": "M-Cn:",
+          "text": "Sure, I’ll have it made for you now.",
+          "html": "Sure, I’ll have it made for you now.",
+          "qNums": [],
+          "start": 28.73,
+          "end": 31.09
+        },
+        {
+          "id": 8,
+          "speaker": "",
+          "text": "And will you want a greeting card to go with that?",
+          "html": "And <strong><span class=\"q-ev-badge\">67</span> will you want a greeting card to go with that?</strong>",
+          "qNums": [
+            67
+          ],
+          "start": 31.53,
+          "end": 33.87
+        },
+        {
+          "id": 9,
+          "speaker": "W-Am:",
+          "text": "Actually, no card is needed.",
+          "html": "Actually, no card is needed.",
+          "qNums": [],
+          "start": 34.09,
+          "end": 36.01
+        },
+        {
+          "id": 10,
+          "speaker": "",
+          "text": "We already have one that we’ve all signed.",
+          "html": "We already have one that we’ve all signed.",
+          "qNums": [],
+          "start": 36.39,
+          "end": 38.41
+        }
+      ],
+      "questionTimestamps": {
+        "65": {
+          "start": 8.07,
+          "end": 15.08,
+          "segIds": [
+            1,
+            2
+          ]
+        },
+        "66": {
+          "start": 23.67,
+          "end": 28.73,
+          "segIds": [
+            5,
+            6
+          ]
+        },
+        "67": {
+          "start": 31.53,
+          "end": 33.87,
+          "segIds": [
+            8
+          ]
+        }
+      }
+    },
+    "43": {
+      "part": "Part 3",
+      "title": "ETS 2026 TEST 10. PART 3.68-70",
+      "duration": 92.22,
+      "matchRatio": 1.0,
+      "segments": [
+        {
+          "id": 0,
+          "speaker": "W-Am:",
+          "text": "Hi, Andrew.How have you enjoyed your first week here at Jebreen Farms?",
+          "html": "Hi, Andrew.<strong><span class=\"q-ev-badge\">68</span> How have you enjoyed your first week here at Jebreen Farms?</strong>",
+          "qNums": [
+            68
+          ],
+          "start": 6.34,
+          "end": 10.84
+        },
+        {
+          "id": 1,
+          "speaker": "M-Au:",
+          "text": "It’s been great.",
+          "html": "It’s been great.",
+          "qNums": [],
+          "start": 11.52,
+          "end": 12.38
+        },
+        {
+          "id": 2,
+          "speaker": "",
+          "text": "I’m definitely learning a lot about commercial agriculture.",
+          "html": "I’m definitely learning a lot about commercial agriculture.",
+          "qNums": [],
+          "start": 12.76,
+          "end": 15.62
+        },
+        {
+          "id": 3,
+          "speaker": "W-Am:",
+          "text": "So glad to hear that.",
+          "html": "So glad to hear that.",
+          "qNums": [],
+          "start": 16.34,
+          "end": 17.64
+        },
+        {
+          "id": 4,
+          "speaker": "",
+          "text": "Let’s go over to where we’ll store the upcoming corn harvest.",
+          "html": "<strong><span class=\"q-ev-badge\">69</span> Let’s go over to where we’ll store the upcoming corn harvest.</strong>",
+          "qNums": [
+            69
+          ],
+          "start": 18.09,
+          "end": 21.35
+        },
+        {
+          "id": 5,
+          "speaker": "",
+          "text": "As you know, we sell a lot of corn as feed for livestock farms in the area.",
+          "html": "<strong>As you know, we sell a lot of corn as feed for livestock farms in the area.</strong>",
+          "qNums": [
+            69
+          ],
+          "start": 21.98,
+          "end": 26.46
+        },
+        {
+          "id": 6,
+          "speaker": "M-Au:",
+          "text": "Yes.",
+          "html": "Yes.",
+          "qNums": [],
+          "start": 26.46,
+          "end": 27.38
+        },
+        {
+          "id": 7,
+          "speaker": "",
+          "text": "I’m eager to get some hands-on experience with drying and storing the corn.",
+          "html": "I’m eager to get some hands-on experience with drying and storing the corn.",
+          "qNums": [],
+          "start": 27.38,
+          "end": 31.72
+        },
+        {
+          "id": 8,
+          "speaker": "W-Am:",
+          "text": "Good.",
+          "html": "Good.",
+          "qNums": [],
+          "start": 31.86,
+          "end": 32.4
+        },
+        {
+          "id": 9,
+          "speaker": "",
+          "text": "If the process is done right, it can be stored for long periods, but conditions inside the grain bin have to be just right.",
+          "html": "If the process is done right, it can be stored for long periods, but conditions inside the grain bin have to be just right.",
+          "qNums": [],
+          "start": 32.89,
+          "end": 40.69
+        },
+        {
+          "id": 10,
+          "speaker": "M-Au:",
+          "text": "How long will the drying process take after the harvest?",
+          "html": "<strong><span class=\"q-ev-badge\">70</span> How long will the drying process take after the harvest?</strong>",
+          "qNums": [
+            70
+          ],
+          "start": 41.34,
+          "end": 44.62
+        },
+        {
+          "id": 11,
+          "speaker": "W-Am:",
+          "text": "About four to six weeks.",
+          "html": "<strong>About four to six weeks.</strong>",
+          "qNums": [],
+          "start": 45.25,
+          "end": 46.83
+        }
+      ],
+      "questionTimestamps": {
+        "68": {
+          "start": 6.34,
+          "end": 10.84,
+          "segIds": [
+            0
+          ]
+        },
+        "69": {
+          "start": 18.09,
+          "end": 26.46,
+          "segIds": [
+            4,
+            5
+          ]
+        },
+        "70": {
+          "start": 41.34,
+          "end": 44.62,
+          "segIds": [
+            10
+          ]
+        }
+      }
+    },
+    "44": {
+      "part": "Part 4",
+      "title": "ETS 2026 TEST 10. PART 4.71-73",
+      "duration": 77.93,
+      "matchRatio": 0.977,
+      "segments": [
+        {
+          "id": 0,
+          "speaker": "M-Au:",
+          "text": "Welcome to your first day of work at Schneider Technology.",
+          "html": "<strong>Welcome to your first day of work at Schneider Technology.</strong>",
+          "qNums": [],
+          "start": 5.98,
+          "end": 8.82
+        },
+        {
+          "id": 1,
+          "speaker": "",
+          "text": "Our navigation devices enable vehicles to direct drivers to their destination by taking into consideration a variety of factors such as distance, weather, and traffic conditions.",
+          "html": "<strong><span class=\"q-ev-badge\">71</span> Our navigation devices</strong> enable vehicles to direct drivers to their destination by taking into consideration a variety of factors such as distance, weather, and traffic conditions.",
+          "qNums": [
+            71
+          ],
+          "start": 9.59,
+          "end": 19.99
+        },
+        {
+          "id": 2,
+          "speaker": "",
+          "text": "{72}Moritz Schneider, the president of the company, will be here in person at ten o’clock to welcome you and tell you all about the company’s history.But first, I’ll help you set up your computer accounts.",
+          "html": "<strong>{72}Moritz Schneider, the president of the company, will be here in person at ten o&#8217;clock to welcome you and tell you</strong> all about the company&#8217;s history.<strong><span class=\"q-ev-badge\">73</span> But first, I&#8217;ll help you set up your computer accounts.</strong>",
+          "qNums": [
+            73
+          ],
+          "start": 20.69,
+          "end": 31.85
+        },
+        {
+          "id": 3,
+          "speaker": "",
+          "text": "Cybersecurity is very important to us, so we’ve added extra steps to verify your identity.",
+          "html": "Cybersecurity is very important to us, so we&#8217;ve added extra steps to verify your identity.",
+          "qNums": [],
+          "start": 32.49,
+          "end": 38.15
+        }
+      ],
+      "questionTimestamps": {
+        "71": {
+          "start": 9.59,
+          "end": 19.99,
+          "segIds": [
+            1
+          ]
+        },
+        "72": {
+          "start": 20.69,
+          "end": 31.85,
+          "segIds": [
+            2
+          ]
+        },
+        "73": {
+          "start": 20.69,
+          "end": 31.85,
+          "segIds": [
+            2
+          ]
+        }
+      }
+    },
+    "45": {
+      "part": "Part 4",
+      "title": "ETS 2026 TEST 10. PART 4.74-76",
+      "duration": 71.97,
+      "matchRatio": 0.951,
+      "segments": [
+        {
+          "id": 0,
+          "speaker": "W-Br:",
+          "text": "Good afternoon.",
+          "html": "<strong>Good afternoon.</strong>",
+          "qNums": [],
+          "start": 5.87,
+          "end": 6.69
+        },
+        {
+          "id": 1,
+          "speaker": "",
+          "text": "This is Captain Jeong giving you a heads-up on our plane’s departure status.",
+          "html": "<strong><span class=\"q-ev-badge\">74</span> This is Captain Jeong giving you a heads-up on our plane&#8217;s departure status.</strong>",
+          "qNums": [
+            74
+          ],
+          "start": 7.17,
+          "end": 10.85
+        },
+        {
+          "id": 2,
+          "speaker": "",
+          "text": "As you can see, there’s a light dusting of snow on the ground.",
+          "html": "As you can see, <strong><span class=\"q-ev-badge\">75</span> there&#8217;s a light dusting of snow on the ground.</strong>",
+          "qNums": [
+            75
+          ],
+          "start": 11.6,
+          "end": 14.58
+        },
+        {
+          "id": 3,
+          "speaker": "",
+          "text": "Air traffic control is holding us here at the gate while the snowplows clear the runway.",
+          "html": "Air traffic control is holding us here at the gate while the snowplows clear the runway.",
+          "qNums": [],
+          "start": 14.86,
+          "end": 19.38
+        },
+        {
+          "id": 4,
+          "speaker": "",
+          "text": "It should take just a few minutes, then we’ll be cleared for takeoff.",
+          "html": "It should take just a few minutes, then we&#8217;ll be cleared for takeoff.",
+          "qNums": [],
+          "start": 20.09,
+          "end": 23.45
+        },
+        {
+          "id": 5,
+          "speaker": "",
+          "text": "I apologize for the delay.And a reminder: please ensure that children remain seated with their seat belts fastened throughout the flight.",
+          "html": "I apologize for the delay.<strong><span class=\"q-ev-badge\">76</span> And a reminder: please ensure that children remain seated with their seat belts fastened throughout the flight.</strong>",
+          "qNums": [
+            76
+          ],
+          "start": 23.99,
+          "end": 31.72
+        }
+      ],
+      "questionTimestamps": {
+        "74": {
+          "start": 7.17,
+          "end": 10.85,
+          "segIds": [
+            1
+          ]
+        },
+        "75": {
+          "start": 11.6,
+          "end": 14.58,
+          "segIds": [
+            2
+          ]
+        },
+        "76": {
+          "start": 23.99,
+          "end": 31.72,
+          "segIds": [
+            5
+          ]
+        }
+      }
+    },
+    "46": {
+      "part": "Part 4",
+      "title": "ETS 2026 TEST 10. PART 4.77-79",
+      "duration": 81.61,
+      "matchRatio": 0.959,
+      "segments": [
+        {
+          "id": 0,
+          "speaker": "M-Cn:",
+          "text": "Good morning, and thanks for tuning in to News at Four.",
+          "html": "Good morning, and thanks for tuning in to News at Four.",
+          "qNums": [],
+          "start": 5.74,
+          "end": 8.86
+        },
+        {
+          "id": 1,
+          "speaker": "",
+          "text": "We’ve just learned that the Natural Zoological Museum, one of Springfield’s most popular museums, will soon close for a renovation project.",
+          "html": "<strong><span class=\"q-ev-badge\">77</span> We’ve just learned that the Natural Zoological Museum, one of Springfield’s most popular museums, will soon close for a renovation project.</strong>",
+          "qNums": [
+            77
+          ],
+          "start": 9.26,
+          "end": 17.3
+        },
+        {
+          "id": 2,
+          "speaker": "",
+          "text": "To those who are planning to visit the exhibits in person, be aware that the workers arrive in six weeks.",
+          "html": "<strong><span class=\"q-ev-badge\">78</span> To those who are planning to visit the exhibits in person</strong>, be aware that<strong> the workers arrive in six weeks.</strong>",
+          "qNums": [
+            78
+          ],
+          "start": 17.85,
+          "end": 23.69
+        },
+        {
+          "id": 3,
+          "speaker": "",
+          "text": "But if you miss that window, don’t worry.",
+          "html": "But if you miss that window, don’t worry.",
+          "qNums": [],
+          "start": 24.17,
+          "end": 26.19
+        },
+        {
+          "id": 4,
+          "speaker": "",
+          "text": "You can still visit the museum virtually during the renovation period.",
+          "html": "You can still visit the museum virtually during the renovation period.",
+          "qNums": [],
+          "start": 26.19,
+          "end": 30.63
+        },
+        {
+          "id": 5,
+          "speaker": "",
+          "text": "Video tours will soon be available on the museum’s Web site, and videos showing the progress of the project will also be posted regularly.",
+          "html": "<strong><span class=\"q-ev-badge\">79</span> Video tours will soon be available on the museum’s Web site,</strong> and videos showing the progress of the project will also be posted regularly.",
+          "qNums": [
+            79
+          ],
+          "start": 31.05,
+          "end": 38.93
+        }
+      ],
+      "questionTimestamps": {
+        "77": {
+          "start": 9.26,
+          "end": 17.3,
+          "segIds": [
+            1
+          ]
+        },
+        "78": {
+          "start": 17.85,
+          "end": 23.69,
+          "segIds": [
+            2
+          ]
+        },
+        "79": {
+          "start": 31.05,
+          "end": 38.93,
+          "segIds": [
+            5
+          ]
+        }
+      }
+    },
+    "47": {
+      "part": "Part 4",
+      "title": "ETS 2026 TEST 10. PART 4.80-82",
+      "duration": 79.73,
+      "matchRatio": 0.989,
+      "segments": [
+        {
+          "id": 0,
+          "speaker": "W-Am:",
+          "text": "At Jin-Ah’s Jewelers, we create custom-made jewelry that showcases your style and celebrates the most important moments in your life.",
+          "html": "At Jin-Ah’s Jewelers, <strong><span class=\"q-ev-badge\">80</span> we create custom-made jewelry that showcases your style and celebrates the most important moments in your life.</strong>",
+          "qNums": [
+            80
+          ],
+          "start": 5.46,
+          "end": 14.14
+        },
+        {
+          "id": 1,
+          "speaker": "",
+          "text": "Meet for a video consultation with one of our talented artists, who can design earrings, bracelets, and more, just for you.And unlike our competitors, who only send you a sketch, we’ll send you a simple metal prototype.",
+          "html": "Meet for a video consultation with one of our talented artists, who can design earrings, bracelets, and more, just for you.<strong><span class=\"q-ev-badge\">81</span> And unlike our competitors, who only send you a sketch,</strong> we’ll send you a simple metal prototype.",
+          "qNums": [
+            81
+          ],
+          "start": 14.61,
+          "end": 28.78
+        },
+        {
+          "id": 2,
+          "speaker": "",
+          "text": "You can approve or request changes to the sample before your final piece is made.To get your order started, just enter your information on our Web site, and one of our designers will contact you.",
+          "html": "You can approve or request changes to the sample before your final piece is made.<strong><span class=\"q-ev-badge\">82</span> To get your order started, just enter your information on our Web site, and one of our designers will contact you.</strong>",
+          "qNums": [
+            82
+          ],
+          "start": 29.69,
+          "end": 41.45
+        }
+      ],
+      "questionTimestamps": {
+        "80": {
+          "start": 5.46,
+          "end": 14.14,
+          "segIds": [
+            0
+          ]
+        },
+        "81": {
+          "start": 14.61,
+          "end": 28.78,
+          "segIds": [
+            1
+          ]
+        },
+        "82": {
+          "start": 29.69,
+          "end": 41.45,
+          "segIds": [
+            2
+          ]
+        }
+      }
+    },
+    "48": {
+      "part": "Part 4",
+      "title": "ETS 2026 TEST 10. PART 4.83-85",
+      "duration": 77.0,
+      "matchRatio": 1.0,
+      "segments": [
+        {
+          "id": 0,
+          "speaker": "M-Cn:",
+          "text": "On today’s episode of our podcast, we’ll be talking to Rebecca Taylor, the chair and founder of Real Estate Investments LLC.",
+          "html": "On today’s episode of our podcast, we’ll be talking to Rebecca Taylor, the chair and founder of Real Estate Investments LLC.",
+          "qNums": [],
+          "start": 5.68,
+          "end": 12.98
+        },
+        {
+          "id": 1,
+          "speaker": "",
+          "text": "As we know, the housing market has had its ups and downs in recent years.",
+          "html": "As we know, <strong><span class=\"q-ev-badge\">83</span> the housing market has had its ups and downs in recent years.</strong>",
+          "qNums": [
+            83
+          ],
+          "start": 13.67,
+          "end": 17.77
+        },
+        {
+          "id": 2,
+          "speaker": "",
+          "text": "Ms. Taylor is widely known for her ability to correctly predict trends in the real estate market.",
+          "html": "<strong><span class=\"q-ev-badge\">84</span> Ms. Taylor is widely known for her ability to correctly predict trends in the real estate market.</strong>",
+          "qNums": [
+            84
+          ],
+          "start": 18.2,
+          "end": 23.18
+        },
+        {
+          "id": 3,
+          "speaker": "",
+          "text": "Her opinion is highly valued.",
+          "html": "Her opinion is highly valued.",
+          "qNums": [],
+          "start": 23.6,
+          "end": 25.34
+        },
+        {
+          "id": 4,
+          "speaker": "",
+          "text": "We are fortunate to be able to interview her today before she travels to the National Real Estate Conference in Chicago, where she has been invited to deliver the keynote speech.",
+          "html": "We are fortunate to be able to interview her today before <strong><span class=\"q-ev-badge\">85</span> she travels to the National Real Estate Conference in Chicago,</strong> where she has been invited to deliver the keynote speech.",
+          "qNums": [
+            85
+          ],
+          "start": 25.76,
+          "end": 35.04
+        }
+      ],
+      "questionTimestamps": {
+        "83": {
+          "start": 13.67,
+          "end": 17.77,
+          "segIds": [
+            1
+          ]
+        },
+        "84": {
+          "start": 18.2,
+          "end": 23.18,
+          "segIds": [
+            2
+          ]
+        },
+        "85": {
+          "start": 25.76,
+          "end": 35.04,
+          "segIds": [
+            4
+          ]
+        }
+      }
+    },
+    "49": {
+      "part": "Part 4",
+      "title": "ETS 2026 TEST 10. PART 4.86-88",
+      "duration": 94.2,
+      "matchRatio": 0.982,
+      "segments": [
+        {
+          "id": 0,
+          "speaker": "W-Am:",
+          "text": "The topic for today’s workshop is writing business correspondence.",
+          "html": "<strong><span class=\"q-ev-badge\">86</span> The topic for today’s workshop is writing business correspondence.</strong>",
+          "qNums": [
+            86
+          ],
+          "start": 6.25,
+          "end": 9.83
+        },
+        {
+          "id": 1,
+          "speaker": "",
+          "text": "Business correspondence has different guidelines than the informal type of writing you use when writing to a friend.",
+          "html": "Business correspondence has different guidelines than the informal type of writing you use when writing to a friend.",
+          "qNums": [],
+          "start": 10.72,
+          "end": 17.08
+        },
+        {
+          "id": 2,
+          "speaker": "",
+          "text": "For example, when writing to a friend, you might address them by their first name or perhaps include emojis.",
+          "html": "For example, when writing to a friend, you might address them by their first name or perhaps include emojis.",
+          "qNums": [],
+          "start": 17.6,
+          "end": 23.74
+        },
+        {
+          "id": 3,
+          "speaker": "",
+          "text": "You know—symbols like smiley faces that are commonly used to express feelings.",
+          "html": "You know—symbols like smiley faces that are commonly used to express feelings.",
+          "qNums": [],
+          "start": 23.82,
+          "end": 28.12
+        },
+        {
+          "id": 4,
+          "speaker": "",
+          "text": "However, emojis are considered inappropriate in business writing.",
+          "html": "However, <strong><span class=\"q-ev-badge\">87</span> emojis are considered inappropriate in business writing.</strong>",
+          "qNums": [
+            87
+          ],
+          "start": 28.12,
+          "end": 32.79
+        },
+        {
+          "id": 5,
+          "speaker": "",
+          "text": "Also, business correspondence should always include the recipient’s title and last name.",
+          "html": "Also, business correspondence should always include the recipient’s title and last name.",
+          "qNums": [],
+          "start": 33.43,
+          "end": 38.73
+        },
+        {
+          "id": 6,
+          "speaker": "",
+          "text": "Remember, we don’t want to offend our clients.",
+          "html": "Remember, we don’t want to offend our clients.",
+          "qNums": [],
+          "start": 39.25,
+          "end": 41.77
+        },
+        {
+          "id": 7,
+          "speaker": "",
+          "text": "Now, I will project some slides of informally worded e-mails.",
+          "html": "Now, I will project some slides of informally worded e-mails.",
+          "qNums": [],
+          "start": 42.57,
+          "end": 46.31
+        },
+        {
+          "id": 8,
+          "speaker": "",
+          "text": "In your notebooks,rewrite the e-mails using wording and style appropriate for business correspondence.",
+          "html": "In your notebooks,<strong><span class=\"q-ev-badge\">88</span> rewrite the e-mails using wording and style appropriate for business correspondence.</strong>",
+          "qNums": [
+            88
+          ],
+          "start": 46.94,
+          "end": 52.9
+        }
+      ],
+      "questionTimestamps": {
+        "86": {
+          "start": 6.25,
+          "end": 9.83,
+          "segIds": [
+            0
+          ]
+        },
+        "87": {
+          "start": 28.12,
+          "end": 32.79,
+          "segIds": [
+            4
+          ]
+        },
+        "88": {
+          "start": 46.94,
+          "end": 52.9,
+          "segIds": [
+            8
+          ]
+        }
+      }
+    },
+    "50": {
+      "part": "Part 4",
+      "title": "ETS 2026 TEST 10. PART 4.89-91",
+      "duration": 79.39,
+      "matchRatio": 1.0,
+      "segments": [
+        {
+          "id": 0,
+          "speaker": "W-Br:",
+          "text": "In the world of business, athletic retailer Clementine Stores has filed a complaint against software firm Stephion.",
+          "html": "<strong> In the world of business,</strong> <span class=\"q-ev-badge\">89</span> athletic retailer Clementine Stores has filed a complaint against software firm Stephion.",
+          "qNums": [
+            89
+          ],
+          "start": 5.38,
+          "end": 12.1
+        },
+        {
+          "id": 1,
+          "speaker": "",
+          "text": "Clementine claims that Stephion logo, which is round and orange, is too similar to its own.",
+          "html": "<strong><span class=\"q-ev-badge\">90</span> Clementine claims that Stephion logo, which is round and orange, is too similar to its own.</strong>",
+          "qNums": [
+            90
+          ],
+          "start": 12.45,
+          "end": 18.15
+        },
+        {
+          "id": 2,
+          "speaker": "",
+          "text": "However, a Stephion public relations representative, Friedrich Weber, responded by saying that the two company logos were similar but not similar enough to confuse consumers.",
+          "html": "<strong>However, <span class=\"q-ev-badge\">91</span> a Stephion public relations representative, Friedrich Weber, </strong>responded by saying that the two company logos were similar but not similar enough to confuse consumers.",
+          "qNums": [
+            91
+          ],
+          "start": 18.66,
+          "end": 28.34
+        },
+        {
+          "id": 3,
+          "speaker": "",
+          "text": "Furthermore, Weber maintained that the Stephion design was not problematic because the two companies are in completely different markets.",
+          "html": "Furthermore, Weber maintained that the Stephion design was not problematic because the two companies are in completely different markets.",
+          "qNums": [],
+          "start": 28.89,
+          "end": 35.95
+        },
+        {
+          "id": 4,
+          "speaker": "",
+          "text": "Our in-house legal analyst will join us next.",
+          "html": "Our in-house legal analyst will join us next.",
+          "qNums": [],
+          "start": 36.61,
+          "end": 39.27
+        }
+      ],
+      "questionTimestamps": {
+        "89": {
+          "start": 5.38,
+          "end": 12.1,
+          "segIds": [
+            0
+          ]
+        },
+        "90": {
+          "start": 12.45,
+          "end": 18.15,
+          "segIds": [
+            1
+          ]
+        },
+        "91": {
+          "start": 18.66,
+          "end": 28.34,
+          "segIds": [
+            2
+          ]
+        }
+      }
+    },
+    "51": {
+      "part": "Part 4",
+      "title": "ETS 2026 TEST 10. PART 4.92-94",
+      "duration": 78.61,
+      "matchRatio": 1.0,
+      "segments": [
+        {
+          "id": 0,
+          "speaker": "M-Cn:",
+          "text": "Thanks for coming in early this morning.",
+          "html": "Thanks for coming in early this morning.",
+          "qNums": [],
+          "start": 6.24,
+          "end": 8.28
+        },
+        {
+          "id": 1,
+          "speaker": "",
+          "text": "I wanted to update you on the café refrigerators that our customers use.",
+          "html": "I wanted to update you on <strong><span class=\"q-ev-badge\">92</span> the café refrigerators that our customers use.</strong>",
+          "qNums": [
+            92
+          ],
+          "start": 8.75,
+          "end": 12.73
+        },
+        {
+          "id": 2,
+          "speaker": "",
+          "text": "We recently installed a new temperature monitoring system.",
+          "html": "<strong>We recently installed a new temperature monitoring system.</strong>",
+          "qNums": [
+            92
+          ],
+          "start": 13.21,
+          "end": 16.47
+        },
+        {
+          "id": 3,
+          "speaker": "",
+          "text": "I’ve noticed that every increase in temperature can be traced to the refrigerator doors being left open for extended periods of time.",
+          "html": "<strong><span class=\"q-ev-badge\">93</span> <span class=\"q-ev-badge\">94</span> I’ve noticed that every increase in temperature can be traced to the refrigerator doors being left open for extended periods of time.</strong>",
+          "qNums": [
+            93,
+            94
+          ],
+          "start": 16.77,
+          "end": 24.05
+        },
+        {
+          "id": 4,
+          "speaker": "",
+          "text": "This is alarming because it compromises the freshness and safety of our food.",
+          "html": "This is alarming because it compromises the freshness and safety of our food.",
+          "qNums": [],
+          "start": 24.47,
+          "end": 28.63
+        },
+        {
+          "id": 5,
+          "speaker": "",
+          "text": "We all know that customers often take a while to make their selection.",
+          "html": "We all know <strong>that customers often take a while to make their selection.</strong>",
+          "qNums": [],
+          "start": 28.63,
+          "end": 32.63
+        },
+        {
+          "id": 6,
+          "speaker": "",
+          "text": "I’ll be meeting with the management team to discuss ways to address this.",
+          "html": "I’ll be meeting with the management team to discuss ways to address this.",
+          "qNums": [],
+          "start": 33.43,
+          "end": 36.85
+        }
+      ],
+      "questionTimestamps": {
+        "92": {
+          "start": 8.75,
+          "end": 16.47,
+          "segIds": [
+            1,
+            2
+          ]
+        },
+        "93": {
+          "start": 16.77,
+          "end": 24.05,
+          "segIds": [
+            3
+          ]
+        },
+        "94": {
+          "start": 16.77,
+          "end": 24.05,
+          "segIds": [
+            3
+          ]
+        }
+      }
+    },
+    "52": {
+      "part": "Part 4",
+      "title": "ETS 2026 TEST 10. PART 4.95-97",
+      "duration": 94.77,
+      "matchRatio": 0.96,
+      "segments": [
+        {
+          "id": 0,
+          "speaker": "W-Am:",
+          "text": "First, I’d like to welcome our new employees.",
+          "html": "<strong><span class=\"q-ev-badge\">95</span> First, I’d like to welcome our new employees.</strong>",
+          "qNums": [
+            95
+          ],
+          "start": 7.85,
+          "end": 10.45
+        },
+        {
+          "id": 1,
+          "speaker": "",
+          "text": "Won-Sang Kwon has joined the human resources department as a junior associate, and So-Jin Cho is our newest chief of building security.",
+          "html": "Won-Sang Kwon has joined the human resources department as a junior associate, and So-Jin Cho is our newest chief of building security.",
+          "qNums": [],
+          "start": 11.1,
+          "end": 20.42
+        },
+        {
+          "id": 2,
+          "speaker": "",
+          "text": "Welcome!",
+          "html": "Welcome!",
+          "qNums": [],
+          "start": 20.96,
+          "end": 21.5
+        },
+        {
+          "id": 3,
+          "speaker": "",
+          "text": "Next, I want to inform everyone about an upcoming recommended safety workshop.",
+          "html": "Next, I want to inform everyone about an upcoming recommended safety workshop.",
+          "qNums": [],
+          "start": 22.29,
+          "end": 26.93
+        },
+        {
+          "id": 4,
+          "speaker": "",
+          "text": "Links to the registration form have been e-mailed.",
+          "html": "Links to the registration form have been e-mailed.",
+          "qNums": [],
+          "start": 27.73,
+          "end": 30.31
+        },
+        {
+          "id": 5,
+          "speaker": "",
+          "text": "When filling out the registration form, you do not need to fill in the street address.",
+          "html": "When filling out the registration form, <strong><span class=\"q-ev-badge\">96</span> you do not need to fill in the street address.</strong>",
+          "qNums": [
+            96
+          ],
+          "start": 30.31,
+          "end": 35.69
+        },
+        {
+          "id": 6,
+          "speaker": "",
+          "text": "Leave that field blank.",
+          "html": "<strong>Leave that field blank.</strong>",
+          "qNums": [
+            96
+          ],
+          "start": 36.17,
+          "end": 37.37
+        },
+        {
+          "id": 7,
+          "speaker": "",
+          "text": "Do enter your work e-mail in the appropriate place.",
+          "html": "Do enter your work e-mail in the appropriate place.",
+          "qNums": [],
+          "start": 37.89,
+          "end": 40.63
+        },
+        {
+          "id": 8,
+          "speaker": "",
+          "text": "Finally, don’t forget that the cafeteria will be closed next week, so you’ll need to bring your lunch.",
+          "html": "Finally, don’t forget that <strong><span class=\"q-ev-badge\">97</span> the cafeteria will be closed next week, so you’ll need to bring your lunch.</strong>",
+          "qNums": [
+            97
+          ],
+          "start": 41.59,
+          "end": 47.55
+        }
+      ],
+      "questionTimestamps": {
+        "95": {
+          "start": 7.85,
+          "end": 10.45,
+          "segIds": [
+            0
+          ]
+        },
+        "96": {
+          "start": 30.31,
+          "end": 37.37,
+          "segIds": [
+            5,
+            6
+          ]
+        },
+        "97": {
+          "start": 41.59,
+          "end": 47.55,
+          "segIds": [
+            8
+          ]
+        }
+      }
+    },
+    "53": {
+      "part": "Part 4",
+      "title": "ETS 2026 TEST 10. PART 4.98-100",
+      "duration": 84.14,
+      "matchRatio": 0.989,
+      "segments": [
+        {
+          "id": 0,
+          "speaker": "M-Au:",
+          "text": "Hi, Marta.",
+          "html": "Hi, Marta.",
+          "qNums": [],
+          "start": 6.51,
+          "end": 7.55
+        },
+        {
+          "id": 1,
+          "speaker": "",
+          "text": "This is Oleg from Sola Salon returning your call.",
+          "html": "<strong><span class=\"q-ev-badge\">98</span> This is Oleg from Sola Salon returning your call.</strong>",
+          "qNums": [
+            98
+          ],
+          "start": 7.81,
+          "end": 10.83
+        },
+        {
+          "id": 2,
+          "speaker": "",
+          "text": "You wanted to know about my availability for haircuts—yes, I am accepting new clients.",
+          "html": "You wanted to know about my availability for haircuts—yes, I am accepting new clients.",
+          "qNums": [],
+          "start": 11.43,
+          "end": 16.75
+        },
+        {
+          "id": 3,
+          "speaker": "",
+          "text": "This week, I can fit you in on Wednesday at four o’clock.",
+          "html": "<strong><span class=\"q-ev-badge\">99</span> This week, I can fit you in on Wednesday at four o’clock.</strong>",
+          "qNums": [
+            99
+          ],
+          "start": 17.43,
+          "end": 21.21
+        },
+        {
+          "id": 4,
+          "speaker": "",
+          "text": "Please let me know whether that day and time work for you.",
+          "html": "Please let me know whether that day and time work for you.",
+          "qNums": [],
+          "start": 21.57,
+          "end": 24.71
+        },
+        {
+          "id": 5,
+          "speaker": "",
+          "text": "And in case you didn’t know, there’s a parking garage with reasonable rates right under our building.A full styling session takes about one and a half hours, so you won’t need to park for more than two hours in the garage.",
+          "html": "And in case you didn’t know, there’s a parking garage with reasonable rates right under our building.<strong><span class=\"q-ev-badge\">100</span> A full styling session takes about one and a half hours,</strong> so you won’t need to park for more than two hours in the garage.",
+          "qNums": [
+            100
+          ],
+          "start": 25.07,
+          "end": 38.73
+        }
+      ],
+      "questionTimestamps": {
+        "98": {
+          "start": 7.81,
+          "end": 10.83,
+          "segIds": [
+            1
+          ]
+        },
+        "99": {
+          "start": 17.43,
+          "end": 21.21,
+          "segIds": [
+            3
+          ]
+        },
+        "100": {
+          "start": 25.07,
+          "end": 38.73,
+          "segIds": [
+            5
+          ]
+        }
+      }
+    }
+  }
+}

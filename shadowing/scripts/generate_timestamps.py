@@ -13,6 +13,7 @@ Zero modifications are made to any existing website files.
 from __future__ import annotations
 
 import argparse
+import concurrent.futures
 import glob
 import html
 import json
@@ -28,6 +29,30 @@ from typing import Any
 import httpx2
 import huggingface_hub
 from faster_whisper import WhisperModel
+
+
+_VN_CHAR_RE = re.compile(
+    r"[ăâđêôơưàáảãạằắẳẵặầấẩẫậèéẻẽẹềếểễệìíỉĩịòóỏõọồốổỗộờớởỡợùúủũụừứửữựỳýỷỹỵ]",
+    re.I,
+)
+_VN_STRICT_RE = re.compile(
+    r"[ăđơưạảấầẩẫậắằẳẵặẹẻẽếềểễệỉịọỏốồổỗộớờởỡợụủứừửữựỳýỷỹỵ]",
+    re.I,
+)
+_VN_STOPWORD_RE = re.compile(
+    r"\b(?:là|của|và|đang|những|người|không|một|được|cho|này|trong|đã|sẽ|có|bạn|tôi|họ|chúng|làm|nói|về|với|khi|nào|ở|đây|đó|nên|vì|tại|sao|bao|nhiêu|vâng|chào|cảm|ơn|cô|anh|ông|bà|ngày|tháng|giờ|tới|đến|đi|hãy|xem|từ|lời dịch|bản dịch|tóm tắt)\b",
+    re.I,
+)
+
+
+def is_vietnamese_line(plain: str) -> bool:
+    if re.match(r"^(?:Lời dịch|Bản dịch|Tóm\s*tắt)\b", plain, flags=re.I):
+        return True
+    if len(_VN_CHAR_RE.findall(plain)) >= 2 and (_VN_STRICT_RE.search(plain) or _VN_STOPWORD_RE.search(plain)):
+        return True
+    if _VN_STRICT_RE.search(plain) and _VN_STOPWORD_RE.search(plain):
+        return True
+    return False
 
 
 def _configure_hf_http_client() -> None:
@@ -97,15 +122,28 @@ def strip_tags(raw_html: str) -> str:
 
 
 def normalize_speaker_tag(raw_tag: str) -> str:
-    tag = raw_tag.strip().rstrip(":")
-    if "-" in tag:
-        left, right = tag.split("-", 1)
-        if len(right) <= 3:
-            return f"{left.upper()}-{right.capitalize()}"
-    return tag
+    tag = re.sub(r"\s+", "", raw_tag).rstrip(":")
+    m = re.match(r"^([MWmw])[-–—]?([A-Za-z]{2,3})$", tag)
+    if m:
+        return f"{m.group(1).upper()}-{m.group(2).capitalize()}"
+    return tag.upper() if len(tag) <= 2 else tag
+
+
+def normalize_term_name(raw_term: str) -> str:
+    m = re.match(r"^\s*part\s*([1-7])\s*$", raw_term or "", flags=re.I)
+    if m:
+        return f"Part {m.group(1)}"
+    return (raw_term or "").strip()
 
 
 def get_audio_duration(audio_path: str) -> float | None:
+    try:
+        import av
+        with av.open(audio_path) as container:
+            if container.duration:
+                return float(container.duration) / 1_000_000.0
+    except Exception:
+        pass
     try:
         out = subprocess.check_output(
             [
@@ -324,15 +362,57 @@ def split_sentences_preserving_bold(turn_html: str) -> list[str]:
     return cleaned
 
 
+def _extract_part12_eng_lines(exp: str) -> list[str]:
+    ps = re.findall(r"<p[^>]*>(.*?)</p>", exp, flags=re.S | re.I)
+    if ps:
+        eng_ps: list[str] = []
+        for p in ps:
+            if is_vietnamese_line(strip_tags(p)):
+                break
+            eng_ps.append(p)
+        eng_block = "<br />".join(eng_ps) if eng_ps else ps[0]
+    else:
+        eng_block = exp
+
+    raw_lines = [ln.strip() for ln in re.split(r"<br\s*/?>", eng_block, flags=re.I) if ln.strip()]
+    # Handle single-<p> EN+VN blocks and missing <br /> before (A)
+    expanded: list[str] = []
+    for idx_ln, ln in enumerate(raw_lines):
+        plain = strip_tags(ln)
+        if idx_ln > 0 and is_vietnamese_line(plain):
+            break
+        # If question + "(A) ..." got glued on line 0 without <br />, split cleanly before (A)
+        m_glued = re.search(r"\s+(?=(?:<(?:strong|b)[^>]*>\s*)?\([Aa]\))", ln)
+        if m_glued and not re.match(r"^\s*(?:<(?:strong|b)[^>]*>\s*)?\([Aa]\)", ln):
+            expanded.append(ln[: m_glued.start()].strip())
+            expanded.append(ln[m_glued.end() :].strip())
+        else:
+            expanded.append(ln)
+    return expanded
+
+
+def _extract_q_num(sq: dict[str, Any], group: dict[str, Any]) -> str:
+    idx = sq.get("index")
+    if isinstance(idx, int) and 1 <= idx <= 100:
+        return str(idx)
+    m = re.search(r"\d+", sq.get("title") or "")
+    if m:
+        return m.group(0)
+    gt = group.get("title") or ""
+    mg = re.search(r"\.(\d+)\s*$", gt)
+    if mg:
+        return mg.group(1)
+    if idx:
+        return str(idx)
+    return "0"
+
+
 def parse_part1_segments(group: dict[str, Any]) -> tuple[list[dict[str, Any]], list[str]]:
     sq = group["sub_questions"][0]
-    q_num = re.search(r"\d+", sq["title"]).group(0)
+    q_num = _extract_q_num(sq, group)
     right_choice = next((c["choice"] for c in sq["choices"] if c.get("choice_right_answer")), None)
 
-    exp = sq["explanation"]
-    ps = re.findall(r"<p>(.*?)</p>", exp, flags=re.S | re.I)
-    eng_block = ps[0] if ps else exp
-    raw_lines = [ln.strip() for ln in re.split(r"<br\s*/?>", eng_block, flags=re.I) if ln.strip()]
+    raw_lines = _extract_part12_eng_lines(sq["explanation"])
 
     segments: list[dict[str, Any]] = []
     for ln in raw_lines:
@@ -344,8 +424,6 @@ def parse_part1_segments(group: dict[str, Any]) -> tuple[list[dict[str, Any]], l
             continue
         letter = m.group(1).upper()
         body_text = m.group(2).strip()
-        # Keep original bold/span styling but remove duplicate "(A) " inside HTML if rendered with label,
-        # OR keep the full line HTML nicely formatted. Let's extract inner content after (A) cleanly:
         inner_html = re.sub(r"</?span[^>]*>", "", ln).strip()
         segments.append({
             "id": len(segments),
@@ -360,13 +438,10 @@ def parse_part1_segments(group: dict[str, Any]) -> tuple[list[dict[str, Any]], l
 
 def parse_part2_segments(group: dict[str, Any]) -> tuple[list[dict[str, Any]], list[str]]:
     sq = group["sub_questions"][0]
-    q_num = re.search(r"\d+", sq["title"]).group(0)
+    q_num = _extract_q_num(sq, group)
     right_choice = next((c["choice"] for c in sq["choices"] if c.get("choice_right_answer")), None)
 
-    exp = sq["explanation"]
-    ps = re.findall(r"<p>(.*?)</p>", exp, flags=re.S | re.I)
-    eng_block = ps[0] if ps else exp
-    raw_lines = [ln.strip() for ln in re.split(r"<br\s*/?>", eng_block, flags=re.I) if ln.strip()]
+    raw_lines = [ln for ln in _extract_part12_eng_lines(sq["explanation"]) if not re.fullmatch(r"\d+\.?", strip_tags(ln))]
 
     segments: list[dict[str, Any]] = []
     for idx_ln, ln in enumerate(raw_lines):
@@ -384,10 +459,11 @@ def parse_part2_segments(group: dict[str, Any]) -> tuple[list[dict[str, Any]], l
                 "isAnswer": False,
             })
         else:
-            m = re.match(r"^\(?([A-Ca-c])\)?\.?\s*(.+)$", plain)
+            m = re.match(r"^\(?([A-Da-d0])\)?\.?\s*(.+)$", plain)
             if not m:
                 continue
-            letter = m.group(1).upper()
+            raw_let = m.group(1).upper()
+            letter = "C" if raw_let == "0" else raw_let
             body_text = m.group(2).strip()
             segments.append({
                 "id": len(segments),
@@ -403,51 +479,88 @@ def parse_part2_segments(group: dict[str, Any]) -> tuple[list[dict[str, Any]], l
 
 def parse_part34_segments(group: dict[str, Any]) -> tuple[list[dict[str, Any]], list[str]]:
     sqs = group["sub_questions"]
-    q_nums = [re.search(r"\d+", sq["title"]).group(0) for sq in sqs]
+    q_nums = [_extract_q_num(sq, group) for sq in sqs]
     last_exp = sqs[-1].get("explanation", "")
 
-    # Exact same transcript extraction logic as thi.html
+    # Exact same transcript extraction logic as thi.html, broadened for (Đ) / ( D)
     clean = re.sub(r"(<br\s*/?>)\s*(?:>|&gt;)\s*", r"\1", last_exp, flags=re.I)
     clean = re.sub(r"(^|\n)\s*(?:>|&gt;)\s*", r"\1", clean)
     clean = re.sub(r"(</[a-zA-Z]+>)\s*(?:>|&gt;)\s*", r"\1", clean)
 
-    m = re.search(r"(?:\([Dd]\)|[Dd]\.).*?(?:<br\s*/?>|</p>|</div>|\n|$)", clean, flags=re.I)
+    m = re.search(r"(?:\(\s*[DdĐđ]\s*\)|[DdĐđ]\.).*?(?:<br\s*/?>|</p>|</div>|\n|$)", clean, flags=re.I)
     trans = clean[m.end() :].strip() if m else ""
     ld = re.search(r"Lời dịch|Bản dịch", trans, flags=re.I)
-    eng = trans[: ld.start()].strip() if ld else trans
+    if ld:
+        eng = trans[: ld.start()].strip()
+    else:
+        chunks = re.split(r"<br\s*/?>|</p>\s*<p[^>]*>|</div>\s*<div[^>]*>", trans, flags=re.I)
+        eng_chunks: list[str] = []
+        for ch in chunks:
+            plain = strip_tags(ch)
+            if not plain:
+                continue
+            if is_vietnamese_line(plain):
+                break
+            eng_chunks.append(ch)
+        # Drop trailing bare range header like "32-34" that immediately precedes VN translation
+        while eng_chunks and re.fullmatch(r"\d+\s*[-–]\s*\d+", strip_tags(eng_chunks[-1])):
+            eng_chunks.pop()
+        eng = "<br />".join(eng_chunks)
 
-    # Remove leading range header like <p><strong> 32-34</strong><br /> or <strong> 62-64</strong></p><p>
+    # Remove leading range header like <p><strong> 32-34</strong><br /> or <div><strong>32-34</strong></div>
     eng = re.sub(
-        r"^(?:<p[^>]*>)?\s*(?:<span[^>]*>)?\s*(?:<(?:strong|b)[^>]*>)?\s*\d+\s*[-–]\s*\d+\s*(?:</(?:strong|b)>)?\s*(?:</span>)?\s*(?:</p>|<br\s*/?>)*",
+        r"^(?:\s|&nbsp;|<p[^>]*>|<div[^>]*>|<span[^>]*>|<(?:strong|b)[^>]*>)*\d+\s*[-–]\s*\d+(?:\s|&nbsp;|</p>|</div>|</span>|</(?:strong|b)>|<br\s*/?>)*",
         "",
         eng,
         count=1,
         flags=re.I,
     )
-    # Strip trailing empty <p> tags
-    eng = re.sub(r"(?:</?p[^>]*>|\s)+$", "", eng, flags=re.I)
-    eng = re.sub(r"^(?:<p[^>]*>|\s)+", "", eng, flags=re.I)
+    eng = re.sub(r"(?:</?(?:p|div)[^>]*>|\s|&nbsp;)+$", "", eng, flags=re.I)
+    eng = re.sub(r"^(?:</?(?:p|div)[^>]*>|\s|&nbsp;)+", "", eng, flags=re.I)
+
+    # Deduplicate accidentally pasted identical <p> blocks (e.g. ets-2024-test-2 g=37)
+    p_blocks = re.findall(r"<p[^>]*>.*?</p>", f"<p>{eng}</p>", flags=re.S | re.I)
+    if len(p_blocks) >= 2:
+        deduped_ps: list[str] = []
+        seen_plains: set[str] = set()
+        for pb in p_blocks:
+            norm_pb = re.sub(r"^(?:\d+\s*[-–]\s*\d+\s*)+", "", strip_tags(pb)).strip().lower()
+            if norm_pb and norm_pb in seen_plains:
+                continue
+            if norm_pb:
+                seen_plains.add(norm_pb)
+            deduped_ps.append(pb)
+        if len(deduped_ps) < len(p_blocks):
+            eng = "".join(deduped_ps)
+            eng = re.sub(r"(?:</?(?:p|div)[^>]*>|\s)+$", "", eng, flags=re.I)
+            eng = re.sub(r"^(?:</?(?:p|div)[^>]*>|\s)+", "", eng, flags=re.I)
 
     # Split into speaker turns
-    turns = [t.strip() for t in re.split(r"<br\s*/?>|</p>\s*<p[^>]*>", eng, flags=re.I) if t.strip()]
+    turns = [t.strip() for t in re.split(r"<br\s*/?>|</p>\s*<p[^>]*>|</div>\s*<div[^>]*>", eng, flags=re.I) if t.strip()]
 
     q_alt = "|".join(re.escape(q) for q in q_nums)
     segments: list[dict[str, Any]] = []
 
+    sp_re = re.compile(
+        r"^(\s*(?:<(?:strong|b)[^>]*>\s*)*)([MW]\s*[-–—]\s*[A-Za-z]{2,4}\s*:?|[MW][1-3]?\s*:|[MW][1-3]?(?=\s*<|\s+[A-Z0-9\"'\u201c\u2018(\[])|[MW]\s+(?:Au|Am|Br|Cn)\s*:?|Man\s*\d*\s*:|Woman\s*\d*\s*:)"
+    )
+
     for turn in turns:
-        t_clean = re.sub(r"</?span[^>]*>", "", turn).strip()
-        t_clean = re.sub(r"</?p[^>]*>", "", t_clean).strip()
-        if not t_clean:
+        t_clean = re.sub(r"</?(?:span|p|div)[^>]*>", "", turn).replace("&nbsp;", " ").strip()
+        # Strip stray leading closing bold tags when <strong> crossed <br />
+        t_clean = re.sub(r"^(?:\s*</(?:strong|b)>\s*)+", "", t_clean, flags=re.I).strip()
+        # Strip stray trailing opening bold tags if any
+        t_clean = re.sub(r"(?:\s*<(?:strong|b)>\s*)+$", "", t_clean, flags=re.I).strip()
+        plain_turn = strip_tags(t_clean)
+        if not t_clean or not plain_turn or re.fullmatch(r"\d+\s*[-–]\s*\d+", plain_turn):
             continue
 
-        # Extract speaker tag if present (may appear right before or right inside <strong>)
+        # Extract speaker tag if present (handles M-Cn:, W:, W, M, M1, M<strong>, etc.)
         speaker = ""
-        sp_match = re.match(
-            r"^(\s*(?:<(?:strong|b)[^>]*>\s*)?)(M-[A-Za-z]{2}|W-[A-Za-z]{2}|Man\s*\d*|Woman\s*\d*)(?::|\s+)",
-            t_clean,
-            flags=re.I,
-        )
-        if sp_match:
+        while True:
+            sp_match = sp_re.match(t_clean)
+            if not sp_match:
+                break
             prefix_tags = sp_match.group(1)
             speaker = normalize_speaker_tag(sp_match.group(2)) + ":"
             t_clean = prefix_tags + t_clean[sp_match.end() :].lstrip()
@@ -528,35 +641,64 @@ def parse_part34_segments(group: dict[str, Any]) -> tuple[list[dict[str, Any]], 
     return segments, q_nums
 
 
-def transcribe_words(model: WhisperModel, audio_path: str) -> tuple[list[dict[str, Any]], float]:
+def transcribe_words(
+    model: WhisperModel,
+    audio_path: str,
+    beam_size: int = 1,
+    stop_q_nums: list[str] | None = None,
+    vad_filter: bool = False,
+    relaxed: bool = False,
+) -> tuple[list[dict[str, Any]], float]:
+    extra_kw: dict[str, Any] = {}
+    if relaxed:
+        extra_kw = {
+            "no_speech_threshold": 0.95,
+            "log_prob_threshold": -2.5,
+            "compression_ratio_threshold": 3.0,
+        }
+    else:
+        extra_kw = {"temperature": 0.0}
     segs, info = model.transcribe(
         audio_path,
         language="en",
+        beam_size=beam_size,
         word_timestamps=True,
-        vad_filter=False,
+        vad_filter=vad_filter,
+        vad_parameters={"min_silence_duration_ms": 300, "speech_pad_ms": 250} if vad_filter else None,
         condition_on_previous_text=False,
+        **extra_kw,
     )
+    stop_q_set = set(stop_q_nums) if stop_q_nums else None
     words: list[dict[str, Any]] = []
     for seg in segs:
-        if not seg.words:
-            continue
-        for w in seg.words:
-            raw = w.word.strip()
-            if not raw:
-                continue
-            norms = normalize_for_alignment(raw, fix_ocr_l=False)
-            if not norms:
-                continue
-            s_t = float(w.start)
-            e_t = max(s_t + 0.01, float(w.end))
-            step = (e_t - s_t) / len(norms)
-            for k, nw in enumerate(norms):
-                words.append({
-                    "w": nw,
-                    "raw": raw,
-                    "start": round(s_t + k * step, 3),
-                    "end": round(s_t + (k + 1) * step, 3),
-                })
+        if seg.words:
+            for w in seg.words:
+                raw = w.word.strip()
+                if not raw:
+                    continue
+                norms = normalize_for_alignment(raw, fix_ocr_l=False)
+                if not norms:
+                    continue
+                s_t = float(w.start)
+                e_t = max(s_t + 0.01, float(w.end))
+                step = (e_t - s_t) / len(norms)
+                for k, nw in enumerate(norms):
+                    words.append({
+                        "w": nw,
+                        "raw": raw,
+                        "start": round(s_t + k * step, 3),
+                        "end": round(s_t + (k + 1) * step, 3),
+                    })
+        # Early exit once Part 3/4 outro questions ("Number <q1>") start
+        if stop_q_set and seg.start >= 16.0:
+            seg_toks = normalize_for_alignment(seg.text, fix_ocr_l=False)
+            hit_outro = False
+            for idx_tok in range(len(seg_toks) - 1):
+                if seg_toks[idx_tok] == "number" and seg_toks[idx_tok + 1] in stop_q_set:
+                    hit_outro = True
+                    break
+            if hit_outro:
+                break
 
     # Post-pass to collapse multi-word spoken numbers across adjacent Whisper words (e.g., "thirty" "two" -> "32")
     collapsed: list[dict[str, Any]] = []
@@ -861,7 +1003,166 @@ def align_segments(
     return out_segments, match_ratio
 
 
-def process_test(test_slug: str, root_dir: str, out_dir: str, model: WhisperModel) -> dict[str, Any]:
+_WORKER_MODEL: WhisperModel | None = None
+_WORKER_BEAM: int = 1
+_WORKER_VAD: bool = True
+
+
+def _load_whisper_model(model_name: str, threads: int) -> WhisperModel:
+    _configure_hf_http_client()
+    try:
+        return WhisperModel(model_name, device="cpu", compute_type="int8", cpu_threads=threads, local_files_only=True)
+    except Exception:
+        return WhisperModel(model_name, device="cpu", compute_type="int8", cpu_threads=threads)
+
+
+def _init_worker(model_name: str, threads: int, beam_size: int, use_vad: bool) -> None:
+    global _WORKER_MODEL, _WORKER_BEAM, _WORKER_VAD
+    os.environ["OMP_NUM_THREADS"] = str(threads)
+    os.environ["MKL_NUM_THREADS"] = str(threads)
+    os.environ["OPENBLAS_NUM_THREADS"] = str(threads)
+    _WORKER_BEAM = beam_size
+    _WORKER_VAD = use_vad
+    _WORKER_MODEL = _load_whisper_model(model_name, threads)
+
+
+def _align_part2_by_spoken_markers(
+    segments: list[dict[str, Any]],
+    words: list[dict[str, Any]],
+    duration: float,
+) -> list[dict[str, Any]] | None:
+    """Fallback for Part 2 when source EN transcript mismatches the audio completely."""
+    if len(segments) != 4 or len(words) < 6:
+        return None
+    marker_idx: dict[str, int] = {}
+    for j, w in enumerate(words):
+        raw = w["raw"].strip()
+        if w["w"] in ("a", "b", "c") and re.fullmatch(r"[A-Ca-c]\.?", raw):
+            gap = (w["start"] - words[j - 1]["end"]) if j > 0 else 1.0
+            if gap >= 0.45 or raw.endswith("."):
+                marker_idx.setdefault(w["w"], j)
+    if not all(k in marker_idx for k in ("a", "b", "c")):
+        return None
+    ia, ib, ic = marker_idx["a"], marker_idx["b"], marker_idx["c"]
+    if not (0 < ia < ib < ic < len(words)):
+        return None
+    slices = [
+        words[:ia],
+        words[ia + 1 : ib] or [words[ia]],
+        words[ib + 1 : ic] or [words[ib]],
+        words[ic + 1 :] or [words[ic]],
+    ]
+    out: list[dict[str, Any]] = []
+    prev_end = 0.0
+    for idx, s in enumerate(segments):
+        ws = slices[idx]
+        st = max(prev_end, ws[0]["start"] - 0.06)
+        en = min(duration, ws[-1]["end"] + 0.14)
+        if en <= st:
+            en = min(duration, st + 0.3)
+        prev_end = en
+        ns = dict(s)
+        ns["start"] = round(st, 2)
+        ns["end"] = round(en, 2)
+        out.append(ns)
+    return out
+
+
+def _align_group_task(task: dict[str, Any]) -> tuple[int, dict[str, Any], tuple[int, str, float, int, float]]:
+    assert _WORKER_MODEL is not None
+    group_idx = task["group_idx"]
+    term = task["term"]
+    title = task["title"]
+    audio_path = task["audio_path"]
+    segments = task["segments"]
+    q_nums = task["q_nums"]
+
+    stop_q = q_nums if term in ("Part 3", "Part 4") else None
+    words, duration = transcribe_words(
+        _WORKER_MODEL,
+        audio_path,
+        beam_size=_WORKER_BEAM,
+        stop_q_nums=stop_q,
+        vad_filter=_WORKER_VAD,
+    )
+    ff_dur = get_audio_duration(audio_path)
+    if ff_dur:
+        duration = ff_dur
+
+    trimmed_words = trim_intro_outro(words, term, q_nums, duration)
+    aligned_segments, match_ratio = align_segments(segments, trimmed_words, term, duration)
+    best_trimmed = trimmed_words
+
+    if match_ratio < 0.78:
+        words_novad, dur_novad = transcribe_words(
+            _WORKER_MODEL,
+            audio_path,
+            beam_size=max(5, _WORKER_BEAM),
+            stop_q_nums=stop_q,
+            vad_filter=False,
+            relaxed=True,
+        )
+        if not ff_dur:
+            duration = dur_novad
+        trimmed_novad = trim_intro_outro(words_novad, term, q_nums, duration)
+        aligned_novad, ratio_novad = align_segments(segments, trimmed_novad, term, duration)
+        if ratio_novad > match_ratio:
+            aligned_segments, match_ratio, best_trimmed = aligned_novad, ratio_novad, trimmed_novad
+
+    if term == "Part 2" and match_ratio < 0.35:
+        spoken_p2 = _align_part2_by_spoken_markers(segments, best_trimmed, duration)
+        if spoken_p2 is not None:
+            aligned_segments = spoken_p2
+
+    q_timestamps: dict[str, Any] = {}
+    if term == "Part 1":
+        qn = q_nums[0]
+        ans_segs = [s for s in aligned_segments if s.get("isAnswer")]
+        target = ans_segs[0] if ans_segs else aligned_segments[0]
+        q_timestamps[qn] = {
+            "start": target["start"],
+            "end": target["end"],
+            "segIds": [target["id"]],
+        }
+    elif term == "Part 2":
+        qn = q_nums[0]
+        q_seg = aligned_segments[0]
+        ans_segs = [s for s in aligned_segments if s.get("isAnswer")]
+        ans_seg = ans_segs[0] if ans_segs else aligned_segments[-1]
+        q_timestamps[qn] = {
+            "start": q_seg["start"],
+            "end": q_seg["end"],
+            "segIds": [q_seg["id"]],
+            "answerStart": ans_seg["start"],
+            "answerEnd": ans_seg["end"],
+            "answerSegId": ans_seg["id"],
+        }
+    else:
+        for idx_q, qn in enumerate(q_nums):
+            q_int = int(qn)
+            ev_segs = [s for s in aligned_segments if q_int in s.get("qNums", [])]
+            if not ev_segs:
+                pos = min(len(aligned_segments) - 1, int((idx_q + 0.5) * len(aligned_segments) / max(1, len(q_nums))))
+                ev_segs = [aligned_segments[pos]]
+            q_timestamps[qn] = {
+                "start": ev_segs[0]["start"],
+                "end": ev_segs[-1]["end"],
+                "segIds": [s["id"] for s in ev_segs],
+            }
+
+    group_entry = {
+        "part": term,
+        "title": title,
+        "duration": round(duration, 2),
+        "matchRatio": round(match_ratio, 3),
+        "segments": aligned_segments,
+        "questionTimestamps": q_timestamps,
+    }
+    stat = (group_idx, title, match_ratio, len(aligned_segments), duration)
+    return group_idx, group_entry, stat
+
+
+def collect_test_tasks(test_slug: str, root_dir: str) -> list[dict[str, Any]]:
     data_path = os.path.join(root_dir, "Data", f"{test_slug}.txt")
     if not os.path.exists(data_path):
         raise FileNotFoundError(f"Data file not found: {data_path}")
@@ -870,15 +1171,12 @@ def process_test(test_slug: str, root_dir: str, out_dir: str, model: WhisperMode
         data = json.load(f)
 
     questions = data["data"]["data"]["questions"]
-    groups_out: dict[str, Any] = {}
-    qa_stats: list[tuple[int, str, float, int, float]] = []
-
-    t0 = time.time()
+    tasks: list[dict[str, Any]] = []
     for group_idx, group in enumerate(questions):
         sqs = group.get("sub_questions") or []
         if not sqs:
             continue
-        term = (sqs[0].get("term_name") or "").strip()
+        term = normalize_term_name(sqs[0].get("term_name") or "")
         if term not in ("Part 1", "Part 2", "Part 3", "Part 4"):
             continue
 
@@ -888,7 +1186,7 @@ def process_test(test_slug: str, root_dir: str, out_dir: str, model: WhisperMode
         rel_audio = audio_url.lstrip("./").replace("/", os.sep)
         audio_path = os.path.join(root_dir, rel_audio)
         if not os.path.exists(audio_path):
-            print(f"[WARN] Missing audio for group {group_idx}: {audio_path}")
+            print(f"[WARN] Missing audio for {test_slug} group {group_idx}: {audio_path}")
             continue
 
         if term == "Part 1":
@@ -898,72 +1196,59 @@ def process_test(test_slug: str, root_dir: str, out_dir: str, model: WhisperMode
         else:
             segments, q_nums = parse_part34_segments(group)
 
-        words, duration = transcribe_words(model, audio_path)
-        ff_dur = get_audio_duration(audio_path)
-        if ff_dur:
-            duration = ff_dur
-
-        trimmed_words = trim_intro_outro(words, term, q_nums, duration)
-        aligned_segments, match_ratio = align_segments(segments, trimmed_words, term, duration)
-
-        # Build questionTimestamps map
-        q_timestamps: dict[str, Any] = {}
-        if term == "Part 1":
-            qn = q_nums[0]
-            ans_segs = [s for s in aligned_segments if s.get("isAnswer")]
-            target = ans_segs[0] if ans_segs else aligned_segments[0]
-            q_timestamps[qn] = {
-                "start": target["start"],
-                "end": target["end"],
-                "segIds": [target["id"]],
-            }
-        elif term == "Part 2":
-            qn = q_nums[0]
-            q_seg = aligned_segments[0]
-            ans_segs = [s for s in aligned_segments if s.get("isAnswer")]
-            ans_seg = ans_segs[0] if ans_segs else aligned_segments[-1]
-            q_timestamps[qn] = {
-                "start": q_seg["start"],
-                "end": q_seg["end"],
-                "segIds": [q_seg["id"]],
-                "answerStart": ans_seg["start"],
-                "answerEnd": ans_seg["end"],
-                "answerSegId": ans_seg["id"],
-            }
-        else:
-            for idx_q, qn in enumerate(q_nums):
-                q_int = int(qn)
-                ev_segs = [s for s in aligned_segments if q_int in s.get("qNums", [])]
-                if not ev_segs:
-                    # Proportional fallback if marker missing
-                    pos = min(len(aligned_segments) - 1, int((idx_q + 0.5) * len(aligned_segments) / max(1, len(q_nums))))
-                    ev_segs = [aligned_segments[pos]]
-                q_timestamps[qn] = {
-                    "start": ev_segs[0]["start"],
-                    "end": ev_segs[-1]["end"],
-                    "segIds": [s["id"] for s in ev_segs],
-                }
-
-        groups_out[str(group_idx)] = {
-            "part": term,
+        tasks.append({
+            "group_idx": group_idx,
+            "term": term,
             "title": group.get("title", ""),
-            "duration": round(duration, 2),
-            "matchRatio": round(match_ratio, 3),
-            "segments": aligned_segments,
-            "questionTimestamps": q_timestamps,
-        }
-        qa_stats.append((group_idx, group.get("title", ""), match_ratio, len(aligned_segments), duration))
-        print(
-            f"  [{len(qa_stats):02d}] group={group_idx:02d} {term:<6} "
-            f"segs={len(aligned_segments):2d} dur={duration:5.1f}s match={match_ratio*100:5.1f}% | {group.get('title', '')}"
-        )
+            "audio_path": audio_path,
+            "segments": segments,
+            "q_nums": q_nums,
+        })
+    return tasks
+
+
+def process_test(
+    test_slug: str,
+    root_dir: str,
+    out_dir: str,
+    executor: concurrent.futures.Executor | None = None,
+    model: WhisperModel | None = None,
+    beam_size: int = 1,
+    model_name: str = "base.en",
+    use_vad: bool = True,
+    verbose_groups: bool = False,
+) -> dict[str, Any]:
+    tasks = collect_test_tasks(test_slug, root_dir)
+    t0 = time.time()
+
+    if executor is not None:
+        results = list(executor.map(_align_group_task, tasks))
+    else:
+        global _WORKER_MODEL, _WORKER_BEAM, _WORKER_VAD
+        _WORKER_MODEL = model
+        _WORKER_BEAM = beam_size
+        _WORKER_VAD = use_vad
+        results = [_align_group_task(tk) for tk in tasks]
+
+    results.sort(key=lambda x: x[0])
+    groups_out: dict[str, Any] = {}
+    qa_stats: list[tuple[int, str, float, int, float]] = []
+    for idx_pos, (group_idx, group_entry, stat) in enumerate(results, 1):
+        groups_out[str(group_idx)] = group_entry
+        qa_stats.append(stat)
+        if verbose_groups:
+            _, title, mr, sc, dur = stat
+            print(
+                f"  [{idx_pos:02d}] group={group_idx:02d} {group_entry['part']:<6} "
+                f"segs={sc:2d} dur={dur:5.1f}s match={mr*100:5.1f}% | {title}"
+            )
 
     os.makedirs(out_dir, exist_ok=True)
     out_path = os.path.join(out_dir, f"{test_slug}.json")
     payload = {
         "test": test_slug,
         "generatedAt": time.strftime("%Y-%m-%dT%H:%M:%S"),
-        "model": "base.en",
+        "model": model_name,
         "groupCount": len(groups_out),
         "groups": groups_out,
     }
@@ -972,63 +1257,119 @@ def process_test(test_slug: str, root_dir: str, out_dir: str, model: WhisperMode
 
     elapsed = time.time() - t0
     avg_match = sum(x[2] for x in qa_stats) / max(1, len(qa_stats))
-    worst = sorted(qa_stats, key=lambda x: x[2])[:5]
+    worst = sorted(qa_stats, key=lambda x: x[2])[:3]
     total_segs = sum(x[3] for x in qa_stats)
 
-    print("\n================ QA SUMMARY ================")
-    print(f"Test: {test_slug} | Output: {out_path}")
-    print(f"Groups aligned: {len(groups_out)} | Total segments: {total_segs} | Elapsed: {elapsed:.1f}s")
-    print(f"Average word match ratio: {avg_match * 100:.1f}%")
-    print("Worst 5 groups by match ratio:")
-    for g_id, g_title, mr, sc, dur in worst:
-        print(f"  - group={g_id} ({g_title}): {mr * 100:.1f}% ({sc} segs, {dur:.1f}s)")
-
-    # Print sample detail dumps
-    sample_keys = []
-    for k, v in groups_out.items():
-        if v["title"].endswith(("Part 1.1", "Part 2.7", "Part 3.32-34", "Part 3.62-64", "Part 4.71-73")):
-            sample_keys.append(k)
-    for k in sample_keys:
-        g = groups_out[k]
-        print(f"\n--- SAMPLE DUMP: group={k} {g['title']} (dur={g['duration']}s, match={g['matchRatio']*100:.1f}%) ---")
-        for seg in g["segments"]:
-            sp = f"[{seg['speaker']}] " if seg.get("speaker") else (f"[{seg['label']}] " if seg.get("label") else "")
-            print(f"  #{seg['id']:02d} {seg['start']:6.2f}s -> {seg['end']:6.2f}s q={seg.get('qNums',[])} | {sp}{seg['text']}")
-        print("  questionTimestamps:", g["questionTimestamps"])
-
+    print(
+        f"[DONE] {test_slug:<18} | groups={len(groups_out)} segs={total_segs:3d} "
+        f"avg_match={avg_match*100:5.1f}% min_match={worst[0][2]*100:5.1f}% ({elapsed:5.1f}s)"
+    )
+    if verbose_groups:
+        print("Worst 3 groups:")
+        for g_id, g_title, mr, sc, dur in worst:
+            print(f"  - group={g_id} ({g_title}): {mr * 100:.1f}% ({sc} segs, {dur:.1f}s)")
     return payload
+
+
+def resolve_test_slugs(args: argparse.Namespace, root_dir: str) -> list[str]:
+    if args.all:
+        files = sorted(glob.glob(os.path.join(root_dir, "Data", "*.txt")))
+        return [os.path.splitext(os.path.basename(fp))[0] for fp in files if os.path.basename(fp) != "grammar.txt"]
+    if args.series:
+        prefixes = [p.strip().lower() for p in args.series.split(",") if p.strip()]
+        slugs: list[str] = []
+        for pref in prefixes:
+            for t in range(1, 11):
+                cand = f"{pref}-test-{t}"
+                if os.path.exists(os.path.join(root_dir, "Data", f"{cand}.txt")):
+                    slugs.append(cand)
+        return slugs
+    if args.tests:
+        return [t.strip() for t in args.tests.split(",") if t.strip()]
+    return [args.test]
 
 
 def main() -> None:
     script_dir = os.path.dirname(os.path.abspath(__file__))
     default_root = os.path.abspath(os.path.join(script_dir, "..", ".."))
-    default_out = os.path.abspath(os.path.join(script_dir, "..", "timestamps"))
+    default_out = os.path.abspath(os.path.join(default_root, "timestamps"))
 
     parser = argparse.ArgumentParser(description="Generate synced timestamps for Windy TOEIC audio.")
-    parser.add_argument("--test", default="ets-2024-test-3", help="Test slug (without .txt)")
+    parser.add_argument("--test", default="ets-2024-test-3", help="Single test slug (without .txt)")
+    parser.add_argument("--tests", default="", help="Comma-separated test slugs")
+    parser.add_argument("--series", default="", help="Comma-separated prefixes, e.g. ets-2026,ets-2024,ets-2023")
     parser.add_argument("--root", default=default_root, help="Website root folder containing Data/ and Media/")
     parser.add_argument("--out", default=default_out, help="Output folder for timestamp JSON files")
     parser.add_argument("--model", default="base.en", help="faster-whisper model name")
+    parser.add_argument("--workers", type=int, default=4, help="Parallel worker processes")
+    parser.add_argument("--threads", type=int, default=2, help="CPU threads per worker")
+    parser.add_argument("--beam-size", type=int, default=1, help="Whisper beam size (1=greedy fast)")
+    parser.add_argument("--vad", dest="vad", action="store_true", default=True, help="Enable Silero VAD filter (default: enabled)")
+    parser.add_argument("--no-vad", dest="vad", action="store_false", help="Disable Silero VAD filter")
+    parser.add_argument("--skip-existing", action="store_true", help="Skip tests whose output JSON already exists")
+    parser.add_argument("--parse-only", action="store_true", help="Dry-run transcript parser audit without running Whisper")
     parser.add_argument("--all", action="store_true", help="Process all tests in Data/")
     args = parser.parse_args()
 
-    _configure_hf_http_client()
-    print(f"Loading faster-whisper model '{args.model}' (CPU int8, threads=8)...")
-    try:
-        model = WhisperModel(args.model, device="cpu", compute_type="int8", cpu_threads=8, local_files_only=True)
-    except Exception:
-        model = WhisperModel(args.model, device="cpu", compute_type="int8", cpu_threads=8)
+    slugs = resolve_test_slugs(args, args.root)
+    if args.parse_only:
+        total_groups = 0
+        anomalies: list[str] = []
+        for slug in slugs:
+            tasks = collect_test_tasks(slug, args.root)
+            total_groups += len(tasks)
+            for tk in tasks:
+                segs = tk["segments"]
+                expected_min = 4 if tk["term"] in ("Part 1", "Part 2") else 3
+                tot_chars = sum(len(s["text"]) for s in segs)
+                if len(segs) < expected_min or tot_chars < 40:
+                    anomalies.append(f"{slug} g={tk['group_idx']} ({tk['title']}): segs={len(segs)} chars={tot_chars}")
+        print(f"Parse audit across {len(slugs)} tests: {total_groups} groups parsed, {len(anomalies)} anomalies.")
+        for a in anomalies[:20]:
+            print("  ANOMALY:", a)
+        return
 
-    if args.all:
-        data_files = sorted(glob.glob(os.path.join(args.root, "Data", "*.txt")))
-        for fp in data_files:
-            slug = os.path.splitext(os.path.basename(fp))[0]
-            if slug == "grammar":
-                continue
-            print(f"\n=== Processing {slug} ===")
-            process_test(slug, args.root, args.out, model)
+    pending: list[str] = []
+    for slug in slugs:
+        out_fp = os.path.join(args.out, f"{slug}.json")
+        if args.skip_existing and os.path.exists(out_fp):
+            print(f"[SKIP] {slug} (already exists)")
+            continue
+        pending.append(slug)
+
+    if not pending:
+        print("Nothing to generate; all selected tests already exist.")
+        return
+
+    print(
+        f"Generating {len(pending)} tests with model={args.model}, workers={args.workers}, "
+        f"threads={args.threads}, beam={args.beam_size}, vad={args.vad}..."
+    )
+    verbose_groups = (len(pending) == 1)
+
+    if args.workers > 1:
+        with concurrent.futures.ProcessPoolExecutor(
+            max_workers=args.workers,
+            initializer=_init_worker,
+            initargs=(args.model, args.threads, args.beam_size, args.vad),
+        ) as ex:
+            for slug in pending:
+                process_test(
+                    slug, args.root, args.out,
+                    executor=ex, beam_size=args.beam_size,
+                    model_name=args.model, use_vad=args.vad, verbose_groups=verbose_groups,
+                )
     else:
-        process_test(args.test, args.root, args.out, model)
+        os.environ["OMP_NUM_THREADS"] = str(args.threads)
+        os.environ["MKL_NUM_THREADS"] = str(args.threads)
+        os.environ["OPENBLAS_NUM_THREADS"] = str(args.threads)
+        model = _load_whisper_model(args.model, args.threads)
+        for slug in pending:
+            process_test(
+                slug, args.root, args.out,
+                model=model, beam_size=args.beam_size,
+                model_name=args.model, use_vad=args.vad, verbose_groups=verbose_groups,
+            )
 
 
 if __name__ == "__main__":
