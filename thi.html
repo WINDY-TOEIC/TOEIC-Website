@@ -1884,7 +1884,11 @@
             // Nếu qua NHÓM MỚI (Bài đọc mới hoặc Audio mới), Render lại từ đầu
             if (item.groupId !== currentGroupId || index === 0) {
                 
-                teacherRevealStep = 0; // Reset trạng thái Teacher Mode về mức 0 (ẩn) khi qua câu mới
+                if (window._preserveTeacherReveal) {
+                    window._preserveTeacherReveal = false;
+                } else {
+                    teacherRevealStep = 0; // Reset trạng thái Teacher Mode về mức 0 (ẩn) khi qua câu mới
+                }
                 if (!isSubmitted) isTransCollapsed = false;
                 window._activeLoopRange = null;
                 window._lastClickedRange = null;
@@ -2130,13 +2134,17 @@
                             <div class="options">
                     `;
                     
+                    let isTeacherPractice = (isTeacherAcc && currentMode === 'practice' && !isSubmitted);
+                    let isTeacherFull = isTeacherPractice && teacherRevealStep === 2;
+                    let isTeacherText = isTeacherPractice && teacherRevealStep >= 1;
+
                     gSq.choices.forEach(c => {
                         let isCorrect = c.choice_right_answer ? "true" : "false";
                         let isChecked = userAnswers[qIdx] === c.choice ? 'checked' : '';
                         let isDisabled = (isSubmitted || isLocked) ? 'disabled' : '';
 
                         let labelClass = "option-label";
-                        if (isSubmitted || isLocked) {
+                        if (isSubmitted || isLocked || isTeacherFull) {
                             if (isCorrect === "true") labelClass += " correct";
                             else if (userAnswers[qIdx] === c.choice) labelClass += " wrong";
                         }
@@ -2159,10 +2167,11 @@
                         let isP34 = currentPartName.includes("PART 3") || currentPartName.includes("PART 4");
                         let hideState = (currentMode === 'practice' && isP34 && isLocked) ? window.pracTextHidden : (typeof isExpCollapsed !== 'undefined' && isExpCollapsed);
                         
-                        // Nếu đã nộp bài hoặc đã khóa (Practice): Bỏ class hidden (auto hiện), bỏ class ép màu đen (trả lại màu/bold gốc)
-                        let expClass = (isSubmitted || isLocked) ? (hideState ? "hidden" : "") : "hidden";
-                        let contentStyle = (isSubmitted || isLocked) ? "" : "pre-submit-text";
-                        let headerTitle = (isSubmitted || isLocked) ? "Nội dung & Dịch nghĩa / Đáp án:" : "Transcript:";
+                        // Nếu đã nộp bài, đã khóa (Practice), hoặc Teacher Mode đang mở giải thích: Bỏ class hidden & pre-submit-text
+                        let showExpNow = isSubmitted || isLocked || (isTeacherText && !isP34);
+                        let expClass = showExpNow ? ((isSubmitted || isLocked) && hideState ? "hidden" : "") : "hidden";
+                        let contentStyle = showExpNow ? "" : "pre-submit-text";
+                        let headerTitle = (isSubmitted || isLocked || isTeacherFull) ? "Nội dung & Dịch nghĩa / Đáp án:" : "Transcript:";
 
 
                     
@@ -2873,7 +2882,10 @@
             isTransCollapsed = false;
             applyTranscriptCollapseUI();
             if (getPassageGroup(currentGroupId) && (prevStep === 2) !== (teacherRevealStep === 2)) {
-                refreshReadingGroupPreservingScroll();
+                refreshReadingGroupPreservingScroll(true);
+                if (action !== 'sync') {
+                    try { saveActionState(); } catch(e) {}
+                }
                 return;
             }
 
@@ -5151,15 +5163,20 @@
             }
         }
 
-        function refreshReadingGroupPreservingScroll() {
+        function refreshReadingGroupPreservingScroll(preserveTeacherStep) {
             window._skipNextScrollReset = true;
+            if (preserveTeacherStep) window._preserveTeacherReveal = true;
             let lp = document.getElementById('left-panel');
             let rp = document.getElementById('right-panel');
             let lpTop = lp ? lp.scrollTop : 0;
             let rpTop = rp ? rp.scrollTop : 0;
             if (savedNotes && currentGroupId !== -1) delete savedNotes[currentGroupId];
             currentGroupId = -1;
-            showQuestion(currentQIndex);
+            try {
+                showQuestion(currentQIndex);
+            } finally {
+                window._preserveTeacherReveal = false;
+            }
             if (lp) lp.scrollTop = lpTop;
             if (rp) rp.scrollTop = rpTop;
         }
