@@ -98,8 +98,8 @@
         .speed-btn.active { background: #043b5c; color: white; border-color: #043b5c;}
 
         .q-title-wrap { position: relative; margin-bottom: 6px; }
-        .q-title { font-weight: 700; font-size: 18px; color: #111; margin: 0; padding-right: 120px; line-height: 1.4; }
-        .action-btns-wrap { position: absolute; top: 0; right: 0; display: flex; flex-direction: column; gap: 6px; width: 110px; z-index: 10; }
+        .q-title { font-weight: 700; font-size: 18px; color: #111; margin: 0; padding-right: 136px; line-height: 1.4; }
+        .action-btns-wrap { position: absolute; top: 0; right: 0; display: flex; flex-direction: column; gap: 6px; width: 126px; z-index: 10; }
         .btn-transcript { background: #e2e6ea; border: 1px solid #ccc; padding: 6px 10px; border-radius: 4px; cursor: pointer; font-size: 13px; font-weight: 600; color: #333; transition: 0.2s; width: 100%;}
         
         /* Chức năng Zoom & Nâng cao độ sắc nét ảnh */
@@ -116,7 +116,7 @@
         .stat-row:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
         .btn-transcript:hover { background: #d3d9df; }
 
-        .options { display: flex; flex-direction: column; gap: 2px; padding-right: 120px; }
+        .options { display: flex; flex-direction: column; gap: 2px; padding-right: 136px; }
         .option-label { display: flex; align-items: center; padding: 4px 10px; cursor: pointer; transition: background 0.2s; border-radius: 4px; font-size: 18px; border: 1px solid transparent; }
         .option-label:hover { background: #f8f9fa; border-color: #e1e4e8;}
         .option-label input { margin-right: 15px; transform: scale(1.2); margin-top: 2px; }
@@ -254,8 +254,9 @@
             .left-panel, .right-panel { width: 100% !important; max-width: 100% !important; flex: none !important; display: block !important; margin-bottom: 15px; max-height: none !important; overflow: visible !important; padding: 10px !important; }
 
             /* Nội dung bên trong */
-            .q-title { padding-right: 80px; font-size: 16px; }
-            .action-btns-wrap { width: 75px; }
+            .q-title, .options { padding-right: 108px; }
+            .q-title { font-size: 16px; }
+            .action-btns-wrap { width: 100px; }
             .btn-transcript { font-size: 11px; padding: 5px; }
             .option-label { font-size: 14px; }
             .speed-controls { flex-wrap: wrap; }
@@ -276,7 +277,7 @@
             .left-panel, .right-panel { width: 100% !important; max-width: 100% !important; border: none !important; box-shadow: none !important; overflow: visible !important; max-height: none !important; padding: 0 !important; margin-bottom: 20px !important;}
             .q-block { break-inside: avoid; }
             .explanation { break-inside: avoid; }
-            .shadowing-bar, .seek-btn, .btn-q-audio, .btn-trans-collapse { display: none !important; }
+            .shadowing-bar, .seek-btn, .btn-q-audio, .btn-trans-collapse, .reading-ctrl-bar, .btn-ev-jump, .reading-vocab-box, .ev-note-callout { display: none !important; }
         }
 
         /* Focus Mode Styles */
@@ -401,6 +402,582 @@
         body.dark-mode .trans-header-row h4 { color: #93c5fd; }
         body.dark-mode .btn-trans-collapse { background: #1e3a5f; color: #dbeafe; border-color: #3b82f6; }
         body.dark-mode .btn-trans-collapse:hover { background: #2b4f7e; border-color: #60a5fa; }
+
+        /* === PART 6 & 7: AUTHENTIC ETS TEMPLATES, EVIDENCE COLORS & VOCAB === */
+        .ets-passage-wrap { padding-top: 4px; }
+        .reading-ctrl-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            flex-wrap: wrap;
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 7px;
+            padding: 6px 10px;
+            margin-bottom: 12px;
+            user-select: none;
+            -webkit-user-select: none;
+        }
+        .reading-ctrl-left, .reading-ctrl-right {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            flex-wrap: wrap;
+        }
+        .reading-ctrl-btn {
+            background: #fff;
+            border: 1px solid #cbd5e1;
+            border-radius: 5px;
+            padding: 4px 10px;
+            font-size: 12.5px;
+            font-weight: 600;
+            color: #1e293b;
+            cursor: pointer;
+            transition: all 0.15s;
+        }
+        .reading-ctrl-btn:hover { background: #e2e8f0; }
+        .reading-ctrl-btn.is-on { background: #e0f2fe; border-color: #0284c7; color: #0369a1; }
+        .reading-ctrl-btn.is-orig { background: #fff7ed; border-color: #fb923c; color: #9a3412; }
+        body.dark-mode .reading-ctrl-bar { background: #262930; border-color: #3f4450; }
+        body.dark-mode .reading-ctrl-btn { background: #333842; border-color: #525866; color: #e2e8f0; }
+        body.dark-mode .reading-ctrl-btn.is-on { background: #1e3a5f; border-color: #60a5fa; color: #bfdbfe; }
+        body.dark-mode .reading-ctrl-btn.is-orig { background: #432818; border-color: #fb923c; color: #fed7aa; }
+
+        .ets-prompt {
+            font-size: 15px;
+            color: #111;
+            margin-bottom: 12px;
+            line-height: 1.45;
+        }
+        .ets-passage-docs {
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+            color: #111;
+            line-height: 1.6;
+        }
+        .ets-p { margin: 0 0 10px 0; }
+        .ets-p:last-child { margin-bottom: 0; }
+        .ets-p.is-center, .ets-blk-heading.is-center, .ets-blk-subhead.is-center { text-align: center; }
+        .ets-p.is-right { text-align: right; }
+
+        /* Shared blocks */
+        .ets-blk-heading { font-weight: 700; font-size: 1.08em; margin-bottom: 8px; color: #111; }
+        .ets-blk-subhead { font-weight: 600; font-style: italic; font-size: 0.98em; margin: -2px 0 10px; color: #222; }
+        .ets-list { margin: 6px 0 10px 0; padding-left: 22px; }
+        .ets-list li { margin-bottom: 4px; }
+        .ets-hr { border: none; border-top: 1px solid #9ca3af; margin: 10px 0; }
+        .ets-signature { margin-top: 10px; line-height: 1.45; }
+
+        .ets-kv-grid { display: flex; flex-direction: column; gap: 4px; margin: 8px 0 10px; }
+        .ets-kv-row { display: grid; grid-template-columns: minmax(110px, 34%) 1fr; gap: 8px; align-items: baseline; border-bottom: 1px dotted #d1d5db; padding-bottom: 3px; }
+        .ets-kv-row:last-child { border-bottom: none; }
+        .ets-kv-k { font-weight: 700; color: #1e293b; }
+        .ets-kv-v { color: #111; }
+
+        .ets-table-wrap { width: 100%; overflow-x: auto; margin: 10px 0; }
+        .ets-table-caption { font-weight: 700; margin-bottom: 5px; text-align: center; }
+        .ets-table { width: 100%; border-collapse: collapse; font-size: 0.94em; }
+        .ets-table th, .ets-table td { border: 1px solid #4b5563; padding: 6px 9px; text-align: left; vertical-align: top; }
+        .ets-table th { background: #e5e7eb; font-weight: 700; color: #111; }
+
+        .ets-box-callout { border: 1.5px solid #374151; padding: 11px 14px; margin: 10px 0; background: #fafafa; }
+        .ets-box-callout.is-dashed { border-style: dashed; background: #fffef7; }
+        .ets-box-title { font-weight: 700; text-align: center; margin-bottom: 6px; }
+
+        /* 1. Flyer / Ad / Brochure */
+        .ets-doc-flyer, .ets-doc-ad, .ets-doc-advertisement, .ets-doc-brochure, .ets-doc-coupon {
+            border: 1.5px solid #2b2b2b;
+            background: #fff;
+            padding: 18px 22px;
+            font-family: Arial, Helvetica, sans-serif;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+        }
+        .ets-doc-ad, .ets-doc-advertisement { border-width: 2px; }
+        .ets-doc-coupon { border: 2px dashed #2b2b2b; }
+        .ets-flyer-title {
+            font-style: italic;
+            font-weight: 600;
+            font-size: 1.08em;
+            margin-bottom: 12px;
+            color: #111;
+        }
+        .p6-blank {
+            display: inline-flex;
+            flex-direction: column;
+            align-items: center;
+            vertical-align: middle;
+            margin: -2px 4px;
+            line-height: 1.05;
+            user-select: none;
+            -webkit-user-select: none;
+        }
+        .p6-blank-dashes {
+            letter-spacing: 0.5px;
+            font-weight: 600;
+            border-bottom: 1.5px dashed #334155;
+            color: transparent;
+            height: 0.9em;
+            min-width: 44px;
+        }
+        .p6-blank-num {
+            font-size: 0.85em;
+            font-weight: 700;
+            color: #111;
+            margin-top: 2px;
+        }
+        .p6-blank-ans {
+            display: none;
+            margin-left: 4px;
+            padding: 1px 6px;
+            border-radius: 4px;
+            background: #dcfce7;
+            border: 1px solid #4ade80;
+            color: #14532d;
+            font-size: 0.85em;
+            font-weight: 700;
+        }
+        .ev-span.ev-focused .p6-blank-ans { display: inline; }
+
+        /* 2. Text-Message / Online Chat */
+        .ets-phone-frame {
+            max-width: 480px;
+            margin: 0 auto;
+            border: 3px solid #2b2b2b;
+            border-radius: 18px;
+            background: #fff;
+            padding: 10px 10px 16px 10px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+        }
+        .ets-doc-online_chat .ets-phone-frame {
+            max-width: 100%;
+            border-radius: 6px;
+            border-width: 1.5px;
+            padding: 8px;
+        }
+        .ets-phone-top {
+            display: flex;
+            justify-content: flex-end;
+            align-items: center;
+            padding: 2px 10px 8px;
+        }
+        .ets-phone-cam {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: #2b2b2b;
+            display: inline-block;
+        }
+        .ets-phone-screen {
+            background: #b9bec4;
+            background-image: radial-gradient(rgba(255,255,255,0.22) 1px, transparent 1px);
+            background-size: 4px 4px;
+            border: 1px solid #6b7280;
+            padding: 14px 12px;
+            display: flex;
+            flex-direction: column;
+            gap: 11px;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+        .ets-chat-row { display: flex; width: 100%; }
+        .ets-chat-row.is-left { justify-content: flex-start; }
+        .ets-chat-row.is-right { justify-content: flex-end; }
+        .ets-chat-bubble {
+            position: relative;
+            max-width: 84%;
+            background: #fff;
+            border-radius: 12px;
+            padding: 9px 13px;
+            box-shadow: 0 1px 2px rgba(0,0,0,0.12);
+            color: #111;
+            line-height: 1.48;
+        }
+        .ets-chat-row.is-left .ets-chat-bubble::after {
+            content: "";
+            position: absolute;
+            left: -8px;
+            bottom: 8px;
+            border-width: 6px 10px 4px 0;
+            border-style: solid;
+            border-color: transparent #fff transparent transparent;
+        }
+        .ets-chat-row.is-right .ets-chat-bubble::after {
+            content: "";
+            position: absolute;
+            right: -8px;
+            bottom: 8px;
+            border-width: 6px 0 4px 10px;
+            border-style: solid;
+            border-color: transparent transparent transparent #fff;
+        }
+        .ets-chat-meta { font-weight: 700; margin-bottom: 3px; font-size: 0.96em; color: #111; }
+
+        /* 3. Newspaper Article / Press Release / Newsletter */
+        .ets-doc-article, .ets-doc-press_release, .ets-doc-newsletter {
+            max-width: 560px;
+            margin: 0 auto;
+            background: #fff;
+            border-top: 2.5px solid #111;
+            border-bottom: 2.5px solid #111;
+            padding: 14px 8px;
+            font-family: Georgia, "Times New Roman", serif;
+            line-height: 1.56;
+        }
+        .ets-doc-press_release { border: 1.5px solid #2b2b2b; padding: 16px 20px; }
+        .p7-slot {
+            font-family: Georgia, "Times New Roman", serif;
+            font-weight: 700;
+            white-space: nowrap;
+            user-select: none;
+            -webkit-user-select: none;
+        }
+
+        /* 4. E-mail Client */
+        .ets-doc-email {
+            background: #d2d4d7;
+            border: 1.5px solid #2b2b2b;
+            padding: 9px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+        }
+        .ets-email-header { display: flex; flex-direction: column; gap: 4px; margin-bottom: 8px; }
+        .ets-email-row { display: grid; grid-template-columns: 112px 1fr; gap: 6px; align-items: stretch; }
+        .ets-email-label {
+            background: #dcdedf;
+            border: 1px solid #6b7280;
+            box-shadow: inset 1px 1px 0 #fff, inset -1px -1px 0 #9ca3af;
+            padding: 2px 8px;
+            font-family: Arial, Helvetica, sans-serif;
+            font-weight: 700;
+            font-size: 0.93em;
+            color: #111;
+            display: flex;
+            align-items: center;
+        }
+        .ets-email-val {
+            background: #fff;
+            border: 1px solid #4b5563;
+            padding: 2px 8px;
+            font-family: Georgia, "Times New Roman", serif;
+            font-size: 0.95em;
+            color: #111;
+            display: flex;
+            align-items: center;
+        }
+        .ets-email-viewport { display: flex; background: #fff; border: 1px solid #4b5563; }
+        .ets-email-body { flex: 1; padding: 12px 16px; font-family: Georgia, "Times New Roman", serif; line-height: 1.55; }
+        .ets-faux-scroll-v {
+            width: 17px;
+            background: #e5e7eb;
+            border-left: 1px solid #6b7280;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 9px;
+            color: #374151;
+            padding: 2px 0;
+            user-select: none;
+            flex-shrink: 0;
+        }
+        .ets-faux-scroll-v span:first-child,
+        .ets-faux-scroll-v span:last-child {
+            background: #d1d5db;
+            border: 1px solid #9ca3af;
+            width: 100%;
+            text-align: center;
+            line-height: 13px;
+        }
+
+        /* 5. Webpage */
+        .ets-doc-webpage { border: 1.5px solid #2b2b2b; background: #fff; box-shadow: 0 1px 3px rgba(0,0,0,0.08); }
+        .ets-web-topbar { background: #b8bcc0; border-bottom: 1.5px solid #374151; padding: 7px 14px; }
+        .ets-web-url {
+            background: #fff;
+            border: 1px solid #4b5563;
+            border-radius: 999px;
+            padding: 3px 14px;
+            font-family: Arial, Helvetica, sans-serif;
+            font-size: 0.9em;
+            color: #111;
+            word-break: break-all;
+        }
+        .ets-web-nav {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            padding-bottom: 10px;
+            margin-bottom: 10px;
+            border-bottom: 1px solid #cbd5e1;
+        }
+        .ets-web-tab {
+            background: #f1f5f9;
+            border: 1px solid #94a3b8;
+            border-radius: 3px;
+            padding: 2px 9px;
+            font-family: Arial, Helvetica, sans-serif;
+            font-size: 0.85em;
+            font-weight: 600;
+        }
+        .ets-web-main { display: flex; }
+        .ets-web-body { flex: 1; padding: 16px 20px; font-family: Georgia, "Times New Roman", serif; line-height: 1.55; }
+        .ets-web-heading { font-weight: 700; font-size: 1.06em; margin-bottom: 6px; }
+        .ets-web-stars { font-size: 1.08em; letter-spacing: 2px; color: #374151; margin-bottom: 12px; }
+        .ets-web-footer { margin: 14px 0 0 0; }
+        .ets-faux-scroll-h {
+            height: 16px;
+            background: #e5e7eb;
+            border-top: 1px solid #6b7280;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 9px;
+            color: #374151;
+            user-select: none;
+        }
+        .ets-faux-scroll-h span:first-child,
+        .ets-faux-scroll-h span:last-child {
+            background: #d1d5db;
+            border: 1px solid #9ca3af;
+            padding: 0 4px;
+            height: 100%;
+            display: flex;
+            align-items: center;
+        }
+
+        /* 6. Notice / Letter / Memo / Form / Schedule / Table */
+        .ets-doc-notice, .ets-doc-letter, .ets-doc-memo, .ets-doc-form,
+        .ets-doc-invoice, .ets-doc-receipt, .ets-doc-schedule, .ets-doc-table, .ets-doc-report {
+            border: 1.5px solid #2b2b2b;
+            background: #fff;
+            padding: 18px 22px;
+            font-family: Georgia, "Times New Roman", serif;
+            line-height: 1.56;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+        }
+        .ets-doc-form, .ets-doc-invoice, .ets-doc-receipt, .ets-doc-schedule, .ets-doc-table {
+            font-family: Arial, Helvetica, sans-serif;
+        }
+        .ets-notice-title { text-align: center; font-weight: 700; font-size: 1.04em; margin-bottom: 14px; }
+        .ets-memo-title { font-family: Arial, Helvetica, sans-serif; font-weight: 800; letter-spacing: 1px; font-size: 1.08em; text-align: center; margin-bottom: 12px; }
+        .ets-memo-meta { display: flex; flex-direction: column; gap: 4px; padding-bottom: 10px; margin-bottom: 12px; border-bottom: 1.5px solid #2b2b2b; font-family: Arial, Helvetica, sans-serif; font-size: 0.95em; }
+        .ets-memo-row { display: grid; grid-template-columns: 88px 1fr; gap: 8px; }
+        .ets-memo-k { font-weight: 700; }
+
+        .ets-doc-hybrid-img { border: 1.5px solid #94a3b8; background: #fff; padding: 10px; }
+        .ets-hybrid-caption { font-size: 0.9em; color: #475569; margin-bottom: 8px; font-style: italic; }
+
+        /* Dark Mode Overrides for ETS Templates */
+        body.dark-mode .ets-prompt,
+        body.dark-mode .ets-passage-docs,
+        body.dark-mode .ets-blk-heading,
+        body.dark-mode .ets-blk-subhead,
+        body.dark-mode .ets-kv-v { color: #e2e8f0; }
+        body.dark-mode .ets-kv-k { color: #93c5fd; }
+        body.dark-mode .ets-kv-row { border-bottom-color: #374151; }
+        body.dark-mode .ets-table th { background: #334155; color: #f8fafc; border-color: #4b5563; }
+        body.dark-mode .ets-table td { border-color: #4b5563; }
+        body.dark-mode .ets-box-callout { background: #262b33; border-color: #64748b; }
+        body.dark-mode .ets-doc-flyer, body.dark-mode .ets-doc-ad, body.dark-mode .ets-doc-advertisement,
+        body.dark-mode .ets-doc-brochure, body.dark-mode .ets-doc-coupon,
+        body.dark-mode .ets-doc-article, body.dark-mode .ets-doc-press_release, body.dark-mode .ets-doc-newsletter,
+        body.dark-mode .ets-doc-notice, body.dark-mode .ets-doc-letter, body.dark-mode .ets-doc-memo,
+        body.dark-mode .ets-doc-form, body.dark-mode .ets-doc-invoice, body.dark-mode .ets-doc-receipt,
+        body.dark-mode .ets-doc-schedule, body.dark-mode .ets-doc-table, body.dark-mode .ets-doc-report,
+        body.dark-mode .ets-doc-hybrid-img { background: #1e232a; border-color: #64748b; color: #e2e8f0; }
+        body.dark-mode .ets-memo-meta { border-bottom-color: #64748b; }
+        body.dark-mode .ets-flyer-title { color: #f8fafc; }
+        body.dark-mode .p6-blank-dashes { border-bottom-color: #94a3b8; }
+        body.dark-mode .p6-blank-num { color: #93c5fd; }
+        body.dark-mode .p6-blank-ans { background: #14532d; border-color: #22c55e; color: #bbf7d0; }
+        body.dark-mode .ets-phone-frame { background: #1e293b; border-color: #64748b; }
+        body.dark-mode .ets-phone-cam { background: #94a3b8; }
+        body.dark-mode .ets-phone-screen { background: #334155; border-color: #475569; }
+        body.dark-mode .ets-chat-bubble { background: #1e293b; color: #f1f5f9; }
+        body.dark-mode .ets-chat-meta { color: #93c5fd; }
+        body.dark-mode .ets-chat-row.is-left .ets-chat-bubble::after { border-color: transparent #1e293b transparent transparent; }
+        body.dark-mode .ets-chat-row.is-right .ets-chat-bubble::after { border-color: transparent transparent transparent #1e293b; }
+        body.dark-mode .ets-doc-email { background: #2d333b; border-color: #64748b; }
+        body.dark-mode .ets-email-label { background: #374151; border-color: #4b5563; color: #e2e8f0; box-shadow: none; }
+        body.dark-mode .ets-email-val, body.dark-mode .ets-email-viewport, body.dark-mode .ets-doc-webpage { background: #1e232a; border-color: #64748b; color: #e2e8f0; }
+        body.dark-mode .ets-web-topbar { background: #2d333b; border-bottom-color: #4b5563; }
+        body.dark-mode .ets-web-url { background: #111827; border-color: #4b5563; color: #cbd5e1; }
+        body.dark-mode .ets-web-tab { background: #334155; border-color: #4b5563; color: #e2e8f0; }
+        body.dark-mode .ets-web-stars { color: #fbbf24; }
+        body.dark-mode .ets-faux-scroll-v, body.dark-mode .ets-faux-scroll-h { background: #2d333b; border-color: #4b5563; color: #94a3b8; }
+        body.dark-mode .ets-faux-scroll-v span:first-child, body.dark-mode .ets-faux-scroll-v span:last-child,
+        body.dark-mode .ets-faux-scroll-h span:first-child, body.dark-mode .ets-faux-scroll-h span:last-child { background: #374151; border-color: #4b5563; }
+
+        /* === EVIDENCE COLOR-CODING (5 SLOTS) === */
+        .ev-span {
+            border-radius: 3px;
+            padding: 1px 2px;
+            cursor: pointer;
+            transition: all 0.18s ease;
+            border-bottom: 2px solid transparent;
+        }
+        .ev-badge {
+            display: inline-block;
+            font-family: Arial, Helvetica, sans-serif;
+            font-size: 0.72em;
+            font-weight: 800;
+            line-height: 1.25;
+            padding: 0 4px;
+            border-radius: 3px;
+            margin-right: 3px;
+            vertical-align: super;
+            color: #fff;
+            user-select: none;
+            -webkit-user-select: none;
+        }
+        .ev-c0 { background: #fef08a; border-bottom-color: #ca8a04; }
+        .ev-c0 > .ev-badge { background: #b45309; }
+        .ev-c1 { background: #bae6fd; border-bottom-color: #0284c7; }
+        .ev-c1 > .ev-badge { background: #0369a1; }
+        .ev-c2 { background: #bbf7d0; border-bottom-color: #16a34a; }
+        .ev-c2 > .ev-badge { background: #15803d; }
+        .ev-c3 { background: #e9d5ff; border-bottom-color: #9333ea; }
+        .ev-c3 > .ev-badge { background: #7e22ce; }
+        .ev-c4 { background: #fecdd3; border-bottom-color: #e11d48; }
+        .ev-c4 > .ev-badge { background: #be123c; }
+
+        body.dark-mode .ev-c0 { background: rgba(202,138,4,0.38); border-bottom-color: #facc15; }
+        body.dark-mode .ev-c1 { background: rgba(2,132,199,0.38); border-bottom-color: #38bdf8; }
+        body.dark-mode .ev-c2 { background: rgba(22,163,74,0.38); border-bottom-color: #4ade80; }
+        body.dark-mode .ev-c3 { background: rgba(147,51,234,0.38); border-bottom-color: #c084fc; }
+        body.dark-mode .ev-c4 { background: rgba(225,29,72,0.38); border-bottom-color: #fb7185; }
+
+        .ev-dim-others .ev-span:not(.ev-focused) {
+            background: transparent !important;
+            border-bottom-color: transparent !important;
+            opacity: 0.65;
+        }
+        .ev-dim-others .ev-span:not(.ev-focused) > .ev-badge { opacity: 0.45; }
+        .ev-span.ev-focused {
+            outline: 2.5px solid #0f172a;
+            outline-offset: 1px;
+            box-shadow: 0 0 0 4px rgba(250, 204, 21, 0.35);
+            opacity: 1 !important;
+        }
+        body.dark-mode .ev-span.ev-focused { outline-color: #f8fafc; }
+
+        .ev-hidden .ev-span,
+        .ev-hidden .ev-kw {
+            background: transparent !important;
+            border-bottom-color: transparent !important;
+            outline: none !important;
+            box-shadow: none !important;
+            opacity: 1 !important;
+            padding: 0 !important;
+        }
+        .ev-hidden .ev-badge { display: none !important; }
+        .ev-hidden .p6-blank-ans { display: none !important; }
+
+        .btn-ev-jump {
+            font-size: 12px;
+            padding: 5px 8px;
+            border-radius: 4px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: transform 0.15s, box-shadow 0.15s;
+        }
+        .btn-ev-jump:hover { transform: translateY(-1px); }
+        .ev-btn-c0 { background: #fef3c7 !important; border-color: #f59e0b !important; color: #92400e !important; }
+        .ev-btn-c1 { background: #e0f2fe !important; border-color: #38bdf8 !important; color: #075985 !important; }
+        .ev-btn-c2 { background: #dcfce7 !important; border-color: #4ade80 !important; color: #166534 !important; }
+        .ev-btn-c3 { background: #f3e8ff !important; border-color: #c084fc !important; color: #6b21a8 !important; }
+        .ev-btn-c4 { background: #ffe4e6 !important; border-color: #fb7185 !important; color: #9f1239 !important; }
+        .btn-ev-jump.is-active-ev { box-shadow: 0 0 0 2.5px #0f172a; }
+        body.dark-mode .btn-ev-jump.is-active-ev { box-shadow: 0 0 0 2.5px #f8fafc; }
+
+        .ev-kw { border-radius: 3px; padding: 0 3px; border-bottom: 2px solid transparent; }
+        .ev-kw.ev-focused { outline: 2px solid #0f172a; }
+        body.dark-mode .ev-kw.ev-focused { outline-color: #f8fafc; }
+
+        .ev-note-callout {
+            margin-top: 10px;
+            padding: 8px 12px;
+            border-radius: 6px;
+            background: #f8fafc;
+            border-left: 4px solid #0284c7;
+            font-size: 13.5px;
+            line-height: 1.5;
+            color: #1e293b;
+        }
+        body.dark-mode .ev-note-callout { background: #1e293b; color: #e2e8f0; border-left-color: #38bdf8; }
+
+        /* Per-question Vocabulary Box */
+        .reading-vocab-box {
+            margin-top: 12px;
+            border: 1px solid #cbd5e1;
+            border-radius: 7px;
+            background: #fff;
+            overflow: hidden;
+        }
+        .reading-vocab-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 7px 12px;
+            background: #eef2ff;
+            color: #1e3a8a;
+            font-weight: 700;
+            font-size: 13.5px;
+            cursor: pointer;
+            user-select: none;
+        }
+        .reading-vocab-box.is-collapsed .reading-vocab-list { display: none; }
+        .reading-vocab-box.is-collapsed .vocab-caret { transform: rotate(-90deg); }
+        .vocab-caret { transition: transform 0.15s; font-size: 11px; }
+        .reading-vocab-list { display: flex; flex-direction: column; }
+        .reading-vocab-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            padding: 7px 12px;
+            border-top: 1px solid #e2e8f0;
+            font-size: 13.5px;
+        }
+        .reading-vocab-item:first-child { border-top: none; }
+        .vocab-main { flex: 1; line-height: 1.45; }
+        .vocab-word { font-weight: 700; color: #0f172a; }
+        .vocab-pos { color: #64748b; font-size: 12px; margin-left: 3px; }
+        .vocab-ipa { color: #7e22ce; font-family: Arial, sans-serif; font-size: 12.5px; margin-left: 5px; }
+        .vocab-mean { color: #334155; margin-left: 4px; }
+        .vocab-para {
+            display: inline-block;
+            margin-left: 6px;
+            background: #f0fdf4;
+            border: 1px solid #86efac;
+            color: #166534;
+            border-radius: 999px;
+            padding: 0 7px;
+            font-size: 11.5px;
+            font-weight: 600;
+        }
+        .vocab-actions { display: flex; gap: 5px; flex-shrink: 0; }
+        .vocab-act-btn {
+            background: #f8fafc;
+            border: 1px solid #cbd5e1;
+            border-radius: 5px;
+            padding: 3px 7px;
+            cursor: pointer;
+            font-size: 12.5px;
+            transition: background 0.15s;
+        }
+        .vocab-act-btn:hover { background: #e2e8f0; }
+        .vocab-act-btn.is-saved { background: #dcfce7; border-color: #22c55e; color: #166534; font-weight: 700; }
+
+        body.dark-mode .reading-vocab-box { background: #1e232a; border-color: #475569; }
+        body.dark-mode .reading-vocab-head { background: #1e3a5f; color: #bfdbfe; }
+        body.dark-mode .reading-vocab-item { border-top-color: #334155; }
+        body.dark-mode .vocab-word { color: #f8fafc; }
+        body.dark-mode .vocab-ipa { color: #d8b4fe; }
+        body.dark-mode .vocab-mean { color: #cbd5e1; }
+        body.dark-mode .vocab-para { background: #14532d; border-color: #22c55e; color: #bbf7d0; }
+        body.dark-mode .vocab-act-btn { background: #334155; border-color: #475569; color: #e2e8f0; }
+        body.dark-mode .vocab-act-btn.is-saved { background: #14532d; border-color: #22c55e; color: #bbf7d0; }
     </style>
     <script>
         var ua = window.navigator.userAgent.toLowerCase();
@@ -689,6 +1266,11 @@
         window._activeLoopRange = null;
         window._lastClickedRange = null;
         window._syncInterval = null;
+        window.testPassages = null;
+        window.readingEvidenceOn = localStorage.getItem('win_reading_ev_on') !== '0';
+        window.readingShowOriginalImg = {};
+        window.activeReadingEvidenceQ = null;
+        let currentReadingSize = parseInt(localStorage.getItem('win_reading_size')) || 15;
 
         function isTeacherAccount() {
             return (classCode === "1" && studentName.toLowerCase() === "admin");
@@ -890,10 +1472,16 @@
                     .then(r => r.ok ? r.json() : null)
                     .catch(() => null)
                 : Promise.resolve(null);
+            const passagePromise = testSlug
+                ? fetch('passages/' + encodeURIComponent(testSlug) + '.json')
+                    .then(r => r.ok ? r.json() : null)
+                    .catch(() => null)
+                : Promise.resolve(null);
 
-            Promise.all([dataPromise, tsPromise])
-            .then(([text, tsJson]) => {
+            Promise.all([dataPromise, tsPromise, passagePromise])
+            .then(([text, tsJson, passJson]) => {
                 window.testTimestamps = tsJson || null;
+                window.testPassages = passJson || null;
                 let json = JSON.parse(text);
                 fullData = json.data.data.questions;
                 extractParts();
@@ -1312,12 +1900,13 @@
                     if (oldMContent && oldQContent) {
                         savedNotes[currentGroupId] = {
                             left: oldMContent.innerHTML,
-                            right: oldQContent.innerHTML
+                            right: oldQContent.innerHTML,
+                            evalSig: window._lastRenderedEvalSig || ''
                         };
 
-                        // BỘ LỌC ÉP CÂN: Chỉ cho phép nhớ tối đa 3 nhóm câu gần nhất. Quá 3 thì xóa cái cũ nhất!
+                        // Giữ tối đa 12 nhóm câu gần nhất (nới từ 3 lên 12 cho Part 6-7)
                         let noteKeys = Object.keys(savedNotes);
-                        if (noteKeys.length > 3) {
+                        if (noteKeys.length > 12) {
                             delete savedNotes[noteKeys[0]]; 
                         }
 
@@ -1335,8 +1924,16 @@
                 }
 
                 currentGroupId = item.groupId;
+                window.activeReadingEvidenceQ = null;
                 const syncActive = isSyncFeatureActive();
                 const groupTs = syncActive ? getGroupTimestamps(currentGroupId) : null;
+                let groupItems = [];
+                for(let i=0; i<flatQuestions.length; i++) {
+                    if(flatQuestions[i].groupId === currentGroupId) {
+                        groupItems.push({ idx: i, q: flatQuestions[i] });
+                    }
+                }
+                const currentEvalSig = `${isSubmitted}|${(isTeacherAccount() && currentMode === 'practice') ? teacherRevealStep : ''}|${groupItems.map(gi => (window.practiceEvaluated && window.practiceEvaluated[gi.idx]) ? '1' : '0').join(',')}`;
                 
                 // 1. RENDER BÊN TRÁI  (MEDIA)
                 let leftHtml = '';
@@ -1392,21 +1989,29 @@
                     }
                 }
 
+                let decodedContent = "";
                 if (item.content && item.content !== "") {
-                    let decodedContent = item.content.replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"');
-                    leftHtml += `<div class="passage-content">${decodedContent}</div>`;
+                    decodedContent = item.content.replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"');
                 }
 
                 // Xử lý hiển thị thêm ảnh (Full width + Click để Zoom tại điểm nhấn)
                 let isPart1 = (sq.term_name || "").toUpperCase().includes("PART 1");
                 let imgClasses = isPart1 ? "zoomable-img part1-img" : "zoomable-img";
-                
+                let extraImgHtml = "";
                 if (item.images && Array.isArray(item.images)) {
                     item.images.forEach(img => {
-                        leftHtml += `<img src="${img}" class="${imgClasses}" onclick="handleZoom(event, this)">`;
+                        extraImgHtml += `<img src="${img}" class="${imgClasses}" onclick="handleZoom(event, this)">`;
                     });
                 } else if (item.image) {
-                    leftHtml += `<img src="${item.image}" class="${imgClasses}" onclick="handleZoom(event, this)">`;
+                    extraImgHtml += `<img src="${item.image}" class="${imgClasses}" onclick="handleZoom(event, this)">`;
+                }
+
+                let structuredPassageHtml = renderStructuredPassageGroup(currentGroupId, groupItems, decodedContent + extraImgHtml);
+                if (structuredPassageHtml !== null) {
+                    leftHtml += structuredPassageHtml;
+                } else {
+                    if (decodedContent !== "") leftHtml += `<div class="passage-content">${decodedContent}</div>`;
+                    leftHtml += extraImgHtml;
                 }
                 
                 document.getElementById('media-content').innerHTML = leftHtml;
@@ -1432,12 +2037,6 @@
                 }
 
                 // 2. RENDER BÊN PHẢI (GỘP CHUNG TẤT CẢ CÂU HỎI TRONG 1 BÀI ĐỌC/NGHE)
-                let groupItems = [];
-                for(let i=0; i<flatQuestions.length; i++) {
-                    if(flatQuestions[i].groupId === currentGroupId) {
-                        groupItems.push({ idx: i, q: flatQuestions[i] });
-                    }
-                }
 
                 let rightHtml = '';
                 groupItems.forEach(gItem => {
@@ -1447,6 +2046,18 @@
                     let transcriptBtn = (ENABLE_TRANSCRIPT && currentMode === 'practice' && !isSubmitted) ? `<button class="btn-transcript" onclick="toggleTranscript(${gSq.index})">Hiện chữ</button>` : '';
                     let expToggleBtnDisplay = isSubmitted ? "" : "display:none;";
                     let expToggleBtn = `<button class="btn-transcript btn-exp-toggle" style="background:#e3f2fd; border-color:#5ba4e5; color:#043b5c; ${expToggleBtnDisplay}" onclick="toggleGlobalExp()">${(typeof isExpCollapsed !== 'undefined' && isExpCollapsed) ? 'Giải thích' : 'Thu gọn'}</button>`;
+                    let readingPassGroup = getPassageGroup(currentGroupId);
+                    let rQNumMatch = (gSq.title || '').match(/\d+/);
+                    let rQNumStr = rQNumMatch ? rQNumMatch[0] : (gSq.index ? String(gSq.index) : '');
+                    let rQMeta = (readingPassGroup && readingPassGroup.questions) ? readingPassGroup.questions[rQNumStr] : null;
+                    let rRevealed = !!(readingPassGroup && rQMeta && isReadingQuestionRevealed(qIdx));
+                    let rSlot = (rQMeta && typeof rQMeta.slot === 'number') ? (rQMeta.slot % 5) : 0;
+                    let evJumpBtnHtml = rRevealed
+                        ? `<button type="button" class="btn-transcript btn-ev-jump ev-btn-c${rSlot}" id="btn-ev-jump-${rQNumStr}" data-ev-q="${rQNumStr}" onclick="focusReadingEvidence('${rQNumStr}')" title="Cuộn tới & làm nổi bật dẫn chứng câu ${rQNumStr}">🎯 Dẫn chứng</button>`
+                        : '';
+                    let displayQTitle = (rRevealed && rQMeta && rQMeta.questionKeywords && rQMeta.questionKeywords.length)
+                        ? applyKeywordMarksToHtml(gSq.title || '', rQMeta.questionKeywords, rQNumStr, rSlot)
+                        : (gSq.title || '');
                     
                     // Nút Teacher Mode (Chỉ hiện khi mã lớp 1, tên Admin, chế độ Luyện tập và chưa nộp bài)
                     let teacherBtn = (isTeacherAccount() && currentMode === 'practice' && !isSubmitted) 
@@ -1505,11 +2116,12 @@
                     rightHtml += `
                         <div class="q-block" id="q-block-${qIdx}" style="padding-bottom: 6px; margin-bottom: 8px; border-bottom: 1px dashed #ccc;">
                             <div class="q-title-wrap">
-                                <h3 class="q-title"><span class="q-number">${gSq.title}</span>${qAudioBtnHtml}</h3>
+                                <h3 class="q-title"><span class="q-number">${displayQTitle}</span>${qAudioBtnHtml}</h3>
                                 <div class="action-btns-wrap">
                                     <button id="btn-mark-${qIdx}" class="btn-transcript" style="background: ${markBtnBg}; border-color: #ffc107; color: #333; ${markBtnDisplay}" onclick="toggleMark(${qIdx})">&#9873; <span id="mark-text-${qIdx}">${markBtnText}</span></button>
                                     ${transcriptBtn}
                                     ${expToggleBtn}
+                                    ${evJumpBtnHtml}
                                     ${teacherBtn}
                                     ${practiceEvalBtn}
                                 </div>
@@ -1530,10 +2142,14 @@
                         }
 
 
+                        let displayChoiceAns = c.choice_answer || "";
+                        if (rRevealed && isCorrect === "true" && rQMeta && rQMeta.answerKeywords && rQMeta.answerKeywords.length) {
+                            displayChoiceAns = applyKeywordMarksToHtml(displayChoiceAns, rQMeta.answerKeywords, rQNumStr, rSlot);
+                        }
                         rightHtml += `
                         <label class="${labelClass}" onclick="selectAnswer(${qIdx}, '${c.choice}')">
                             <input type="radio" name="q-${qIdx}" value="${c.choice}" ${isChecked} ${isDisabled} style="pointer-events: none;">
-                            <span style="font-weight:600; margin-right:5px;">${c.choice}.</span> <span style="flex: 1;">${c.choice_answer || ""}</span>
+                            <span style="font-weight:600; margin-right:5px;">${c.choice}.</span> <span style="flex: 1;">${displayChoiceAns}</span>
                         </label>`;
                     });
                     
@@ -1646,9 +2262,11 @@
                             }
                         }
 
+                        let readingExtraHtml = rRevealed ? buildReadingReviewExtrasHtml(rQNumStr, rQMeta, rSlot) : '';
                         rightHtml += `<div class="explanation ${expClass}" id="exp-${gSq.index}">
                                         <h4 style="margin-top:0; color:#003366;">${headerTitle}</h4>
                                         <div class="${contentStyle}">${finalExplanation}</div>
+                                        ${readingExtraHtml}
                                      </div>`;
                     }
                     rightHtml += `</div>`;
@@ -1725,7 +2343,7 @@
                 }
 
                 // KIỂM TRA VÀ PHỤC HỒI GHI CHÚ (NẾU CÓ LƯU)
-                    if (savedNotes && savedNotes[currentGroupId]) {
+                    if (savedNotes && savedNotes[currentGroupId] && savedNotes[currentGroupId].evalSig === currentEvalSig) {
                         let safeLeftHTML = savedNotes[currentGroupId].left;
                         
                         // Chặn Audio tự phát
@@ -1831,16 +2449,22 @@
                     }
                 }
 
+                window._lastRenderedEvalSig = currentEvalSig;
                 applyShadowingUI();
                 applyTranscriptCollapseUI();
+                applyReadingEvidenceVisualState();
                 bindAudioSync();
-                document.getElementById('right-panel').scrollTop = 0;
+                if (!window._skipNextScrollReset) {
+                    document.getElementById('right-panel').scrollTop = 0;
+                }
             } // Hết khối Render
 
             // Tự động cuộn CÂU HỎI lên trên cùng (Khóa chặt chỉ cuộn ô bên phải, tuyệt đối KHÔNG kéo trang web)
             let targetBlock = document.getElementById(`q-block-${index}`);
             let rightPanel = document.getElementById('right-panel');
-            if (targetBlock && rightPanel) {
+            if (window._skipNextScrollReset) {
+                window._skipNextScrollReset = false;
+            } else if (targetBlock && rightPanel) {
                 let scrollPos = targetBlock.getBoundingClientRect().top - rightPanel.getBoundingClientRect().top + rightPanel.scrollTop - 15;
                 rightPanel.scrollTo({ top: scrollPos, behavior: "smooth" });
             }
@@ -2051,6 +2675,10 @@
                 }
             }
 
+            if (!isPart34 && getPassageGroup(flatQuestions[qIdx].groupId)) {
+                refreshReadingGroupPreservingScroll();
+            }
+
             manualSave(false);
         }
 
@@ -2233,6 +2861,7 @@
         // --- CHỨC NĂNG TEACHER MODE TỪNG BƯỚC ---
         function handleTeacherHotkeys(action) {
             if (!(isTeacherAccount() && currentMode === 'practice' && !isSubmitted)) return;
+            let prevStep = teacherRevealStep;
 
             if (action === 'up') {
                 if (teacherRevealStep < 2) teacherRevealStep++;
@@ -2243,6 +2872,10 @@
             }
             isTransCollapsed = false;
             applyTranscriptCollapseUI();
+            if (getPassageGroup(currentGroupId) && (prevStep === 2) !== (teacherRevealStep === 2)) {
+                refreshReadingGroupPreservingScroll();
+                return;
+            }
 
             let groupItems = [];
             for(let i=0; i<flatQuestions.length; i++) {
@@ -3984,6 +4617,551 @@
         // HÀM CHẾ ĐỘ TẬP TRUNG
         function toggleFocusMode() {
             document.body.classList.toggle('focus-active');
+        }
+
+        /* === PART 6 & 7 PASSAGE RENDERER, EVIDENCE LINKING & VOCAB ENGINE === */
+        function getPassageGroup(groupId) {
+            if (!window.testPassages || !window.testPassages.groups) return null;
+            return window.testPassages.groups[String(groupId)] || null;
+        }
+
+        function isReadingQuestionRevealed(qIdx) {
+            if (isSubmitted) return true;
+            if (isTeacherAccount() && currentMode === 'practice' && teacherRevealStep === 2) return true;
+            if (currentMode === 'practice' && !isTeacherAccount() && window.practiceEvaluated && window.practiceEvaluated[qIdx]) return true;
+            return false;
+        }
+
+        function escapeReadingHtml(str) {
+            return String(str)
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;');
+        }
+
+        function escapeRegex(s) {
+            let escaped = s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+            // Tolerate curly vs straight apostrophe and minor spacing differences
+            escaped = escaped.replace(/[\u2018\u2019']/g, "[\u2018\u2019']");
+            escaped = escaped.replace(/\s+/g, '\\s+');
+            return escaped;
+        }
+
+        function applyKeywordMarksToHtml(rawHtml, keywords, qNumStr, slot) {
+            if (!rawHtml || !keywords || !keywords.length) return rawHtml;
+            let tokens = String(rawHtml).split(/(<[^>]+>)/g);
+            let sortedKws = [...keywords].filter(Boolean).sort((a, b) => b.length - a.length);
+            if (!sortedKws.length) return rawHtml;
+            let rx = new RegExp('(' + sortedKws.map(escapeRegex).join('|') + ')', 'gi');
+            return tokens.map(tok => {
+                if (!tok || tok.startsWith('<')) return tok;
+                return tok.replace(rx, m => `<span class="ev-kw ev-c${slot}" data-ev-q="${qNumStr}">${m}</span>`);
+            }).join('');
+        }
+
+        function formatReadingInner(rawText, pGroup, revealedQNums) {
+            let s = escapeReadingHtml(rawText);
+            s = s.replace(/\{\{blank:(\d+)\}\}/g, (_, qNum) => {
+                let qObj = pGroup && pGroup.questions ? pGroup.questions[String(qNum)] : null;
+                let fillHtml = (qObj && qObj.blankFill && revealedQNums.has(String(qNum)))
+                    ? `<span class="p6-blank-ans">(✓ ${escapeReadingHtml(qObj.blankFill)})</span>`
+                    : '';
+                return `<span class="p6-blank" data-blank-q="${qNum}"><span class="p6-blank-dashes">-------</span><span class="p6-blank-num">${qNum}.</span></span>${fillHtml}`;
+            });
+            s = s.replace(/\{\{slot:(\d+)\}\}/g, (_, n) => `<span class="p7-slot" data-slot-num="${n}">— [${n}] —</span>`);
+            s = s.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
+            s = s.replace(/\*([^*]+)\*/g, '<em>$1</em>');
+            s = s.replace(/\\n|\r?\n/g, '<br>');
+            return s;
+        }
+
+        function renderReadingInlineText(rawStr, pGroup, revealedQNums, qSlotMap) {
+            if (!rawStr) return '';
+            let out = '';
+            let lastIdx = 0;
+            let rx = /\[\[ev:(\d+)\|([^|\]]+)\|([\s\S]*?)\]\]/g;
+            let m;
+            while ((m = rx.exec(rawStr)) !== null) {
+                if (m.index > lastIdx) {
+                    out += formatReadingInner(rawStr.slice(lastIdx, m.index), pGroup, revealedQNums);
+                }
+                let qNum = String(m[1]);
+                let label = String(m[2]);
+                let innerHtml = formatReadingInner(m[3], pGroup, revealedQNums);
+                if (revealedQNums.has(qNum)) {
+                    let slot = typeof qSlotMap[qNum] === 'number' ? qSlotMap[qNum] : 0;
+                    out += `<span class="ev-span ev-c${slot}" data-ev-q="${qNum}" data-ev-label="${escapeReadingHtml(label)}" onclick="handlePassageEvClick(event, '${qNum}')" title="Câu ${qNum} — Bấm để đối chiếu sang câu hỏi"><sup class="ev-badge">${escapeReadingHtml(label)}</sup>${innerHtml}</span>`;
+                } else {
+                    out += innerHtml;
+                }
+                lastIdx = rx.lastIndex;
+            }
+            if (lastIdx < rawStr.length) {
+                out += formatReadingInner(rawStr.slice(lastIdx), pGroup, revealedQNums);
+            }
+            return out;
+        }
+
+        function renderEtsBlocksHtml(blocks, pGroup, revealedQNums, qSlotMap, origImgSrcs) {
+            if (!Array.isArray(blocks) || !blocks.length) return '';
+            const inline = (t) => renderReadingInlineText(t, pGroup, revealedQNums, qSlotMap);
+            return blocks.map(b => {
+                if (!b) return '';
+                if (typeof b === 'string') return `<p class="ets-p">${inline(b)}</p>`;
+                let k = b.kind || 'p';
+                if (k === 'heading') {
+                    return `<div class="ets-blk-heading ${b.align === 'center' ? 'is-center' : ''}">${inline(b.text || '')}</div>`;
+                }
+                if (k === 'subheading') {
+                    return `<div class="ets-blk-subhead ${b.align === 'center' ? 'is-center' : ''}">${inline(b.text || '')}</div>`;
+                }
+                if (k === 'stars') {
+                    return `<div class="ets-web-stars">${'★'.repeat(Number(b.count || 5))}</div>`;
+                }
+                if (k === 'nav') {
+                    return `<div class="ets-web-nav">${(b.items || []).map(it => `<span class="ets-web-tab">${inline(it)}</span>`).join('')}</div>`;
+                }
+                if (k === 'p' || k === 'paragraph') {
+                    let cls = b.align === 'center' ? 'is-center' : (b.align === 'right' ? 'is-right' : '');
+                    return `<p class="ets-p ${cls}">${inline(b.text || '')}</p>`;
+                }
+                if (k === 'list') {
+                    let tag = b.ordered ? 'ol' : 'ul';
+                    return `<${tag} class="ets-list">${(b.items || []).map(it => `<li>${inline(it)}</li>`).join('')}</${tag}>`;
+                }
+                if (k === 'table') {
+                    let cap = b.caption ? `<div class="ets-table-caption">${inline(b.caption)}</div>` : '';
+                    let thead = (Array.isArray(b.headers) && b.headers.length)
+                        ? `<thead><tr>${b.headers.map(h => `<th>${inline(h)}</th>`).join('')}</tr></thead>`
+                        : '';
+                    let tbody = `<tbody>${(b.rows || []).map(row => `<tr>${(Array.isArray(row) ? row : [row]).map(cell => `<td>${inline(cell)}</td>`).join('')}</tr>`).join('')}</tbody>`;
+                    return `<div class="ets-table-wrap">${cap}<table class="ets-table">${thead}${tbody}</table></div>`;
+                }
+                if (k === 'kv') {
+                    return `<div class="ets-kv-grid">${(b.rows || []).map(r => `<div class="ets-kv-row"><span class="ets-kv-k">${inline(r[0] || '')}</span><span class="ets-kv-v">${inline(r[1] || '')}</span></div>`).join('')}</div>`;
+                }
+                if (k === 'box') {
+                    let titleHtml = b.title ? `<div class="ets-box-title">${inline(b.title)}</div>` : '';
+                    let bodyPs = Array.isArray(b.paragraphs) ? b.paragraphs : (b.text ? [b.text] : []);
+                    let bodyHtml = bodyPs.map(t => `<p class="ets-p">${inline(t)}</p>`).join('');
+                    let listHtml = Array.isArray(b.items) ? `<ul class="ets-list">${b.items.map(it => `<li>${inline(it)}</li>`).join('')}</ul>` : '';
+                    return `<div class="ets-box-callout ${b.dashed ? 'is-dashed' : ''}">${titleHtml}${bodyHtml}${listHtml}</div>`;
+                }
+                if (k === 'hr') return '<hr class="ets-hr">';
+                if (k === 'footer') return `<p class="ets-web-footer">${inline(b.text || '')}</p>`;
+                if (k === 'signature') return `<div class="ets-signature">${inline(b.text || '')}</div>`;
+                if (k === 'image') {
+                    let src = (origImgSrcs && origImgSrcs[b.imageIndex || 0]) || (origImgSrcs && origImgSrcs[0]) || '';
+                    return src ? `<img src="${src}" class="zoomable-img" onclick="handleZoom(event, this)">` : '';
+                }
+                return `<p class="ets-p">${inline(b.text || '')}</p>`;
+            }).join('');
+        }
+
+        function renderEtsDocHtml(doc, pGroup, revealedQNums, qSlotMap, origImgSrcs) {
+            if (!doc) return '';
+            const inline = (t) => renderReadingInlineText(t, pGroup, revealedQNums, qSlotMap);
+
+            if (doc.fallbackImage) {
+                let idx = typeof doc.imageIndex === 'number' ? doc.imageIndex : 0;
+                let src = (origImgSrcs && origImgSrcs[idx]) || (origImgSrcs && origImgSrcs[0]) || '';
+                if (!src) return '';
+                return `
+                <div class="ets-doc ets-doc-hybrid-img">
+                    ${doc.caption ? `<div class="ets-hybrid-caption">${inline(doc.caption)}</div>` : ''}
+                    <img src="${src}" class="zoomable-img" onclick="handleZoom(event, this)">
+                </div>`;
+            }
+
+            let rawType = String(doc.type || 'notice').toLowerCase().replace(/[^a-z_]/g, '');
+            let knownTypes = ['flyer', 'ad', 'advertisement', 'brochure', 'coupon', 'chat', 'online_chat', 'text_message', 'article', 'press_release', 'newsletter', 'email', 'webpage', 'notice', 'letter', 'memo', 'memorandum', 'form', 'invoice', 'receipt', 'schedule', 'table', 'report'];
+            let normType = knownTypes.includes(rawType) ? rawType : 'notice';
+            if (normType === 'memorandum') normType = 'memo';
+            if (normType === 'text_message') normType = 'chat';
+
+            let bodyContent = '';
+            if (Array.isArray(doc.blocks) && doc.blocks.length) {
+                bodyContent += renderEtsBlocksHtml(doc.blocks, pGroup, revealedQNums, qSlotMap, origImgSrcs);
+            }
+            if (Array.isArray(doc.paragraphs) && doc.paragraphs.length) {
+                bodyContent += doc.paragraphs.map(p => `<p class="ets-p">${inline(p)}</p>`).join('');
+            }
+            if (doc.footer && (!Array.isArray(doc.blocks) || !doc.blocks.some(b => b && b.kind === 'footer'))) {
+                bodyContent += `<p class="ets-web-footer">${inline(doc.footer)}</p>`;
+            }
+
+            let docTitle = doc.title || doc.heading || '';
+            let docSubhead = (doc.title && doc.heading && doc.heading !== doc.title) ? doc.heading : (doc.subhead || '');
+
+            if (normType === 'flyer' || normType === 'ad' || normType === 'advertisement' || normType === 'brochure' || normType === 'coupon') {
+                return `
+                <div class="ets-doc ets-doc-${normType}">
+                    ${docTitle ? `<div class="ets-flyer-title">${inline(docTitle)}</div>` : ''}
+                    ${docSubhead ? `<div class="ets-blk-subhead">${inline(docSubhead)}</div>` : ''}
+                    ${bodyContent}
+                </div>`;
+            }
+            if (normType === 'chat' || normType === 'online_chat') {
+                return `
+                <div class="ets-doc ets-doc-${normType}">
+                    <div class="ets-phone-frame">
+                        ${normType === 'chat' ? '<div class="ets-phone-top"><span class="ets-phone-cam"></span></div>' : ''}
+                        <div class="ets-phone-screen">
+                            ${(doc.messages || []).map(msg => {
+                                let metaStr = msg.time ? `${escapeReadingHtml(msg.sender || '')} (${escapeReadingHtml(msg.time)})` : escapeReadingHtml(msg.sender || '');
+                                return `
+                                <div class="ets-chat-row ${msg.side === 'right' ? 'is-right' : 'is-left'}">
+                                    <div class="ets-chat-bubble">
+                                        ${metaStr ? `<div class="ets-chat-meta">${metaStr}</div>` : ''}
+                                        <div class="ets-chat-text">${inline(msg.text || '')}</div>
+                                    </div>
+                                </div>`;
+                            }).join('')}
+                        </div>
+                    </div>
+                </div>`;
+            }
+            if (normType === 'article' || normType === 'press_release' || normType === 'newsletter') {
+                let alignCls = normType === 'press_release' ? '' : 'is-center';
+                return `
+                <div class="ets-doc ets-doc-${normType}">
+                    ${docTitle ? `<div class="ets-blk-heading ${alignCls}">${inline(docTitle)}</div>` : ''}
+                    ${docSubhead ? `<div class="ets-blk-subhead ${alignCls}">${inline(docSubhead)}</div>` : ''}
+                    ${bodyContent}
+                </div>`;
+            }
+            if (normType === 'email') {
+                let metaRows = Object.entries(doc.meta || {}).map(([k, v]) => `
+                    <div class="ets-email-row">
+                        <span class="ets-email-label">${escapeReadingHtml(k)}:</span>
+                        <span class="ets-email-val">${escapeReadingHtml(v)}</span>
+                    </div>`).join('');
+                return `
+                <div class="ets-doc ets-doc-email">
+                    ${metaRows ? `<div class="ets-email-header">${metaRows}</div>` : ''}
+                    <div class="ets-email-viewport">
+                        <div class="ets-email-body">${bodyContent}</div>
+                        <div class="ets-faux-scroll-v" aria-hidden="true"><span>▲</span><span></span><span>▼</span></div>
+                    </div>
+                </div>`;
+            }
+            if (normType === 'webpage') {
+                let navHtml = (Array.isArray(doc.navTabs) && doc.navTabs.length)
+                    ? `<div class="ets-web-nav">${doc.navTabs.map(t => `<span class="ets-web-tab">${inline(t)}</span>`).join('')}</div>`
+                    : '';
+                let webUrlBar = (doc.url && String(doc.url).trim())
+                    ? `<div class="ets-web-topbar"><div class="ets-web-url">${escapeReadingHtml(doc.url)}</div></div>`
+                    : '';
+                let webHeading = doc.heading || doc.title || '';
+                let webSub = (doc.heading && doc.title && doc.heading !== doc.title) ? doc.subhead : doc.subhead;
+                return `
+                <div class="ets-doc ets-doc-webpage">
+                    ${webUrlBar}
+                    <div class="ets-web-viewport">
+                        <div class="ets-web-main">
+                            <div class="ets-web-body">
+                                ${navHtml}
+                                ${webHeading ? `<div class="ets-web-heading">${inline(webHeading)}</div>` : ''}
+                                ${webSub ? `<div class="ets-blk-subhead">${inline(webSub)}</div>` : ''}
+                                ${doc.stars ? `<div class="ets-web-stars">${'★'.repeat(doc.stars)}</div>` : ''}
+                                ${bodyContent}
+                            </div>
+                            <div class="ets-faux-scroll-v" aria-hidden="true"><span>▲</span><span></span><span>▼</span></div>
+                        </div>
+                        <div class="ets-faux-scroll-h" aria-hidden="true"><span>◄</span><span></span><span>►</span></div>
+                    </div>
+                </div>`;
+            }
+            if (normType === 'memo') {
+                let memoRows = Object.entries(doc.meta || {}).map(([k, v]) => `
+                    <div class="ets-memo-row">
+                        <span class="ets-memo-k">${escapeReadingHtml(k)}:</span>
+                        <span>${escapeReadingHtml(v)}</span>
+                    </div>`).join('');
+                return `
+                <div class="ets-doc ets-doc-memo">
+                    <div class="ets-memo-title">${inline(docTitle || 'MEMORANDUM')}</div>
+                    ${memoRows ? `<div class="ets-memo-meta">${memoRows}</div>` : ''}
+                    ${bodyContent}
+                </div>`;
+            }
+            return `
+            <div class="ets-doc ets-doc-${normType}">
+                ${docTitle ? `<div class="ets-notice-title">${inline(docTitle)}</div>` : ''}
+                ${docSubhead ? `<div class="ets-blk-subhead is-center">${inline(docSubhead)}</div>` : ''}
+                ${bodyContent}
+            </div>`;
+        }
+
+        function renderStructuredPassageGroup(groupId, groupItems, origContentHtml) {
+            let pGroup = getPassageGroup(groupId);
+            if (!pGroup) return null;
+
+            let origImgSrcs = [];
+            let imgRx = /src=["']([^"']+)["']/gi;
+            let imMatch;
+            while ((imMatch = imgRx.exec(origContentHtml || '')) !== null) {
+                origImgSrcs.push(imMatch[1]);
+            }
+
+            let revealedQNums = new Set();
+            let qSlotMap = {};
+            groupItems.forEach((gi, idx) => {
+                let m = (gi.q.sq.title || '').match(/\d+/);
+                let qNum = m ? m[0] : (gi.q.sq.index ? String(gi.q.sq.index) : '');
+                if (!qNum) return;
+                let meta = pGroup.questions ? pGroup.questions[qNum] : null;
+                qSlotMap[qNum] = (meta && typeof meta.slot === 'number') ? (meta.slot % 5) : (idx % 5);
+                if (isReadingQuestionRevealed(gi.idx)) revealedQNums.add(qNum);
+            });
+
+            let anyRevealed = revealedQNums.size > 0;
+            let showBar = !(currentMode === 'exam' && !isSubmitted);
+            let showOrig = !!(window.readingShowOriginalImg && window.readingShowOriginalImg[groupId]);
+
+            let barHtml = '';
+            if (showBar) {
+                let evBtnHtml = anyRevealed
+                    ? `<button type="button" id="reading-ev-toggle" class="reading-ctrl-btn ${window.readingEvidenceOn ? 'is-on' : ''}" onclick="toggleReadingEvidence()">🎨 Dẫn chứng: ${window.readingEvidenceOn ? 'ON' : 'OFF'}</button>`
+                    : '';
+                barHtml = `
+                <div class="reading-ctrl-bar">
+                    <div class="reading-ctrl-left">
+                        ${evBtnHtml}
+                        <button type="button" id="reading-orig-toggle" class="reading-ctrl-btn ${showOrig ? 'is-orig' : ''}" onclick="toggleReadingOriginalImg()">${showOrig ? '📄 Bản chữ' : '🖼️ Xem ảnh gốc'}</button>
+                    </div>
+                    <div class="reading-ctrl-right">
+                        <button type="button" class="reading-ctrl-btn" onclick="zoomReadingPassage(1)" title="Phóng to chữ">🔍+</button>
+                        <button type="button" class="reading-ctrl-btn" onclick="zoomReadingPassage(-1)" title="Thu nhỏ chữ">🔍-</button>
+                    </div>
+                </div>`;
+            }
+
+            let docsHtml = (pGroup.docs || []).map(doc => renderEtsDocHtml(doc, pGroup, revealedQNums, qSlotMap, origImgSrcs)).join('');
+            let promptHtml = pGroup.prompt
+                ? `<div class="ets-prompt">${escapeReadingHtml(pGroup.prompt).replace(/^(Questions\s+\d+(?:-\d+)?)/i, '<strong>$1</strong>')}</div>`
+                : '';
+
+            let lazyOrigHtml = (origContentHtml || '').replace(/(<img\b[^>]*?)\bsrc=/gi, showOrig ? '$1src=' : '$1data-src=');
+
+            return `
+            <div class="ets-passage-wrap ${anyRevealed && !window.readingEvidenceOn ? 'ev-hidden' : ''}" id="ets-passage-wrap-${groupId}">
+                ${barHtml}
+                <div id="reading-html-view" style="display:${showOrig ? 'none' : 'block'};">
+                    ${promptHtml}
+                    <div class="ets-passage-docs" style="font-size:${currentReadingSize}px;">
+                        ${docsHtml}
+                    </div>
+                </div>
+                <div id="reading-orig-view" class="passage-content" style="display:${showOrig ? 'block' : 'none'};">
+                    ${lazyOrigHtml}
+                </div>
+            </div>`;
+        }
+
+        function buildReadingReviewExtrasHtml(qNumStr, qMeta, slot) {
+            if (!qMeta) return '';
+            let noteHtml = qMeta.evidenceNote
+                ? `<div class="ev-note-callout">💡 <b>Dẫn chứng:</b> ${escapeReadingHtml(qMeta.evidenceNote)}</div>`
+                : '';
+            let vocabList = Array.isArray(qMeta.vocab) ? qMeta.vocab : [];
+            if (!vocabList.length) return noteHtml;
+
+            let savedList = [];
+            try { savedList = JSON.parse(localStorage.getItem('win_vocab') || '[]'); } catch(e) {}
+            let savedSet = new Set(savedList.map(v => String(v.word || '').toLowerCase()));
+
+            let itemsHtml = vocabList.map(v => {
+                let w = String(v.word || '');
+                let pos = v.pos ? `(${escapeReadingHtml(v.pos)})` : '';
+                let ipa = v.ipa ? escapeReadingHtml(v.ipa) : '';
+                let mean = v.meaning ? escapeReadingHtml(v.meaning) : '';
+                let para = v.paraphrase ? `<span class="vocab-para">↔ ${escapeReadingHtml(v.paraphrase)}</span>` : '';
+                let isSaved = savedSet.has(w.toLowerCase());
+                let wArg = encodeURIComponent(w);
+                let iArg = encodeURIComponent(String(v.ipa || ''));
+                let mArg = encodeURIComponent(String(v.meaning || ''));
+                return `
+                <div class="reading-vocab-item">
+                    <div class="vocab-main">
+                        <span class="vocab-word">${escapeReadingHtml(w)}</span>
+                        ${pos ? `<span class="vocab-pos">${pos}</span>` : ''}
+                        ${ipa ? `<span class="vocab-ipa">${ipa}</span>` : ''}
+                        <span class="vocab-mean">— ${mean}</span>
+                        ${para}
+                    </div>
+                    <div class="vocab-actions">
+                        <button type="button" class="vocab-act-btn" onclick="speakReadingWord(event, decodeURIComponent('${wArg}'))" title="Nghe phát âm">🔊</button>
+                        <button type="button" class="vocab-act-btn ${isSaved ? 'is-saved' : ''}" onclick="saveReadingVocab(event, this, decodeURIComponent('${wArg}'), decodeURIComponent('${iArg}'), decodeURIComponent('${mArg}'))" title="${isSaved ? 'Đã lưu trong Sổ tay' : 'Lưu vào Sổ tay từ vựng'}">${isSaved ? '✔️' : '⭐'}</button>
+                    </div>
+                </div>`;
+            }).join('');
+
+            return `
+            ${noteHtml}
+            <div class="reading-vocab-box" id="vocab-box-${qNumStr}">
+                <div class="reading-vocab-head" onclick="this.parentElement.classList.toggle('is-collapsed')">
+                    <span>📚 Từ vựng cần học (Câu ${qNumStr} — ${vocabList.length} từ)</span>
+                    <span class="vocab-caret">▼</span>
+                </div>
+                <div class="reading-vocab-list">${itemsHtml}</div>
+            </div>`;
+        }
+
+        function zoomReadingPassage(step) {
+            currentReadingSize += step * 2;
+            if (currentReadingSize < 12) currentReadingSize = 12;
+            if (currentReadingSize > 26) currentReadingSize = 26;
+            localStorage.setItem('win_reading_size', currentReadingSize);
+            document.querySelectorAll('.ets-passage-docs').forEach(el => {
+                el.style.fontSize = currentReadingSize + 'px';
+            });
+        }
+
+        function toggleReadingOriginalImg() {
+            if (currentGroupId === -1) return;
+            window.readingShowOriginalImg = window.readingShowOriginalImg || {};
+            let nextVal = !window.readingShowOriginalImg[currentGroupId];
+            window.readingShowOriginalImg[currentGroupId] = nextVal;
+            let htmlView = document.getElementById('reading-html-view');
+            let origView = document.getElementById('reading-orig-view');
+            let btn = document.getElementById('reading-orig-toggle');
+            if (origView && nextVal) {
+                origView.querySelectorAll('img[data-src]').forEach(img => {
+                    img.setAttribute('src', img.getAttribute('data-src'));
+                    img.removeAttribute('data-src');
+                });
+            }
+            if (htmlView) htmlView.style.display = nextVal ? 'none' : 'block';
+            if (origView) origView.style.display = nextVal ? 'block' : 'none';
+            if (btn) {
+                btn.classList.toggle('is-orig', nextVal);
+                btn.innerText = nextVal ? '📄 Bản chữ' : '🖼️ Xem ảnh gốc';
+            }
+        }
+
+        function toggleReadingEvidence() {
+            window.readingEvidenceOn = !window.readingEvidenceOn;
+            localStorage.setItem('win_reading_ev_on', window.readingEvidenceOn ? '1' : '0');
+            if (!window.readingEvidenceOn) window.activeReadingEvidenceQ = null;
+            applyReadingEvidenceVisualState();
+        }
+
+        function focusReadingEvidence(qNumStr) {
+            qNumStr = String(qNumStr);
+            if (window.readingShowOriginalImg && window.readingShowOriginalImg[currentGroupId]) {
+                toggleReadingOriginalImg();
+            }
+            if (!window.readingEvidenceOn) {
+                window.readingEvidenceOn = true;
+                localStorage.setItem('win_reading_ev_on', '1');
+            }
+            window.activeReadingEvidenceQ = (window.activeReadingEvidenceQ === qNumStr) ? null : qNumStr;
+            applyReadingEvidenceVisualState();
+
+            if (window.activeReadingEvidenceQ) {
+                let firstEv = document.querySelector(`#reading-html-view .ev-span[data-ev-q="${qNumStr}"]`);
+                let lp = document.getElementById('left-panel');
+                if (firstEv && lp) {
+                    let topOffset = firstEv.getBoundingClientRect().top - lp.getBoundingClientRect().top + lp.scrollTop - 70;
+                    lp.scrollTo({ top: Math.max(0, topOffset), behavior: 'smooth' });
+                }
+            }
+        }
+
+        function handlePassageEvClick(ev, qNumStr) {
+            let sel = window.getSelection ? window.getSelection().toString().trim() : '';
+            if (sel.length > 0) return;
+            if (ev && ev.stopPropagation) ev.stopPropagation();
+            focusReadingEvidence(qNumStr);
+            if (window.activeReadingEvidenceQ) {
+                let qBtn = document.getElementById(`btn-ev-jump-${qNumStr}`);
+                let qBlock = qBtn ? qBtn.closest('.q-block') : null;
+                let rp = document.getElementById('right-panel');
+                if (qBlock && rp) {
+                    let topPos = qBlock.getBoundingClientRect().top - rp.getBoundingClientRect().top + rp.scrollTop - 15;
+                    rp.scrollTo({ top: Math.max(0, topPos), behavior: 'smooth' });
+                }
+            }
+        }
+
+        function applyReadingEvidenceVisualState() {
+            let wrap = document.querySelector('.ets-passage-wrap');
+            let qc = document.getElementById('question-content');
+            let evToggleBtn = document.getElementById('reading-ev-toggle');
+            let isOff = !window.readingEvidenceOn;
+            let activeQ = window.activeReadingEvidenceQ;
+
+            if (evToggleBtn) {
+                evToggleBtn.classList.toggle('is-on', !isOff);
+                evToggleBtn.innerText = `🎨 Dẫn chứng: ${isOff ? 'OFF' : 'ON'}`;
+            }
+            if (wrap) {
+                wrap.classList.toggle('ev-hidden', isOff);
+                wrap.classList.toggle('ev-dim-others', !isOff && !!activeQ);
+            }
+            if (qc) {
+                qc.classList.toggle('ev-hidden', isOff);
+                qc.classList.toggle('ev-dim-others', !isOff && !!activeQ);
+            }
+
+            document.querySelectorAll('.ev-span, .ev-kw').forEach(el => {
+                let q = el.getAttribute('data-ev-q');
+                el.classList.toggle('ev-focused', !isOff && !!activeQ && q === activeQ);
+            });
+            document.querySelectorAll('.btn-ev-jump').forEach(btn => {
+                let q = btn.getAttribute('data-ev-q');
+                btn.classList.toggle('is-active-ev', !isOff && !!activeQ && q === activeQ);
+            });
+        }
+
+        function speakReadingWord(ev, word) {
+            if (ev && ev.stopPropagation) ev.stopPropagation();
+            if (!('speechSynthesis' in window) || !word) return;
+            window.speechSynthesis.cancel();
+            let utter = new SpeechSynthesisUtterance(word);
+            let voices = window.speechSynthesis.getVoices();
+            let savedVoiceName = localStorage.getItem('win_selected_voice');
+            let picked = savedVoiceName ? voices.find(v => v.name === savedVoiceName) : null;
+            if (!picked) {
+                let goodVoices = voices.filter(v => v.lang && v.lang.includes('en') && !v.name.includes('Microsoft') && !v.name.includes('Windows'));
+                picked = goodVoices.find(v => v.name.includes('Google')) || goodVoices[0] || voices.find(v => v.lang === 'en-US');
+            }
+            if (picked) utter.voice = picked;
+            else utter.lang = 'en-US';
+            utter.rate = 0.9;
+            window.speechSynthesis.speak(utter);
+        }
+
+        function saveReadingVocab(ev, btn, word, ipa, meaning) {
+            if (ev && ev.stopPropagation) ev.stopPropagation();
+            if (!word) return;
+            let vocabList = [];
+            try { vocabList = JSON.parse(localStorage.getItem('win_vocab') || '[]'); } catch(e) {}
+            let existingIdx = vocabList.findIndex(v => String(v.word || '').toLowerCase() === word.toLowerCase());
+            let entry = { word: word, ipa: ipa ? `[${ipa.replace(/^\[|\]$/g, '')}]` : '', meaning: meaning, date: new Date().toLocaleDateString("vi-VN") };
+            if (existingIdx !== -1) vocabList[existingIdx] = entry;
+            else vocabList.unshift(entry);
+            localStorage.setItem('win_vocab', JSON.stringify(vocabList));
+            if (btn) {
+                btn.classList.add('is-saved');
+                btn.innerText = '✔️';
+                btn.title = 'Đã lưu trong Sổ tay từ vựng';
+            }
+        }
+
+        function refreshReadingGroupPreservingScroll() {
+            window._skipNextScrollReset = true;
+            let lp = document.getElementById('left-panel');
+            let rp = document.getElementById('right-panel');
+            let lpTop = lp ? lp.scrollTop : 0;
+            let rpTop = rp ? rp.scrollTop : 0;
+            if (savedNotes && currentGroupId !== -1) delete savedNotes[currentGroupId];
+            currentGroupId = -1;
+            showQuestion(currentQIndex);
+            if (lp) lp.scrollTop = lpTop;
+            if (rp) rp.scrollTop = rpTop;
         }
     </script>
 </body>
