@@ -276,7 +276,7 @@
             .left-panel, .right-panel { width: 100% !important; max-width: 100% !important; border: none !important; box-shadow: none !important; overflow: visible !important; max-height: none !important; padding: 0 !important; margin-bottom: 20px !important;}
             .q-block { break-inside: avoid; }
             .explanation { break-inside: avoid; }
-            .shadowing-bar, .seek-btn, .btn-q-audio { display: none !important; }
+            .shadowing-bar, .seek-btn, .btn-q-audio, .btn-trans-collapse { display: none !important; }
         }
 
         /* Focus Mode Styles */
@@ -355,6 +355,52 @@
         body.dark-mode .btn-q-audio { background: #1e3a5f; color: #93c5fd; border-color: #3b82f6; }
         body.dark-mode .btn-q-audio:hover { background: #5ba4e5; color: #111; }
         body.dark-mode .btn-q-audio.is-playing { background: #eab308; color: #111; border-color: #facc15; }
+        .trans-header-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-bottom: 8px;
+        }
+        .trans-header-row h4 {
+            margin: 0;
+            color: #003366;
+        }
+        .trans-header-actions {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            margin-left: auto;
+        }
+        .btn-trans-collapse {
+            background: #eef4fb;
+            border: 1px solid #b6d0ee;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 12px;
+            padding: 3px 9px;
+            color: #003366;
+            font-weight: 600;
+            transition: background 0.15s, border-color 0.15s;
+        }
+        .btn-trans-collapse:hover {
+            background: #dce9f8;
+            border-color: #7eb0e6;
+        }
+        .explanation.transcript-collapsed {
+            padding-top: 10px;
+            padding-bottom: 10px;
+        }
+        .explanation.transcript-collapsed .trans-header-row {
+            margin-bottom: 0;
+        }
+        .explanation.transcript-collapsed .trans-content-text {
+            display: none !important;
+        }
+        body.dark-mode .trans-header-row h4 { color: #93c5fd; }
+        body.dark-mode .btn-trans-collapse { background: #1e3a5f; color: #dbeafe; border-color: #3b82f6; }
+        body.dark-mode .btn-trans-collapse:hover { background: #2b4f7e; border-color: #60a5fa; }
     </style>
     <script>
         var ua = window.navigator.userAgent.toLowerCase();
@@ -1251,6 +1297,7 @@
             if (item.groupId !== currentGroupId || index === 0) {
                 
                 teacherRevealStep = 0; // Reset trạng thái Teacher Mode về mức 0 (ẩn) khi qua câu mới
+                if (!isSubmitted) isTransCollapsed = false;
                 window._activeLoopRange = null;
                 window._lastClickedRange = null;
                 if (window._syncInterval) {
@@ -1611,12 +1658,17 @@
                         let isNewTest = !fileName.includes('ets-2018') && !fileName.includes('ets-2019') && !fileName.includes('ets-2020');
                         let splitRes = splitEngViTranscript(extractedTranscript);
                         
-                        // Khai báo cụm nút Zoom (Luôn render vào HTML để không bị bốc hơi khi phục hồi bản chụp cũ)
+                        // Khai báo cụm nút Thu gọn + Zoom (Chỉ hiện Thu gọn khi ở chế độ sau nộp bài hoặc Teacher Mode)
+                        let transCollapseBtn = syncActive
+                            ? `<button type="button" class="btn-trans-collapse" onclick="toggleLeftTranscriptCollapse()" aria-expanded="${isTransCollapsed ? 'false' : 'true'}">${isTransCollapsed ? 'Hiện Transcript' : 'Thu gọn'}</button>`
+                            : '';
                         let zoomBtns = `
-                            <div style="float: right; margin-top: -5px;">
-                                <button onclick="zoomTranscript(1)" title="Phóng to" style="background: #f8f9fa; border: 1px solid #ccc; border-radius: 4px; cursor: pointer; font-size: 14px; padding: 2px 8px; margin-left: 5px; color: #333; font-weight: bold; box-shadow: 0 1px 2px rgba(0,0,0,0.1);">🔍+</button>
-                                <button onclick="zoomTranscript(-1)" title="Thu nhỏ" style="background: #f8f9fa; border: 1px solid #ccc; border-radius: 4px; cursor: pointer; font-size: 14px; padding: 2px 8px; margin-left: 5px; color: #333; font-weight: bold; box-shadow: 0 1px 2px rgba(0,0,0,0.1);">🔍-</button>
+                            <div class="trans-header-actions">
+                                ${transCollapseBtn}
+                                <button onclick="zoomTranscript(1)" title="Phóng to" style="background: #f8f9fa; border: 1px solid #ccc; border-radius: 4px; cursor: pointer; font-size: 14px; padding: 2px 8px; color: #333; font-weight: bold; box-shadow: 0 1px 2px rgba(0,0,0,0.1);">🔍+</button>
+                                <button onclick="zoomTranscript(-1)" title="Thu nhỏ" style="background: #f8f9fa; border: 1px solid #ccc; border-radius: 4px; cursor: pointer; font-size: 14px; padding: 2px 8px; color: #333; font-weight: bold; box-shadow: 0 1px 2px rgba(0,0,0,0.1);">🔍-</button>
                             </div>`;
+                        let transCollapsedClass = (syncActive && isTransCollapsed) ? ' transcript-collapsed' : '';
 
                         let syncedEngHtml = "";
                         if (syncActive && groupTs && groupTs.segments && groupTs.segments.length > 0) {
@@ -1634,9 +1686,11 @@
                             rightHtml += `<div id="temp-transcript" style="display:none;">
 
 
-                                            <div class="explanation ${engClass}" id="left-transcript-eng" style="margin-bottom:10px;">
-                                                ${zoomBtns}
-                                                <h4 style="margin-top:0; color:#003366;">Transcript:</h4>
+                                            <div class="explanation ${engClass}${transCollapsedClass}" id="left-transcript-eng" style="margin-bottom:10px;">
+                                                <div class="trans-header-row">
+                                                    <h4>Transcript:</h4>
+                                                    ${zoomBtns}
+                                                </div>
                                                 <div class="${contentStyle} trans-content-text" style="font-size: ${currentTransSize}px;">${engPart}</div>
                                             </div>
                                             <div class="explanation ${expClass}" id="left-transcript-vi">
@@ -1645,9 +1699,11 @@
                                           </div>`;
                         } else {
                             let combinedTrans = syncedEngHtml ? (`${syncedEngHtml}<div style="margin-top:10px;">${extractedTranscript}</div>`) : extractedTranscript;
-                            rightHtml += `<div id="temp-transcript" class="explanation ${expClass}" style="display:none;">
-                                            ${zoomBtns}
-                                            <h4 style="margin-top:0; color:#003366;">Transcript & Lời dịch:</h4>
+                            rightHtml += `<div id="temp-transcript" class="explanation ${expClass}${transCollapsedClass}" style="display:none;">
+                                            <div class="trans-header-row">
+                                                <h4>Transcript & Lời dịch:</h4>
+                                                ${zoomBtns}
+                                            </div>
                                             <div class="${contentStyle} trans-content-text" style="font-size: ${currentTransSize}px;">${combinedTrans}</div>
                                           </div>`;
                         }
@@ -1776,6 +1832,7 @@
                 }
 
                 applyShadowingUI();
+                applyTranscriptCollapseUI();
                 bindAudioSync();
                 document.getElementById('right-panel').scrollTop = 0;
             } // Hết khối Render
@@ -2126,6 +2183,34 @@
             });
         }
 
+        let isTransCollapsed = false;
+
+        function applyTranscriptCollapseUI() {
+            let canCollapse = isSubmitted || (isTeacherAccount() && currentMode === 'practice');
+            let collapsed = canCollapse && isTransCollapsed;
+            let targets = new Set(document.querySelectorAll('#left-transcript-eng, #left-transcript'));
+            document.querySelectorAll('.btn-trans-collapse').forEach(btn => {
+                let parentExp = btn.closest('.explanation');
+                if (parentExp) targets.add(parentExp);
+                if (!canCollapse) {
+                    btn.style.display = 'none';
+                    return;
+                }
+                btn.style.display = '';
+                btn.innerText = isTransCollapsed ? 'Hiện Transcript' : 'Thu gọn';
+                btn.setAttribute('aria-expanded', isTransCollapsed ? 'false' : 'true');
+            });
+            targets.forEach(box => {
+                box.classList.toggle('transcript-collapsed', collapsed);
+            });
+        }
+
+        function toggleLeftTranscriptCollapse() {
+            if (!(isSubmitted || (isTeacherAccount() && currentMode === 'practice'))) return;
+            isTransCollapsed = !isTransCollapsed;
+            applyTranscriptCollapseUI();
+        }
+
         function toggleGlobalExp() {
             isExpCollapsed = !isExpCollapsed; // Đảo ngược trạng thái
             
@@ -2156,6 +2241,8 @@
             } else if (action === 'full') {
                 teacherRevealStep = 2; // Bấm nút "Đáp án" là bung hết cỡ luôn
             }
+            isTransCollapsed = false;
+            applyTranscriptCollapseUI();
 
             let groupItems = [];
             for(let i=0; i<flatQuestions.length; i++) {
