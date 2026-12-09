@@ -639,6 +639,8 @@
         // Trạng thái Synced Transcript & Shadowing
         window.testTimestamps = null;
         window.shadowingEnabled = localStorage.getItem('win_shadow_enabled') !== '0'; // Lưu vĩnh viễn ON/OFF cho tới khi người dùng đổi lại
+        window.shadowingLoop = localStorage.getItem('win_shadow_loop') === '1'; // Mặc định OFF; ON sẽ lặp lại 1 câu liên tục
+        window._activeLoopRange = null;
         window._lastClickedRange = null;
         window._syncInterval = null;
 
@@ -1249,6 +1251,7 @@
             if (item.groupId !== currentGroupId || index === 0) {
                 
                 teacherRevealStep = 0; // Reset trạng thái Teacher Mode về mức 0 (ẩn) khi qua câu mới
+                window._activeLoopRange = null;
                 window._lastClickedRange = null;
                 if (window._syncInterval) {
                     clearInterval(window._syncInterval);
@@ -1323,12 +1326,19 @@
 
                         if (syncActive && groupTs && groupTs.segments && groupTs.segments.length > 0) {
                             const isOn = window.shadowingEnabled;
+                            const isLoop = window.shadowingLoop;
                             leftHtml += `
                             <div class="shadowing-bar" id="shadowing-bar">
                                 <span class="shadowing-label">🎧 Shadowing:</span>
                                 <button type="button" class="shadow-toggle-btn ${isOn ? 'is-on' : 'is-off'}" id="shadow-toggle-btn" onclick="toggleShadowingEnabled()" aria-pressed="${isOn ? 'true' : 'false'}" title="${isOn ? 'Đang bật: Bấm vào từng câu để nghe & shadowing (Bấm để tắt)' : 'Đang tắt: Chỉ hiện chữ để tự đọc, bấm chữ không phát tiếng (Bấm để bật)'}">
                                     <span class="shadow-toggle-knob"></span>
                                     <span class="shadow-toggle-text">${isOn ? 'ON' : 'OFF'}</span>
+                                </button>
+                                <span class="speed-divider"></span>
+                                <span class="shadowing-label">🔁 Lặp lại:</span>
+                                <button type="button" class="shadow-toggle-btn ${isLoop ? 'is-on' : 'is-off'}" id="shadow-loop-btn" onclick="toggleShadowingLoop()" aria-pressed="${isLoop ? 'true' : 'false'}" title="${isLoop ? 'Đang bật: Lặp lại liên tục 1 câu đang nghe (Bấm để tắt)' : 'Đang tắt: Nghe liên tục qua các câu tiếp theo (Bấm để bật lặp 1 câu)'}">
+                                    <span class="shadow-toggle-knob"></span>
+                                    <span class="shadow-toggle-text">${isLoop ? 'ON' : 'OFF'}</span>
                                 </button>
                             </div>`;
                         }
@@ -2385,6 +2395,18 @@
                 const txt = btn.querySelector('.shadow-toggle-text');
                 if (txt) txt.innerText = isOn ? 'ON' : 'OFF';
             }
+            const isLoop = !!window.shadowingLoop;
+            const loopBtn = document.getElementById('shadow-loop-btn');
+            if (loopBtn) {
+                loopBtn.classList.toggle('is-on', isLoop);
+                loopBtn.classList.toggle('is-off', !isLoop);
+                loopBtn.setAttribute('aria-pressed', isLoop ? 'true' : 'false');
+                loopBtn.setAttribute('title', isLoop
+                    ? 'Đang bật: Lặp lại liên tục 1 câu đang nghe (Bấm để tắt)'
+                    : 'Đang tắt: Nghe liên tục qua các câu tiếp theo (Bấm để bật lặp 1 câu)');
+                const loopTxt = loopBtn.querySelector('.shadow-toggle-text');
+                if (loopTxt) loopTxt.innerText = isLoop ? 'ON' : 'OFF';
+            }
             document.querySelectorAll('.sync-line').forEach(el => {
                 if (isOn) {
                     el.setAttribute('title', 'Nghe từ câu này');
@@ -2405,9 +2427,32 @@
             applyShadowingUI();
         }
 
+        function toggleShadowingLoop() {
+            window.shadowingLoop = !window.shadowingLoop;
+            localStorage.setItem('win_shadow_loop', window.shadowingLoop ? '1' : '0');
+            if (!window.shadowingLoop) {
+                window._activeLoopRange = null;
+            } else {
+                let audioEl = document.getElementById('q-audio');
+                let groupTs = getGroupTimestamps(currentGroupId);
+                let locked = null;
+                if (audioEl && groupTs && groupTs.segments) {
+                    let t = audioEl.currentTime || 0;
+                    let activeSeg = groupTs.segments.find(s => t >= s.start - 0.04 && t <= s.end + 0.04);
+                    if (activeSeg) locked = { start: activeSeg.start, end: activeSeg.end };
+                }
+                if (!locked && window._lastClickedRange) {
+                    locked = { start: window._lastClickedRange.start, end: window._lastClickedRange.end };
+                }
+                window._activeLoopRange = locked;
+            }
+            applyShadowingUI();
+        }
+
         function seekAudioDelta(deltaSec) {
             let audioEl = document.getElementById('q-audio');
             if (!audioEl) return;
+            window._activeLoopRange = null;
             let target = Math.max(0, (audioEl.currentTime || 0) + deltaSec);
             if (Number.isFinite(audioEl.duration)) {
                 target = Math.min(audioEl.duration, target);
@@ -2454,6 +2499,7 @@
             if (!seg) return;
 
             window._lastClickedRange = { start: seg.start, end: seg.end, segIds: [seg.id] };
+            window._activeLoopRange = window.shadowingLoop ? { start: seg.start, end: seg.end } : null;
             seekAndPlayAudio(audioEl, seg.start);
         }
 
@@ -2476,6 +2522,7 @@
             });
 
             window._lastClickedRange = { start: qt.start, end: qt.end, segIds: qt.segIds || [] };
+            window._activeLoopRange = window.shadowingLoop ? { start: qt.start, end: qt.end } : null;
             seekAndPlayAudio(audioEl, qt.start);
 
             if (qt.segIds && qt.segIds.length > 0) {
@@ -2495,6 +2542,9 @@
             let audioEl = document.getElementById('q-audio');
             if (!audioEl) return false;
             if (window._lastClickedRange) {
+                window._activeLoopRange = window.shadowingLoop
+                    ? { start: window._lastClickedRange.start, end: window._lastClickedRange.end }
+                    : null;
                 seekAndPlayAudio(audioEl, window._lastClickedRange.start);
                 return true;
             }
@@ -2551,7 +2601,15 @@
         function onAudioSyncTick() {
             let audioEl = document.getElementById('q-audio');
             if (!audioEl) return;
-            syncTranscriptHighlight(audioEl.currentTime || 0);
+            let t = audioEl.currentTime || 0;
+            if (window.shadowingLoop && window._activeLoopRange && !audioEl.paused) {
+                if (t >= window._activeLoopRange.end) {
+                    audioEl.currentTime = window._activeLoopRange.start;
+                    syncTranscriptHighlight(window._activeLoopRange.start);
+                    return;
+                }
+            }
+            syncTranscriptHighlight(t);
         }
 
         function bindAudioSync() {
@@ -2580,7 +2638,15 @@
 
             audioEl.addEventListener('play', startTicking);
             audioEl.addEventListener('pause', stopTicking);
-            audioEl.addEventListener('ended', stopTicking);
+            audioEl.addEventListener('ended', () => {
+                if (window.shadowingLoop && window._activeLoopRange) {
+                    audioEl.currentTime = window._activeLoopRange.start;
+                    audioEl.play().catch(() => {});
+                    syncTranscriptHighlight(window._activeLoopRange.start);
+                    return;
+                }
+                stopTicking();
+            });
             audioEl.addEventListener('seeked', () => syncTranscriptHighlight(audioEl.currentTime || 0));
             audioEl.addEventListener('timeupdate', () => syncTranscriptHighlight(audioEl.currentTime || 0));
         }
