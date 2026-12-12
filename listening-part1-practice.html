@@ -437,6 +437,16 @@
       border-color: #2563eb;
     }
     .act-btn.primary:hover { background: #1d4ed8; color: #fff; }
+    .act-btn.text-on {
+      background: #e0f2fe;
+      color: #0369a1;
+      border-color: #7dd3fc;
+    }
+    body.dark .act-btn.text-on {
+      background: rgba(56, 189, 248, 0.2);
+      color: #7dd3fc;
+      border-color: #38bdf8;
+    }
     .act-btn.loop-on {
       background: #f59e0b;
       color: #111827;
@@ -677,6 +687,16 @@
       font-weight: 800;
       box-shadow: 0 2px 8px rgba(245, 158, 11, 0.35);
       transform: translateY(-1px);
+    }
+    .text-hidden .seg-text,
+    .text-hidden .seg-vi {
+      filter: blur(11px);
+      opacity: 0.12;
+      user-select: none;
+    }
+    .text-hidden .w.w-active {
+      background: transparent;
+      box-shadow: none;
     }
 
     /* VOCAB BOX & COMPLETE CALLOUT */
@@ -1088,6 +1108,7 @@
       const LS_THEME = 'win_p1ex_theme';
       const LS_SPEED = 'win_p1ex_speed';
       const LS_LOOP = 'win_p1ex_loop';
+      const LS_TRANSCRIPT = 'win_p1ex_transcript';
       const LS_PROGRESS = 'win_p1_practice_v1';
 
       function readDefaultStudentName() {
@@ -1135,6 +1156,7 @@
         progress: loadProgress(),
         speed: parseFloat(localStorage.getItem(LS_SPEED) || '1') || 1,
         loopOn: localStorage.getItem(LS_LOOP) === 'true',
+        showTranscript: localStorage.getItem(LS_TRANSCRIPT) !== 'false',
         darkOn: localStorage.getItem(LS_THEME) === 'dark',
         sidebarOpen: window.innerWidth >= 780,
         activeSegIdx: -1,
@@ -1301,21 +1323,26 @@
         const { done, total } = getCounts();
 
         if (!rec) {
-          const cardsHtml = item.segments.map((seg, si) =>
-            '<div class="seg-card pickable" data-choice="' + escapeHtml(seg.id) + '" data-seg="' + si + '">' +
-              '<span class="seg-badge">' + escapeHtml(seg.id) + '</span>' +
-              '<div class="seg-body">' +
-                '<div class="choice-mask-title">Đáp án ' + escapeHtml(seg.id) + '</div>' +
-              '</div>' +
-              '<div class="seg-status">' +
-                '<span class="pick-cta">Chọn ' + escapeHtml(seg.id) + '</span>' +
-              '</div>' +
-            '</div>'
-          ).join('');
+          const cardsHtml = item.segments.map((seg, si) => {
+            const wordsHtml = seg.words.map((w, wi) =>
+              '<span class="w" data-seg="' + si + '" data-widx="' + wi + '">' + escapeHtml(w.w) + '</span>'
+            ).join(' ');
+            return (
+              '<div class="seg-card pickable" data-choice="' + escapeHtml(seg.id) + '" data-seg="' + si + '">' +
+                '<span class="seg-badge">' + escapeHtml(seg.id) + '</span>' +
+                '<div class="seg-body">' +
+                  '<div class="seg-text">' + wordsHtml + '</div>' +
+                '</div>' +
+                '<div class="seg-status">' +
+                  '<span class="pick-cta">Chọn ' + escapeHtml(seg.id) + '</span>' +
+                '</div>' +
+              '</div>'
+            );
+          }).join('');
 
           return (
             '<div class="pick-hint">' +
-              '<span>🎧 Nghe audio và chọn đáp án đúng — chọn xong sẽ hiện đáp án &amp; khóa câu này</span>' +
+              '<span>🎧 Nghe/đọc transcript và chọn đáp án đúng — chọn xong sẽ hiện đáp án &amp; khóa câu này</span>' +
             '</div>' +
             '<div class="sentences-stack">' + cardsHtml + '</div>'
           );
@@ -1393,6 +1420,18 @@
           };
         }
 
+        const btnTextToggle = document.getElementById('btnTextToggle');
+        if (btnTextToggle) {
+          btnTextToggle.onclick = () => {
+            state.showTranscript = !state.showTranscript;
+            localStorage.setItem(LS_TRANSCRIPT, String(state.showTranscript));
+            btnTextToggle.classList.toggle('text-on', state.showTranscript);
+            btnTextToggle.textContent = state.showTranscript ? '🙈 Che transcript' : '👁️ Hiện transcript';
+            const rightCol = document.getElementById('p1Right');
+            if (rightCol) rightCol.classList.toggle('text-hidden', !state.showTranscript);
+          };
+        }
+
         const btnLoop = document.getElementById('btnLoop');
         if (btnLoop) {
           btnLoop.onclick = () => {
@@ -1438,6 +1477,9 @@
             '<div class="slide-badges" id="slideBadges">' + renderTopBadgesHtml(item) + '</div>' +
             '<div class="slide-actions">' +
               '<button class="act-btn primary" id="btnPlay">' + (isPlaying ? '⏸ Dừng' : '▶ Phát') + '</button>' +
+              '<button class="act-btn' + (state.showTranscript ? ' text-on' : '') + '" id="btnTextToggle">' +
+                (state.showTranscript ? '🙈 Che transcript' : '👁️ Hiện transcript') +
+              '</button>' +
               '<button class="act-btn' + (state.loopOn ? ' loop-on' : '') + '" id="btnLoop">' +
                 (state.loopOn ? '🔁 Lặp 1 câu: BẬT' : '🔁 Lặp 1 câu: TẮT') +
               '</button>' +
@@ -1450,7 +1492,7 @@
               '<img src="' + escapeHtml(item.image) + '" alt="Câu ' + item.num + '" />' +
               '<span class="photo-zoom-hint">🔍 Bấm phóng to</span>' +
             '</div>' +
-            '<div class="p1-right" id="p1Right">' + renderRightColumnHtml(item) + '</div>' +
+            '<div class="p1-right' + (state.showTranscript ? '' : ' text-hidden') + '" id="p1Right">' + renderRightColumnHtml(item) + '</div>' +
           '</div>';
 
         wireSlideControls();
@@ -1532,6 +1574,8 @@
       function loadSlide(idx) {
         cancelLoopTimer();
         el.audio.pause();
+        el.audio.removeAttribute('src');
+        el.audio.load();
         state.idx = idx;
         state.activeSegIdx = -1;
         state.activeWordIdx = -1;
@@ -1583,16 +1627,11 @@
         const item = getCurrentItem();
         if (!item) return;
 
-        if (!isAnswered(item)) {
-          // Never highlight choice A/B/C/D words or leak timing before answering
-          state.activeSegIdx = -1;
-          state.activeWordIdx = -1;
-          return;
-        }
-
+        const answered = isAnswered(item);
+        const isSameAudio = state.loadedAudioUrl === item.audio && Boolean(el.audio.getAttribute('src'));
         const t = el.audio.currentTime || 0;
         let foundSeg = -1;
-        if (t > 0.01 || !el.audio.paused) {
+        if (isSameAudio && (t > 0.01 || !el.audio.paused)) {
           for (let i = 0; i < item.segments.length; i++) {
             const sg = item.segments[i];
             if (t >= sg.cueStart && t <= sg.end + 0.04) {
@@ -1602,7 +1641,7 @@
           }
         }
 
-        if (state.loopOn && !el.audio.paused && !state.isLoopPausing) {
+        if (state.loopOn && answered && !el.audio.paused && !state.isLoopPausing) {
           const loopSeg = item.segments[state.lockedSegIdx] || item.segments[0];
           if (loopSeg && t >= loopSeg.end) {
             el.audio.pause();
@@ -1637,7 +1676,7 @@
         cards.forEach((card, si) => {
           const isAct = si === foundSeg;
           card.classList.toggle('active', isAct);
-          card.classList.toggle('loop-locked', state.loopOn && si === state.lockedSegIdx);
+          card.classList.toggle('loop-locked', state.loopOn && answered && si === state.lockedSegIdx);
 
           if (!isAct) {
             clearWordClasses(card);
