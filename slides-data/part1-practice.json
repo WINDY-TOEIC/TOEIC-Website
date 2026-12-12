@@ -1,0 +1,6122 @@
+{
+  "title": "Bài tập Listening 1: Tranh",
+  "subtitle": "30 câu Part 1 ETS 2022 • Chọn đáp án, chấm điểm ngay & Shadowing",
+  "total": 30,
+  "items": [
+    {
+      "id": "p1ex_q1",
+      "deck": "part1",
+      "num": 1,
+      "etsRef": "ETS 2022 • Test 1 • Câu 1",
+      "image": "slides-data/img/p1ex_q1.jpg",
+      "audio": "Media/ets 2022 test 1/audio/zenlish-test-01-part-1-1.mp3",
+      "answer": "B",
+      "vocab": [
+        "park (v) đậu xe",
+        "truck (n) xe tải",
+        "lift (v) nâng, nhấc",
+        "engine (n) động cơ"
+      ],
+      "segments": [
+        {
+          "id": "A",
+          "label": "(A)",
+          "text": "He's parking a truck.",
+          "vi": "Anh ấy đang đỗ một chiếc xe tải.",
+          "isAnswer": false,
+          "start": 6.68,
+          "cueStart": 5.87,
+          "end": 8.66,
+          "words": [
+            {
+              "w": "He's",
+              "s": 6.9,
+              "e": 7.38
+            },
+            {
+              "w": "parking",
+              "s": 7.38,
+              "e": 7.66
+            },
+            {
+              "w": "a",
+              "s": 7.66,
+              "e": 7.96
+            },
+            {
+              "w": "truck.",
+              "s": 7.96,
+              "e": 8.24
+            }
+          ]
+        },
+        {
+          "id": "B",
+          "label": "(B)",
+          "text": "He's lifting some furniture.",
+          "vi": "Anh ấy đang nâng một vài đồ nội thất lên",
+          "isAnswer": true,
+          "start": 9.66,
+          "cueStart": 9.19,
+          "end": 11.92,
+          "words": [
+            {
+              "w": "He's",
+              "s": 9.88,
+              "e": 10.6
+            },
+            {
+              "w": "lifting",
+              "s": 10.6,
+              "e": 10.86
+            },
+            {
+              "w": "some",
+              "s": 10.86,
+              "e": 11.2
+            },
+            {
+              "w": "furniture.",
+              "s": 11.2,
+              "e": 11.5
+            }
+          ]
+        },
+        {
+          "id": "C",
+          "label": "(C)",
+          "text": "He's starting an engine.",
+          "vi": "Anh ấy đang khởi động động cơ.",
+          "isAnswer": false,
+          "start": 13.36,
+          "cueStart": 12.81,
+          "end": 15.36,
+          "words": [
+            {
+              "w": "He's",
+              "s": 13.58,
+              "e": 14.0
+            },
+            {
+              "w": "starting",
+              "s": 14.0,
+              "e": 14.4
+            },
+            {
+              "w": "an",
+              "s": 14.4,
+              "e": 14.6
+            },
+            {
+              "w": "engine.",
+              "s": 14.6,
+              "e": 14.94
+            }
+          ]
+        },
+        {
+          "id": "D",
+          "label": "(D)",
+          "text": "He's driving a car.",
+          "vi": "Anh ấy đang lái xe hơi.",
+          "isAnswer": false,
+          "start": 16.5,
+          "cueStart": 16.15,
+          "end": 18.68,
+          "words": [
+            {
+              "w": "He's",
+              "s": 16.72,
+              "e": 17.28
+            },
+            {
+              "w": "driving",
+              "s": 17.28,
+              "e": 17.56
+            },
+            {
+              "w": "a",
+              "s": 17.56,
+              "e": 17.84
+            },
+            {
+              "w": "car.",
+              "s": 17.84,
+              "e": 18.18
+            }
+          ]
+        }
+      ],
+      "duration": 23.151
+    },
+    {
+      "id": "p1ex_q2",
+      "deck": "part1",
+      "num": 2,
+      "etsRef": "ETS 2022 • Test 1 • Câu 2",
+      "image": "slides-data/img/p1ex_q2.jpg",
+      "audio": "Media/ets 2022 test 1/audio/zenlish-test-01-part-1-2.mp3",
+      "answer": "C",
+      "vocab": [],
+      "segments": [
+        {
+          "id": "A",
+          "label": "(A)",
+          "text": "Some curtains have been closed.",
+          "vi": "Một vài tấm rèm đã đóng lại.",
+          "isAnswer": false,
+          "start": 6.78,
+          "cueStart": 5.87,
+          "end": 8.94,
+          "words": [
+            {
+              "w": "Some",
+              "s": 7.0,
+              "e": 7.38
+            },
+            {
+              "w": "curtains",
+              "s": 7.38,
+              "e": 7.66
+            },
+            {
+              "w": "have",
+              "s": 7.66,
+              "e": 8.04
+            },
+            {
+              "w": "been",
+              "s": 8.04,
+              "e": 8.22
+            },
+            {
+              "w": "closed.",
+              "s": 8.22,
+              "e": 8.52
+            }
+          ]
+        },
+        {
+          "id": "B",
+          "label": "(B)",
+          "text": "Some jackets have been laid on a chair.",
+          "vi": "Một vài cái áo khoác nằm ở trên ghế.",
+          "isAnswer": false,
+          "start": 10.1,
+          "cueStart": 9.77,
+          "end": 13.0,
+          "words": [
+            {
+              "w": "Some",
+              "s": 10.32,
+              "e": 10.9
+            },
+            {
+              "w": "jackets",
+              "s": 10.9,
+              "e": 11.14
+            },
+            {
+              "w": "have",
+              "s": 11.14,
+              "e": 11.6
+            },
+            {
+              "w": "been",
+              "s": 11.6,
+              "e": 11.76
+            },
+            {
+              "w": "laid",
+              "s": 11.76,
+              "e": 12.0
+            },
+            {
+              "w": "on",
+              "s": 12.0,
+              "e": 12.28
+            },
+            {
+              "w": "a",
+              "s": 12.28,
+              "e": 12.36
+            },
+            {
+              "w": "chair.",
+              "s": 12.36,
+              "e": 12.58
+            }
+          ]
+        },
+        {
+          "id": "C",
+          "label": "(C)",
+          "text": "Some people are gathered around a desk.",
+          "vi": "Một vài người tập trung quanh cái bàn.",
+          "isAnswer": true,
+          "start": 14.02,
+          "cueStart": 13.53,
+          "end": 16.76,
+          "words": [
+            {
+              "w": "Some",
+              "s": 14.24,
+              "e": 14.8
+            },
+            {
+              "w": "people",
+              "s": 14.8,
+              "e": 15.1
+            },
+            {
+              "w": "are",
+              "s": 15.1,
+              "e": 15.26
+            },
+            {
+              "w": "gathered",
+              "s": 15.26,
+              "e": 15.54
+            },
+            {
+              "w": "around",
+              "s": 15.54,
+              "e": 15.9
+            },
+            {
+              "w": "a",
+              "s": 15.9,
+              "e": 16.08
+            },
+            {
+              "w": "desk.",
+              "s": 16.08,
+              "e": 16.34
+            }
+          ]
+        },
+        {
+          "id": "D",
+          "label": "(D)",
+          "text": "Someone is turning on a lamp.",
+          "vi": "Một vài người đang bật đèn lên.",
+          "isAnswer": false,
+          "start": 17.94,
+          "cueStart": 17.51,
+          "end": 20.3,
+          "words": [
+            {
+              "w": "Someone",
+              "s": 18.16,
+              "e": 18.64
+            },
+            {
+              "w": "is",
+              "s": 18.64,
+              "e": 18.96
+            },
+            {
+              "w": "turning",
+              "s": 18.96,
+              "e": 19.26
+            },
+            {
+              "w": "on",
+              "s": 19.26,
+              "e": 19.52
+            },
+            {
+              "w": "a",
+              "s": 19.52,
+              "e": 19.62
+            },
+            {
+              "w": "lamp.",
+              "s": 19.62,
+              "e": 19.8
+            }
+          ]
+        }
+      ],
+      "duration": 24.741
+    },
+    {
+      "id": "p1ex_q3",
+      "deck": "part1",
+      "num": 3,
+      "etsRef": "ETS 2022 • Test 1 • Câu 3",
+      "image": "slides-data/img/p1ex_q3.jpg",
+      "audio": "Media/ets 2022 test 1/audio/zenlish-test-01-part-1-3-1.mp3",
+      "answer": "B",
+      "vocab": [],
+      "segments": [
+        {
+          "id": "A",
+          "label": "(A)",
+          "text": "One of the women is reaching into her bag.",
+          "vi": "Một trong những người phụ nữ đang thò tay vào cái túi của cô ấy.",
+          "isAnswer": false,
+          "start": 6.78,
+          "cueStart": 5.79,
+          "end": 9.9,
+          "words": [
+            {
+              "w": "One",
+              "s": 7.0,
+              "e": 7.54
+            },
+            {
+              "w": "of",
+              "s": 7.54,
+              "e": 7.68
+            },
+            {
+              "w": "the",
+              "s": 7.68,
+              "e": 7.8
+            },
+            {
+              "w": "women",
+              "s": 7.8,
+              "e": 8.04
+            },
+            {
+              "w": "is",
+              "s": 8.04,
+              "e": 8.28
+            },
+            {
+              "w": "reaching",
+              "s": 8.28,
+              "e": 8.5
+            },
+            {
+              "w": "into",
+              "s": 8.5,
+              "e": 8.82
+            },
+            {
+              "w": "her",
+              "s": 8.82,
+              "e": 9.16
+            },
+            {
+              "w": "bag.",
+              "s": 9.16,
+              "e": 9.48
+            }
+          ]
+        },
+        {
+          "id": "B",
+          "label": "(B)",
+          "text": "The women are waiting in a line.",
+          "vi": "Những người phụ nữ đang xếp hàng đợi.",
+          "isAnswer": true,
+          "start": 11.06,
+          "cueStart": 10.67,
+          "end": 13.54,
+          "words": [
+            {
+              "w": "The",
+              "s": 11.28,
+              "e": 11.78
+            },
+            {
+              "w": "women",
+              "s": 11.78,
+              "e": 12.0
+            },
+            {
+              "w": "are",
+              "s": 12.0,
+              "e": 12.26
+            },
+            {
+              "w": "waiting",
+              "s": 12.26,
+              "e": 12.54
+            },
+            {
+              "w": "in",
+              "s": 12.54,
+              "e": 12.78
+            },
+            {
+              "w": "a",
+              "s": 12.78,
+              "e": 12.88
+            },
+            {
+              "w": "line.",
+              "s": 12.88,
+              "e": 13.12
+            }
+          ]
+        },
+        {
+          "id": "C",
+          "label": "(C)",
+          "text": "The man is leading a tour group.",
+          "vi": "Người đàn ông đang dẫn một đoàn người du lịch.",
+          "isAnswer": false,
+          "start": 14.86,
+          "cueStart": 14.39,
+          "end": 17.2,
+          "words": [
+            {
+              "w": "The",
+              "s": 15.08,
+              "e": 15.42
+            },
+            {
+              "w": "man",
+              "s": 15.42,
+              "e": 15.62
+            },
+            {
+              "w": "is",
+              "s": 15.62,
+              "e": 15.88
+            },
+            {
+              "w": "leading",
+              "s": 15.88,
+              "e": 16.16
+            },
+            {
+              "w": "a",
+              "s": 16.16,
+              "e": 16.34
+            },
+            {
+              "w": "tour",
+              "s": 16.34,
+              "e": 16.52
+            },
+            {
+              "w": "group.",
+              "s": 16.52,
+              "e": 16.78
+            }
+          ]
+        },
+        {
+          "id": "D",
+          "label": "(D)",
+          "text": "The man is opening a cash register.",
+          "vi": "Người đàn ông đang mở máy tính tiền.",
+          "isAnswer": false,
+          "start": 18.42,
+          "cueStart": 17.85,
+          "end": 21.3,
+          "words": [
+            {
+              "w": "The",
+              "s": 18.64,
+              "e": 19.04
+            },
+            {
+              "w": "man",
+              "s": 19.04,
+              "e": 19.26
+            },
+            {
+              "w": "is",
+              "s": 19.26,
+              "e": 19.46
+            },
+            {
+              "w": "opening",
+              "s": 19.46,
+              "e": 19.82
+            },
+            {
+              "w": "a",
+              "s": 19.82,
+              "e": 20.04
+            },
+            {
+              "w": "cash",
+              "s": 20.04,
+              "e": 20.22
+            },
+            {
+              "w": "register.",
+              "s": 20.22,
+              "e": 20.8
+            }
+          ]
+        }
+      ],
+      "duration": 25.758
+    },
+    {
+      "id": "p1ex_q4",
+      "deck": "part1",
+      "num": 4,
+      "etsRef": "ETS 2022 • Test 1 • Câu 4",
+      "image": "slides-data/img/p1ex_q4.jpg",
+      "audio": "Media/ets 2022 test 1/audio/zenlish-test-01-part-1-4.mp3",
+      "answer": "A",
+      "vocab": [],
+      "segments": [
+        {
+          "id": "A",
+          "label": "(A)",
+          "text": "The man is bending over a bicycle.",
+          "vi": "Người đàn ông đang cúi xuống một chiếc xe đạp.",
+          "isAnswer": true,
+          "start": 6.86,
+          "cueStart": 6.15,
+          "end": 9.68,
+          "words": [
+            {
+              "w": "The",
+              "s": 7.08,
+              "e": 7.48
+            },
+            {
+              "w": "man",
+              "s": 7.48,
+              "e": 7.7
+            },
+            {
+              "w": "is",
+              "s": 7.7,
+              "e": 7.96
+            },
+            {
+              "w": "bending",
+              "s": 7.96,
+              "e": 8.22
+            },
+            {
+              "w": "over",
+              "s": 8.22,
+              "e": 8.68
+            },
+            {
+              "w": "a",
+              "s": 8.68,
+              "e": 8.82
+            },
+            {
+              "w": "bicycle.",
+              "s": 8.82,
+              "e": 9.26
+            }
+          ]
+        },
+        {
+          "id": "B",
+          "label": "(B)",
+          "text": "A wheel has been propped against a stack of bricks.",
+          "vi": "Cái bánh xe tựa vào một đống gạch.",
+          "isAnswer": false,
+          "start": 11.04,
+          "cueStart": 9.89,
+          "end": 14.26,
+          "words": [
+            {
+              "w": "A",
+              "s": 11.26,
+              "e": 11.64
+            },
+            {
+              "w": "wheel",
+              "s": 11.64,
+              "e": 11.82
+            },
+            {
+              "w": "has",
+              "s": 11.82,
+              "e": 12.06
+            },
+            {
+              "w": "been",
+              "s": 12.06,
+              "e": 12.24
+            },
+            {
+              "w": "propped",
+              "s": 12.24,
+              "e": 12.66
+            },
+            {
+              "w": "against",
+              "s": 12.66,
+              "e": 12.94
+            },
+            {
+              "w": "a",
+              "s": 12.94,
+              "e": 13.16
+            },
+            {
+              "w": "stack",
+              "s": 13.16,
+              "e": 13.4
+            },
+            {
+              "w": "of",
+              "s": 13.4,
+              "e": 13.6
+            },
+            {
+              "w": "bricks.",
+              "s": 13.6,
+              "e": 13.84
+            }
+          ]
+        },
+        {
+          "id": "C",
+          "label": "(C)",
+          "text": "The man is collecting some pieces of wood.",
+          "vi": "Người đàn ông đang lượm nhặt một vài miếng gỗ.",
+          "isAnswer": false,
+          "start": 15.62,
+          "cueStart": 15.19,
+          "end": 18.6,
+          "words": [
+            {
+              "w": "The",
+              "s": 15.84,
+              "e": 16.14
+            },
+            {
+              "w": "man",
+              "s": 16.14,
+              "e": 16.36
+            },
+            {
+              "w": "is",
+              "s": 16.36,
+              "e": 16.52
+            },
+            {
+              "w": "collecting",
+              "s": 16.52,
+              "e": 16.88
+            },
+            {
+              "w": "some",
+              "s": 16.88,
+              "e": 17.32
+            },
+            {
+              "w": "pieces",
+              "s": 17.32,
+              "e": 17.6
+            },
+            {
+              "w": "of",
+              "s": 17.6,
+              "e": 17.94
+            },
+            {
+              "w": "wood.",
+              "s": 17.94,
+              "e": 18.18
+            }
+          ]
+        },
+        {
+          "id": "D",
+          "label": "(D)",
+          "text": "A handrail is being installed.",
+          "vi": "Một cái tay vịn đang được lắp đặt.",
+          "isAnswer": false,
+          "start": 20.0,
+          "cueStart": 19.37,
+          "end": 22.42,
+          "words": [
+            {
+              "w": "A",
+              "s": 20.22,
+              "e": 20.46
+            },
+            {
+              "w": "handrail",
+              "s": 20.46,
+              "e": 20.94
+            },
+            {
+              "w": "is",
+              "s": 20.94,
+              "e": 21.22
+            },
+            {
+              "w": "being",
+              "s": 21.22,
+              "e": 21.5
+            },
+            {
+              "w": "installed.",
+              "s": 21.5,
+              "e": 21.92
+            }
+          ]
+        }
+      ],
+      "duration": 27.165
+    },
+    {
+      "id": "p1ex_q5",
+      "deck": "part1",
+      "num": 5,
+      "etsRef": "ETS 2022 • Test 1 • Câu 5",
+      "image": "slides-data/img/p1ex_q5.jpg",
+      "audio": "Media/ets 2022 test 1/audio/zenlish-test-01-part-1-5.mp3",
+      "answer": "D",
+      "vocab": [],
+      "segments": [
+        {
+          "id": "A",
+          "label": "(A)",
+          "text": "An armchair has been placed under a window.",
+          "vi": "Một cái ghế bành được đặt gần cửa sổ.",
+          "isAnswer": false,
+          "start": 7.26,
+          "cueStart": 6.01,
+          "end": 10.2,
+          "words": [
+            {
+              "w": "An",
+              "s": 7.48,
+              "e": 7.64
+            },
+            {
+              "w": "armchair",
+              "s": 7.64,
+              "e": 8.08
+            },
+            {
+              "w": "has",
+              "s": 8.08,
+              "e": 8.38
+            },
+            {
+              "w": "been",
+              "s": 8.38,
+              "e": 8.58
+            },
+            {
+              "w": "placed",
+              "s": 8.58,
+              "e": 8.8
+            },
+            {
+              "w": "under",
+              "s": 8.8,
+              "e": 9.34
+            },
+            {
+              "w": "a",
+              "s": 9.34,
+              "e": 9.46
+            },
+            {
+              "w": "window.",
+              "s": 9.46,
+              "e": 9.78
+            }
+          ]
+        },
+        {
+          "id": "B",
+          "label": "(B)",
+          "text": "Some reading materials have fallen on the floor.",
+          "vi": "Một số tài liệu đọc đã rơi trên sàn nhà.",
+          "isAnswer": false,
+          "start": 11.48,
+          "cueStart": 11.05,
+          "end": 14.82,
+          "words": [
+            {
+              "w": "Some",
+              "s": 11.7,
+              "e": 12.22
+            },
+            {
+              "w": "reading",
+              "s": 12.22,
+              "e": 12.48
+            },
+            {
+              "w": "materials",
+              "s": 12.48,
+              "e": 12.86
+            },
+            {
+              "w": "have",
+              "s": 12.86,
+              "e": 13.4
+            },
+            {
+              "w": "fallen",
+              "s": 13.4,
+              "e": 13.78
+            },
+            {
+              "w": "on",
+              "s": 13.78,
+              "e": 14.02
+            },
+            {
+              "w": "the",
+              "s": 14.02,
+              "e": 14.16
+            },
+            {
+              "w": "floor.",
+              "s": 14.16,
+              "e": 14.4
+            }
+          ]
+        },
+        {
+          "id": "C",
+          "label": "(C)",
+          "text": "Some flowers are being watered.",
+          "vi": "Một vài bông hoa đang được tưới nước.",
+          "isAnswer": false,
+          "start": 16.08,
+          "cueStart": 15.73,
+          "end": 18.42,
+          "words": [
+            {
+              "w": "Some",
+              "s": 16.3,
+              "e": 16.88
+            },
+            {
+              "w": "flowers",
+              "s": 16.88,
+              "e": 17.14
+            },
+            {
+              "w": "are",
+              "s": 17.14,
+              "e": 17.52
+            },
+            {
+              "w": "being",
+              "s": 17.52,
+              "e": 17.72
+            },
+            {
+              "w": "watered.",
+              "s": 17.72,
+              "e": 18.0
+            }
+          ]
+        },
+        {
+          "id": "D",
+          "label": "(D)",
+          "text": "Some picture frames are hanging on a wall",
+          "vi": "Một vài khung ảnh đang được treo lên tường.",
+          "isAnswer": true,
+          "start": 19.72,
+          "cueStart": 19.33,
+          "end": 22.9,
+          "words": [
+            {
+              "w": "Some",
+              "s": 19.94,
+              "e": 20.52
+            },
+            {
+              "w": "picture",
+              "s": 20.52,
+              "e": 20.76
+            },
+            {
+              "w": "frames",
+              "s": 20.76,
+              "e": 21.24
+            },
+            {
+              "w": "are",
+              "s": 21.24,
+              "e": 21.5
+            },
+            {
+              "w": "hanging",
+              "s": 21.5,
+              "e": 21.74
+            },
+            {
+              "w": "on",
+              "s": 21.74,
+              "e": 22.02
+            },
+            {
+              "w": "a",
+              "s": 22.02,
+              "e": 22.12
+            },
+            {
+              "w": "wall",
+              "s": 22.12,
+              "e": 22.4
+            }
+          ]
+        }
+      ],
+      "duration": 27.348
+    },
+    {
+      "id": "p1ex_q6",
+      "deck": "part1",
+      "num": 6,
+      "etsRef": "ETS 2022 • Test 1 • Câu 6",
+      "image": "slides-data/img/p1ex_q6.jpg",
+      "audio": "Media/ets 2022 test 1/audio/zenlish-test-01-part-1-6.mp3",
+      "answer": "C",
+      "vocab": [],
+      "segments": [
+        {
+          "id": "A",
+          "label": "(A)",
+          "text": "She's adjusting the height of an umbrella.",
+          "vi": "Cô ấy đang chỉnh chiều cao của cái ô.",
+          "isAnswer": false,
+          "start": 6.82,
+          "cueStart": 6.05,
+          "end": 9.44,
+          "words": [
+            {
+              "w": "She's",
+              "s": 7.04,
+              "e": 7.58
+            },
+            {
+              "w": "adjusting",
+              "s": 7.58,
+              "e": 7.74
+            },
+            {
+              "w": "the",
+              "s": 7.74,
+              "e": 8.2
+            },
+            {
+              "w": "height",
+              "s": 8.2,
+              "e": 8.44
+            },
+            {
+              "w": "of",
+              "s": 8.44,
+              "e": 8.66
+            },
+            {
+              "w": "an",
+              "s": 8.66,
+              "e": 8.76
+            },
+            {
+              "w": "umbrella.",
+              "s": 8.76,
+              "e": 9.02
+            }
+          ]
+        },
+        {
+          "id": "B",
+          "label": "(B)",
+          "text": "She's inspecting the tires on a vending cart.",
+          "vi": "Cô ấy đang kiểm tra lốp xe của xe bán đồ ăn di động.",
+          "isAnswer": false,
+          "start": 10.54,
+          "cueStart": 9.99,
+          "end": 14.0,
+          "words": [
+            {
+              "w": "She's",
+              "s": 10.76,
+              "e": 11.44
+            },
+            {
+              "w": "inspecting",
+              "s": 11.44,
+              "e": 11.78
+            },
+            {
+              "w": "the",
+              "s": 11.78,
+              "e": 12.24
+            },
+            {
+              "w": "tires",
+              "s": 12.24,
+              "e": 12.54
+            },
+            {
+              "w": "on",
+              "s": 12.54,
+              "e": 12.9
+            },
+            {
+              "w": "a",
+              "s": 12.9,
+              "e": 12.96
+            },
+            {
+              "w": "vending",
+              "s": 12.96,
+              "e": 13.12
+            },
+            {
+              "w": "cart.",
+              "s": 13.12,
+              "e": 13.58
+            }
+          ]
+        },
+        {
+          "id": "C",
+          "label": "(C)",
+          "text": "There's a mobile food stand on a walkway.",
+          "vi": "Có một cái sạp bán đồ ăn di động ở trên đường.",
+          "isAnswer": true,
+          "start": 15.04,
+          "cueStart": 14.61,
+          "end": 18.22,
+          "words": [
+            {
+              "w": "There's",
+              "s": 15.26,
+              "e": 15.84
+            },
+            {
+              "w": "a",
+              "s": 15.84,
+              "e": 15.94
+            },
+            {
+              "w": "mobile",
+              "s": 15.94,
+              "e": 16.14
+            },
+            {
+              "w": "food",
+              "s": 16.14,
+              "e": 16.6
+            },
+            {
+              "w": "stand",
+              "s": 16.6,
+              "e": 16.88
+            },
+            {
+              "w": "on",
+              "s": 16.88,
+              "e": 17.28
+            },
+            {
+              "w": "a",
+              "s": 17.28,
+              "e": 17.4
+            },
+            {
+              "w": "walkway.",
+              "s": 17.4,
+              "e": 17.8
+            }
+          ]
+        },
+        {
+          "id": "D",
+          "label": "(D)",
+          "text": "There are some cooking utensils on the ground.",
+          "vi": "Có một vài dụng cụ nấu ăn ở trên mặt đất.",
+          "isAnswer": false,
+          "start": 19.18,
+          "cueStart": 18.75,
+          "end": 22.38,
+          "words": [
+            {
+              "w": "There",
+              "s": 19.4,
+              "e": 19.96
+            },
+            {
+              "w": "are",
+              "s": 19.96,
+              "e": 20.06
+            },
+            {
+              "w": "some",
+              "s": 20.06,
+              "e": 20.24
+            },
+            {
+              "w": "cooking",
+              "s": 20.24,
+              "e": 20.54
+            },
+            {
+              "w": "utensils",
+              "s": 20.54,
+              "e": 21.14
+            },
+            {
+              "w": "on",
+              "s": 21.14,
+              "e": 21.48
+            },
+            {
+              "w": "the",
+              "s": 21.48,
+              "e": 21.64
+            },
+            {
+              "w": "ground.",
+              "s": 21.64,
+              "e": 21.88
+            }
+          ]
+        }
+      ],
+      "duration": 26.904
+    },
+    {
+      "id": "p1ex_q7",
+      "deck": "part1",
+      "num": 7,
+      "etsRef": "ETS 2022 • Test 2 • Câu 1",
+      "image": "slides-data/img/p1ex_q7.jpg",
+      "audio": "Media/ets 2022 test 2/audio/zenlish-test-02-part-1-1.mp3",
+      "answer": "B",
+      "vocab": [],
+      "segments": [
+        {
+          "id": "A",
+          "label": "(A)",
+          "text": "He's folding some clothes.",
+          "vi": "Anh ấy đang gấp một số quần áo.",
+          "isAnswer": false,
+          "start": 6.58,
+          "cueStart": 5.81,
+          "end": 8.96,
+          "words": [
+            {
+              "w": "He's",
+              "s": 6.8,
+              "e": 7.34
+            },
+            {
+              "w": "folding",
+              "s": 7.34,
+              "e": 7.58
+            },
+            {
+              "w": "some",
+              "s": 7.58,
+              "e": 8.12
+            },
+            {
+              "w": "clothes.",
+              "s": 8.12,
+              "e": 8.54
+            }
+          ]
+        },
+        {
+          "id": "B",
+          "label": "(B)",
+          "text": "He's looking into a laundry cart.",
+          "vi": "Anh ấy đang nhìn vào xe giặt ủi.",
+          "isAnswer": true,
+          "start": 10.08,
+          "cueStart": 9.67,
+          "end": 12.86,
+          "words": [
+            {
+              "w": "He's",
+              "s": 10.3,
+              "e": 10.96
+            },
+            {
+              "w": "looking",
+              "s": 10.96,
+              "e": 11.2
+            },
+            {
+              "w": "into",
+              "s": 11.2,
+              "e": 11.58
+            },
+            {
+              "w": "a",
+              "s": 11.58,
+              "e": 11.74
+            },
+            {
+              "w": "laundry",
+              "s": 11.74,
+              "e": 11.96
+            },
+            {
+              "w": "cart.",
+              "s": 11.96,
+              "e": 12.44
+            }
+          ]
+        },
+        {
+          "id": "C",
+          "label": "(C)",
+          "text": "He's removing some clothes from hangers.",
+          "vi": "Anh ấy đang dỡ quần ảo từ móc treo.",
+          "isAnswer": false,
+          "start": 13.98,
+          "cueStart": 13.49,
+          "end": 17.24,
+          "words": [
+            {
+              "w": "He's",
+              "s": 14.2,
+              "e": 14.78
+            },
+            {
+              "w": "removing",
+              "s": 14.78,
+              "e": 15.08
+            },
+            {
+              "w": "some",
+              "s": 15.08,
+              "e": 15.58
+            },
+            {
+              "w": "clothes",
+              "s": 15.58,
+              "e": 15.98
+            },
+            {
+              "w": "from",
+              "s": 15.98,
+              "e": 16.46
+            },
+            {
+              "w": "hangers.",
+              "s": 16.46,
+              "e": 16.82
+            }
+          ]
+        },
+        {
+          "id": "D",
+          "label": "(D)",
+          "text": "He's standing in front of a washing machine.",
+          "vi": "Anh ấy đang đứng trước máy giặt.",
+          "isAnswer": false,
+          "start": 18.38,
+          "cueStart": 18.07,
+          "end": 21.54,
+          "words": [
+            {
+              "w": "He's",
+              "s": 18.6,
+              "e": 19.22
+            },
+            {
+              "w": "standing",
+              "s": 19.22,
+              "e": 19.54
+            },
+            {
+              "w": "in",
+              "s": 19.54,
+              "e": 19.84
+            },
+            {
+              "w": "front",
+              "s": 19.84,
+              "e": 20.0
+            },
+            {
+              "w": "of",
+              "s": 20.0,
+              "e": 20.2
+            },
+            {
+              "w": "a",
+              "s": 20.2,
+              "e": 20.26
+            },
+            {
+              "w": "washing",
+              "s": 20.26,
+              "e": 20.46
+            },
+            {
+              "w": "machine.",
+              "s": 20.46,
+              "e": 21.04
+            }
+          ]
+        }
+      ],
+      "duration": 25.992
+    },
+    {
+      "id": "p1ex_q8",
+      "deck": "part1",
+      "num": 8,
+      "etsRef": "ETS 2022 • Test 2 • Câu 2",
+      "image": "slides-data/img/p1ex_q8.jpg",
+      "audio": "Media/ets 2022 test 2/audio/zenlish-test-02-part-1-2.mp3",
+      "answer": "D",
+      "vocab": [],
+      "segments": [
+        {
+          "id": "A",
+          "label": "(A)",
+          "text": "The man is leaning against a doorway.",
+          "vi": "Người đàn ông đang tựa lưng vào ngưỡng cửa.",
+          "isAnswer": false,
+          "start": 6.92,
+          "cueStart": 5.63,
+          "end": 9.22,
+          "words": [
+            {
+              "w": "The",
+              "s": 7.14,
+              "e": 7.24
+            },
+            {
+              "w": "man",
+              "s": 7.24,
+              "e": 7.46
+            },
+            {
+              "w": "is",
+              "s": 7.46,
+              "e": 7.64
+            },
+            {
+              "w": "leaning",
+              "s": 7.64,
+              "e": 7.84
+            },
+            {
+              "w": "against",
+              "s": 7.84,
+              "e": 8.36
+            },
+            {
+              "w": "a",
+              "s": 8.36,
+              "e": 8.56
+            },
+            {
+              "w": "doorway.",
+              "s": 8.56,
+              "e": 8.8
+            }
+          ]
+        },
+        {
+          "id": "B",
+          "label": "(B)",
+          "text": "The man is opening up a package.",
+          "vi": "Người đàn ông đang mở một gói hàng.",
+          "isAnswer": false,
+          "start": 10.7,
+          "cueStart": 10.13,
+          "end": 13.1,
+          "words": [
+            {
+              "w": "The",
+              "s": 10.92,
+              "e": 11.2
+            },
+            {
+              "w": "man",
+              "s": 11.2,
+              "e": 11.44
+            },
+            {
+              "w": "is",
+              "s": 11.44,
+              "e": 11.62
+            },
+            {
+              "w": "opening",
+              "s": 11.62,
+              "e": 11.9
+            },
+            {
+              "w": "up",
+              "s": 11.9,
+              "e": 12.18
+            },
+            {
+              "w": "a",
+              "s": 12.18,
+              "e": 12.3
+            },
+            {
+              "w": "package.",
+              "s": 12.3,
+              "e": 12.68
+            }
+          ]
+        },
+        {
+          "id": "C",
+          "label": "(C)",
+          "text": "One of the women is plugging in a printer.",
+          "vi": "Một trong số những người phụ nữ đang cắm điện cho máy in.",
+          "isAnswer": false,
+          "start": 14.32,
+          "cueStart": 13.95,
+          "end": 17.04,
+          "words": [
+            {
+              "w": "One",
+              "s": 14.54,
+              "e": 15.0
+            },
+            {
+              "w": "of",
+              "s": 15.0,
+              "e": 15.14
+            },
+            {
+              "w": "the",
+              "s": 15.14,
+              "e": 15.24
+            },
+            {
+              "w": "women",
+              "s": 15.24,
+              "e": 15.5
+            },
+            {
+              "w": "is",
+              "s": 15.5,
+              "e": 15.74
+            },
+            {
+              "w": "plugging",
+              "s": 15.74,
+              "e": 16.16
+            },
+            {
+              "w": "in",
+              "s": 16.16,
+              "e": 16.32
+            },
+            {
+              "w": "a",
+              "s": 16.32,
+              "e": 16.42
+            },
+            {
+              "w": "printer.",
+              "s": 16.42,
+              "e": 16.62
+            }
+          ]
+        },
+        {
+          "id": "D",
+          "label": "(D)",
+          "text": "One of the women is wearing glasses.",
+          "vi": "Một trong số những người phụ nữ đang đeo kính.",
+          "isAnswer": true,
+          "start": 18.22,
+          "cueStart": 17.89,
+          "end": 21.02,
+          "words": [
+            {
+              "w": "One",
+              "s": 18.44,
+              "e": 19.0
+            },
+            {
+              "w": "of",
+              "s": 19.0,
+              "e": 19.14
+            },
+            {
+              "w": "the",
+              "s": 19.14,
+              "e": 19.26
+            },
+            {
+              "w": "women",
+              "s": 19.26,
+              "e": 19.54
+            },
+            {
+              "w": "is",
+              "s": 19.54,
+              "e": 19.76
+            },
+            {
+              "w": "wearing",
+              "s": 19.76,
+              "e": 20.02
+            },
+            {
+              "w": "glasses.",
+              "s": 20.02,
+              "e": 20.52
+            }
+          ]
+        }
+      ],
+      "duration": 25.627
+    },
+    {
+      "id": "p1ex_q9",
+      "deck": "part1",
+      "num": 9,
+      "etsRef": "ETS 2022 • Test 2 • Câu 3",
+      "image": "slides-data/img/p1ex_q9.jpg",
+      "audio": "Media/ets 2022 test 2/audio/zenlish-test-02-part-1-3.mp3",
+      "answer": "C",
+      "vocab": [],
+      "segments": [
+        {
+          "id": "A",
+          "label": "(A)",
+          "text": "She is attaching price tags to some merchandise.",
+          "vi": "Cô ấy đang dản nhãn giả vào một số mặt hàng.",
+          "isAnswer": false,
+          "start": 6.84,
+          "cueStart": 5.87,
+          "end": 9.88,
+          "words": [
+            {
+              "w": "She",
+              "s": 7.06,
+              "e": 7.34
+            },
+            {
+              "w": "is",
+              "s": 7.34,
+              "e": 7.48
+            },
+            {
+              "w": "attaching",
+              "s": 7.48,
+              "e": 7.82
+            },
+            {
+              "w": "price",
+              "s": 7.82,
+              "e": 8.26
+            },
+            {
+              "w": "tags",
+              "s": 8.26,
+              "e": 8.66
+            },
+            {
+              "w": "to",
+              "s": 8.66,
+              "e": 8.98
+            },
+            {
+              "w": "some",
+              "s": 8.98,
+              "e": 9.08
+            },
+            {
+              "w": "merchandise.",
+              "s": 9.08,
+              "e": 9.46
+            }
+          ]
+        },
+        {
+          "id": "B",
+          "label": "(B)",
+          "text": "She is piling up some boxes.",
+          "vi": "Cô ấy đang chất dồn những chiếc hộp.",
+          "isAnswer": false,
+          "start": 11.16,
+          "cueStart": 10.81,
+          "end": 13.64,
+          "words": [
+            {
+              "w": "She",
+              "s": 11.38,
+              "e": 12.02
+            },
+            {
+              "w": "is",
+              "s": 12.02,
+              "e": 12.14
+            },
+            {
+              "w": "piling",
+              "s": 12.14,
+              "e": 12.38
+            },
+            {
+              "w": "up",
+              "s": 12.38,
+              "e": 12.7
+            },
+            {
+              "w": "some",
+              "s": 12.7,
+              "e": 12.9
+            },
+            {
+              "w": "boxes.",
+              "s": 12.9,
+              "e": 13.22
+            }
+          ]
+        },
+        {
+          "id": "C",
+          "label": "(C)",
+          "text": "She is holding up some fruit.",
+          "vi": "Cô ấy đang cầm lên vài trái cây.",
+          "isAnswer": true,
+          "start": 14.68,
+          "cueStart": 14.55,
+          "end": 17.1,
+          "words": [
+            {
+              "w": "She",
+              "s": 14.9,
+              "e": 15.54
+            },
+            {
+              "w": "is",
+              "s": 15.54,
+              "e": 15.68
+            },
+            {
+              "w": "holding",
+              "s": 15.68,
+              "e": 15.92
+            },
+            {
+              "w": "up",
+              "s": 15.92,
+              "e": 16.18
+            },
+            {
+              "w": "some",
+              "s": 16.18,
+              "e": 16.38
+            },
+            {
+              "w": "fruit.",
+              "s": 16.38,
+              "e": 16.68
+            }
+          ]
+        },
+        {
+          "id": "D",
+          "label": "(D)",
+          "text": "She is throwing away a plastic bag.",
+          "vi": "Cô ấy đang vứt một túi nilong.",
+          "isAnswer": false,
+          "start": 18.16,
+          "cueStart": 17.75,
+          "end": 20.98,
+          "words": [
+            {
+              "w": "She",
+              "s": 18.38,
+              "e": 18.98
+            },
+            {
+              "w": "is",
+              "s": 18.98,
+              "e": 19.12
+            },
+            {
+              "w": "throwing",
+              "s": 19.12,
+              "e": 19.36
+            },
+            {
+              "w": "away",
+              "s": 19.36,
+              "e": 19.74
+            },
+            {
+              "w": "a",
+              "s": 19.74,
+              "e": 19.88
+            },
+            {
+              "w": "plastic",
+              "s": 19.88,
+              "e": 20.14
+            },
+            {
+              "w": "bag.",
+              "s": 20.14,
+              "e": 20.48
+            }
+          ]
+        }
+      ],
+      "duration": 25.523
+    },
+    {
+      "id": "p1ex_q10",
+      "deck": "part1",
+      "num": 10,
+      "etsRef": "ETS 2022 • Test 2 • Câu 4",
+      "image": "slides-data/img/p1ex_q10.jpg",
+      "audio": "Media/ets 2022 test 2/audio/zenlish-test-02-part-1-4.mp3",
+      "answer": "C",
+      "vocab": [],
+      "segments": [
+        {
+          "id": "A",
+          "label": "(A)",
+          "text": "A jacket has been placed on the ground.",
+          "vi": "Một cải áo khoác đã được đặt ở dưới đất.",
+          "isAnswer": false,
+          "start": 6.56,
+          "cueStart": 5.89,
+          "end": 9.5,
+          "words": [
+            {
+              "w": "A",
+              "s": 6.78,
+              "e": 7.34
+            },
+            {
+              "w": "jacket",
+              "s": 7.34,
+              "e": 7.56
+            },
+            {
+              "w": "has",
+              "s": 7.56,
+              "e": 7.94
+            },
+            {
+              "w": "been",
+              "s": 7.94,
+              "e": 8.12
+            },
+            {
+              "w": "placed",
+              "s": 8.12,
+              "e": 8.38
+            },
+            {
+              "w": "on",
+              "s": 8.38,
+              "e": 8.7
+            },
+            {
+              "w": "the",
+              "s": 8.7,
+              "e": 8.8
+            },
+            {
+              "w": "ground.",
+              "s": 8.8,
+              "e": 9.08
+            }
+          ]
+        },
+        {
+          "id": "B",
+          "label": "(B)",
+          "text": "A man is watering some flowers.",
+          "vi": "Một người đàn ông đang tưới hoa.",
+          "isAnswer": false,
+          "start": 10.86,
+          "cueStart": 10.31,
+          "end": 13.24,
+          "words": [
+            {
+              "w": "A",
+              "s": 11.08,
+              "e": 11.4
+            },
+            {
+              "w": "man",
+              "s": 11.4,
+              "e": 11.64
+            },
+            {
+              "w": "is",
+              "s": 11.64,
+              "e": 11.86
+            },
+            {
+              "w": "watering",
+              "s": 11.86,
+              "e": 12.2
+            },
+            {
+              "w": "some",
+              "s": 12.2,
+              "e": 12.52
+            },
+            {
+              "w": "flowers.",
+              "s": 12.52,
+              "e": 12.82
+            }
+          ]
+        },
+        {
+          "id": "C",
+          "label": "(C)",
+          "text": "A garden has been planted outside of a building.",
+          "vi": "Một khu vườn được trồng bên ngoài tòa nhà.",
+          "isAnswer": true,
+          "start": 14.94,
+          "cueStart": 14.27,
+          "end": 18.06,
+          "words": [
+            {
+              "w": "A",
+              "s": 15.16,
+              "e": 15.28
+            },
+            {
+              "w": "garden",
+              "s": 15.28,
+              "e": 15.56
+            },
+            {
+              "w": "has",
+              "s": 15.56,
+              "e": 15.88
+            },
+            {
+              "w": "been",
+              "s": 15.88,
+              "e": 16.08
+            },
+            {
+              "w": "planted",
+              "s": 16.08,
+              "e": 16.48
+            },
+            {
+              "w": "outside",
+              "s": 16.48,
+              "e": 16.84
+            },
+            {
+              "w": "of",
+              "s": 16.84,
+              "e": 17.3
+            },
+            {
+              "w": "a",
+              "s": 17.3,
+              "e": 17.36
+            },
+            {
+              "w": "building.",
+              "s": 17.36,
+              "e": 17.64
+            }
+          ]
+        },
+        {
+          "id": "D",
+          "label": "(D)",
+          "text": "A man is putting some tools in a toolbox.",
+          "vi": "Một người đàn ông đang đặt dụng cụ vào hộp.",
+          "isAnswer": false,
+          "start": 19.54,
+          "cueStart": 18.85,
+          "end": 22.62,
+          "words": [
+            {
+              "w": "A",
+              "s": 19.76,
+              "e": 19.92
+            },
+            {
+              "w": "man",
+              "s": 19.92,
+              "e": 20.16
+            },
+            {
+              "w": "is",
+              "s": 20.16,
+              "e": 20.36
+            },
+            {
+              "w": "putting",
+              "s": 20.36,
+              "e": 20.56
+            },
+            {
+              "w": "some",
+              "s": 20.56,
+              "e": 20.86
+            },
+            {
+              "w": "tools",
+              "s": 20.86,
+              "e": 21.24
+            },
+            {
+              "w": "in",
+              "s": 21.24,
+              "e": 21.54
+            },
+            {
+              "w": "a",
+              "s": 21.54,
+              "e": 21.64
+            },
+            {
+              "w": "toolbox.",
+              "s": 21.64,
+              "e": 22.12
+            }
+          ]
+        }
+      ],
+      "duration": 27.113
+    },
+    {
+      "id": "p1ex_q11",
+      "deck": "part1",
+      "num": 11,
+      "etsRef": "ETS 2022 • Test 2 • Câu 5",
+      "image": "slides-data/img/p1ex_q11.jpg",
+      "audio": "Media/ets 2022 test 2/audio/zenlish-test-02-part-1-5.mp3",
+      "answer": "B",
+      "vocab": [],
+      "segments": [
+        {
+          "id": "A",
+          "label": "(A)",
+          "text": "Some chairs are stacked in the corner.",
+          "vi": "Một vài cái ghế được xếp chồng vào góc tường.",
+          "isAnswer": false,
+          "start": 6.78,
+          "cueStart": 6.05,
+          "end": 9.6,
+          "words": [
+            {
+              "w": "Some",
+              "s": 7.0,
+              "e": 7.6
+            },
+            {
+              "w": "chairs",
+              "s": 7.6,
+              "e": 7.88
+            },
+            {
+              "w": "are",
+              "s": 7.88,
+              "e": 8.22
+            },
+            {
+              "w": "stacked",
+              "s": 8.22,
+              "e": 8.42
+            },
+            {
+              "w": "in",
+              "s": 8.42,
+              "e": 8.78
+            },
+            {
+              "w": "the",
+              "s": 8.78,
+              "e": 8.88
+            },
+            {
+              "w": "corner.",
+              "s": 8.88,
+              "e": 9.18
+            }
+          ]
+        },
+        {
+          "id": "B",
+          "label": "(B)",
+          "text": "Some light fixtures are mounted on the walls.",
+          "vi": "Một vài cái đèn được gắn lên trên tường.",
+          "isAnswer": true,
+          "start": 10.66,
+          "cueStart": 10.33,
+          "end": 14.06,
+          "words": [
+            {
+              "w": "Some",
+              "s": 10.88,
+              "e": 11.56
+            },
+            {
+              "w": "light",
+              "s": 11.56,
+              "e": 11.76
+            },
+            {
+              "w": "fixtures",
+              "s": 11.76,
+              "e": 12.18
+            },
+            {
+              "w": "are",
+              "s": 12.18,
+              "e": 12.64
+            },
+            {
+              "w": "mounted",
+              "s": 12.64,
+              "e": 12.9
+            },
+            {
+              "w": "on",
+              "s": 12.9,
+              "e": 13.22
+            },
+            {
+              "w": "the",
+              "s": 13.22,
+              "e": 13.34
+            },
+            {
+              "w": "walls.",
+              "s": 13.34,
+              "e": 13.64
+            }
+          ]
+        },
+        {
+          "id": "C",
+          "label": "(C)",
+          "text": "Some tables are covered with tablecloths.",
+          "vi": "Một vài cái bàn được phủ khăn trải bàn.",
+          "isAnswer": false,
+          "start": 15.26,
+          "cueStart": 14.89,
+          "end": 17.84,
+          "words": [
+            {
+              "w": "Some",
+              "s": 15.48,
+              "e": 16.02
+            },
+            {
+              "w": "tables",
+              "s": 16.02,
+              "e": 16.3
+            },
+            {
+              "w": "are",
+              "s": 16.3,
+              "e": 16.64
+            },
+            {
+              "w": "covered",
+              "s": 16.64,
+              "e": 16.86
+            },
+            {
+              "w": "with",
+              "s": 16.86,
+              "e": 17.16
+            },
+            {
+              "w": "tablecloths.",
+              "s": 17.16,
+              "e": 17.42
+            }
+          ]
+        },
+        {
+          "id": "D",
+          "label": "(D)",
+          "text": "Some furniture is on display in a window.",
+          "vi": "Một số đồ nội thật được trưng bày qua ô cửa sổ.",
+          "isAnswer": false,
+          "start": 19.64,
+          "cueStart": 19.17,
+          "end": 22.86,
+          "words": [
+            {
+              "w": "Some",
+              "s": 19.86,
+              "e": 20.32
+            },
+            {
+              "w": "furniture",
+              "s": 20.32,
+              "e": 20.6
+            },
+            {
+              "w": "is",
+              "s": 20.6,
+              "e": 21.2
+            },
+            {
+              "w": "on",
+              "s": 21.2,
+              "e": 21.36
+            },
+            {
+              "w": "display",
+              "s": 21.36,
+              "e": 21.72
+            },
+            {
+              "w": "in",
+              "s": 21.72,
+              "e": 22.02
+            },
+            {
+              "w": "a",
+              "s": 22.02,
+              "e": 22.1
+            },
+            {
+              "w": "window.",
+              "s": 22.1,
+              "e": 22.36
+            }
+          ]
+        }
+      ],
+      "duration": 27.426
+    },
+    {
+      "id": "p1ex_q12",
+      "deck": "part1",
+      "num": 12,
+      "etsRef": "ETS 2022 • Test 2 • Câu 6",
+      "image": "slides-data/img/p1ex_q12.jpg",
+      "audio": "Media/ets 2022 test 2/audio/zenlish-test-02-part-1-6.mp3",
+      "answer": "A",
+      "vocab": [],
+      "segments": [
+        {
+          "id": "A",
+          "label": "(A)",
+          "text": "One of the employees is walking with an empty tray.",
+          "vi": "Một trong số nhân viên đang bước đi với một cái khay trống.",
+          "isAnswer": true,
+          "start": 6.88,
+          "cueStart": 6.05,
+          "end": 10.62,
+          "words": [
+            {
+              "w": "One",
+              "s": 7.1,
+              "e": 7.66
+            },
+            {
+              "w": "of",
+              "s": 7.66,
+              "e": 7.78
+            },
+            {
+              "w": "the",
+              "s": 7.78,
+              "e": 7.92
+            },
+            {
+              "w": "employees",
+              "s": 7.92,
+              "e": 8.44
+            },
+            {
+              "w": "is",
+              "s": 8.44,
+              "e": 8.76
+            },
+            {
+              "w": "walking",
+              "s": 8.76,
+              "e": 9.06
+            },
+            {
+              "w": "with",
+              "s": 9.06,
+              "e": 9.42
+            },
+            {
+              "w": "an",
+              "s": 9.42,
+              "e": 9.54
+            },
+            {
+              "w": "empty",
+              "s": 9.54,
+              "e": 9.74
+            },
+            {
+              "w": "tray.",
+              "s": 9.74,
+              "e": 10.2
+            }
+          ]
+        },
+        {
+          "id": "B",
+          "label": "(B)",
+          "text": "One of the employees is taping signs to a board.",
+          "vi": "Một trong số nhân viên đang dán thông báo lên bảng.",
+          "isAnswer": false,
+          "start": 11.68,
+          "cueStart": 11.43,
+          "end": 15.64,
+          "words": [
+            {
+              "w": "One",
+              "s": 11.9,
+              "e": 12.6
+            },
+            {
+              "w": "of",
+              "s": 12.6,
+              "e": 12.7
+            },
+            {
+              "w": "the",
+              "s": 12.7,
+              "e": 12.84
+            },
+            {
+              "w": "employees",
+              "s": 12.84,
+              "e": 13.38
+            },
+            {
+              "w": "is",
+              "s": 13.38,
+              "e": 13.66
+            },
+            {
+              "w": "taping",
+              "s": 13.66,
+              "e": 14.08
+            },
+            {
+              "w": "signs",
+              "s": 14.08,
+              "e": 14.44
+            },
+            {
+              "w": "to",
+              "s": 14.44,
+              "e": 14.86
+            },
+            {
+              "w": "a",
+              "s": 14.86,
+              "e": 14.98
+            },
+            {
+              "w": "board.",
+              "s": 14.98,
+              "e": 15.22
+            }
+          ]
+        },
+        {
+          "id": "C",
+          "label": "(C)",
+          "text": "One of the employees is carrying a pair of scissors.",
+          "vi": "Một trong số nhân viên đang cầm theo một cái kéo.",
+          "isAnswer": false,
+          "start": 16.66,
+          "cueStart": 16.33,
+          "end": 20.28,
+          "words": [
+            {
+              "w": "One",
+              "s": 16.88,
+              "e": 17.52
+            },
+            {
+              "w": "of",
+              "s": 17.52,
+              "e": 17.64
+            },
+            {
+              "w": "the",
+              "s": 17.64,
+              "e": 17.78
+            },
+            {
+              "w": "employees",
+              "s": 17.78,
+              "e": 18.3
+            },
+            {
+              "w": "is",
+              "s": 18.3,
+              "e": 18.62
+            },
+            {
+              "w": "carrying",
+              "s": 18.62,
+              "e": 19.0
+            },
+            {
+              "w": "a",
+              "s": 19.0,
+              "e": 19.16
+            },
+            {
+              "w": "pair",
+              "s": 19.16,
+              "e": 19.38
+            },
+            {
+              "w": "of",
+              "s": 19.38,
+              "e": 19.6
+            },
+            {
+              "w": "scissors.",
+              "s": 19.6,
+              "e": 19.86
+            }
+          ]
+        },
+        {
+          "id": "D",
+          "label": "(D)",
+          "text": "One of the employees is hanging an apron on a hook.",
+          "vi": "Một trong số nhân viên đang treo tạp dề lên cái móc.",
+          "isAnswer": false,
+          "start": 21.58,
+          "cueStart": 21.31,
+          "end": 25.64,
+          "words": [
+            {
+              "w": "One",
+              "s": 21.8,
+              "e": 22.38
+            },
+            {
+              "w": "of",
+              "s": 22.38,
+              "e": 22.5
+            },
+            {
+              "w": "the",
+              "s": 22.5,
+              "e": 22.64
+            },
+            {
+              "w": "employees",
+              "s": 22.64,
+              "e": 23.18
+            },
+            {
+              "w": "is",
+              "s": 23.18,
+              "e": 23.5
+            },
+            {
+              "w": "hanging",
+              "s": 23.5,
+              "e": 23.84
+            },
+            {
+              "w": "an",
+              "s": 23.84,
+              "e": 24.12
+            },
+            {
+              "w": "apron",
+              "s": 24.12,
+              "e": 24.5
+            },
+            {
+              "w": "on",
+              "s": 24.5,
+              "e": 24.8
+            },
+            {
+              "w": "a",
+              "s": 24.8,
+              "e": 24.92
+            },
+            {
+              "w": "hook.",
+              "s": 24.92,
+              "e": 25.14
+            }
+          ]
+        }
+      ],
+      "duration": 30.084
+    },
+    {
+      "id": "p1ex_q13",
+      "deck": "part1",
+      "num": 13,
+      "etsRef": "ETS 2022 • Test 3 • Câu 1",
+      "image": "slides-data/img/p1ex_q13.jpg",
+      "audio": "Media/ets 2022 test 3/audio/zenlish-test-03-part-1-1.mp3",
+      "answer": "A",
+      "vocab": [],
+      "segments": [
+        {
+          "id": "A",
+          "label": "(A)",
+          "text": "He's leaning over a container.",
+          "vi": "Anh ấy đang nghiêng người về phía cái thùng.",
+          "isAnswer": true,
+          "start": 6.86,
+          "cueStart": 5.85,
+          "end": 8.94,
+          "words": [
+            {
+              "w": "He's",
+              "s": 7.08,
+              "e": 7.36
+            },
+            {
+              "w": "leaning",
+              "s": 7.36,
+              "e": 7.54
+            },
+            {
+              "w": "over",
+              "s": 7.54,
+              "e": 8.04
+            },
+            {
+              "w": "a",
+              "s": 8.04,
+              "e": 8.16
+            },
+            {
+              "w": "container.",
+              "s": 8.16,
+              "e": 8.52
+            }
+          ]
+        },
+        {
+          "id": "B",
+          "label": "(B)",
+          "text": "He's digging in a garden.",
+          "vi": "Anh ấy đang đào đất ở trong vườn.",
+          "isAnswer": false,
+          "start": 10.14,
+          "cueStart": 9.67,
+          "end": 12.42,
+          "words": [
+            {
+              "w": "He's",
+              "s": 10.36,
+              "e": 11.1
+            },
+            {
+              "w": "digging",
+              "s": 11.1,
+              "e": 11.3
+            },
+            {
+              "w": "in",
+              "s": 11.3,
+              "e": 11.64
+            },
+            {
+              "w": "a",
+              "s": 11.64,
+              "e": 11.74
+            },
+            {
+              "w": "garden.",
+              "s": 11.74,
+              "e": 12.0
+            }
+          ]
+        },
+        {
+          "id": "C",
+          "label": "(C)",
+          "text": "He's replacing some floor tiles.",
+          "vi": "Anh ấy đang thay thế gạch lát sàn.",
+          "isAnswer": false,
+          "start": 13.66,
+          "cueStart": 13.17,
+          "end": 16.38,
+          "words": [
+            {
+              "w": "He's",
+              "s": 13.88,
+              "e": 14.46
+            },
+            {
+              "w": "replacing",
+              "s": 14.46,
+              "e": 14.84
+            },
+            {
+              "w": "some",
+              "s": 14.84,
+              "e": 15.34
+            },
+            {
+              "w": "floor",
+              "s": 15.34,
+              "e": 15.6
+            },
+            {
+              "w": "tiles.",
+              "s": 15.6,
+              "e": 15.96
+            }
+          ]
+        },
+        {
+          "id": "D",
+          "label": "(D)",
+          "text": "He's trimming some trees.",
+          "vi": "Anh ấy đang tỉa cây.",
+          "isAnswer": false,
+          "start": 17.54,
+          "cueStart": 17.29,
+          "end": 19.94,
+          "words": [
+            {
+              "w": "He's",
+              "s": 17.76,
+              "e": 18.44
+            },
+            {
+              "w": "trimming",
+              "s": 18.44,
+              "e": 18.84
+            },
+            {
+              "w": "some",
+              "s": 18.84,
+              "e": 19.08
+            },
+            {
+              "w": "trees.",
+              "s": 19.08,
+              "e": 19.44
+            }
+          ]
+        }
+      ],
+      "duration": 24.507
+    },
+    {
+      "id": "p1ex_q14",
+      "deck": "part1",
+      "num": 14,
+      "etsRef": "ETS 2022 • Test 3 • Câu 2",
+      "image": "slides-data/img/p1ex_q14.jpg",
+      "audio": "Media/ets 2022 test 3/audio/zenlish-test-03-part-1-2.mp3",
+      "answer": "A",
+      "vocab": [],
+      "segments": [
+        {
+          "id": "A",
+          "label": "(A)",
+          "text": "A customer is picking up some clothing at a dry cleaner's.",
+          "vi": "Một khách hàng đang nhận quần áo ở tiệm giặt khô.",
+          "isAnswer": true,
+          "start": 6.94,
+          "cueStart": 5.85,
+          "end": 10.34,
+          "words": [
+            {
+              "w": "A",
+              "s": 7.16,
+              "e": 7.26
+            },
+            {
+              "w": "customer",
+              "s": 7.26,
+              "e": 7.56
+            },
+            {
+              "w": "is",
+              "s": 7.56,
+              "e": 7.92
+            },
+            {
+              "w": "picking",
+              "s": 7.92,
+              "e": 8.14
+            },
+            {
+              "w": "up",
+              "s": 8.14,
+              "e": 8.38
+            },
+            {
+              "w": "some",
+              "s": 8.38,
+              "e": 8.56
+            },
+            {
+              "w": "clothing",
+              "s": 8.56,
+              "e": 8.96
+            },
+            {
+              "w": "at",
+              "s": 8.96,
+              "e": 9.24
+            },
+            {
+              "w": "a",
+              "s": 9.24,
+              "e": 9.34
+            },
+            {
+              "w": "dry",
+              "s": 9.34,
+              "e": 9.52
+            },
+            {
+              "w": "cleaner's.",
+              "s": 9.52,
+              "e": 9.92
+            }
+          ]
+        },
+        {
+          "id": "B",
+          "label": "(B)",
+          "text": "A customer is trying on a jacket.",
+          "vi": "Một khách hàng đang thử một cái áo khoác.",
+          "isAnswer": false,
+          "start": 11.78,
+          "cueStart": 11.25,
+          "end": 14.26,
+          "words": [
+            {
+              "w": "A",
+              "s": 12.0,
+              "e": 12.3
+            },
+            {
+              "w": "customer",
+              "s": 12.3,
+              "e": 12.64
+            },
+            {
+              "w": "is",
+              "s": 12.64,
+              "e": 12.94
+            },
+            {
+              "w": "trying",
+              "s": 12.94,
+              "e": 13.14
+            },
+            {
+              "w": "on",
+              "s": 13.14,
+              "e": 13.5
+            },
+            {
+              "w": "a",
+              "s": 13.5,
+              "e": 13.6
+            },
+            {
+              "w": "jacket.",
+              "s": 13.6,
+              "e": 13.84
+            }
+          ]
+        },
+        {
+          "id": "C",
+          "label": "(C)",
+          "text": "A customer is handing a worker some cash.",
+          "vi": "Một khách hang đang đưa tiền cho nhân viên.",
+          "isAnswer": false,
+          "start": 15.66,
+          "cueStart": 15.07,
+          "end": 18.52,
+          "words": [
+            {
+              "w": "A",
+              "s": 15.88,
+              "e": 16.08
+            },
+            {
+              "w": "customer",
+              "s": 16.08,
+              "e": 16.42
+            },
+            {
+              "w": "is",
+              "s": 16.42,
+              "e": 16.72
+            },
+            {
+              "w": "handing",
+              "s": 16.72,
+              "e": 17.04
+            },
+            {
+              "w": "a",
+              "s": 17.04,
+              "e": 17.2
+            },
+            {
+              "w": "worker",
+              "s": 17.2,
+              "e": 17.38
+            },
+            {
+              "w": "some",
+              "s": 17.38,
+              "e": 17.78
+            },
+            {
+              "w": "cash.",
+              "s": 17.78,
+              "e": 18.1
+            }
+          ]
+        },
+        {
+          "id": "D",
+          "label": "(D)",
+          "text": "A worker is typing on a computer.",
+          "vi": "Một nhân viên đang đánh chữ trên máy tính.",
+          "isAnswer": false,
+          "start": 19.98,
+          "cueStart": 19.41,
+          "end": 22.64,
+          "words": [
+            {
+              "w": "A",
+              "s": 20.2,
+              "e": 20.48
+            },
+            {
+              "w": "worker",
+              "s": 20.48,
+              "e": 20.72
+            },
+            {
+              "w": "is",
+              "s": 20.72,
+              "e": 21.04
+            },
+            {
+              "w": "typing",
+              "s": 21.04,
+              "e": 21.28
+            },
+            {
+              "w": "on",
+              "s": 21.28,
+              "e": 21.64
+            },
+            {
+              "w": "a",
+              "s": 21.64,
+              "e": 21.74
+            },
+            {
+              "w": "computer.",
+              "s": 21.74,
+              "e": 22.14
+            }
+          ]
+        }
+      ],
+      "duration": 27.139
+    },
+    {
+      "id": "p1ex_q15",
+      "deck": "part1",
+      "num": 15,
+      "etsRef": "ETS 2022 • Test 3 • Câu 3",
+      "image": "slides-data/img/p1ex_q15.jpg",
+      "audio": "Media/ets 2022 test 3/audio/zenlish-test-03-part-1-3.mp3",
+      "answer": "C",
+      "vocab": [],
+      "segments": [
+        {
+          "id": "A",
+          "label": "(A)",
+          "text": "She's paying for her meal.",
+          "vi": "Cô ấy đang thanh toán cho bữa ăn.",
+          "isAnswer": false,
+          "start": 6.54,
+          "cueStart": 5.85,
+          "end": 9.06,
+          "words": [
+            {
+              "w": "She's",
+              "s": 6.76,
+              "e": 7.44
+            },
+            {
+              "w": "paying",
+              "s": 7.44,
+              "e": 7.66
+            },
+            {
+              "w": "for",
+              "s": 7.66,
+              "e": 8.16
+            },
+            {
+              "w": "her",
+              "s": 8.16,
+              "e": 8.3
+            },
+            {
+              "w": "meal.",
+              "s": 8.3,
+              "e": 8.64
+            }
+          ]
+        },
+        {
+          "id": "B",
+          "label": "(B)",
+          "text": "She's pouring a beverage.",
+          "vi": "Cô ấy đang rót đồ uống.",
+          "isAnswer": false,
+          "start": 10.24,
+          "cueStart": 9.75,
+          "end": 12.26,
+          "words": [
+            {
+              "w": "She's",
+              "s": 10.46,
+              "e": 11.0
+            },
+            {
+              "w": "pouring",
+              "s": 11.0,
+              "e": 11.36
+            },
+            {
+              "w": "a",
+              "s": 11.36,
+              "e": 11.56
+            },
+            {
+              "w": "beverage.",
+              "s": 11.56,
+              "e": 11.84
+            }
+          ]
+        },
+        {
+          "id": "C",
+          "label": "(C)",
+          "text": "She's facing a refrigerated display case.",
+          "vi": "Cô ấy đang nhìn vào một tủ bày hàng được làm lạnh.",
+          "isAnswer": true,
+          "start": 13.72,
+          "cueStart": 13.25,
+          "end": 16.94,
+          "words": [
+            {
+              "w": "She's",
+              "s": 13.94,
+              "e": 14.42
+            },
+            {
+              "w": "facing",
+              "s": 14.42,
+              "e": 14.86
+            },
+            {
+              "w": "a",
+              "s": 14.86,
+              "e": 15.02
+            },
+            {
+              "w": "refrigerated",
+              "s": 15.02,
+              "e": 15.74
+            },
+            {
+              "w": "display",
+              "s": 15.74,
+              "e": 16.14
+            },
+            {
+              "w": "case.",
+              "s": 16.14,
+              "e": 16.52
+            }
+          ]
+        },
+        {
+          "id": "D",
+          "label": "(D)",
+          "text": "She's ordering her lunch from a server.",
+          "vi": "Cô ấy đang gọi món cho bữa trưa với người phục vụ.",
+          "isAnswer": false,
+          "start": 18.32,
+          "cueStart": 17.91,
+          "end": 21.38,
+          "words": [
+            {
+              "w": "She's",
+              "s": 18.54,
+              "e": 19.1
+            },
+            {
+              "w": "ordering",
+              "s": 19.1,
+              "e": 19.48
+            },
+            {
+              "w": "her",
+              "s": 19.48,
+              "e": 19.78
+            },
+            {
+              "w": "lunch",
+              "s": 19.78,
+              "e": 20.06
+            },
+            {
+              "w": "from",
+              "s": 20.06,
+              "e": 20.44
+            },
+            {
+              "w": "a",
+              "s": 20.44,
+              "e": 20.58
+            },
+            {
+              "w": "server.",
+              "s": 20.58,
+              "e": 20.88
+            }
+          ]
+        }
+      ],
+      "duration": 25.836
+    },
+    {
+      "id": "p1ex_q16",
+      "deck": "part1",
+      "num": 16,
+      "etsRef": "ETS 2022 • Test 3 • Câu 4",
+      "image": "slides-data/img/p1ex_q16.jpg",
+      "audio": "Media/ets 2022 test 3/audio/zenlish-test-03-part-1-4.mp3",
+      "answer": "D",
+      "vocab": [],
+      "segments": [
+        {
+          "id": "A",
+          "label": "(A)",
+          "text": "He's putting vegetables into a bag",
+          "vi": "Anh ấy đang cho rau củ quả vào trong túi.",
+          "isAnswer": false,
+          "start": 6.78,
+          "cueStart": 5.87,
+          "end": 9.6,
+          "words": [
+            {
+              "w": "He's",
+              "s": 7.0,
+              "e": 7.42
+            },
+            {
+              "w": "putting",
+              "s": 7.42,
+              "e": 7.6
+            },
+            {
+              "w": "vegetables",
+              "s": 7.6,
+              "e": 8.04
+            },
+            {
+              "w": "into",
+              "s": 8.04,
+              "e": 8.68
+            },
+            {
+              "w": "a",
+              "s": 8.68,
+              "e": 8.84
+            },
+            {
+              "w": "bag",
+              "s": 8.84,
+              "e": 9.18
+            }
+          ]
+        },
+        {
+          "id": "B",
+          "label": "(B)",
+          "text": "He's setting up a tent.",
+          "vi": "Anh ấy đang dựng lều.",
+          "isAnswer": false,
+          "start": 10.66,
+          "cueStart": 10.15,
+          "end": 12.84,
+          "words": [
+            {
+              "w": "He's",
+              "s": 10.88,
+              "e": 11.52
+            },
+            {
+              "w": "setting",
+              "s": 11.52,
+              "e": 11.8
+            },
+            {
+              "w": "up",
+              "s": 11.8,
+              "e": 12.06
+            },
+            {
+              "w": "a",
+              "s": 12.06,
+              "e": 12.18
+            },
+            {
+              "w": "tent.",
+              "s": 12.18,
+              "e": 12.42
+            }
+          ]
+        },
+        {
+          "id": "C",
+          "label": "(C)",
+          "text": "The rear doors of a van are closed.",
+          "vi": "Cửa sau của chiếc xe chở hàng đang được đóng.",
+          "isAnswer": false,
+          "start": 14.1,
+          "cueStart": 13.49,
+          "end": 16.94,
+          "words": [
+            {
+              "w": "The",
+              "s": 14.32,
+              "e": 14.7
+            },
+            {
+              "w": "rear",
+              "s": 14.7,
+              "e": 14.84
+            },
+            {
+              "w": "doors",
+              "s": 14.84,
+              "e": 15.18
+            },
+            {
+              "w": "of",
+              "s": 15.18,
+              "e": 15.58
+            },
+            {
+              "w": "a",
+              "s": 15.58,
+              "e": 15.68
+            },
+            {
+              "w": "van",
+              "s": 15.68,
+              "e": 15.98
+            },
+            {
+              "w": "are",
+              "s": 15.98,
+              "e": 16.24
+            },
+            {
+              "w": "closed.",
+              "s": 16.24,
+              "e": 16.52
+            }
+          ]
+        },
+        {
+          "id": "D",
+          "label": "(D)",
+          "text": "Some boxes have been stored inside a vehicle.",
+          "vi": "Một vài cái hộp đang được cất bên trong chiếc xe.",
+          "isAnswer": true,
+          "start": 18.46,
+          "cueStart": 17.91,
+          "end": 21.74,
+          "words": [
+            {
+              "w": "Some",
+              "s": 18.68,
+              "e": 19.08
+            },
+            {
+              "w": "boxes",
+              "s": 19.08,
+              "e": 19.52
+            },
+            {
+              "w": "have",
+              "s": 19.52,
+              "e": 19.82
+            },
+            {
+              "w": "been",
+              "s": 19.82,
+              "e": 20.0
+            },
+            {
+              "w": "stored",
+              "s": 20.0,
+              "e": 20.3
+            },
+            {
+              "w": "inside",
+              "s": 20.3,
+              "e": 20.64
+            },
+            {
+              "w": "a",
+              "s": 20.64,
+              "e": 20.96
+            },
+            {
+              "w": "vehicle.",
+              "s": 20.96,
+              "e": 21.24
+            }
+          ]
+        }
+      ],
+      "duration": 26.227
+    },
+    {
+      "id": "p1ex_q17",
+      "deck": "part1",
+      "num": 17,
+      "etsRef": "ETS 2022 • Test 3 • Câu 5",
+      "image": "slides-data/img/p1ex_q17.jpg",
+      "audio": "Media/ets 2022 test 3/audio/zenlish-test-03-part-1-5.mp3",
+      "answer": "B",
+      "vocab": [],
+      "segments": [
+        {
+          "id": "A",
+          "label": "(A)",
+          "text": "The speaker is positioned next to a podium.",
+          "vi": "Diễn giả đứng bên cạnh bục phát biểu.",
+          "isAnswer": false,
+          "start": 7.26,
+          "cueStart": 5.93,
+          "end": 10.24,
+          "words": [
+            {
+              "w": "The",
+              "s": 7.48,
+              "e": 7.68
+            },
+            {
+              "w": "speaker",
+              "s": 7.68,
+              "e": 8.0
+            },
+            {
+              "w": "is",
+              "s": 8.0,
+              "e": 8.3
+            },
+            {
+              "w": "positioned",
+              "s": 8.3,
+              "e": 8.68
+            },
+            {
+              "w": "next",
+              "s": 8.68,
+              "e": 9.18
+            },
+            {
+              "w": "to",
+              "s": 9.18,
+              "e": 9.48
+            },
+            {
+              "w": "a",
+              "s": 9.48,
+              "e": 9.54
+            },
+            {
+              "w": "podium.",
+              "s": 9.54,
+              "e": 9.82
+            }
+          ]
+        },
+        {
+          "id": "B",
+          "label": "(B)",
+          "text": "The man is drawing a graph on a presentation board.",
+          "vi": "Người đàn ông đang vẽ đồ thị trên bảng trình bày.",
+          "isAnswer": true,
+          "start": 11.54,
+          "cueStart": 11.11,
+          "end": 15.1,
+          "words": [
+            {
+              "w": "The",
+              "s": 11.76,
+              "e": 12.2
+            },
+            {
+              "w": "man",
+              "s": 12.2,
+              "e": 12.38
+            },
+            {
+              "w": "is",
+              "s": 12.38,
+              "e": 12.6
+            },
+            {
+              "w": "drawing",
+              "s": 12.6,
+              "e": 12.86
+            },
+            {
+              "w": "a",
+              "s": 12.86,
+              "e": 13.06
+            },
+            {
+              "w": "graph",
+              "s": 13.06,
+              "e": 13.34
+            },
+            {
+              "w": "on",
+              "s": 13.34,
+              "e": 13.66
+            },
+            {
+              "w": "a",
+              "s": 13.66,
+              "e": 13.74
+            },
+            {
+              "w": "presentation",
+              "s": 13.74,
+              "e": 14.06
+            },
+            {
+              "w": "board.",
+              "s": 14.06,
+              "e": 14.68
+            }
+          ]
+        },
+        {
+          "id": "C",
+          "label": "(C)",
+          "text": "One of the women is watching a video.",
+          "vi": "Một trong những người phụ nữ đang xem video.",
+          "isAnswer": false,
+          "start": 16.5,
+          "cueStart": 15.95,
+          "end": 18.92,
+          "words": [
+            {
+              "w": "One",
+              "s": 16.72,
+              "e": 17.0
+            },
+            {
+              "w": "of",
+              "s": 17.0,
+              "e": 17.14
+            },
+            {
+              "w": "the",
+              "s": 17.14,
+              "e": 17.24
+            },
+            {
+              "w": "women",
+              "s": 17.24,
+              "e": 17.46
+            },
+            {
+              "w": "is",
+              "s": 17.46,
+              "e": 17.66
+            },
+            {
+              "w": "watching",
+              "s": 17.66,
+              "e": 18.0
+            },
+            {
+              "w": "a",
+              "s": 18.0,
+              "e": 18.2
+            },
+            {
+              "w": "video.",
+              "s": 18.2,
+              "e": 18.5
+            }
+          ]
+        },
+        {
+          "id": "D",
+          "label": "(D)",
+          "text": "One of the women is adjusting her glasses.",
+          "vi": "Một trong những người phụ nữ đang chỉnh kính của cô ấy.",
+          "isAnswer": false,
+          "start": 19.94,
+          "cueStart": 19.67,
+          "end": 23.08,
+          "words": [
+            {
+              "w": "One",
+              "s": 20.16,
+              "e": 20.76
+            },
+            {
+              "w": "of",
+              "s": 20.76,
+              "e": 20.86
+            },
+            {
+              "w": "the",
+              "s": 20.86,
+              "e": 20.98
+            },
+            {
+              "w": "women",
+              "s": 20.98,
+              "e": 21.22
+            },
+            {
+              "w": "is",
+              "s": 21.22,
+              "e": 21.52
+            },
+            {
+              "w": "adjusting",
+              "s": 21.52,
+              "e": 21.84
+            },
+            {
+              "w": "her",
+              "s": 21.84,
+              "e": 22.24
+            },
+            {
+              "w": "glasses.",
+              "s": 22.24,
+              "e": 22.58
+            }
+          ]
+        }
+      ],
+      "duration": 27.843
+    },
+    {
+      "id": "p1ex_q18",
+      "deck": "part1",
+      "num": 18,
+      "etsRef": "ETS 2022 • Test 3 • Câu 6",
+      "image": "slides-data/img/p1ex_q18.jpg",
+      "audio": "Media/ets 2022 test 3/audio/zenlish-test-03-part-1-6.mp3",
+      "answer": "D",
+      "vocab": [],
+      "segments": [
+        {
+          "id": "A",
+          "label": "(A)",
+          "text": "Some chairs have been arranged on a balcony",
+          "vi": "Một vài cái ghế được xếp ở ban công.",
+          "isAnswer": false,
+          "start": 7.0,
+          "cueStart": 5.99,
+          "end": 9.8,
+          "words": [
+            {
+              "w": "Some",
+              "s": 7.22,
+              "e": 7.82
+            },
+            {
+              "w": "chairs",
+              "s": 7.82,
+              "e": 8.1
+            },
+            {
+              "w": "have",
+              "s": 8.1,
+              "e": 8.34
+            },
+            {
+              "w": "been",
+              "s": 8.34,
+              "e": 8.5
+            },
+            {
+              "w": "arranged",
+              "s": 8.5,
+              "e": 8.8
+            },
+            {
+              "w": "on",
+              "s": 8.8,
+              "e": 9.08
+            },
+            {
+              "w": "a",
+              "s": 9.08,
+              "e": 9.16
+            },
+            {
+              "w": "balcony",
+              "s": 9.16,
+              "e": 9.38
+            }
+          ]
+        },
+        {
+          "id": "B",
+          "label": "(B)",
+          "text": "A clock has been propped up on a shelf.",
+          "vi": "Một cái đồng hồ được kê trên giá.",
+          "isAnswer": false,
+          "start": 10.88,
+          "cueStart": 10.45,
+          "end": 13.78,
+          "words": [
+            {
+              "w": "A",
+              "s": 11.1,
+              "e": 11.68
+            },
+            {
+              "w": "clock",
+              "s": 11.68,
+              "e": 11.88
+            },
+            {
+              "w": "has",
+              "s": 11.88,
+              "e": 12.18
+            },
+            {
+              "w": "been",
+              "s": 12.18,
+              "e": 12.34
+            },
+            {
+              "w": "propped",
+              "s": 12.34,
+              "e": 12.76
+            },
+            {
+              "w": "up",
+              "s": 12.76,
+              "e": 12.86
+            },
+            {
+              "w": "on",
+              "s": 12.86,
+              "e": 13.14
+            },
+            {
+              "w": "a",
+              "s": 13.14,
+              "e": 13.22
+            },
+            {
+              "w": "shelf.",
+              "s": 13.22,
+              "e": 13.36
+            }
+          ]
+        },
+        {
+          "id": "C",
+          "label": "(C)",
+          "text": "Some place mats are laid out on a bench.",
+          "vi": "Một vài miếng lót được rải trên ghế dài.",
+          "isAnswer": false,
+          "start": 15.0,
+          "cueStart": 14.01,
+          "end": 18.1,
+          "words": [
+            {
+              "w": "Some",
+              "s": 15.22,
+              "e": 15.82
+            },
+            {
+              "w": "place",
+              "s": 15.82,
+              "e": 16.1
+            },
+            {
+              "w": "mats",
+              "s": 16.1,
+              "e": 16.38
+            },
+            {
+              "w": "are",
+              "s": 16.38,
+              "e": 16.7
+            },
+            {
+              "w": "laid",
+              "s": 16.7,
+              "e": 16.9
+            },
+            {
+              "w": "out",
+              "s": 16.9,
+              "e": 17.18
+            },
+            {
+              "w": "on",
+              "s": 17.18,
+              "e": 17.44
+            },
+            {
+              "w": "a",
+              "s": 17.44,
+              "e": 17.5
+            },
+            {
+              "w": "bench.",
+              "s": 17.5,
+              "e": 17.68
+            }
+          ]
+        },
+        {
+          "id": "D",
+          "label": "(D)",
+          "text": "A light fixture is hanging above a dining area.",
+          "vi": "Bóng đèn đang treo trên phòng ăn.",
+          "isAnswer": true,
+          "start": 19.2,
+          "cueStart": 18.87,
+          "end": 22.6,
+          "words": [
+            {
+              "w": "A",
+              "s": 19.42,
+              "e": 19.9
+            },
+            {
+              "w": "light",
+              "s": 19.9,
+              "e": 20.1
+            },
+            {
+              "w": "fixture",
+              "s": 20.1,
+              "e": 20.4
+            },
+            {
+              "w": "is",
+              "s": 20.4,
+              "e": 20.78
+            },
+            {
+              "w": "hanging",
+              "s": 20.78,
+              "e": 21.02
+            },
+            {
+              "w": "above",
+              "s": 21.02,
+              "e": 21.34
+            },
+            {
+              "w": "a",
+              "s": 21.34,
+              "e": 21.46
+            },
+            {
+              "w": "dining",
+              "s": 21.46,
+              "e": 21.64
+            },
+            {
+              "w": "area.",
+              "s": 21.64,
+              "e": 22.1
+            }
+          ]
+        }
+      ],
+      "duration": 27.087
+    },
+    {
+      "id": "p1ex_q19",
+      "deck": "part1",
+      "num": 19,
+      "etsRef": "ETS 2022 • Test 4 • Câu 1",
+      "image": "slides-data/img/p1ex_q19.jpg",
+      "audio": "Media/ets 2022 test 4/audio/zenlish-test-04-part-1-1.mp3",
+      "answer": "A",
+      "vocab": [],
+      "segments": [
+        {
+          "id": "A",
+          "label": "(A)",
+          "text": "She's kneeling in front of a chalkboard.",
+          "vi": "Cô ấy đang quỳ trước một tấm bảng đen.",
+          "isAnswer": true,
+          "start": 6.84,
+          "cueStart": 6.05,
+          "end": 9.16,
+          "words": [
+            {
+              "w": "She's",
+              "s": 7.06,
+              "e": 7.4
+            },
+            {
+              "w": "kneeling",
+              "s": 7.4,
+              "e": 7.58
+            },
+            {
+              "w": "in",
+              "s": 7.58,
+              "e": 7.9
+            },
+            {
+              "w": "front",
+              "s": 7.9,
+              "e": 8.04
+            },
+            {
+              "w": "of",
+              "s": 8.04,
+              "e": 8.2
+            },
+            {
+              "w": "a",
+              "s": 8.2,
+              "e": 8.26
+            },
+            {
+              "w": "chalkboard.",
+              "s": 8.26,
+              "e": 8.74
+            }
+          ]
+        },
+        {
+          "id": "B",
+          "label": "(B)",
+          "text": "She's sweeping a tile floor.",
+          "vi": "Cô ấy đang quét sàn gạch.",
+          "isAnswer": false,
+          "start": 10.16,
+          "cueStart": 9.43,
+          "end": 12.54,
+          "words": [
+            {
+              "w": "She's",
+              "s": 10.38,
+              "e": 11.06
+            },
+            {
+              "w": "sweeping",
+              "s": 11.06,
+              "e": 11.34
+            },
+            {
+              "w": "a",
+              "s": 11.34,
+              "e": 11.52
+            },
+            {
+              "w": "tile",
+              "s": 11.52,
+              "e": 11.7
+            },
+            {
+              "w": "floor.",
+              "s": 11.7,
+              "e": 12.12
+            }
+          ]
+        },
+        {
+          "id": "C",
+          "label": "(C)",
+          "text": "She's signing a receipt.",
+          "vi": "Cô ấy đang ký tên vào tờ biên lai.",
+          "isAnswer": false,
+          "start": 13.6,
+          "cueStart": 13.31,
+          "end": 15.6,
+          "words": [
+            {
+              "w": "She's",
+              "s": 13.82,
+              "e": 14.5
+            },
+            {
+              "w": "signing",
+              "s": 14.5,
+              "e": 14.78
+            },
+            {
+              "w": "a",
+              "s": 14.78,
+              "e": 14.96
+            },
+            {
+              "w": "receipt.",
+              "s": 14.96,
+              "e": 15.18
+            }
+          ]
+        },
+        {
+          "id": "D",
+          "label": "(D)",
+          "text": "She's clearing off a countertop.",
+          "vi": "Cô ấy đang dọn dẹp mặt bàn.",
+          "isAnswer": false,
+          "start": 16.74,
+          "cueStart": 16.45,
+          "end": 19.24,
+          "words": [
+            {
+              "w": "She's",
+              "s": 16.96,
+              "e": 17.62
+            },
+            {
+              "w": "clearing",
+              "s": 17.62,
+              "e": 17.86
+            },
+            {
+              "w": "off",
+              "s": 17.86,
+              "e": 18.16
+            },
+            {
+              "w": "a",
+              "s": 18.16,
+              "e": 18.24
+            },
+            {
+              "w": "countertop.",
+              "s": 18.24,
+              "e": 18.74
+            }
+          ]
+        }
+      ],
+      "duration": 23.647
+    },
+    {
+      "id": "p1ex_q20",
+      "deck": "part1",
+      "num": 20,
+      "etsRef": "ETS 2022 • Test 4 • Câu 2",
+      "image": "slides-data/img/p1ex_q20.jpg",
+      "audio": "Media/ets 2022 test 4/audio/zenlish-test-04-part-1-2.mp3",
+      "answer": "D",
+      "vocab": [],
+      "segments": [
+        {
+          "id": "A",
+          "label": "(A)",
+          "text": "A man is polishing the floor.",
+          "vi": "Một người đàn ông đang đánh bóng sàn nhà.",
+          "isAnswer": false,
+          "start": 6.46,
+          "cueStart": 6.05,
+          "end": 9.02,
+          "words": [
+            {
+              "w": "A",
+              "s": 6.68,
+              "e": 7.2
+            },
+            {
+              "w": "man",
+              "s": 7.2,
+              "e": 7.42
+            },
+            {
+              "w": "is",
+              "s": 7.42,
+              "e": 7.62
+            },
+            {
+              "w": "polishing",
+              "s": 7.62,
+              "e": 8.08
+            },
+            {
+              "w": "the",
+              "s": 8.08,
+              "e": 8.3
+            },
+            {
+              "w": "floor.",
+              "s": 8.3,
+              "e": 8.6
+            }
+          ]
+        },
+        {
+          "id": "B",
+          "label": "(B)",
+          "text": "A man is unzipping a suitcase.",
+          "vi": "Một người đàn ông đang mở khóa vali.",
+          "isAnswer": false,
+          "start": 10.22,
+          "cueStart": 9.67,
+          "end": 12.5,
+          "words": [
+            {
+              "w": "A",
+              "s": 10.44,
+              "e": 10.82
+            },
+            {
+              "w": "man",
+              "s": 10.82,
+              "e": 11.02
+            },
+            {
+              "w": "is",
+              "s": 11.02,
+              "e": 11.2
+            },
+            {
+              "w": "unzipping",
+              "s": 11.2,
+              "e": 11.66
+            },
+            {
+              "w": "a",
+              "s": 11.66,
+              "e": 11.86
+            },
+            {
+              "w": "suitcase.",
+              "s": 11.86,
+              "e": 12.08
+            }
+          ]
+        },
+        {
+          "id": "C",
+          "label": "(C)",
+          "text": "A man is picking up a cushion.",
+          "vi": "Một người đàn ông đang nhặt một cái gối.",
+          "isAnswer": false,
+          "start": 14.2,
+          "cueStart": 13.63,
+          "end": 16.32,
+          "words": [
+            {
+              "w": "A",
+              "s": 14.42,
+              "e": 14.64
+            },
+            {
+              "w": "man",
+              "s": 14.64,
+              "e": 14.86
+            },
+            {
+              "w": "is",
+              "s": 14.86,
+              "e": 15.04
+            },
+            {
+              "w": "picking",
+              "s": 15.04,
+              "e": 15.3
+            },
+            {
+              "w": "up",
+              "s": 15.3,
+              "e": 15.54
+            },
+            {
+              "w": "a",
+              "s": 15.54,
+              "e": 15.64
+            },
+            {
+              "w": "cushion.",
+              "s": 15.64,
+              "e": 15.9
+            }
+          ]
+        },
+        {
+          "id": "D",
+          "label": "(D)",
+          "text": "A man is drinking from a bottle.",
+          "vi": "Một người đàn ông đang uống nước trong chai.",
+          "isAnswer": true,
+          "start": 17.58,
+          "cueStart": 17.07,
+          "end": 20.08,
+          "words": [
+            {
+              "w": "A",
+              "s": 17.8,
+              "e": 18.1
+            },
+            {
+              "w": "man",
+              "s": 18.1,
+              "e": 18.36
+            },
+            {
+              "w": "is",
+              "s": 18.36,
+              "e": 18.5
+            },
+            {
+              "w": "drinking",
+              "s": 18.5,
+              "e": 18.74
+            },
+            {
+              "w": "from",
+              "s": 18.74,
+              "e": 19.16
+            },
+            {
+              "w": "a",
+              "s": 19.16,
+              "e": 19.28
+            },
+            {
+              "w": "bottle.",
+              "s": 19.28,
+              "e": 19.58
+            }
+          ]
+        }
+      ],
+      "duration": 24.872
+    },
+    {
+      "id": "p1ex_q21",
+      "deck": "part1",
+      "num": 21,
+      "etsRef": "ETS 2022 • Test 4 • Câu 3",
+      "image": "slides-data/img/p1ex_q21.jpg",
+      "audio": "Media/ets 2022 test 4/audio/zenlish-test-04-part-1-3.mp3",
+      "answer": "C",
+      "vocab": [],
+      "segments": [
+        {
+          "id": "A",
+          "label": "(A)",
+          "text": "An announcer is setting down a microphone.",
+          "vi": "Người dẫn chương trình đang đặt micro xuống.",
+          "isAnswer": false,
+          "start": 6.52,
+          "cueStart": 5.87,
+          "end": 9.22,
+          "words": [
+            {
+              "w": "An",
+              "s": 6.74,
+              "e": 7.24
+            },
+            {
+              "w": "announcer",
+              "s": 7.24,
+              "e": 7.48
+            },
+            {
+              "w": "is",
+              "s": 7.48,
+              "e": 7.88
+            },
+            {
+              "w": "setting",
+              "s": 7.88,
+              "e": 8.16
+            },
+            {
+              "w": "down",
+              "s": 8.16,
+              "e": 8.44
+            },
+            {
+              "w": "a",
+              "s": 8.44,
+              "e": 8.52
+            },
+            {
+              "w": "microphone.",
+              "s": 8.52,
+              "e": 8.8
+            }
+          ]
+        },
+        {
+          "id": "B",
+          "label": "(B)",
+          "text": "Some workers are constructing a platform.",
+          "vi": "Những người công nhân đang dựng nền sân khấu.",
+          "isAnswer": false,
+          "start": 10.46,
+          "cueStart": 10.13,
+          "end": 13.22,
+          "words": [
+            {
+              "w": "Some",
+              "s": 10.68,
+              "e": 11.34
+            },
+            {
+              "w": "workers",
+              "s": 11.34,
+              "e": 11.6
+            },
+            {
+              "w": "are",
+              "s": 11.6,
+              "e": 11.86
+            },
+            {
+              "w": "constructing",
+              "s": 11.86,
+              "e": 12.18
+            },
+            {
+              "w": "a",
+              "s": 12.18,
+              "e": 12.5
+            },
+            {
+              "w": "platform.",
+              "s": 12.5,
+              "e": 12.8
+            }
+          ]
+        },
+        {
+          "id": "C",
+          "label": "(C)",
+          "text": "There are some performers on a stage.",
+          "vi": "Có nhiều người biểu diễn trên sân khấu.",
+          "isAnswer": true,
+          "start": 14.4,
+          "cueStart": 14.07,
+          "end": 16.84,
+          "words": [
+            {
+              "w": "There",
+              "s": 14.62,
+              "e": 15.08
+            },
+            {
+              "w": "are",
+              "s": 15.08,
+              "e": 15.2
+            },
+            {
+              "w": "some",
+              "s": 15.2,
+              "e": 15.36
+            },
+            {
+              "w": "performers",
+              "s": 15.36,
+              "e": 15.66
+            },
+            {
+              "w": "on",
+              "s": 15.66,
+              "e": 16.06
+            },
+            {
+              "w": "a",
+              "s": 16.06,
+              "e": 16.14
+            },
+            {
+              "w": "stage.",
+              "s": 16.14,
+              "e": 16.42
+            }
+          ]
+        },
+        {
+          "id": "D",
+          "label": "(D)",
+          "text": "Some musicians are unpacking their equipment.",
+          "vi": "Những nhạc công đang chuẩn bị dụng cụ của họ.",
+          "isAnswer": false,
+          "start": 18.0,
+          "cueStart": 17.67,
+          "end": 21.04,
+          "words": [
+            {
+              "w": "Some",
+              "s": 18.22,
+              "e": 18.76
+            },
+            {
+              "w": "musicians",
+              "s": 18.76,
+              "e": 19.1
+            },
+            {
+              "w": "are",
+              "s": 19.1,
+              "e": 19.46
+            },
+            {
+              "w": "unpacking",
+              "s": 19.46,
+              "e": 19.92
+            },
+            {
+              "w": "their",
+              "s": 19.92,
+              "e": 20.18
+            },
+            {
+              "w": "equipment.",
+              "s": 20.18,
+              "e": 20.54
+            }
+          ]
+        }
+      ],
+      "duration": 25.654
+    },
+    {
+      "id": "p1ex_q22",
+      "deck": "part1",
+      "num": 22,
+      "etsRef": "ETS 2022 • Test 4 • Câu 4",
+      "image": "slides-data/img/p1ex_q22.jpg",
+      "audio": "Media/ets 2022 test 4/audio/zenlish-test-04-part-1-4.mp3",
+      "answer": "B",
+      "vocab": [],
+      "segments": [
+        {
+          "id": "A",
+          "label": "(A)",
+          "text": "The woman is hanging up some posters.",
+          "vi": "Người phụ nữ đang treo những tấm áp phích.",
+          "isAnswer": false,
+          "start": 6.94,
+          "cueStart": 6.17,
+          "end": 9.4,
+          "words": [
+            {
+              "w": "The",
+              "s": 7.16,
+              "e": 7.32
+            },
+            {
+              "w": "woman",
+              "s": 7.32,
+              "e": 7.56
+            },
+            {
+              "w": "is",
+              "s": 7.56,
+              "e": 7.8
+            },
+            {
+              "w": "hanging",
+              "s": 7.8,
+              "e": 8.08
+            },
+            {
+              "w": "up",
+              "s": 8.08,
+              "e": 8.42
+            },
+            {
+              "w": "some",
+              "s": 8.42,
+              "e": 8.68
+            },
+            {
+              "w": "posters.",
+              "s": 8.68,
+              "e": 8.98
+            }
+          ]
+        },
+        {
+          "id": "B",
+          "label": "(B)",
+          "text": "The woman is writing on a document.",
+          "vi": "Người phụ nữ đang viết một tài liệu.",
+          "isAnswer": true,
+          "start": 10.76,
+          "cueStart": 10.37,
+          "end": 13.38,
+          "words": [
+            {
+              "w": "The",
+              "s": 10.98,
+              "e": 11.48
+            },
+            {
+              "w": "woman",
+              "s": 11.48,
+              "e": 11.7
+            },
+            {
+              "w": "is",
+              "s": 11.7,
+              "e": 11.92
+            },
+            {
+              "w": "writing",
+              "s": 11.92,
+              "e": 12.18
+            },
+            {
+              "w": "on",
+              "s": 12.18,
+              "e": 12.54
+            },
+            {
+              "w": "a",
+              "s": 12.54,
+              "e": 12.66
+            },
+            {
+              "w": "document.",
+              "s": 12.66,
+              "e": 12.96
+            }
+          ]
+        },
+        {
+          "id": "C",
+          "label": "(C)",
+          "text": "A laptop is being put away.",
+          "vi": "Một máy tính xách tay đang được cất đi.",
+          "isAnswer": false,
+          "start": 14.86,
+          "cueStart": 14.25,
+          "end": 17.0,
+          "words": [
+            {
+              "w": "A",
+              "s": 15.08,
+              "e": 15.24
+            },
+            {
+              "w": "laptop",
+              "s": 15.24,
+              "e": 15.48
+            },
+            {
+              "w": "is",
+              "s": 15.48,
+              "e": 15.88
+            },
+            {
+              "w": "being",
+              "s": 15.88,
+              "e": 16.1
+            },
+            {
+              "w": "put",
+              "s": 16.1,
+              "e": 16.36
+            },
+            {
+              "w": "away.",
+              "s": 16.36,
+              "e": 16.58
+            }
+          ]
+        },
+        {
+          "id": "D",
+          "label": "(D)",
+          "text": "A flowerpot is being stored on a shelf.",
+          "vi": "Một lọ hoa đang được cất giữ trên giá.",
+          "isAnswer": false,
+          "start": 18.5,
+          "cueStart": 17.89,
+          "end": 21.46,
+          "words": [
+            {
+              "w": "A",
+              "s": 18.72,
+              "e": 18.94
+            },
+            {
+              "w": "flowerpot",
+              "s": 18.94,
+              "e": 19.52
+            },
+            {
+              "w": "is",
+              "s": 19.52,
+              "e": 19.7
+            },
+            {
+              "w": "being",
+              "s": 19.7,
+              "e": 19.92
+            },
+            {
+              "w": "stored",
+              "s": 19.92,
+              "e": 20.22
+            },
+            {
+              "w": "on",
+              "s": 20.22,
+              "e": 20.58
+            },
+            {
+              "w": "a",
+              "s": 20.58,
+              "e": 20.68
+            },
+            {
+              "w": "shelf.",
+              "s": 20.68,
+              "e": 20.96
+            }
+          ]
+        }
+      ],
+      "duration": 26.097
+    },
+    {
+      "id": "p1ex_q23",
+      "deck": "part1",
+      "num": 23,
+      "etsRef": "ETS 2022 • Test 4 • Câu 5",
+      "image": "slides-data/img/p1ex_q23.jpg",
+      "audio": "Media/ets 2022 test 4/audio/zenlish-test-04-part-1-5.mp3",
+      "answer": "C",
+      "vocab": [],
+      "segments": [
+        {
+          "id": "A",
+          "label": "(A)",
+          "text": "The presenter is closing a window.",
+          "vi": "Người thuyết trình đang đóng cửa sổ.",
+          "isAnswer": false,
+          "start": 6.86,
+          "cueStart": 6.03,
+          "end": 9.32,
+          "words": [
+            {
+              "w": "The",
+              "s": 7.08,
+              "e": 7.44
+            },
+            {
+              "w": "presenter",
+              "s": 7.44,
+              "e": 7.74
+            },
+            {
+              "w": "is",
+              "s": 7.74,
+              "e": 8.1
+            },
+            {
+              "w": "closing",
+              "s": 8.1,
+              "e": 8.32
+            },
+            {
+              "w": "a",
+              "s": 8.32,
+              "e": 8.6
+            },
+            {
+              "w": "window.",
+              "s": 8.6,
+              "e": 8.9
+            }
+          ]
+        },
+        {
+          "id": "B",
+          "label": "(B)",
+          "text": "The presenter is standing behind a podium.",
+          "vi": "Người thuyết trình đang đứng sau bục.",
+          "isAnswer": false,
+          "start": 10.3,
+          "cueStart": 9.91,
+          "end": 13.14,
+          "words": [
+            {
+              "w": "The",
+              "s": 10.52,
+              "e": 11.08
+            },
+            {
+              "w": "presenter",
+              "s": 11.08,
+              "e": 11.36
+            },
+            {
+              "w": "is",
+              "s": 11.36,
+              "e": 11.62
+            },
+            {
+              "w": "standing",
+              "s": 11.62,
+              "e": 11.94
+            },
+            {
+              "w": "behind",
+              "s": 11.94,
+              "e": 12.22
+            },
+            {
+              "w": "a",
+              "s": 12.22,
+              "e": 12.235
+            },
+            {
+              "w": "podium.",
+              "s": 12.235,
+              "e": 12.72
+            }
+          ]
+        },
+        {
+          "id": "C",
+          "label": "(C)",
+          "text": "The audience is facing a screen.",
+          "vi": "Khán giả đang nhìn về phía màn hình.",
+          "isAnswer": true,
+          "start": 14.3,
+          "cueStart": 13.95,
+          "end": 16.82,
+          "words": [
+            {
+              "w": "The",
+              "s": 14.52,
+              "e": 15.1
+            },
+            {
+              "w": "audience",
+              "s": 15.1,
+              "e": 15.34
+            },
+            {
+              "w": "is",
+              "s": 15.34,
+              "e": 15.72
+            },
+            {
+              "w": "facing",
+              "s": 15.72,
+              "e": 15.94
+            },
+            {
+              "w": "a",
+              "s": 15.94,
+              "e": 16.18
+            },
+            {
+              "w": "screen.",
+              "s": 16.18,
+              "e": 16.4
+            }
+          ]
+        },
+        {
+          "id": "D",
+          "label": "(D)",
+          "text": "The audience is seated in a circle.",
+          "vi": "Khán giả đang ngồi theo một vòng tròn.",
+          "isAnswer": false,
+          "start": 17.96,
+          "cueStart": 17.57,
+          "end": 20.58,
+          "words": [
+            {
+              "w": "The",
+              "s": 18.18,
+              "e": 18.6
+            },
+            {
+              "w": "audience",
+              "s": 18.6,
+              "e": 18.92
+            },
+            {
+              "w": "is",
+              "s": 18.92,
+              "e": 19.22
+            },
+            {
+              "w": "seated",
+              "s": 19.22,
+              "e": 19.48
+            },
+            {
+              "w": "in",
+              "s": 19.48,
+              "e": 19.76
+            },
+            {
+              "w": "a",
+              "s": 19.76,
+              "e": 19.84
+            },
+            {
+              "w": "circle.",
+              "s": 19.84,
+              "e": 20.08
+            }
+          ]
+        }
+      ],
+      "duration": 25.054
+    },
+    {
+      "id": "p1ex_q24",
+      "deck": "part1",
+      "num": 24,
+      "etsRef": "ETS 2022 • Test 4 • Câu 6",
+      "image": "slides-data/img/p1ex_q24.jpg",
+      "audio": "Media/ets 2022 test 4/audio/zenlish-test-04-part-1-6.mp3",
+      "answer": "C",
+      "vocab": [],
+      "segments": [
+        {
+          "id": "A",
+          "label": "(A)",
+          "text": "Some passengers are waiting on the walkway.",
+          "vi": "Một số hành khách đang đợi trên lối đi.",
+          "isAnswer": false,
+          "start": 6.72,
+          "cueStart": 6.05,
+          "end": 10.14,
+          "words": [
+            {
+              "w": "Some",
+              "s": 6.94,
+              "e": 7.62
+            },
+            {
+              "w": "passengers",
+              "s": 7.62,
+              "e": 8.08
+            },
+            {
+              "w": "are",
+              "s": 8.08,
+              "e": 8.62
+            },
+            {
+              "w": "waiting",
+              "s": 8.62,
+              "e": 8.84
+            },
+            {
+              "w": "on",
+              "s": 8.84,
+              "e": 9.12
+            },
+            {
+              "w": "the",
+              "s": 9.12,
+              "e": 9.22
+            },
+            {
+              "w": "walkway.",
+              "s": 9.22,
+              "e": 9.72
+            }
+          ]
+        },
+        {
+          "id": "B",
+          "label": "(B)",
+          "text": "Some bicycles are mounted on a bus.",
+          "vi": "Một số xe đạp gắn trên xe buýt.",
+          "isAnswer": false,
+          "start": 11.14,
+          "cueStart": 10.71,
+          "end": 14.08,
+          "words": [
+            {
+              "w": "Some",
+              "s": 11.36,
+              "e": 12.02
+            },
+            {
+              "w": "bicycles",
+              "s": 12.02,
+              "e": 12.34
+            },
+            {
+              "w": "are",
+              "s": 12.34,
+              "e": 12.8
+            },
+            {
+              "w": "mounted",
+              "s": 12.8,
+              "e": 13.04
+            },
+            {
+              "w": "on",
+              "s": 13.04,
+              "e": 13.38
+            },
+            {
+              "w": "a",
+              "s": 13.38,
+              "e": 13.5
+            },
+            {
+              "w": "bus.",
+              "s": 13.5,
+              "e": 13.66
+            }
+          ]
+        },
+        {
+          "id": "C",
+          "label": "(C)",
+          "text": "A bus is being driven down a road.",
+          "vi": "Một chiếc xe buýt đang được lải trên đường.",
+          "isAnswer": true,
+          "start": 15.44,
+          "cueStart": 14.99,
+          "end": 18.2,
+          "words": [
+            {
+              "w": "A",
+              "s": 15.66,
+              "e": 15.98
+            },
+            {
+              "w": "bus",
+              "s": 15.98,
+              "e": 16.18
+            },
+            {
+              "w": "is",
+              "s": 16.18,
+              "e": 16.44
+            },
+            {
+              "w": "being",
+              "s": 16.44,
+              "e": 16.68
+            },
+            {
+              "w": "driven",
+              "s": 16.68,
+              "e": 16.96
+            },
+            {
+              "w": "down",
+              "s": 16.96,
+              "e": 17.36
+            },
+            {
+              "w": "a",
+              "s": 17.36,
+              "e": 17.5
+            },
+            {
+              "w": "road.",
+              "s": 17.5,
+              "e": 17.78
+            }
+          ]
+        },
+        {
+          "id": "D",
+          "label": "(D)",
+          "text": "A garage door has been opened.",
+          "vi": "Cửa của một ga-ra đang mở.",
+          "isAnswer": false,
+          "start": 19.48,
+          "cueStart": 18.91,
+          "end": 21.88,
+          "words": [
+            {
+              "w": "A",
+              "s": 19.7,
+              "e": 19.96
+            },
+            {
+              "w": "garage",
+              "s": 19.96,
+              "e": 20.08
+            },
+            {
+              "w": "door",
+              "s": 20.08,
+              "e": 20.7
+            },
+            {
+              "w": "has",
+              "s": 20.7,
+              "e": 20.92
+            },
+            {
+              "w": "been",
+              "s": 20.92,
+              "e": 21.08
+            },
+            {
+              "w": "opened.",
+              "s": 21.08,
+              "e": 21.38
+            }
+          ]
+        }
+      ],
+      "duration": 26.618
+    },
+    {
+      "id": "p1ex_q25",
+      "deck": "part1",
+      "num": 25,
+      "etsRef": "ETS 2022 • Test 5 • Câu 1",
+      "image": "slides-data/img/p1ex_q25.jpg",
+      "audio": "Media/ets 2022 test 5/audio/zenlish-test-05-part-1-1.mp3",
+      "answer": "D",
+      "vocab": [],
+      "segments": [
+        {
+          "id": "A",
+          "label": "(A)",
+          "text": "The people are watching a presentation.",
+          "vi": "Mọi người đang xem một bài thuyết trình.",
+          "isAnswer": false,
+          "start": 6.56,
+          "cueStart": 6.05,
+          "end": 8.82,
+          "words": [
+            {
+              "w": "The",
+              "s": 6.78,
+              "e": 7.18
+            },
+            {
+              "w": "people",
+              "s": 7.18,
+              "e": 7.48
+            },
+            {
+              "w": "are",
+              "s": 7.48,
+              "e": 7.62
+            },
+            {
+              "w": "watching",
+              "s": 7.62,
+              "e": 7.92
+            },
+            {
+              "w": "a",
+              "s": 7.92,
+              "e": 8.02
+            },
+            {
+              "w": "presentation.",
+              "s": 8.02,
+              "e": 8.4
+            }
+          ]
+        },
+        {
+          "id": "B",
+          "label": "(B)",
+          "text": "Some books are being placed on a cart.",
+          "vi": "Một số cuốn sách đang đang đặt trên một xe đẩy.",
+          "isAnswer": false,
+          "start": 10.2,
+          "cueStart": 9.83,
+          "end": 12.82,
+          "words": [
+            {
+              "w": "Some",
+              "s": 10.42,
+              "e": 11.02
+            },
+            {
+              "w": "books",
+              "s": 11.02,
+              "e": 11.22
+            },
+            {
+              "w": "are",
+              "s": 11.22,
+              "e": 11.44
+            },
+            {
+              "w": "being",
+              "s": 11.44,
+              "e": 11.58
+            },
+            {
+              "w": "placed",
+              "s": 11.58,
+              "e": 11.84
+            },
+            {
+              "w": "on",
+              "s": 11.84,
+              "e": 12.08
+            },
+            {
+              "w": "a",
+              "s": 12.08,
+              "e": 12.2
+            },
+            {
+              "w": "cart.",
+              "s": 12.2,
+              "e": 12.4
+            }
+          ]
+        },
+        {
+          "id": "C",
+          "label": "(C)",
+          "text": "The people are kneeling in front of a shelf.",
+          "vi": "Mọi người đang quỳ trước kệ.",
+          "isAnswer": false,
+          "start": 14.12,
+          "cueStart": 13.57,
+          "end": 16.7,
+          "words": [
+            {
+              "w": "The",
+              "s": 14.34,
+              "e": 14.68
+            },
+            {
+              "w": "people",
+              "s": 14.68,
+              "e": 15.0
+            },
+            {
+              "w": "are",
+              "s": 15.0,
+              "e": 15.14
+            },
+            {
+              "w": "kneeling",
+              "s": 15.14,
+              "e": 15.28
+            },
+            {
+              "w": "in",
+              "s": 15.28,
+              "e": 15.6
+            },
+            {
+              "w": "front",
+              "s": 15.6,
+              "e": 15.78
+            },
+            {
+              "w": "of",
+              "s": 15.78,
+              "e": 15.96
+            },
+            {
+              "w": "a",
+              "s": 15.96,
+              "e": 16.02
+            },
+            {
+              "w": "shelf.",
+              "s": 16.02,
+              "e": 16.28
+            }
+          ]
+        },
+        {
+          "id": "D",
+          "label": "(D)",
+          "text": "The people are visiting a library.",
+          "vi": "Mọi người đang đến thăm một thư viện.",
+          "isAnswer": true,
+          "start": 17.96,
+          "cueStart": 17.47,
+          "end": 20.32,
+          "words": [
+            {
+              "w": "The",
+              "s": 18.18,
+              "e": 18.52
+            },
+            {
+              "w": "people",
+              "s": 18.52,
+              "e": 18.82
+            },
+            {
+              "w": "are",
+              "s": 18.82,
+              "e": 18.96
+            },
+            {
+              "w": "visiting",
+              "s": 18.96,
+              "e": 19.3
+            },
+            {
+              "w": "a",
+              "s": 19.3,
+              "e": 19.52
+            },
+            {
+              "w": "library.",
+              "s": 19.52,
+              "e": 19.82
+            }
+          ]
+        }
+      ],
+      "duration": 24.924
+    },
+    {
+      "id": "p1ex_q26",
+      "deck": "part1",
+      "num": 26,
+      "etsRef": "ETS 2022 • Test 5 • Câu 2",
+      "image": "slides-data/img/p1ex_q26.jpg",
+      "audio": "Media/ets 2022 test 5/audio/zenlish-test-05-part-1-2.mp3",
+      "answer": "C",
+      "vocab": [],
+      "segments": [
+        {
+          "id": "A",
+          "label": "(A)",
+          "text": "The women are facing each other.",
+          "vi": "Hai người phụ nữ đang đối mặt với nhau.",
+          "isAnswer": false,
+          "start": 7.0,
+          "cueStart": 6.01,
+          "end": 9.28,
+          "words": [
+            {
+              "w": "The",
+              "s": 7.22,
+              "e": 7.38
+            },
+            {
+              "w": "women",
+              "s": 7.38,
+              "e": 7.62
+            },
+            {
+              "w": "are",
+              "s": 7.62,
+              "e": 7.86
+            },
+            {
+              "w": "facing",
+              "s": 7.86,
+              "e": 8.12
+            },
+            {
+              "w": "each",
+              "s": 8.12,
+              "e": 8.56
+            },
+            {
+              "w": "other.",
+              "s": 8.56,
+              "e": 8.86
+            }
+          ]
+        },
+        {
+          "id": "B",
+          "label": "(B)",
+          "text": "The women are walking together.",
+          "vi": "Hai người phụ nữ đang đi dạo cùng nhau.",
+          "isAnswer": false,
+          "start": 10.34,
+          "cueStart": 9.97,
+          "end": 12.6,
+          "words": [
+            {
+              "w": "The",
+              "s": 10.56,
+              "e": 11.02
+            },
+            {
+              "w": "women",
+              "s": 11.02,
+              "e": 11.2
+            },
+            {
+              "w": "are",
+              "s": 11.2,
+              "e": 11.42
+            },
+            {
+              "w": "walking",
+              "s": 11.42,
+              "e": 11.76
+            },
+            {
+              "w": "together.",
+              "s": 11.76,
+              "e": 12.18
+            }
+          ]
+        },
+        {
+          "id": "C",
+          "label": "(C)",
+          "text": "One of the women is removing an item from her purse.",
+          "vi": "Một trong hai người phụ nữ đang lấy một món đồ ra khỏi túi xách của cô ấy.",
+          "isAnswer": true,
+          "start": 13.98,
+          "cueStart": 13.43,
+          "end": 17.54,
+          "words": [
+            {
+              "w": "One",
+              "s": 14.2,
+              "e": 14.6
+            },
+            {
+              "w": "of",
+              "s": 14.6,
+              "e": 14.76
+            },
+            {
+              "w": "the",
+              "s": 14.76,
+              "e": 14.9
+            },
+            {
+              "w": "women",
+              "s": 14.9,
+              "e": 15.14
+            },
+            {
+              "w": "is",
+              "s": 15.14,
+              "e": 15.34
+            },
+            {
+              "w": "removing",
+              "s": 15.34,
+              "e": 15.7
+            },
+            {
+              "w": "an",
+              "s": 15.7,
+              "e": 16.04
+            },
+            {
+              "w": "item",
+              "s": 16.04,
+              "e": 16.36
+            },
+            {
+              "w": "from",
+              "s": 16.36,
+              "e": 16.72
+            },
+            {
+              "w": "her",
+              "s": 16.72,
+              "e": 16.92
+            },
+            {
+              "w": "purse.",
+              "s": 16.92,
+              "e": 17.12
+            }
+          ]
+        },
+        {
+          "id": "D",
+          "label": "(D)",
+          "text": "One of the women is drinking from a coffee cup.",
+          "vi": "Một trong hai người phụ nữ đang uống cà phê trong tách.",
+          "isAnswer": false,
+          "start": 18.66,
+          "cueStart": 18.27,
+          "end": 22.26,
+          "words": [
+            {
+              "w": "One",
+              "s": 18.88,
+              "e": 19.52
+            },
+            {
+              "w": "of",
+              "s": 19.52,
+              "e": 19.66
+            },
+            {
+              "w": "the",
+              "s": 19.66,
+              "e": 19.76
+            },
+            {
+              "w": "women",
+              "s": 19.76,
+              "e": 19.98
+            },
+            {
+              "w": "is",
+              "s": 19.98,
+              "e": 20.22
+            },
+            {
+              "w": "drinking",
+              "s": 20.22,
+              "e": 20.5
+            },
+            {
+              "w": "from",
+              "s": 20.5,
+              "e": 20.94
+            },
+            {
+              "w": "a",
+              "s": 20.94,
+              "e": 21.08
+            },
+            {
+              "w": "coffee",
+              "s": 21.08,
+              "e": 21.32
+            },
+            {
+              "w": "cup.",
+              "s": 21.32,
+              "e": 21.76
+            }
+          ]
+        }
+      ],
+      "duration": 26.67
+    },
+    {
+      "id": "p1ex_q27",
+      "deck": "part1",
+      "num": 27,
+      "etsRef": "ETS 2022 • Test 5 • Câu 3",
+      "image": "slides-data/img/p1ex_q27.jpg",
+      "audio": "Media/ets 2022 test 5/audio/zenlish-test-05-part-1-3.mp3",
+      "answer": "C",
+      "vocab": [],
+      "segments": [
+        {
+          "id": "A",
+          "label": "(A)",
+          "text": "One of the men is emptying out a plastic bag.",
+          "vi": "Một trong những người đàn ông đang dọn sạch một túi nhựa.",
+          "isAnswer": false,
+          "start": 7.08,
+          "cueStart": 6.03,
+          "end": 10.2,
+          "words": [
+            {
+              "w": "One",
+              "s": 7.3,
+              "e": 7.58
+            },
+            {
+              "w": "of",
+              "s": 7.58,
+              "e": 7.76
+            },
+            {
+              "w": "the",
+              "s": 7.76,
+              "e": 7.88
+            },
+            {
+              "w": "men",
+              "s": 7.88,
+              "e": 8.08
+            },
+            {
+              "w": "is",
+              "s": 8.08,
+              "e": 8.34
+            },
+            {
+              "w": "emptying",
+              "s": 8.34,
+              "e": 8.7
+            },
+            {
+              "w": "out",
+              "s": 8.7,
+              "e": 8.9
+            },
+            {
+              "w": "a",
+              "s": 8.9,
+              "e": 9.06
+            },
+            {
+              "w": "plastic",
+              "s": 9.06,
+              "e": 9.34
+            },
+            {
+              "w": "bag.",
+              "s": 9.34,
+              "e": 9.78
+            }
+          ]
+        },
+        {
+          "id": "B",
+          "label": "(B)",
+          "text": "They're waiting in line at a checkout counter.",
+          "vi": "Họ đang xếp hàng tại quầy thanh toản.",
+          "isAnswer": false,
+          "start": 11.46,
+          "cueStart": 10.51,
+          "end": 14.2,
+          "words": [
+            {
+              "w": "They're",
+              "s": 11.68,
+              "e": 11.88
+            },
+            {
+              "w": "waiting",
+              "s": 11.88,
+              "e": 12.18
+            },
+            {
+              "w": "in",
+              "s": 12.18,
+              "e": 12.46
+            },
+            {
+              "w": "line",
+              "s": 12.46,
+              "e": 12.62
+            },
+            {
+              "w": "at",
+              "s": 12.62,
+              "e": 12.78
+            },
+            {
+              "w": "a",
+              "s": 12.78,
+              "e": 12.92
+            },
+            {
+              "w": "checkout",
+              "s": 12.92,
+              "e": 13.18
+            },
+            {
+              "w": "counter.",
+              "s": 13.18,
+              "e": 13.78
+            }
+          ]
+        },
+        {
+          "id": "C",
+          "label": "(C)",
+          "text": "One of the men is pointing at some flowers.",
+          "vi": "Một trong những người đàn ông đang chỉ vào một số bông hoa.",
+          "isAnswer": true,
+          "start": 15.44,
+          "cueStart": 14.35,
+          "end": 18.04,
+          "words": [
+            {
+              "w": "One",
+              "s": 15.66,
+              "e": 15.88
+            },
+            {
+              "w": "of",
+              "s": 15.88,
+              "e": 16.02
+            },
+            {
+              "w": "the",
+              "s": 16.02,
+              "e": 16.16
+            },
+            {
+              "w": "men",
+              "s": 16.16,
+              "e": 16.3
+            },
+            {
+              "w": "is",
+              "s": 16.3,
+              "e": 16.5
+            },
+            {
+              "w": "pointing",
+              "s": 16.5,
+              "e": 16.78
+            },
+            {
+              "w": "at",
+              "s": 16.78,
+              "e": 17.02
+            },
+            {
+              "w": "some",
+              "s": 17.02,
+              "e": 17.18
+            },
+            {
+              "w": "flowers.",
+              "s": 17.18,
+              "e": 17.62
+            }
+          ]
+        },
+        {
+          "id": "D",
+          "label": "(D)",
+          "text": "They're selecting some fruits and vegetables.",
+          "vi": "Họ đang chọn một số loại trái cây và rau quả.",
+          "isAnswer": false,
+          "start": 19.24,
+          "cueStart": 18.17,
+          "end": 22.08,
+          "words": [
+            {
+              "w": "They're",
+              "s": 19.46,
+              "e": 19.74
+            },
+            {
+              "w": "selecting",
+              "s": 19.74,
+              "e": 20.16
+            },
+            {
+              "w": "some",
+              "s": 20.16,
+              "e": 20.46
+            },
+            {
+              "w": "fruits",
+              "s": 20.46,
+              "e": 20.78
+            },
+            {
+              "w": "and",
+              "s": 20.78,
+              "e": 21.06
+            },
+            {
+              "w": "vegetables.",
+              "s": 21.06,
+              "e": 21.58
+            }
+          ]
+        }
+      ],
+      "duration": 26.409
+    },
+    {
+      "id": "p1ex_q28",
+      "deck": "part1",
+      "num": 28,
+      "etsRef": "ETS 2022 • Test 5 • Câu 4",
+      "image": "slides-data/img/p1ex_q28.jpg",
+      "audio": "Media/ets 2022 test 5/audio/zenlish-test-05-part-1-4.mp3",
+      "answer": "A",
+      "vocab": [],
+      "segments": [
+        {
+          "id": "A",
+          "label": "(A)",
+          "text": "Some plants have been arranged in a row.",
+          "vi": "Những chậu cây đã được xếp thành một hàng.",
+          "isAnswer": true,
+          "start": 6.86,
+          "cueStart": 6.17,
+          "end": 10.02,
+          "words": [
+            {
+              "w": "Some",
+              "s": 7.08,
+              "e": 7.52
+            },
+            {
+              "w": "plants",
+              "s": 7.52,
+              "e": 7.84
+            },
+            {
+              "w": "have",
+              "s": 7.84,
+              "e": 8.22
+            },
+            {
+              "w": "been",
+              "s": 8.22,
+              "e": 8.44
+            },
+            {
+              "w": "arranged",
+              "s": 8.44,
+              "e": 8.64
+            },
+            {
+              "w": "in",
+              "s": 8.64,
+              "e": 9.24
+            },
+            {
+              "w": "a",
+              "s": 9.24,
+              "e": 9.36
+            },
+            {
+              "w": "row.",
+              "s": 9.36,
+              "e": 9.6
+            }
+          ]
+        },
+        {
+          "id": "B",
+          "label": "(B)",
+          "text": "The woman is leaning against a windowsill.",
+          "vi": "Người phụ nữ đang dựa vào bệ cửa sổ",
+          "isAnswer": false,
+          "start": 11.1,
+          "cueStart": 10.75,
+          "end": 14.06,
+          "words": [
+            {
+              "w": "The",
+              "s": 11.32,
+              "e": 11.82
+            },
+            {
+              "w": "woman",
+              "s": 11.82,
+              "e": 12.04
+            },
+            {
+              "w": "is",
+              "s": 12.04,
+              "e": 12.28
+            },
+            {
+              "w": "leaning",
+              "s": 12.28,
+              "e": 12.52
+            },
+            {
+              "w": "against",
+              "s": 12.52,
+              "e": 13.12
+            },
+            {
+              "w": "a",
+              "s": 13.12,
+              "e": 13.38
+            },
+            {
+              "w": "windowsill.",
+              "s": 13.38,
+              "e": 13.64
+            }
+          ]
+        },
+        {
+          "id": "C",
+          "label": "(C)",
+          "text": "Some cabinets have been opened at a workstation.",
+          "vi": "Một vài cái tủ đang được mở tại trạm làm việc.",
+          "isAnswer": false,
+          "start": 15.52,
+          "cueStart": 15.13,
+          "end": 19.02,
+          "words": [
+            {
+              "w": "Some",
+              "s": 15.74,
+              "e": 16.24
+            },
+            {
+              "w": "cabinets",
+              "s": 16.24,
+              "e": 16.6
+            },
+            {
+              "w": "have",
+              "s": 16.6,
+              "e": 17.06
+            },
+            {
+              "w": "been",
+              "s": 17.06,
+              "e": 17.24
+            },
+            {
+              "w": "opened",
+              "s": 17.24,
+              "e": 17.58
+            },
+            {
+              "w": "at",
+              "s": 17.58,
+              "e": 17.96
+            },
+            {
+              "w": "a",
+              "s": 17.96,
+              "e": 18.0
+            },
+            {
+              "w": "workstation.",
+              "s": 18.0,
+              "e": 18.6
+            }
+          ]
+        },
+        {
+          "id": "D",
+          "label": "(D)",
+          "text": "The woman is reading a billboard.",
+          "vi": "Một người phụ nữ đang đọc biển quảng cáo.",
+          "isAnswer": false,
+          "start": 20.38,
+          "cueStart": 19.95,
+          "end": 22.82,
+          "words": [
+            {
+              "w": "The",
+              "s": 20.6,
+              "e": 21.02
+            },
+            {
+              "w": "woman",
+              "s": 21.02,
+              "e": 21.24
+            },
+            {
+              "w": "is",
+              "s": 21.24,
+              "e": 21.5
+            },
+            {
+              "w": "reading",
+              "s": 21.5,
+              "e": 21.76
+            },
+            {
+              "w": "a",
+              "s": 21.76,
+              "e": 22.06
+            },
+            {
+              "w": "billboard.",
+              "s": 22.06,
+              "e": 22.32
+            }
+          ]
+        }
+      ],
+      "duration": 27.582
+    },
+    {
+      "id": "p1ex_q29",
+      "deck": "part1",
+      "num": 29,
+      "etsRef": "ETS 2022 • Test 5 • Câu 5",
+      "image": "slides-data/img/p1ex_q29.jpg",
+      "audio": "Media/ets 2022 test 5/audio/zenlish-test-05-part-1-5.mp3",
+      "answer": "D",
+      "vocab": [],
+      "segments": [
+        {
+          "id": "A",
+          "label": "(A)",
+          "text": "A house overlooks a fishing pier.",
+          "vi": "Một ngôi nhà nhìn ra bến tàu câu cá.",
+          "isAnswer": false,
+          "start": 6.76,
+          "cueStart": 6.31,
+          "end": 9.26,
+          "words": [
+            {
+              "w": "A",
+              "s": 6.98,
+              "e": 7.52
+            },
+            {
+              "w": "house",
+              "s": 7.52,
+              "e": 7.7
+            },
+            {
+              "w": "overlooks",
+              "s": 7.7,
+              "e": 8.26
+            },
+            {
+              "w": "a",
+              "s": 8.26,
+              "e": 8.32
+            },
+            {
+              "w": "fishing",
+              "s": 8.32,
+              "e": 8.6
+            },
+            {
+              "w": "pier.",
+              "s": 8.6,
+              "e": 8.84
+            }
+          ]
+        },
+        {
+          "id": "B",
+          "label": "(B)",
+          "text": "Ducks are swimming in a lake.",
+          "vi": "Những con vịt đang bơi trong một cái hồ.",
+          "isAnswer": false,
+          "start": 10.62,
+          "cueStart": 9.95,
+          "end": 12.44,
+          "words": [
+            {
+              "w": "Ducks",
+              "s": 10.84,
+              "e": 11.06
+            },
+            {
+              "w": "are",
+              "s": 11.06,
+              "e": 11.32
+            },
+            {
+              "w": "swimming",
+              "s": 11.32,
+              "e": 11.52
+            },
+            {
+              "w": "in",
+              "s": 11.52,
+              "e": 11.74
+            },
+            {
+              "w": "a",
+              "s": 11.74,
+              "e": 11.84
+            },
+            {
+              "w": "lake.",
+              "s": 11.84,
+              "e": 12.02
+            }
+          ]
+        },
+        {
+          "id": "C",
+          "label": "(C)",
+          "text": "A bridge crosses over a river.",
+          "vi": "Một cây cầu bắc qua một con sông.",
+          "isAnswer": false,
+          "start": 13.84,
+          "cueStart": 13.17,
+          "end": 15.86,
+          "words": [
+            {
+              "w": "A",
+              "s": 14.06,
+              "e": 14.14
+            },
+            {
+              "w": "bridge",
+              "s": 14.14,
+              "e": 14.32
+            },
+            {
+              "w": "crosses",
+              "s": 14.32,
+              "e": 14.58
+            },
+            {
+              "w": "over",
+              "s": 14.58,
+              "e": 15.08
+            },
+            {
+              "w": "a",
+              "s": 15.08,
+              "e": 15.26
+            },
+            {
+              "w": "river.",
+              "s": 15.26,
+              "e": 15.44
+            }
+          ]
+        },
+        {
+          "id": "D",
+          "label": "(D)",
+          "text": "Some trees border a pond.",
+          "vi": "Có nhiều cây cối bao quanh ao.",
+          "isAnswer": true,
+          "start": 17.14,
+          "cueStart": 16.61,
+          "end": 19.44,
+          "words": [
+            {
+              "w": "Some",
+              "s": 17.36,
+              "e": 17.68
+            },
+            {
+              "w": "trees",
+              "s": 17.68,
+              "e": 18.0
+            },
+            {
+              "w": "border",
+              "s": 18.0,
+              "e": 18.42
+            },
+            {
+              "w": "a",
+              "s": 18.42,
+              "e": 18.66
+            },
+            {
+              "w": "pond.",
+              "s": 18.66,
+              "e": 18.94
+            }
+          ]
+        }
+      ],
+      "duration": 23.881
+    },
+    {
+      "id": "p1ex_q30",
+      "deck": "part1",
+      "num": 30,
+      "etsRef": "ETS 2022 • Test 5 • Câu 6",
+      "image": "slides-data/img/p1ex_q30.jpg",
+      "audio": "Media/ets 2022 test 5/audio/zenlish-test-05-part-1-6.mp3",
+      "answer": "B",
+      "vocab": [],
+      "segments": [
+        {
+          "id": "A",
+          "label": "(A)",
+          "text": "One of the women is picking up a suitcase.",
+          "vi": "Một trong những người phụ nữ đang nhặt một chiếc vali.",
+          "isAnswer": false,
+          "start": 7.02,
+          "cueStart": 6.07,
+          "end": 9.72,
+          "words": [
+            {
+              "w": "One",
+              "s": 7.24,
+              "e": 7.76
+            },
+            {
+              "w": "of",
+              "s": 7.76,
+              "e": 7.9
+            },
+            {
+              "w": "the",
+              "s": 7.9,
+              "e": 8.0
+            },
+            {
+              "w": "women",
+              "s": 8.0,
+              "e": 8.24
+            },
+            {
+              "w": "is",
+              "s": 8.24,
+              "e": 8.48
+            },
+            {
+              "w": "picking",
+              "s": 8.48,
+              "e": 8.72
+            },
+            {
+              "w": "up",
+              "s": 8.72,
+              "e": 8.98
+            },
+            {
+              "w": "a",
+              "s": 8.98,
+              "e": 9.06
+            },
+            {
+              "w": "suitcase.",
+              "s": 9.06,
+              "e": 9.3
+            }
+          ]
+        },
+        {
+          "id": "B",
+          "label": "(B)",
+          "text": "One of the women is holding a notebook under her arm.",
+          "vi": "Một trong những người phụ nữ đang ôm một cuốn sổ dưới cảnh tay của cô ấy.",
+          "isAnswer": true,
+          "start": 11.1,
+          "cueStart": 10.19,
+          "end": 14.74,
+          "words": [
+            {
+              "w": "One",
+              "s": 11.32,
+              "e": 11.84
+            },
+            {
+              "w": "of",
+              "s": 11.84,
+              "e": 11.96
+            },
+            {
+              "w": "the",
+              "s": 11.96,
+              "e": 12.1
+            },
+            {
+              "w": "women",
+              "s": 12.1,
+              "e": 12.36
+            },
+            {
+              "w": "is",
+              "s": 12.36,
+              "e": 12.6
+            },
+            {
+              "w": "holding",
+              "s": 12.6,
+              "e": 12.96
+            },
+            {
+              "w": "a",
+              "s": 12.96,
+              "e": 13.18
+            },
+            {
+              "w": "notebook",
+              "s": 13.18,
+              "e": 13.44
+            },
+            {
+              "w": "under",
+              "s": 13.44,
+              "e": 13.84
+            },
+            {
+              "w": "her",
+              "s": 13.84,
+              "e": 14.06
+            },
+            {
+              "w": "arm.",
+              "s": 14.06,
+              "e": 14.32
+            }
+          ]
+        },
+        {
+          "id": "C",
+          "label": "(C)",
+          "text": "One of the women is standing in the doorway.",
+          "vi": "Một trong những người phụ nữ đang đứng trước ngưỡng cửa.",
+          "isAnswer": false,
+          "start": 15.7,
+          "cueStart": 15.35,
+          "end": 18.38,
+          "words": [
+            {
+              "w": "One",
+              "s": 15.92,
+              "e": 16.44
+            },
+            {
+              "w": "of",
+              "s": 16.44,
+              "e": 16.56
+            },
+            {
+              "w": "the",
+              "s": 16.56,
+              "e": 16.66
+            },
+            {
+              "w": "women",
+              "s": 16.66,
+              "e": 16.9
+            },
+            {
+              "w": "is",
+              "s": 16.9,
+              "e": 17.08
+            },
+            {
+              "w": "standing",
+              "s": 17.08,
+              "e": 17.36
+            },
+            {
+              "w": "in",
+              "s": 17.36,
+              "e": 17.62
+            },
+            {
+              "w": "the",
+              "s": 17.62,
+              "e": 17.72
+            },
+            {
+              "w": "doorway.",
+              "s": 17.72,
+              "e": 17.96
+            }
+          ]
+        },
+        {
+          "id": "D",
+          "label": "(D)",
+          "text": "One of the women is posting a sign on the wall.",
+          "vi": "Một trong những người phụ nữ đang dản biển báo lên tường.",
+          "isAnswer": false,
+          "start": 19.62,
+          "cueStart": 19.27,
+          "end": 22.96,
+          "words": [
+            {
+              "w": "One",
+              "s": 19.84,
+              "e": 20.36
+            },
+            {
+              "w": "of",
+              "s": 20.36,
+              "e": 20.46
+            },
+            {
+              "w": "the",
+              "s": 20.46,
+              "e": 20.58
+            },
+            {
+              "w": "women",
+              "s": 20.58,
+              "e": 20.82
+            },
+            {
+              "w": "is",
+              "s": 20.82,
+              "e": 21.04
+            },
+            {
+              "w": "posting",
+              "s": 21.04,
+              "e": 21.44
+            },
+            {
+              "w": "a",
+              "s": 21.44,
+              "e": 21.6
+            },
+            {
+              "w": "sign",
+              "s": 21.6,
+              "e": 21.84
+            },
+            {
+              "w": "on",
+              "s": 21.84,
+              "e": 22.08
+            },
+            {
+              "w": "the",
+              "s": 22.08,
+              "e": 22.2
+            },
+            {
+              "w": "wall.",
+              "s": 22.2,
+              "e": 22.46
+            }
+          ]
+        }
+      ],
+      "duration": 27.348
+    }
+  ]
+}

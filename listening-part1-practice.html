@@ -1,0 +1,1903 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Windy TOEIC — Bài tập Listening 1: Tranh</title>
+  <link rel="icon" href="logo.png" type="image/png" />
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+    :root {
+      --brand: #003366;
+      --brand-2: #0b4a8b;
+      --accent: #2563eb;
+      --accent-soft: #eff6ff;
+      --bg-app: #e7eef6;
+      --bg-sidebar: #f8fafc;
+      --bg-slide: #ffffff;
+      --bg-card: #f8fafc;
+      --bg-card-hover: #f1f5f9;
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --text-soft: #64748b;
+      --border: #dbe3ee;
+      --word-active-bg: #fde047;
+      --word-active-fg: #111827;
+      --word-spoken-fg: #1d4ed8;
+      --ans-bg: #ecfdf5;
+      --ans-border: #10b981;
+      --wrong-bg: #fef2f2;
+      --wrong-border: #ef4444;
+      --wrong-fg: #dc2626;
+      --vocab-fg: #dc2626;
+      --vocab-bg: #fff5f5;
+      --vocab-border: #fecaca;
+      --shadow-slide: 0 18px 42px -16px rgba(15, 23, 42, 0.22), 0 4px 14px -4px rgba(15, 23, 42, 0.08);
+    }
+
+    body.dark {
+      --brand: #0b162c;
+      --brand-2: #162a4f;
+      --accent: #60a5fa;
+      --accent-soft: rgba(59, 130, 246, 0.14);
+      --bg-app: #070d19;
+      --bg-sidebar: #0f172a;
+      --bg-slide: #111c33;
+      --bg-card: #182542;
+      --bg-card-hover: #1e2e52;
+      --text-main: #f1f5f9;
+      --text-muted: #cbd5e1;
+      --text-soft: #94a3b8;
+      --border: #253556;
+      --word-active-bg: #f59e0b;
+      --word-active-fg: #0f172a;
+      --word-spoken-fg: #93c5fd;
+      --ans-bg: rgba(16, 185, 129, 0.16);
+      --ans-border: #34d399;
+      --wrong-bg: rgba(239, 68, 68, 0.16);
+      --wrong-border: #f87171;
+      --wrong-fg: #fca5a5;
+      --vocab-fg: #fda4af;
+      --vocab-bg: rgba(244, 63, 94, 0.1);
+      --vocab-border: rgba(251, 113, 133, 0.3);
+      --shadow-slide: 0 22px 50px -12px rgba(0, 0, 0, 0.65);
+    }
+
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      height: 100%;
+      width: 100%;
+      overflow: hidden;
+      font-family: 'Inter', 'Segoe UI', Arial, sans-serif;
+      background: var(--bg-app);
+      color: var(--text-main);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .app-shell {
+      display: flex;
+      flex-direction: column;
+      height: 100vh;
+      width: 100vw;
+    }
+
+    /* TOP HEADER */
+    .topbar {
+      height: 54px;
+      flex-shrink: 0;
+      background: linear-gradient(90deg, var(--brand), var(--brand-2));
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 14px;
+      gap: 10px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+      z-index: 30;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      font-weight: 700;
+      font-size: 15px;
+      white-space: nowrap;
+      text-decoration: none;
+      color: #fff;
+    }
+    .brand img {
+      width: 28px;
+      height: 28px;
+      border-radius: 6px;
+      object-fit: cover;
+      background: #fff;
+      padding: 2px;
+    }
+    .brand-badge {
+      font-size: 11px;
+      font-weight: 800;
+      background: rgba(255, 255, 255, 0.18);
+      padding: 3px 8px;
+      border-radius: 999px;
+      letter-spacing: 0.3px;
+    }
+
+    .progress-cluster {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(0, 0, 0, 0.22);
+      padding: 4px 8px;
+      border-radius: 10px;
+    }
+    .prog-pill {
+      font-size: 13px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 7px;
+      background: rgba(255, 255, 255, 0.14);
+      color: #fff;
+      white-space: nowrap;
+    }
+    .prog-pill.score {
+      background: rgba(16, 185, 129, 0.28);
+      color: #a7f3d0;
+    }
+    .submit-top-btn {
+      border: none;
+      border-radius: 8px;
+      padding: 6px 14px;
+      font-size: 13px;
+      font-weight: 800;
+      font-family: inherit;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: 0.16s ease;
+      background: #10b981;
+      color: #fff;
+      box-shadow: 0 2px 8px rgba(16, 185, 129, 0.35);
+    }
+    .submit-top-btn:hover:not(:disabled) {
+      background: #059669;
+      transform: translateY(-1px);
+    }
+    .submit-top-btn:disabled {
+      background: rgba(255, 255, 255, 0.18);
+      color: rgba(255, 255, 255, 0.65);
+      box-shadow: none;
+      cursor: not-allowed;
+    }
+    .submit-top-btn.submitted-mode {
+      background: #f59e0b;
+      color: #0f172a;
+      box-shadow: 0 2px 8px rgba(245, 158, 11, 0.35);
+    }
+
+    .topbar-controls {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-wrap: nowrap;
+    }
+    .speed-select {
+      background: rgba(255, 255, 255, 0.14);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      border-radius: 8px;
+      padding: 0 9px;
+      height: 32px;
+      font-size: 12.5px;
+      font-weight: 600;
+      font-family: inherit;
+      outline: none;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+    .speed-select option { color: #0f172a; background: #ffffff; }
+
+    .hdr-btn {
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      color: #fff;
+      border-radius: 8px;
+      height: 32px;
+      padding: 0 10px;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      white-space: nowrap;
+      transition: 0.15s;
+      font-family: inherit;
+    }
+    .hdr-btn:hover { background: rgba(255, 255, 255, 0.25); }
+    .hdr-btn.active {
+      background: #f59e0b;
+      color: #0f172a;
+      border-color: #f59e0b;
+    }
+
+    /* MAIN WORKSPACE */
+    .workspace {
+      flex: 1;
+      display: flex;
+      min-height: 0;
+      overflow: hidden;
+    }
+
+    /* COMPACT FILMSTRIP */
+    .filmstrip {
+      width: 108px;
+      flex-shrink: 0;
+      background: var(--bg-sidebar);
+      border-right: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      min-height: 0;
+      transition: width 0.2s ease, opacity 0.2s ease;
+    }
+    .filmstrip.collapsed {
+      width: 0;
+      border-right: none;
+      overflow: hidden;
+      opacity: 0;
+    }
+    .filmstrip-head {
+      padding: 8px 6px;
+      font-size: 11.5px;
+      font-weight: 800;
+      color: var(--text-soft);
+      text-align: center;
+      letter-spacing: 0.4px;
+      border-bottom: 1px solid var(--border);
+      white-space: nowrap;
+    }
+    .filmstrip-list {
+      flex: 1;
+      overflow-y: auto;
+      padding: 7px 6px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .thumb-card {
+      border: 2px solid var(--border);
+      background: var(--bg-slide);
+      border-radius: 8px;
+      padding: 5px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      transition: all 0.14s ease;
+      width: 100%;
+      color: var(--text-main);
+      font-family: inherit;
+    }
+    .thumb-card:hover { border-color: var(--accent); }
+    .thumb-card.thumb-correct {
+      border-color: #10b981;
+      background: var(--ans-bg);
+    }
+    .thumb-card.thumb-wrong {
+      border-color: #ef4444;
+      background: var(--wrong-bg);
+    }
+    .thumb-card.active {
+      border-color: #2563eb;
+      box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.24);
+    }
+    body.dark .thumb-card.active {
+      border-color: #f59e0b;
+      box-shadow: 0 0 0 2px rgba(245, 158, 11, 0.28);
+    }
+    .thumb-top-row {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--text-soft);
+    }
+    .thumb-card.active .thumb-top-row { color: var(--accent); }
+    .thumb-mark {
+      font-size: 11px;
+      font-weight: 800;
+      line-height: 1;
+    }
+    .thumb-mark.ok { color: #10b981; }
+    .thumb-mark.bad { color: #ef4444; }
+    .thumb-img {
+      width: 100%;
+      height: 50px;
+      border-radius: 4px;
+      object-fit: cover;
+      background: #cbd5e1;
+      display: block;
+    }
+
+    /* WIDESCREEN STAGE */
+    .stage-wrap {
+      flex: 1;
+      min-width: 0;
+      min-height: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px 18px 16px;
+      overflow-y: auto;
+    }
+    .slide-canvas {
+      width: 100%;
+      max-width: 1560px;
+      min-height: 100%;
+      background: var(--bg-slide);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      box-shadow: var(--shadow-slide);
+      padding: 16px 26px 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    /* SLIDE TOP BAR */
+    .slide-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+      flex-wrap: wrap;
+    }
+    .slide-badges {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .badge-num {
+      background: var(--brand);
+      color: #fff;
+      font-weight: 800;
+      font-size: 14.5px;
+      padding: 6px 13px;
+      border-radius: 8px;
+      letter-spacing: 0.3px;
+    }
+    body.dark .badge-num { background: #2563eb; }
+    .status-pill {
+      font-weight: 700;
+      font-size: 14px;
+      padding: 6px 13px;
+      border-radius: 8px;
+      border: 1px solid transparent;
+    }
+    .status-pill.pending {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border-color: rgba(37, 99, 235, 0.25);
+    }
+    .status-pill.correct {
+      background: var(--ans-bg);
+      color: #059669;
+      border-color: var(--ans-border);
+    }
+    body.dark .status-pill.correct { color: #34d399; }
+    .status-pill.wrong {
+      background: var(--wrong-bg);
+      color: var(--wrong-fg);
+      border-color: var(--wrong-border);
+    }
+    .badge-src {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-soft);
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      padding: 5px 11px;
+      border-radius: 999px;
+    }
+
+    .slide-actions {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-wrap: wrap;
+    }
+    .act-btn {
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      color: var(--text-main);
+      padding: 7px 13px;
+      border-radius: 9px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: 0.15s;
+      white-space: nowrap;
+    }
+    .act-btn:hover:not(:disabled) { border-color: var(--accent); color: var(--accent); }
+    .act-btn:disabled { opacity: 0.38; cursor: not-allowed; }
+    .act-btn.primary {
+      background: #2563eb;
+      color: #fff;
+      border-color: #2563eb;
+    }
+    .act-btn.primary:hover { background: #1d4ed8; color: #fff; }
+    .act-btn.loop-on {
+      background: #f59e0b;
+      color: #111827;
+      border-color: #f59e0b;
+    }
+
+    /* PART 1 LAYOUT: LEFT PHOTO / RIGHT CHOICES & SHADOWING */
+    .p1-grid {
+      flex: 1;
+      display: grid;
+      grid-template-columns: minmax(340px, 46%) minmax(400px, 54%);
+      gap: 24px;
+      align-items: center;
+      min-height: 0;
+    }
+    .photo-stage {
+      background: #0f172a;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      overflow: hidden;
+      height: 100%;
+      max-height: 620px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      cursor: zoom-in;
+    }
+    .photo-stage img {
+      width: 100%;
+      height: 100%;
+      max-height: 600px;
+      object-fit: contain;
+      display: block;
+    }
+    .photo-zoom-hint {
+      position: absolute;
+      bottom: 10px;
+      right: 10px;
+      background: rgba(15, 23, 42, 0.72);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      pointer-events: none;
+    }
+
+    .p1-right {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 14px;
+      height: 100%;
+    }
+
+    .pick-hint {
+      padding: 10px 14px;
+      border-radius: 10px;
+      background: var(--accent-soft);
+      border: 1px solid rgba(37, 99, 235, 0.25);
+      color: var(--accent);
+      font-size: 15px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .sentences-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+
+    .seg-card {
+      position: relative;
+      background: var(--bg-card);
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      padding: 13px 16px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      transition: all 0.16s ease;
+      cursor: pointer;
+    }
+    .seg-card:hover {
+      background: var(--bg-card-hover);
+      border-color: #93c5fd;
+    }
+    .seg-card.pickable:hover {
+      transform: translateX(3px);
+      border-color: #2563eb;
+      box-shadow: 0 6px 18px -8px rgba(37, 99, 235, 0.35);
+    }
+    .seg-card.active {
+      border-color: #2563eb;
+      background: var(--accent-soft);
+      box-shadow: 0 6px 20px -6px rgba(37, 99, 235, 0.35);
+    }
+    body.dark .seg-card.active {
+      border-color: #60a5fa;
+      box-shadow: 0 6px 22px -6px rgba(96, 165, 250, 0.3);
+    }
+    .seg-card.loop-locked {
+      outline: 2px dashed #f59e0b;
+      outline-offset: 2px;
+    }
+    .seg-card.reveal-correct {
+      background: var(--ans-bg);
+      border-color: var(--ans-border);
+    }
+    .seg-card.reveal-wrong {
+      background: var(--wrong-bg);
+      border-color: var(--wrong-border);
+    }
+    .seg-card.active.reveal-correct {
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.25), 0 6px 20px -6px rgba(16, 185, 129, 0.35);
+    }
+
+    .seg-badge {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: #e2e8f0;
+      color: #1e293b;
+      font-weight: 800;
+      font-size: 16px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    body.dark .seg-badge { background: #253556; color: #e2e8f0; }
+    .seg-card.active .seg-badge { background: #2563eb; color: #fff; }
+    .seg-card.reveal-correct .seg-badge { background: #10b981; color: #fff; }
+    .seg-card.reveal-wrong .seg-badge { background: #ef4444; color: #fff; }
+
+    .seg-body {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .choice-mask-title {
+      font-size: clamp(16.5px, 1.2vw, 18.5px);
+      font-weight: 700;
+      color: var(--text-main);
+    }
+    .seg-text {
+      font-size: clamp(17px, 1.28vw, 19.5px);
+      font-weight: 600;
+      line-height: 1.45;
+      color: var(--text-main);
+    }
+    .seg-vi {
+      font-size: clamp(14px, 1.05vw, 15.5px);
+      font-weight: 500;
+      font-style: italic;
+      color: var(--text-muted);
+      line-height: 1.38;
+    }
+
+    .seg-status {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+    .pick-cta {
+      background: var(--bg-slide);
+      border: 1.5px solid var(--border);
+      color: var(--accent);
+      font-size: 13px;
+      font-weight: 700;
+      padding: 5px 12px;
+      border-radius: 999px;
+      white-space: nowrap;
+      transition: 0.14s;
+    }
+    .seg-card.pickable:hover .pick-cta {
+      background: #2563eb;
+      border-color: #2563eb;
+      color: #fff;
+    }
+    .ans-pill {
+      background: #10b981;
+      color: #fff;
+      font-size: 12.5px;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .wrong-pill {
+      background: #ef4444;
+      color: #fff;
+      font-size: 12.5px;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .seg-play-icon {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(37, 99, 235, 0.1);
+      color: var(--accent);
+      font-size: 11.5px;
+      opacity: 0.85;
+    }
+    .seg-card.active .seg-play-icon {
+      opacity: 1;
+      background: #2563eb;
+      color: #fff;
+    }
+
+    /* WORD-BY-WORD HIGHLIGHT */
+    .w {
+      display: inline-block;
+      padding: 1px 2px;
+      margin: 0 -1px;
+      border-radius: 6px;
+      transition: background-color 0.08s ease, color 0.08s ease, transform 0.08s ease;
+    }
+    .w:hover { background: rgba(37, 99, 235, 0.14); }
+    .w.w-spoken { color: var(--word-spoken-fg); }
+    .w.w-active {
+      background: var(--word-active-bg);
+      color: var(--word-active-fg);
+      font-weight: 800;
+      box-shadow: 0 2px 8px rgba(245, 158, 11, 0.35);
+      transform: translateY(-1px);
+    }
+
+    /* VOCAB BOX & COMPLETE CALLOUT */
+    .vocab-panel {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      padding: 12px 16px;
+      border-radius: 12px;
+      background: var(--vocab-bg);
+      border: 1px solid var(--vocab-border);
+    }
+    .vocab-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 6px 16px;
+    }
+    .vocab-line {
+      color: var(--vocab-fg);
+      font-size: 15.5px;
+      font-weight: 600;
+      line-height: 1.4;
+    }
+
+    .complete-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 16px;
+      border-radius: 12px;
+      background: var(--ans-bg);
+      border: 1.5px solid var(--ans-border);
+      color: #065f46;
+      font-weight: 700;
+      font-size: 15px;
+    }
+    body.dark .complete-banner { color: #6ee7b7; }
+    .complete-submit-btn {
+      border: none;
+      background: #10b981;
+      color: #fff;
+      padding: 9px 18px;
+      border-radius: 9px;
+      font-size: 14.5px;
+      font-weight: 800;
+      font-family: inherit;
+      cursor: pointer;
+      white-space: nowrap;
+      box-shadow: 0 4px 12px rgba(16, 185, 129, 0.35);
+    }
+    .complete-submit-btn:hover { background: #059669; }
+
+    /* LIGHTBOX & SCREENSHOT-READY SUMMARY MODAL */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.74);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 120;
+      padding: 16px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .lightbox-img {
+      max-width: 92vw;
+      max-height: 90vh;
+      border-radius: 12px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.6);
+      cursor: zoom-out;
+    }
+
+    .sum-card {
+      background: var(--bg-slide);
+      color: var(--text-main);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      width: 1040px;
+      max-width: 96vw;
+      max-height: 94vh;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.45);
+    }
+    .sum-head {
+      background: linear-gradient(90deg, var(--brand), var(--brand-2));
+      color: #fff;
+      padding: 14px 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      border-radius: 18px 18px 0 0;
+    }
+    .sum-title {
+      font-size: 18px;
+      font-weight: 800;
+      letter-spacing: 0.2px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .sum-head-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .attempt-pill {
+      background: rgba(255, 255, 255, 0.2);
+      color: #fff;
+      font-size: 13px;
+      font-weight: 800;
+      padding: 4px 11px;
+      border-radius: 999px;
+    }
+    .sum-close {
+      background: rgba(255, 255, 255, 0.18);
+      border: none;
+      color: #fff;
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      font-size: 18px;
+      cursor: pointer;
+    }
+    .sum-body {
+      padding: 16px 22px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .sum-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 9px 14px;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+    .student-name-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--text-main);
+      font-weight: 700;
+    }
+    .student-name-input {
+      border: 1px dashed var(--border);
+      background: var(--bg-slide);
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 7px;
+      width: 310px;
+      max-width: 100%;
+      outline: none;
+    }
+    .student-name-input:focus { border-color: var(--accent); border-style: solid; }
+
+    .sum-kpis {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+    .kpi-box {
+      background: var(--bg-card);
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 14px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+    }
+    .kpi-box.score {
+      background: var(--ans-bg);
+      border-color: var(--ans-border);
+    }
+    .kpi-label {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-soft);
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+    }
+    .kpi-val {
+      font-size: 24px;
+      font-weight: 800;
+      color: var(--text-main);
+      line-height: 1.15;
+    }
+    .kpi-box.score .kpi-val { color: #059669; }
+    body.dark .kpi-box.score .kpi-val { color: #34d399; }
+
+    .sum-grid {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 8px;
+    }
+    .sum-cell {
+      border: 1.5px solid var(--border);
+      border-radius: 9px;
+      padding: 7px 8px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      cursor: pointer;
+      transition: transform 0.12s ease;
+      font-family: inherit;
+      background: var(--bg-card);
+      color: var(--text-main);
+    }
+    .sum-cell:hover { transform: translateY(-1px); }
+    .sum-cell.ok {
+      background: var(--ans-bg);
+      border-color: var(--ans-border);
+    }
+    .sum-cell.bad {
+      background: var(--wrong-bg);
+      border-color: var(--wrong-border);
+    }
+    .sum-cell-num {
+      font-size: 11.5px;
+      font-weight: 800;
+      color: var(--text-soft);
+    }
+    .sum-cell-res {
+      font-size: 13px;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+    .sum-cell.ok .sum-cell-res { color: #059669; }
+    body.dark .sum-cell.ok .sum-cell-res { color: #34d399; }
+    .sum-cell.bad .sum-cell-res { color: var(--wrong-fg); }
+
+    .sum-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-top: 4px;
+      flex-wrap: wrap;
+    }
+    .sum-tip {
+      font-size: 12.5px;
+      color: var(--text-soft);
+      font-weight: 600;
+    }
+    .sum-btns {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .sum-btn {
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      color: var(--text-main);
+      padding: 8px 15px;
+      border-radius: 9px;
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .sum-btn:hover { border-color: var(--accent); color: var(--accent); }
+    .sum-btn.primary {
+      background: #2563eb;
+      border-color: #2563eb;
+      color: #fff;
+    }
+    .sum-btn.primary:hover { background: #1d4ed8; color: #fff; }
+
+    @media (max-width: 980px) {
+      .p1-grid { grid-template-columns: 1fr; }
+      .filmstrip { width: 86px; }
+      .brand-title, .brand-badge { display: none; }
+      .sum-grid { grid-template-columns: repeat(5, 1fr); }
+    }
+    @media (max-width: 640px) {
+      .sum-grid { grid-template-columns: repeat(3, 1fr); }
+      .sum-kpis { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="index.html" title="Quay về trang chủ Windy TOEIC">
+        <img src="logo.png" alt="Windy TOEIC" onerror="this.style.display='none'" />
+        <span class="brand-title">WINDY TOEIC</span>
+        <span class="brand-badge">BÀI TẬP PART 1</span>
+      </a>
+
+      <div class="progress-cluster">
+        <span class="prog-pill" id="progCount">Đã làm: 0 / 30</span>
+        <span class="prog-pill score" id="progCorrect">Đúng: 0</span>
+        <button class="submit-top-btn" id="btnSubmitTop" disabled title="Hãy hoàn thành đủ 30/30 câu để nộp bài">📩 Nộp bài</button>
+      </div>
+
+      <div class="topbar-controls">
+        <select class="speed-select" id="speedSelect" title="Tốc độ phát">
+          <option value="0.75">0.75x</option>
+          <option value="0.9">0.9x</option>
+          <option value="1" selected>1.0x</option>
+          <option value="1.15">1.15x</option>
+          <option value="1.25">1.25x</option>
+          <option value="1.5">1.5x</option>
+        </select>
+        <button class="hdr-btn active" id="btnSidebar" title="Ẩn/hiện danh sách câu (Phím S)">☰</button>
+        <button class="hdr-btn" id="btnTheme" title="Đổi nền Sáng / Tối">🌙</button>
+        <button class="hdr-btn" id="btnFullscreen" title="Toàn màn hình (Phím F)">⛶ Full</button>
+      </div>
+    </header>
+
+    <div class="workspace">
+      <aside class="filmstrip" id="filmstrip">
+        <div class="filmstrip-head" id="filmstripCount">1 / 30</div>
+        <div class="filmstrip-list" id="filmstripList"></div>
+      </aside>
+
+      <main class="stage-wrap">
+        <section class="slide-canvas" id="slideCanvas">
+          <div style="padding: 60px; text-align: center; color: var(--text-soft); font-weight: 600;">
+            Đang tải dữ liệu 30 câu Bài tập Listening Part 1...
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- IMAGE ZOOM LIGHTBOX -->
+  <div class="modal-backdrop" id="lightboxModal">
+    <img class="lightbox-img" id="lightboxImg" src="" alt="Phóng to tranh Part 1" />
+  </div>
+
+  <!-- SCREENSHOT-READY SUMMARY REPORT -->
+  <div class="modal-backdrop" id="summaryModal">
+    <div class="sum-card" id="summaryCard">
+      <div class="sum-head">
+        <div class="sum-title">📊 KẾT QUẢ BÀI TẬP LISTENING PART 1: TRANH</div>
+        <div class="sum-head-right">
+          <span class="attempt-pill" id="sumAttemptPill">Lần làm: #1</span>
+          <button class="sum-close" id="btnCloseSummary" title="Đóng">×</button>
+        </div>
+      </div>
+      <div class="sum-body">
+        <div class="sum-meta">
+          <div class="student-name-wrap">
+            <span>👤 Học viên:</span>
+            <input type="text" class="student-name-input" id="sumStudentName" placeholder="Nhập họ tên &amp; lớp trước khi chụp..." />
+          </div>
+          <span id="sumTimestamp">Nộp lúc: --</span>
+          <span id="sumDuration">Thời gian làm: --</span>
+        </div>
+
+        <div class="sum-kpis">
+          <div class="kpi-box score">
+            <span class="kpi-label">Điểm số</span>
+            <span class="kpi-val" id="sumScoreVal">0 / 30</span>
+          </div>
+          <div class="kpi-box">
+            <span class="kpi-label">Tỷ lệ chính xác</span>
+            <span class="kpi-val" id="sumPctVal">0%</span>
+          </div>
+          <div class="kpi-box">
+            <span class="kpi-label">Chi tiết đúng / sai</span>
+            <span class="kpi-val" id="sumDetailVal" style="font-size: 20px;">0 Đúng • 0 Sai</span>
+          </div>
+        </div>
+
+        <div class="sum-grid" id="sumGrid"></div>
+
+        <div class="sum-foot">
+          <span class="sum-tip">📸 Chụp màn hình bảng tổng kết này để nộp giáo viên • Bấm từng ô câu để nghe &amp; Shadowing lại</span>
+          <div class="sum-btns">
+            <button class="sum-btn primary" id="btnReviewMode">🔍 Xem lại &amp; Shadowing</button>
+            <button class="sum-btn" id="btnRetryNew">🔄 Làm lại lượt mới</button>
+            <a class="sum-btn" href="index.html">🏠 Về trang chủ</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <audio id="audioEl" preload="auto"></audio>
+
+  <script>
+    (function () {
+      'use strict';
+
+      const LS_THEME = 'win_p1ex_theme';
+      const LS_SPEED = 'win_p1ex_speed';
+      const LS_LOOP = 'win_p1ex_loop';
+      const LS_PROGRESS = 'win_p1_practice_v1';
+
+      function readDefaultStudentName() {
+        const n = (localStorage.getItem('win_studentName') || localStorage.getItem('win_last_name') || '').trim();
+        const c = (localStorage.getItem('win_classCode') || localStorage.getItem('win_last_class') || '').trim();
+        if (n && c) return n + ' (' + c + ')';
+        return n || '';
+      }
+
+      function createFreshProgress(attemptNum, keepName) {
+        return {
+          attempt: attemptNum || 1,
+          startedAt: Date.now(),
+          submitted: false,
+          submittedAt: null,
+          studentName: keepName !== undefined ? keepName : readDefaultStudentName(),
+          answers: {},
+        };
+      }
+
+      function loadProgress() {
+        try {
+          const raw = localStorage.getItem(LS_PROGRESS);
+          if (raw) {
+            const p = JSON.parse(raw);
+            if (p && typeof p === 'object' && p.answers && typeof p.answers === 'object') {
+              return {
+                attempt: Number(p.attempt) || 1,
+                startedAt: Number(p.startedAt) || Date.now(),
+                submitted: Boolean(p.submitted),
+                submittedAt: p.submittedAt ? Number(p.submittedAt) : null,
+                studentName: typeof p.studentName === 'string' && p.studentName ? p.studentName : readDefaultStudentName(),
+                answers: p.answers,
+              };
+            }
+          }
+        } catch (err) {}
+        return createFreshProgress(1);
+      }
+
+      const state = {
+        data: null,
+        items: [],
+        idx: 0,
+        progress: loadProgress(),
+        speed: parseFloat(localStorage.getItem(LS_SPEED) || '1') || 1,
+        loopOn: localStorage.getItem(LS_LOOP) === 'true',
+        darkOn: localStorage.getItem(LS_THEME) === 'dark',
+        sidebarOpen: window.innerWidth >= 780,
+        activeSegIdx: -1,
+        activeWordIdx: -1,
+        lockedSegIdx: 0,
+        loopPauseTimer: null,
+        isLoopPausing: false,
+        rafId: null,
+        audioBlobCache: new Map(),
+        loadedAudioUrl: null,
+        readyPromise: null,
+      };
+
+      const el = {
+        audio: document.getElementById('audioEl'),
+        filmstrip: document.getElementById('filmstrip'),
+        filmstripCount: document.getElementById('filmstripCount'),
+        filmstripList: document.getElementById('filmstripList'),
+        slideCanvas: document.getElementById('slideCanvas'),
+        progCount: document.getElementById('progCount'),
+        progCorrect: document.getElementById('progCorrect'),
+        btnSubmitTop: document.getElementById('btnSubmitTop'),
+        speedSelect: document.getElementById('speedSelect'),
+        btnSidebar: document.getElementById('btnSidebar'),
+        btnTheme: document.getElementById('btnTheme'),
+        btnFullscreen: document.getElementById('btnFullscreen'),
+        lightboxModal: document.getElementById('lightboxModal'),
+        lightboxImg: document.getElementById('lightboxImg'),
+        summaryModal: document.getElementById('summaryModal'),
+        sumAttemptPill: document.getElementById('sumAttemptPill'),
+        sumStudentName: document.getElementById('sumStudentName'),
+        sumTimestamp: document.getElementById('sumTimestamp'),
+        sumDuration: document.getElementById('sumDuration'),
+        sumScoreVal: document.getElementById('sumScoreVal'),
+        sumPctVal: document.getElementById('sumPctVal'),
+        sumDetailVal: document.getElementById('sumDetailVal'),
+        sumGrid: document.getElementById('sumGrid'),
+        btnCloseSummary: document.getElementById('btnCloseSummary'),
+        btnReviewMode: document.getElementById('btnReviewMode'),
+        btnRetryNew: document.getElementById('btnRetryNew'),
+      };
+
+      function saveProgress() {
+        try {
+          localStorage.setItem(LS_PROGRESS, JSON.stringify(state.progress));
+        } catch (err) {}
+      }
+
+      function escapeHtml(s) {
+        return String(s || '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      function getCurrentItem() {
+        return state.items[state.idx] || null;
+      }
+
+      function isAnswered(item) {
+        return Boolean(item && state.progress.answers[item.id]);
+      }
+
+      function getCounts() {
+        let done = 0;
+        let correct = 0;
+        state.items.forEach(it => {
+          const r = state.progress.answers[it.id];
+          if (r) {
+            done++;
+            if (r.correct) correct++;
+          }
+        });
+        return { done, correct, total: state.items.length };
+      }
+
+      function cancelLoopTimer() {
+        if (state.loopPauseTimer) {
+          clearTimeout(state.loopPauseTimer);
+          state.loopPauseTimer = null;
+        }
+        state.isLoopPausing = false;
+      }
+
+      function applyPreferences() {
+        document.body.classList.toggle('dark', state.darkOn);
+        el.btnTheme.textContent = state.darkOn ? '☀️' : '🌙';
+        el.speedSelect.value = String(state.speed);
+        el.audio.playbackRate = state.speed;
+        el.filmstrip.classList.toggle('collapsed', !state.sidebarOpen);
+        el.btnSidebar.classList.toggle('active', state.sidebarOpen);
+      }
+
+      function updateProgressHeader() {
+        const { done, correct, total } = getCounts();
+        el.progCount.textContent = 'Đã làm: ' + done + ' / ' + total;
+        el.progCorrect.textContent = 'Đúng: ' + correct;
+
+        if (state.progress.submitted) {
+          el.btnSubmitTop.disabled = false;
+          el.btnSubmitTop.classList.add('submitted-mode');
+          el.btnSubmitTop.textContent = '📊 Xem bảng tổng kết';
+          el.btnSubmitTop.title = 'Mở lại bảng tổng kết kết quả';
+        } else {
+          el.btnSubmitTop.classList.remove('submitted-mode');
+          el.btnSubmitTop.textContent = '📩 Nộp bài';
+          el.btnSubmitTop.disabled = total === 0 || done < total;
+          el.btnSubmitTop.title = done < total
+            ? 'Hãy hoàn thành đủ ' + total + '/' + total + ' câu để nộp bài'
+            : 'Nộp bài và xem bảng tổng kết';
+        }
+      }
+
+      function renderFilmstrip() {
+        el.filmstripList.innerHTML = state.items.map((item, i) => {
+          const numStr = String(item.num).padStart(2, '0');
+          const rec = state.progress.answers[item.id];
+          const cls = rec ? (rec.correct ? ' thumb-correct' : ' thumb-wrong') : '';
+          const actCls = i === state.idx ? ' active' : '';
+          const mark = rec
+            ? (rec.correct
+                ? '<span class="thumb-mark ok">✓ ' + escapeHtml(rec.chosen) + '</span>'
+                : '<span class="thumb-mark bad">✗ ' + escapeHtml(rec.chosen) + '</span>')
+            : '';
+          return (
+            '<button class="thumb-card' + cls + actCls + '" data-idx="' + i + '">' +
+              '<div class="thumb-top-row"><span>' + numStr + '</span>' + mark + '</div>' +
+              '<img class="thumb-img" src="' + escapeHtml(item.image) + '" loading="lazy" alt="Câu ' + numStr + '" />' +
+            '</button>'
+          );
+        }).join('');
+        updateFilmstripActive();
+      }
+
+      function updateFilmstripActive() {
+        const cards = el.filmstripList.querySelectorAll('.thumb-card');
+        cards.forEach((c, i) => c.classList.toggle('active', i === state.idx));
+        const active = cards[state.idx];
+        if (active) active.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+        el.filmstripCount.textContent = state.items.length
+          ? (state.idx + 1) + ' / ' + state.items.length
+          : '0 / 0';
+      }
+
+      function renderTopBadgesHtml(item) {
+        const total = state.items.length;
+        const rec = state.progress.answers[item.id];
+        let statusHtml = '<span class="status-pill pending">Chưa chọn đáp án</span>';
+        let srcHtml = '';
+        if (rec) {
+          if (rec.correct) {
+            statusHtml = '<span class="status-pill correct">✓ Chính xác (Đáp án ' + escapeHtml(item.answer) + ')</span>';
+          } else {
+            statusHtml = '<span class="status-pill wrong">✗ Bạn chọn ' + escapeHtml(rec.chosen) + ' • Đúng: ' + escapeHtml(item.answer) + '</span>';
+          }
+          srcHtml = '<span class="badge-src">' + escapeHtml(item.etsRef) + '</span>';
+        }
+        return '<span class="badge-num">PART 1 • CÂU ' + item.num + ' / ' + total + '</span>' + statusHtml + srcHtml;
+      }
+
+      function renderRightColumnHtml(item) {
+        const rec = state.progress.answers[item.id];
+        const { done, total } = getCounts();
+
+        if (!rec) {
+          const cardsHtml = item.segments.map((seg, si) =>
+            '<div class="seg-card pickable" data-choice="' + escapeHtml(seg.id) + '" data-seg="' + si + '">' +
+              '<span class="seg-badge">' + escapeHtml(seg.id) + '</span>' +
+              '<div class="seg-body">' +
+                '<div class="choice-mask-title">Đáp án ' + escapeHtml(seg.id) + '</div>' +
+              '</div>' +
+              '<div class="seg-status">' +
+                '<span class="pick-cta">Chọn ' + escapeHtml(seg.id) + '</span>' +
+              '</div>' +
+            '</div>'
+          ).join('');
+
+          return (
+            '<div class="pick-hint">' +
+              '<span>🎧 Nghe audio và chọn đáp án đúng — chọn xong sẽ hiện đáp án &amp; khóa câu này</span>' +
+            '</div>' +
+            '<div class="sentences-stack">' + cardsHtml + '</div>'
+          );
+        }
+
+        const cardsHtml = item.segments.map((seg, si) => {
+          const isChosen = rec.chosen === seg.id;
+          const isRight = seg.isAnswer;
+          let stateCls = '';
+          let pillHtml = '';
+          if (isRight) {
+            stateCls = ' reveal-correct';
+            pillHtml = '<span class="ans-pill">' + (isChosen ? '✓ Chính xác' : '✓ Đáp án đúng') + '</span>';
+          } else if (isChosen) {
+            stateCls = ' reveal-wrong';
+            pillHtml = '<span class="wrong-pill">✗ Bạn chọn</span>';
+          }
+
+          const wordsHtml = seg.words.map((w, wi) =>
+            '<span class="w" data-seg="' + si + '" data-widx="' + wi + '">' + escapeHtml(w.w) + '</span>'
+          ).join(' ');
+
+          return (
+            '<div class="seg-card' + stateCls + '" data-seg="' + si + '">' +
+              '<span class="seg-badge">' + escapeHtml(seg.id) + '</span>' +
+              '<div class="seg-body">' +
+                '<div class="seg-text">' + wordsHtml + '</div>' +
+                '<div class="seg-vi">' + escapeHtml(seg.vi) + '</div>' +
+              '</div>' +
+              '<div class="seg-status">' +
+                pillHtml +
+                '<span class="seg-play-icon">▶</span>' +
+              '</div>' +
+            '</div>'
+          );
+        }).join('');
+
+        const vocabHtml = item.vocab && item.vocab.length
+          ? '<div class="vocab-panel"><div class="vocab-list">' +
+              item.vocab.map(v => '<div class="vocab-line">' + escapeHtml(v) + '</div>').join('') +
+            '</div></div>'
+          : '';
+
+        const completeHtml = done === total
+          ? '<div class="complete-banner">' +
+              '<span>🎉 Bạn đã hoàn thành đủ ' + done + '/' + total + ' câu!</span>' +
+              '<button class="complete-submit-btn" id="btnSubmitInline">' +
+                (state.progress.submitted ? '📊 Xem bảng tổng kết' : '📩 Nộp bài &amp; Xem bảng tổng kết') +
+              '</button>' +
+            '</div>'
+          : '';
+
+        return (
+          '<div class="sentences-stack">' + cardsHtml + '</div>' +
+          vocabHtml +
+          completeHtml
+        );
+      }
+
+      function wireSlideControls() {
+        const btnPlay = document.getElementById('btnPlay');
+        if (btnPlay) {
+          btnPlay.onclick = async () => {
+            const item = getCurrentItem();
+            if (!item) return;
+            cancelLoopTimer();
+            const ok = await prepareAudio(item);
+            if (!ok) return;
+            if (el.audio.paused) {
+              el.audio.playbackRate = state.speed;
+              el.audio.play().catch(() => {});
+            } else {
+              el.audio.pause();
+            }
+          };
+        }
+
+        const btnLoop = document.getElementById('btnLoop');
+        if (btnLoop) {
+          btnLoop.onclick = () => {
+            state.loopOn = !state.loopOn;
+            localStorage.setItem(LS_LOOP, String(state.loopOn));
+            if (!state.loopOn) cancelLoopTimer();
+            btnLoop.classList.toggle('loop-on', state.loopOn);
+            btnLoop.textContent = state.loopOn ? '🔁 Lặp 1 câu: BẬT' : '🔁 Lặp 1 câu: TẮT';
+            syncHighlightsNow();
+          };
+        }
+
+        const btnPrevQ = document.getElementById('btnPrevQ');
+        if (btnPrevQ) btnPrevQ.onclick = () => goSlide(state.idx - 1);
+
+        const btnNextQ = document.getElementById('btnNextQ');
+        if (btnNextQ) btnNextQ.onclick = () => goSlide(state.idx + 1);
+
+        const btnSubmitInline = document.getElementById('btnSubmitInline');
+        if (btnSubmitInline) btnSubmitInline.onclick = () => handleSubmitClick();
+
+        const photoStage = document.getElementById('photoStage');
+        if (photoStage) {
+          photoStage.onclick = () => {
+            const item = getCurrentItem();
+            if (!item) return;
+            el.lightboxImg.src = item.image;
+            el.lightboxModal.classList.add('open');
+          };
+        }
+      }
+
+      function renderSlide() {
+        const item = getCurrentItem();
+        if (!item) {
+          el.slideCanvas.innerHTML = '<div style="padding:60px;text-align:center;">Không có câu hỏi.</div>';
+          return;
+        }
+        const isPlaying = !el.audio.paused && state.loadedAudioUrl === item.audio;
+
+        el.slideCanvas.innerHTML =
+          '<div class="slide-top">' +
+            '<div class="slide-badges" id="slideBadges">' + renderTopBadgesHtml(item) + '</div>' +
+            '<div class="slide-actions">' +
+              '<button class="act-btn primary" id="btnPlay">' + (isPlaying ? '⏸ Dừng' : '▶ Phát') + '</button>' +
+              '<button class="act-btn' + (state.loopOn ? ' loop-on' : '') + '" id="btnLoop">' +
+                (state.loopOn ? '🔁 Lặp 1 câu: BẬT' : '🔁 Lặp 1 câu: TẮT') +
+              '</button>' +
+              '<button class="act-btn" id="btnPrevQ"' + (state.idx <= 0 ? ' disabled' : '') + '>← Câu trước</button>' +
+              '<button class="act-btn" id="btnNextQ"' + (state.idx >= state.items.length - 1 ? ' disabled' : '') + '>Câu tiếp →</button>' +
+            '</div>' +
+          '</div>' +
+          '<div class="p1-grid">' +
+            '<div class="photo-stage" id="photoStage">' +
+              '<img src="' + escapeHtml(item.image) + '" alt="Câu ' + item.num + '" />' +
+              '<span class="photo-zoom-hint">🔍 Bấm phóng to</span>' +
+            '</div>' +
+            '<div class="p1-right" id="p1Right">' + renderRightColumnHtml(item) + '</div>' +
+          '</div>';
+
+        wireSlideControls();
+        syncHighlightsNow();
+      }
+
+      function submitChoice(item, chosenLetter) {
+        if (!item || state.progress.answers[item.id]) return;
+        state.progress.answers[item.id] = {
+          chosen: chosenLetter,
+          correct: chosenLetter === item.answer,
+          answeredAt: Date.now(),
+        };
+        saveProgress();
+
+        updateProgressHeader();
+        renderFilmstrip();
+
+        // Update top badges + right column cleanly in place so photo & playing audio don't flicker
+        const badges = document.getElementById('slideBadges');
+        const rightCol = document.getElementById('p1Right');
+        if (badges && rightCol) {
+          badges.innerHTML = renderTopBadgesHtml(item);
+          rightCol.innerHTML = renderRightColumnHtml(item);
+          const btnSubmitInline = document.getElementById('btnSubmitInline');
+          if (btnSubmitInline) btnSubmitInline.onclick = () => handleSubmitClick();
+          syncHighlightsNow();
+        } else {
+          renderSlide();
+        }
+      }
+
+      function getBlobUrlForAudio(url) {
+        const safeUrl = encodeURI(url);
+        if (!state.audioBlobCache.has(url)) {
+          const p = fetch(safeUrl)
+            .then(r => {
+              if (!r.ok) throw new Error('HTTP ' + r.status);
+              return r.blob();
+            })
+            .then(b => URL.createObjectURL(b))
+            .catch(() => safeUrl);
+          state.audioBlobCache.set(url, p);
+        }
+        return state.audioBlobCache.get(url);
+      }
+
+      function waitForAudioMetadata() {
+        if (el.audio.readyState >= 1) return Promise.resolve();
+        return new Promise(resolve => {
+          const done = () => {
+            el.audio.removeEventListener('loadedmetadata', done);
+            resolve();
+          };
+          el.audio.addEventListener('loadedmetadata', done, { once: true });
+        });
+      }
+
+      async function prepareAudio(item) {
+        const audioUrl = item.audio;
+        if (state.loadedAudioUrl === audioUrl && state.readyPromise) {
+          return state.readyPromise;
+        }
+        state.loadedAudioUrl = audioUrl;
+        const p = (async () => {
+          const resolvedSrc = await getBlobUrlForAudio(audioUrl);
+          if (getCurrentItem()?.audio !== audioUrl) return false;
+          if (el.audio.getAttribute('src') !== resolvedSrc) {
+            el.audio.src = resolvedSrc;
+            el.audio.load();
+          }
+          await waitForAudioMetadata();
+          return getCurrentItem()?.audio === audioUrl;
+        })();
+        state.readyPromise = p;
+        return p;
+      }
+
+      function loadSlide(idx) {
+        cancelLoopTimer();
+        el.audio.pause();
+        state.idx = idx;
+        state.activeSegIdx = -1;
+        state.activeWordIdx = -1;
+        state.lockedSegIdx = 0;
+        state.loadedAudioUrl = null;
+        state.readyPromise = null;
+
+        const item = getCurrentItem();
+        if (!item) return;
+        el.audio.playbackRate = state.speed;
+        updateFilmstripActive();
+        renderSlide();
+        prepareAudio(item);
+      }
+
+      function goSlide(idx) {
+        if (idx < 0 || idx >= state.items.length) return;
+        loadSlide(idx);
+      }
+
+      async function playSegment(segIdx, wordIdx = null) {
+        const item = getCurrentItem();
+        if (!item || !isAnswered(item) || !item.segments[segIdx]) return;
+        cancelLoopTimer();
+
+        const seg = item.segments[segIdx];
+        let targetTime = seg.start;
+        if (wordIdx !== null && seg.words[wordIdx]) {
+          targetTime = Math.max(seg.start, seg.words[wordIdx].s - 0.04);
+        }
+        state.lockedSegIdx = segIdx;
+
+        const ok = await prepareAudio(item);
+        if (!ok) return;
+
+        el.audio.currentTime = targetTime;
+        el.audio.playbackRate = state.speed;
+        el.audio.play().catch(() => {});
+        syncHighlightsNow();
+      }
+
+      function clearWordClasses(card) {
+        card.querySelectorAll('.w.w-active, .w.w-spoken').forEach(sp => {
+          sp.classList.remove('w-active', 'w-spoken');
+        });
+      }
+
+      function syncHighlightsNow() {
+        const item = getCurrentItem();
+        if (!item) return;
+
+        if (!isAnswered(item)) {
+          // Never highlight choice A/B/C/D words or leak timing before answering
+          state.activeSegIdx = -1;
+          state.activeWordIdx = -1;
+          return;
+        }
+
+        const t = el.audio.currentTime || 0;
+        let foundSeg = -1;
+        if (t > 0.01 || !el.audio.paused) {
+          for (let i = 0; i < item.segments.length; i++) {
+            const sg = item.segments[i];
+            if (t >= sg.cueStart && t <= sg.end + 0.04) {
+              foundSeg = i;
+              break;
+            }
+          }
+        }
+
+        if (state.loopOn && !el.audio.paused && !state.isLoopPausing) {
+          const loopSeg = item.segments[state.lockedSegIdx] || item.segments[0];
+          if (loopSeg && t >= loopSeg.end) {
+            el.audio.pause();
+            state.isLoopPausing = true;
+            const btnPlay = document.getElementById('btnPlay');
+            if (btnPlay) btnPlay.textContent = '🔁 Đang lặp...';
+            state.loopPauseTimer = setTimeout(() => {
+              state.isLoopPausing = false;
+              state.loopPauseTimer = null;
+              if (!state.loopOn) return;
+              el.audio.currentTime = loopSeg.start;
+              el.audio.play().catch(() => {});
+            }, 340);
+            return;
+          }
+        }
+
+        let foundWord = -1;
+        if (foundSeg >= 0) {
+          const words = item.segments[foundSeg].words;
+          for (let wi = 0; wi < words.length; wi++) {
+            const w = words[wi];
+            if (t >= w.s - 0.03 && t <= w.e + 0.05) {
+              foundWord = wi;
+              break;
+            }
+          }
+          state.lockedSegIdx = foundSeg;
+        }
+
+        const cards = el.slideCanvas.querySelectorAll('.seg-card');
+        cards.forEach((card, si) => {
+          const isAct = si === foundSeg;
+          card.classList.toggle('active', isAct);
+          card.classList.toggle('loop-locked', state.loopOn && si === state.lockedSegIdx);
+
+          if (!isAct) {
+            clearWordClasses(card);
+            return;
+          }
+          const words = item.segments[si].words;
+          const spans = card.querySelectorAll('.w');
+          spans.forEach((sp, wi) => {
+            const w = words[wi];
+            const isCurr = wi === foundWord;
+            const isPast = !isCurr && w && t > w.e;
+            sp.classList.toggle('w-active', isCurr);
+            sp.classList.toggle('w-spoken', isPast);
+          });
+        });
+
+        state.activeSegIdx = foundSeg;
+        state.activeWordIdx = foundWord;
+      }
+
+      function tickLoop() {
+        syncHighlightsNow();
+        if (!el.audio.paused) {
+          state.rafId = requestAnimationFrame(tickLoop);
+        } else {
+          state.rafId = null;
+        }
+      }
+
+      function formatDuration(ms) {
+        const sec = Math.max(0, Math.round(ms / 1000));
+        const m = Math.floor(sec / 60);
+        const s = sec % 60;
+        return String(m).padStart(2, '0') + ':' + String(s).padStart(2, '0');
+      }
+
+      function formatDateTime(ts) {
+        const d = new Date(ts);
+        const pad = n => String(n).padStart(2, '0');
+        return pad(d.getHours()) + ':' + pad(d.getMinutes()) + ' — ' + pad(d.getDate()) + '/' + pad(d.getMonth() + 1) + '/' + d.getFullYear();
+      }
+
+      function openSummaryModal() {
+        const { done, correct, total } = getCounts();
+        const wrong = done - correct;
+        const pct = total ? ((correct / total) * 100).toFixed(1) : '0.0';
+        const subTs = state.progress.submittedAt || Date.now();
+        const elapsedMs = Math.max(0, subTs - (state.progress.startedAt || subTs));
+
+        el.sumAttemptPill.textContent = 'Lần làm: #' + state.progress.attempt;
+        el.sumStudentName.value = state.progress.studentName || '';
+        el.sumTimestamp.textContent = 'Nộp lúc: ' + formatDateTime(subTs);
+        el.sumDuration.textContent = 'Thời gian làm: ' + formatDuration(elapsedMs);
+        el.sumScoreVal.textContent = correct + ' / ' + total;
+        el.sumPctVal.textContent = pct.replace(/\.0$/, '') + '%';
+        el.sumDetailVal.textContent = correct + ' Đúng • ' + wrong + ' Sai';
+
+        el.sumGrid.innerHTML = state.items.map((it, i) => {
+          const rec = state.progress.answers[it.id];
+          const ok = rec && rec.correct;
+          const resTxt = rec
+            ? (ok ? '✓ ' + rec.chosen : '✗ ' + rec.chosen + ' → ' + it.answer)
+            : '—';
+          return (
+            '<button class="sum-cell ' + (ok ? 'ok' : 'bad') + '" data-idx="' + i + '">' +
+              '<span class="sum-cell-num">Câu ' + String(it.num).padStart(2, '0') + '</span>' +
+              '<span class="sum-cell-res">' + escapeHtml(resTxt) + '</span>' +
+            '</button>'
+          );
+        }).join('');
+
+        el.summaryModal.classList.add('open');
+      }
+
+      function handleSubmitClick() {
+        const { done, total } = getCounts();
+        if (done < total) return;
+        if (!state.progress.submitted) {
+          state.progress.submitted = true;
+          state.progress.submittedAt = Date.now();
+          saveProgress();
+          updateProgressHeader();
+          const btnSubmitInline = document.getElementById('btnSubmitInline');
+          if (btnSubmitInline) btnSubmitInline.textContent = '📊 Xem bảng tổng kết';
+        }
+        openSummaryModal();
+      }
+
+      // EVENT WIRING
+      el.btnSubmitTop.onclick = () => handleSubmitClick();
+
+      el.sumStudentName.addEventListener('input', () => {
+        state.progress.studentName = el.sumStudentName.value;
+        saveProgress();
+      });
+
+      el.sumGrid.addEventListener('click', e => {
+        const cell = e.target.closest('.sum-cell');
+        if (!cell) return;
+        const idx = parseInt(cell.dataset.idx, 10);
+        el.summaryModal.classList.remove('open');
+        goSlide(idx);
+      });
+
+      el.btnReviewMode.onclick = () => el.summaryModal.classList.remove('open');
+      el.btnCloseSummary.onclick = () => el.summaryModal.classList.remove('open');
+      el.summaryModal.onclick = e => { if (e.target === el.summaryModal) el.summaryModal.classList.remove('open'); };
+
+      el.btnRetryNew.onclick = () => {
+        if (!state.progress.submitted) return;
+        if (!window.confirm('Bạn muốn bắt đầu lượt làm lại mới? Kết quả lần hiện tại sẽ được xóa và tăng số lần làm lên #' + (state.progress.attempt + 1) + '.')) {
+          return;
+        }
+        state.progress = createFreshProgress(state.progress.attempt + 1, state.progress.studentName);
+        saveProgress();
+        el.summaryModal.classList.remove('open');
+        updateProgressHeader();
+        renderFilmstrip();
+        loadSlide(0);
+      };
+
+      el.filmstripList.addEventListener('click', e => {
+        const card = e.target.closest('.thumb-card');
+        if (!card) return;
+        goSlide(parseInt(card.dataset.idx, 10));
+      });
+
+      el.slideCanvas.addEventListener('click', e => {
+        const item = getCurrentItem();
+        if (!item) return;
+
+        if (!isAnswered(item)) {
+          const pickCard = e.target.closest('.seg-card.pickable');
+          if (pickCard && pickCard.dataset.choice) {
+            submitChoice(item, pickCard.dataset.choice);
+          }
+          return;
+        }
+
+        const wSpan = e.target.closest('.w');
+        if (wSpan) {
+          playSegment(parseInt(wSpan.dataset.seg, 10), parseInt(wSpan.dataset.widx, 10));
+          return;
+        }
+        const card = e.target.closest('.seg-card');
+        if (card) {
+          playSegment(parseInt(card.dataset.seg, 10), null);
+        }
+      });
+
+      el.speedSelect.addEventListener('change', () => {
+        state.speed = parseFloat(el.speedSelect.value) || 1;
+        localStorage.setItem(LS_SPEED, String(state.speed));
+        el.audio.playbackRate = state.speed;
+      });
+
+      el.btnSidebar.onclick = () => {
+        state.sidebarOpen = !state.sidebarOpen;
+        applyPreferences();
+      };
+
+      el.btnTheme.onclick = () => {
+        state.darkOn = !state.darkOn;
+        localStorage.setItem(LS_THEME, state.darkOn ? 'dark' : 'light');
+        applyPreferences();
+      };
+
+      el.btnFullscreen.onclick = () => {
+        if (!document.fullscreenElement) {
+          document.documentElement.requestFullscreen?.().catch(() => {});
+        } else {
+          document.exitFullscreen?.().catch(() => {});
+        }
+      };
+
+      el.lightboxModal.onclick = () => el.lightboxModal.classList.remove('open');
+
+      el.audio.addEventListener('play', () => {
+        const btnPlay = document.getElementById('btnPlay');
+        if (btnPlay) btnPlay.textContent = '⏸ Dừng';
+        if (!state.rafId) state.rafId = requestAnimationFrame(tickLoop);
+      });
+      el.audio.addEventListener('pause', () => {
+        const btnPlay = document.getElementById('btnPlay');
+        if (btnPlay) btnPlay.textContent = state.isLoopPausing ? '🔁 Đang lặp...' : '▶ Phát';
+        syncHighlightsNow();
+      });
+      el.audio.addEventListener('ended', async () => {
+        const item = getCurrentItem();
+        if (state.loopOn && item && isAnswered(item)) {
+          const seg = item.segments[state.lockedSegIdx];
+          if (seg) {
+            const ok = await prepareAudio(item);
+            if (ok) {
+              el.audio.currentTime = seg.start;
+              el.audio.play().catch(() => {});
+              return;
+            }
+          }
+        }
+        const btnPlay = document.getElementById('btnPlay');
+        if (btnPlay) btnPlay.textContent = '▶ Phát';
+        syncHighlightsNow();
+      });
+      el.audio.addEventListener('timeupdate', syncHighlightsNow);
+
+      document.addEventListener('keydown', e => {
+        const tag = (document.activeElement && document.activeElement.tagName || '').toLowerCase();
+        if (tag === 'select' || tag === 'input' || tag === 'textarea') return;
+        if (e.key === 'Escape') {
+          el.lightboxModal.classList.remove('open');
+          el.summaryModal.classList.remove('open');
+          return;
+        }
+        if (e.key === 'ArrowRight' || e.key === 'PageDown') {
+          e.preventDefault();
+          goSlide(state.idx + 1);
+        } else if (e.key === 'ArrowLeft' || e.key === 'PageUp') {
+          e.preventDefault();
+          goSlide(state.idx - 1);
+        } else if (e.code === 'Space') {
+          e.preventDefault();
+          document.getElementById('btnPlay')?.click();
+        } else if (['1', '2', '3', '4'].includes(e.key)) {
+          const item = getCurrentItem();
+          const idx = parseInt(e.key, 10) - 1;
+          if (item && isAnswered(item) && item.segments[idx]) {
+            playSegment(idx, null);
+          }
+        } else if (e.key.toLowerCase() === 'l') {
+          document.getElementById('btnLoop')?.click();
+        } else if (e.key.toLowerCase() === 's') {
+          el.btnSidebar.click();
+        } else if (e.key.toLowerCase() === 'f') {
+          el.btnFullscreen.click();
+        }
+      });
+
+      // INIT
+      applyPreferences();
+      fetch('slides-data/part1-practice.json')
+        .then(r => {
+          if (!r.ok) throw new Error('HTTP ' + r.status);
+          return r.json();
+        })
+        .then(data => {
+          state.data = data;
+          state.items = data.items || [];
+          updateProgressHeader();
+          renderFilmstrip();
+          // Start on first unanswered question if returning mid-session, else question 1
+          const firstTodo = state.items.findIndex(it => !state.progress.answers[it.id]);
+          loadSlide(firstTodo >= 0 ? firstTodo : 0);
+        })
+        .catch(err => {
+          el.slideCanvas.innerHTML =
+            '<div style="padding:40px;color:#dc2626;font-weight:700;">Lỗi tải slides-data/part1-practice.json: ' +
+            escapeHtml(err.message) + '</div>';
+        });
+    })();
+  </script>
+</body>
+</html>
