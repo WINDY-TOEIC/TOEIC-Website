@@ -1,0 +1,1741 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Windy TOEIC — Listening Slides &amp; Shadowing</title>
+  <link rel="icon" href="logo.png" type="image/png" />
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+    :root {
+      --brand: #003366;
+      --brand-2: #0b4a8b;
+      --accent: #2563eb;
+      --accent-soft: #eff6ff;
+      --bg-app: #e7eef6;
+      --bg-sidebar: #f8fafc;
+      --bg-slide: #ffffff;
+      --bg-card: #f8fafc;
+      --bg-card-hover: #f1f5f9;
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --text-soft: #64748b;
+      --border: #dbe3ee;
+      --word-active-bg: #fde047;
+      --word-active-fg: #111827;
+      --word-spoken-fg: #1d4ed8;
+      --ans-bg: #ecfdf5;
+      --ans-border: #10b981;
+      --vocab-fg: #dc2626;
+      --vocab-bg: #fff5f5;
+      --vocab-border: #fecaca;
+      --shadow-slide: 0 18px 42px -16px rgba(15, 23, 42, 0.22), 0 4px 14px -4px rgba(15, 23, 42, 0.08);
+    }
+
+    body.dark {
+      --brand: #0b162c;
+      --brand-2: #162a4f;
+      --accent: #60a5fa;
+      --accent-soft: rgba(59, 130, 246, 0.14);
+      --bg-app: #070d19;
+      --bg-sidebar: #0f172a;
+      --bg-slide: #111c33;
+      --bg-card: #182542;
+      --bg-card-hover: #1e2e52;
+      --text-main: #f1f5f9;
+      --text-muted: #cbd5e1;
+      --text-soft: #94a3b8;
+      --border: #253556;
+      --word-active-bg: #f59e0b;
+      --word-active-fg: #0f172a;
+      --word-spoken-fg: #93c5fd;
+      --ans-bg: rgba(16, 185, 129, 0.16);
+      --ans-border: #34d399;
+      --vocab-fg: #fda4af;
+      --vocab-bg: rgba(244, 63, 94, 0.1);
+      --vocab-border: rgba(251, 113, 133, 0.3);
+      --shadow-slide: 0 22px 50px -12px rgba(0, 0, 0, 0.65);
+    }
+
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      height: 100%;
+      width: 100%;
+      overflow: hidden;
+      font-family: 'Inter', 'Segoe UI', Arial, sans-serif;
+      background: var(--bg-app);
+      color: var(--text-main);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .app-shell {
+      display: flex;
+      flex-direction: column;
+      height: 100vh;
+      width: 100vw;
+    }
+
+    /* TOP PRESENTER HEADER */
+    .topbar {
+      height: 52px;
+      flex-shrink: 0;
+      background: linear-gradient(90deg, var(--brand), var(--brand-2));
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 14px;
+      gap: 10px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+      z-index: 30;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      font-weight: 700;
+      font-size: 15px;
+      white-space: nowrap;
+      text-decoration: none;
+      color: #fff;
+    }
+    .brand img {
+      width: 28px;
+      height: 28px;
+      border-radius: 6px;
+      object-fit: cover;
+      background: #fff;
+      padding: 2px;
+    }
+    .brand-badge {
+      font-size: 10.5px;
+      font-weight: 700;
+      background: rgba(255, 255, 255, 0.18);
+      padding: 2px 7px;
+      border-radius: 999px;
+    }
+
+    .deck-tabs {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      background: rgba(0, 0, 0, 0.22);
+      padding: 4px;
+      border-radius: 10px;
+    }
+    .deck-tab {
+      border: none;
+      background: transparent;
+      color: rgba(255, 255, 255, 0.84);
+      padding: 5px 12px;
+      border-radius: 7px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.15s ease;
+      white-space: nowrap;
+      font-family: inherit;
+    }
+    .deck-tab:hover { color: #fff; background: rgba(255, 255, 255, 0.12); }
+    .deck-tab.active {
+      background: #ffffff;
+      color: #003366;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+    }
+
+    .topbar-controls {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-wrap: nowrap;
+    }
+    .cat-select, .speed-select {
+      background: rgba(255, 255, 255, 0.14);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      border-radius: 8px;
+      padding: 0 9px;
+      height: 32px;
+      font-size: 12.5px;
+      font-weight: 600;
+      font-family: inherit;
+      outline: none;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+    .cat-select { max-width: 225px; text-overflow: ellipsis; }
+    .cat-select option, .speed-select option {
+      color: #0f172a;
+      background: #ffffff;
+    }
+
+    .hdr-btn {
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      color: #fff;
+      border-radius: 8px;
+      height: 32px;
+      padding: 0 10px;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      white-space: nowrap;
+      transition: 0.15s;
+      font-family: inherit;
+    }
+    .hdr-btn:hover { background: rgba(255, 255, 255, 0.25); }
+    .hdr-btn.active {
+      background: #f59e0b;
+      color: #0f172a;
+      border-color: #f59e0b;
+    }
+
+    /* MAIN WORKSPACE */
+    .workspace {
+      flex: 1;
+      display: flex;
+      min-height: 0;
+      overflow: hidden;
+    }
+
+    /* COMPACT LEFT POWERPOINT FILMSTRIP */
+    .filmstrip {
+      width: 108px;
+      flex-shrink: 0;
+      background: var(--bg-sidebar);
+      border-right: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      min-height: 0;
+      transition: width 0.2s ease, opacity 0.2s ease;
+    }
+    .filmstrip.collapsed {
+      width: 0;
+      border-right: none;
+      overflow: hidden;
+      opacity: 0;
+    }
+    .filmstrip-head {
+      padding: 8px 6px;
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--text-soft);
+      text-align: center;
+      letter-spacing: 0.4px;
+      border-bottom: 1px solid var(--border);
+      white-space: nowrap;
+    }
+    .filmstrip-list {
+      flex: 1;
+      overflow-y: auto;
+      padding: 7px 6px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .thumb-card {
+      border: 2px solid var(--border);
+      background: var(--bg-slide);
+      border-radius: 8px;
+      padding: 5px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      transition: all 0.14s ease;
+      width: 100%;
+      color: var(--text-main);
+      font-family: inherit;
+    }
+    .thumb-card:hover { border-color: var(--accent); }
+    .thumb-card.active {
+      border-color: #2563eb;
+      box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.2);
+      background: var(--accent-soft);
+    }
+    body.dark .thumb-card.active {
+      border-color: #f59e0b;
+      box-shadow: 0 0 0 2px rgba(245, 158, 11, 0.25);
+    }
+    .thumb-top-row {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--text-soft);
+    }
+    .thumb-card.active .thumb-top-row { color: var(--accent); }
+    .thumb-img {
+      width: 100%;
+      height: 50px;
+      border-radius: 4px;
+      object-fit: cover;
+      background: #cbd5e1;
+      display: block;
+    }
+    .thumb-tag {
+      width: 100%;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-main);
+      text-align: center;
+      padding: 6px 2px;
+      background: var(--bg-card);
+      border-radius: 4px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* WIDESCREEN STAGE */
+    .stage-wrap {
+      flex: 1;
+      min-width: 0;
+      min-height: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px 18px 16px;
+      overflow-y: auto;
+    }
+
+    .slide-canvas {
+      width: 100%;
+      max-width: 1560px;
+      min-height: 100%;
+      background: var(--bg-slide);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      box-shadow: var(--shadow-slide);
+      padding: 14px 26px 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    /* SLIDE TOP BAR WITH ONLY THE 4 MINIMAL BUTTONS */
+    .slide-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+      flex-wrap: wrap;
+    }
+    .slide-badges {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .badge-num {
+      background: var(--brand);
+      color: #fff;
+      font-weight: 800;
+      font-size: 12.5px;
+      padding: 4px 10px;
+      border-radius: 7px;
+      letter-spacing: 0.3px;
+    }
+    body.dark .badge-num { background: #2563eb; }
+    .badge-cat {
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-weight: 700;
+      font-size: 12.5px;
+      padding: 4px 10px;
+      border-radius: 7px;
+      border: 1px solid rgba(37, 99, 235, 0.22);
+    }
+    .badge-src {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--text-soft);
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+
+    .slide-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .act-btn {
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      color: var(--text-main);
+      padding: 5px 10px;
+      border-radius: 8px;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      transition: 0.15s;
+      white-space: nowrap;
+    }
+    .act-btn:hover { border-color: var(--accent); color: var(--accent); }
+    .act-btn.primary {
+      background: #2563eb;
+      color: #fff;
+      border-color: #2563eb;
+    }
+    .act-btn.primary:hover { background: #1d4ed8; color: #fff; }
+    .act-btn.text-on {
+      background: #e0f2fe;
+      color: #0369a1;
+      border-color: #7dd3fc;
+    }
+    body.dark .act-btn.text-on {
+      background: rgba(56, 189, 248, 0.2);
+      color: #7dd3fc;
+      border-color: #38bdf8;
+    }
+    .act-btn.ans-on {
+      background: #10b981;
+      color: #fff;
+      border-color: #10b981;
+    }
+    .act-btn.loop-on {
+      background: #f59e0b;
+      color: #111827;
+      border-color: #f59e0b;
+    }
+    .tip-btn {
+      border: 1px solid rgba(245, 158, 11, 0.55);
+      background: rgba(245, 158, 11, 0.1);
+      color: #b45309;
+      padding: 5px 10px;
+      border-radius: 8px;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    body.dark .tip-btn { color: #fbbf24; }
+    .tip-btn.active { background: #f59e0b; color: #111827; }
+
+    .step-dots {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 0 4px;
+    }
+    .step-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--border);
+      transition: 0.15s;
+    }
+    .step-dot.filled { background: #2563eb; }
+    .step-nav-btn {
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      color: var(--text-main);
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .step-nav-btn:hover:not(:disabled) { border-color: var(--accent); color: var(--accent); }
+    .step-nav-btn:disabled { opacity: 0.35; cursor: not-allowed; }
+
+    /* Inline category strategy callout (Part 2 optional) */
+    .cat-tips-box {
+      background: linear-gradient(90deg, rgba(245, 158, 11, 0.12), rgba(245, 158, 11, 0.04));
+      border: 1px solid rgba(245, 158, 11, 0.45);
+      border-left: 5px solid #f59e0b;
+      border-radius: 10px;
+      padding: 10px 14px;
+      font-size: 14px;
+      line-height: 1.5;
+      color: var(--text-main);
+    }
+    .cat-tips-list {
+      margin: 0;
+      padding-left: 18px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 3px 20px;
+    }
+
+    /* SLIDE CONTENT GRIDS */
+    .p1-grid {
+      flex: 1;
+      display: grid;
+      grid-template-columns: minmax(340px, 46%) minmax(400px, 54%);
+      gap: 24px;
+      align-items: center;
+      min-height: 0;
+    }
+    .photo-stage {
+      background: #0f172a;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      overflow: hidden;
+      height: 100%;
+      max-height: 600px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      cursor: zoom-in;
+    }
+    .photo-stage img {
+      width: 100%;
+      height: 100%;
+      max-height: 580px;
+      object-fit: contain;
+      display: block;
+    }
+    .photo-zoom-hint {
+      position: absolute;
+      bottom: 10px;
+      right: 10px;
+      background: rgba(15, 23, 42, 0.72);
+      color: #fff;
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      pointer-events: none;
+    }
+
+    .p1-right {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 16px;
+      height: 100%;
+    }
+
+    /* Part 2: Câu X + Q/A/B/C left (~60%), Vocab right (~40%) side-by-side */
+    .p2-grid {
+      flex: 1;
+      display: grid;
+      grid-template-columns: minmax(420px, 60%) minmax(260px, 40%);
+      gap: 28px;
+      align-items: center;
+      min-height: 0;
+    }
+    .p2-grid.no-vocab {
+      grid-template-columns: minmax(480px, 980px);
+      justify-content: center;
+    }
+    .p2-left {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .q-big-num {
+      font-size: clamp(26px, 2.2vw, 34px);
+      font-weight: 800;
+      color: var(--brand);
+      letter-spacing: -0.3px;
+      line-height: 1.1;
+      padding-left: 2px;
+    }
+    body.dark .q-big-num { color: #93c5fd; }
+    .p2-grid > .vocab-panel {
+      margin-top: 46px;
+    }
+
+    .sentences-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+
+    /* SEGMENT CARDS (UNIFORM COMFORTABLE SIZE) */
+    .seg-card {
+      position: relative;
+      background: var(--bg-card);
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      padding: 13px 16px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      transition: all 0.16s ease;
+      cursor: pointer;
+    }
+    .seg-card:hover {
+      background: var(--bg-card-hover);
+      border-color: #93c5fd;
+    }
+    .seg-card.is-question {
+      background: linear-gradient(135deg, rgba(37, 99, 235, 0.08), rgba(0, 51, 102, 0.04));
+      border-color: rgba(37, 99, 235, 0.32);
+    }
+    .seg-card.active {
+      border-color: #2563eb;
+      background: var(--accent-soft);
+      box-shadow: 0 6px 20px -6px rgba(37, 99, 235, 0.35);
+      transform: translateX(3px);
+    }
+    body.dark .seg-card.active {
+      border-color: #60a5fa;
+      box-shadow: 0 6px 22px -6px rgba(96, 165, 250, 0.3);
+    }
+    .seg-card.loop-locked {
+      outline: 2px dashed #f59e0b;
+      outline-offset: 2px;
+    }
+    .seg-card.reveal-correct {
+      background: var(--ans-bg);
+      border-color: var(--ans-border);
+    }
+    .seg-card.active.reveal-correct {
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.25), 0 6px 20px -6px rgba(16, 185, 129, 0.35);
+    }
+
+    .seg-badge {
+      width: 36px;
+      height: 36px;
+      border-radius: 9px;
+      background: #e2e8f0;
+      color: #1e293b;
+      font-weight: 800;
+      font-size: 15px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    body.dark .seg-badge { background: #253556; color: #e2e8f0; }
+    .seg-card.is-question .seg-badge { background: #003366; color: #fff; }
+    body.dark .seg-card.is-question .seg-badge { background: #2563eb; }
+    .seg-card.active .seg-badge { background: #2563eb; color: #fff; }
+    .seg-card.reveal-correct .seg-badge { background: #10b981; color: #fff; }
+
+    .seg-body {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .seg-text {
+      font-size: clamp(17.5px, 1.32vw, 20px);
+      font-weight: 600;
+      line-height: 1.5;
+      color: var(--text-main);
+    }
+    .seg-card.is-question .seg-text { font-weight: 700; }
+
+    .text-hidden .seg-text {
+      filter: blur(11px);
+      opacity: 0.12;
+      user-select: none;
+    }
+
+    .inline-gloss {
+      color: var(--vocab-fg);
+      background: var(--vocab-bg);
+      border: 1px solid var(--vocab-border);
+      font-size: clamp(15.5px, 1.15vw, 17.5px);
+      font-weight: 700;
+      padding: 2px 10px;
+      border-radius: 8px;
+      white-space: nowrap;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+    .vocab-hidden .inline-gloss {
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(3px);
+    }
+
+    .seg-status {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+    .ans-pill {
+      background: #10b981;
+      color: #fff;
+      font-size: 12px;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .seg-play-icon {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(37, 99, 235, 0.1);
+      color: var(--accent);
+      font-size: 11.5px;
+      opacity: 0.78;
+    }
+    .seg-card.active .seg-play-icon {
+      opacity: 1;
+      background: #2563eb;
+      color: #fff;
+    }
+
+    /* WORD-BY-WORD SHADOWING HIGHLIGHT */
+    .w {
+      display: inline-block;
+      padding: 1px 2px;
+      margin: 0 -1px;
+      border-radius: 6px;
+      transition: background-color 0.08s ease, color 0.08s ease, transform 0.08s ease;
+    }
+    .w:hover { background: rgba(37, 99, 235, 0.14); }
+    .w.w-spoken { color: var(--word-spoken-fg); }
+    .w.w-active {
+      background: var(--word-active-bg);
+      color: var(--word-active-fg);
+      font-weight: 800;
+      box-shadow: 0 2px 8px rgba(245, 158, 11, 0.35);
+      transform: translateY(-1px);
+    }
+
+    /* CLEAN RED VOCABULARY LIST */
+    .vocab-panel {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      padding: 14px 18px;
+      border-radius: 12px;
+      background: var(--vocab-bg);
+      border: 1px solid var(--vocab-border);
+      transition: opacity 0.22s ease, transform 0.22s ease;
+    }
+    .vocab-hidden .vocab-panel {
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(6px);
+      pointer-events: none;
+    }
+    .vocab-list {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+    .p1-right .vocab-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 7px 18px;
+    }
+    .vocab-line {
+      color: var(--vocab-fg);
+      font-size: clamp(16.5px, 1.25vw, 18.5px);
+      font-weight: 600;
+      line-height: 1.45;
+    }
+    .hint-line {
+      color: #b45309;
+      background: rgba(245, 158, 11, 0.14);
+      border: 1px solid rgba(245, 158, 11, 0.45);
+      border-radius: 8px;
+      padding: 4px 10px;
+      font-size: 14.5px;
+      font-weight: 700;
+      width: fit-content;
+      margin-top: 2px;
+    }
+    body.dark .hint-line { color: #fbbf24; }
+
+    /* MODAL & LIGHTBOX */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.72);
+      backdrop-filter: blur(3px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 100;
+      padding: 20px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-card {
+      background: var(--bg-slide);
+      color: var(--text-main);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      max-width: 760px;
+      width: 100%;
+      max-height: 86vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+    }
+    .modal-head {
+      padding: 14px 20px;
+      background: var(--brand);
+      color: #fff;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: 700;
+      font-size: 16px;
+    }
+    .modal-close {
+      background: rgba(255, 255, 255, 0.18);
+      border: none;
+      color: #fff;
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      font-size: 18px;
+      cursor: pointer;
+    }
+    .modal-body {
+      padding: 18px 22px;
+      overflow-y: auto;
+      line-height: 1.6;
+      font-size: 14.5px;
+    }
+    .theory-sec {
+      margin-bottom: 16px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 16px;
+    }
+    .theory-sec h4 { margin: 0 0 8px; color: var(--accent); font-size: 15px; }
+    .theory-sec ul { margin: 0; padding-left: 18px; }
+    .theory-sec li { margin-bottom: 5px; }
+
+    .lightbox-img {
+      max-width: 92vw;
+      max-height: 90vh;
+      border-radius: 12px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.6);
+      cursor: zoom-out;
+    }
+
+    @media (max-width: 980px) {
+      .p1-grid, .p2-grid { grid-template-columns: 1fr; }
+      .p2-grid > .vocab-panel { margin-top: 0; }
+      .filmstrip { width: 88px; }
+      .brand-title, .brand-badge { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- TOP HEADER -->
+    <header class="topbar">
+      <a class="brand" href="index.html" title="Quay về trang chủ Windy TOEIC">
+        <img src="logo.png" alt="Windy TOEIC" onerror="this.style.display='none'" />
+        <span class="brand-title">WINDY TOEIC</span>
+        <span class="brand-badge">SLIDES</span>
+      </a>
+
+      <div class="deck-tabs" id="deckTabs">
+        <button class="deck-tab active" data-deck="part1" id="tabPart1">🖼️ Part 1: Tranh (24)</button>
+        <button class="deck-tab" data-deck="part2" id="tabPart2">💬 Part 2: Q &amp; R (109)</button>
+      </div>
+
+      <div class="topbar-controls">
+        <select class="cat-select" id="catFilter" title="Lọc theo chủ đề / dạng bài">
+          <option value="ALL">Tất cả chủ đề</option>
+        </select>
+        <select class="speed-select" id="speedSelect" title="Tốc độ phát">
+          <option value="0.7">0.7x</option>
+          <option value="0.8">0.8x</option>
+          <option value="0.9">0.9x</option>
+          <option value="1" selected>1.0x</option>
+          <option value="1.15">1.15x</option>
+          <option value="1.3">1.3x</option>
+        </select>
+        <button class="hdr-btn active" id="btnSidebar" title="Ẩn/hiện cột slide (Phím S)">☰</button>
+        <button class="hdr-btn" id="btnTheory" title="Xem mẹo tổng hợp">💡 Mẹo</button>
+        <button class="hdr-btn" id="btnTheme" title="Đổi nền Sáng / Tối">🌙</button>
+        <button class="hdr-btn" id="btnFullscreen" title="Toàn màn hình (Phím F)">⛶ Full</button>
+      </div>
+    </header>
+
+    <!-- MAIN POWERPOINT WORKSPACE -->
+    <div class="workspace">
+      <aside class="filmstrip" id="filmstrip">
+        <div class="filmstrip-head" id="filmstripCount">1 / 24</div>
+        <div class="filmstrip-list" id="filmstripList"></div>
+      </aside>
+
+      <main class="stage-wrap">
+        <section class="slide-canvas" id="slideCanvas">
+          <div style="text-align:center;padding:80px 20px;color:var(--text-soft);font-weight:600;">
+            Đang tải dữ liệu...
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- THEORY MODAL -->
+  <div class="modal-backdrop" id="theoryModal">
+    <div class="modal-card">
+      <div class="modal-head">
+        <span id="theoryModalTitle">Mẹo &amp; Chiến lược</span>
+        <button class="modal-close" id="btnCloseTheory">&times;</button>
+      </div>
+      <div class="modal-body" id="theoryModalBody"></div>
+    </div>
+  </div>
+
+  <!-- PHOTO LIGHTBOX -->
+  <div class="modal-backdrop" id="lightbox">
+    <img class="lightbox-img" id="lightboxImg" src="" alt="Slide photo" />
+  </div>
+
+  <audio id="audioPlayer" preload="auto"></audio>
+
+  <script>
+    (() => {
+      const LS_LOOP = 'windy_slides_loop';
+      const LS_THEME = 'windy_slides_theme';
+      const LS_SPEED = 'windy_slides_speed';
+
+      const P2_SHORT_TAGS = {
+        'Dạng 1 – WHAT': 'WHAT',
+        'Dạng 2 – WHEN': 'WHEN',
+        'Dạng 3 – WHERE': 'WHERE',
+        'Dạng 4 – WHO': 'WHO',
+        'Dạng 5 – WHY': 'WHY',
+        'Dạng 6 – WHICH': 'WHICH',
+        'Dạng 7 – HOW': 'HOW',
+        'Dạng 8 – WOULD YOU LIKE': 'WOULD',
+        'Dạng 9 – YES/NO & TAG': 'YES/NO',
+        'Dạng 10 – KHẲNG ĐỊNH / PHỦ ĐỊNH': 'KĐ / PĐ',
+        'Bài tập vận dụng': 'VẬN DỤNG',
+      };
+
+      const urlDeck = new URLSearchParams(window.location.search).get('deck');
+      const initialDeck = (urlDeck === 'part2' || urlDeck === 'part1') ? urlDeck : 'part1';
+
+      const state = {
+        data: null,
+        deckId: initialDeck,
+        category: 'ALL',
+        filteredSlides: [],
+        slideIdx: 0,
+        revealStep: 0,
+        answerForced: false,
+        loopOn: localStorage.getItem(LS_LOOP) === 'true',
+        darkOn: localStorage.getItem(LS_THEME) === 'dark',
+        speed: parseFloat(localStorage.getItem(LS_SPEED) || '1') || 1,
+        sidebarOpen: true,
+        showInlineTips: false,
+        lockedSegIdx: 0,
+        activeSegIdx: -1,
+        activeWordIdx: -1,
+        rafId: null,
+        loopPauseTimer: null,
+        isLoopPausing: false,
+        audioBlobCache: new Map(),
+        readyPromise: null,
+        loadedSlideAudioUrl: null,
+      };
+
+      const el = {
+        audio: document.getElementById('audioPlayer'),
+        deckTabs: document.getElementById('deckTabs'),
+        tabPart1: document.getElementById('tabPart1'),
+        tabPart2: document.getElementById('tabPart2'),
+        catFilter: document.getElementById('catFilter'),
+        speedSelect: document.getElementById('speedSelect'),
+        btnSidebar: document.getElementById('btnSidebar'),
+        btnTheory: document.getElementById('btnTheory'),
+        btnTheme: document.getElementById('btnTheme'),
+        btnFullscreen: document.getElementById('btnFullscreen'),
+        filmstrip: document.getElementById('filmstrip'),
+        filmstripCount: document.getElementById('filmstripCount'),
+        filmstripList: document.getElementById('filmstripList'),
+        slideCanvas: document.getElementById('slideCanvas'),
+        theoryModal: document.getElementById('theoryModal'),
+        theoryModalTitle: document.getElementById('theoryModalTitle'),
+        theoryModalBody: document.getElementById('theoryModalBody'),
+        btnCloseTheory: document.getElementById('btnCloseTheory'),
+        lightbox: document.getElementById('lightbox'),
+        lightboxImg: document.getElementById('lightboxImg'),
+      };
+
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      function getDeck() {
+        return state.data.decks.find(d => d.id === state.deckId);
+      }
+
+      function getSlide() {
+        return state.filteredSlides[state.slideIdx] || null;
+      }
+
+      function slideHasVocab(slide) {
+        if (!slide) return false;
+        const vLen = (slide.vocab || []).length;
+        const gLen = (slide.segments || []).some(sg => !!sg.gloss);
+        return vLen > 0 || gLen;
+      }
+
+      function isTextVisible() {
+        return state.revealStep >= 1 || state.answerForced;
+      }
+
+      function isVocabVisible() {
+        return state.revealStep >= 2;
+      }
+
+      function isAnswerVisible() {
+        return state.revealStep >= 3 || state.answerForced;
+      }
+
+      function cancelLoopTimer() {
+        if (state.loopPauseTimer) {
+          clearTimeout(state.loopPauseTimer);
+          state.loopPauseTimer = null;
+        }
+        state.isLoopPausing = false;
+      }
+
+      function applyGlobalPreferences() {
+        document.body.classList.toggle('dark', state.darkOn);
+        el.btnTheme.textContent = state.darkOn ? '☀️' : '🌙';
+        el.speedSelect.value = String(state.speed);
+        el.audio.playbackRate = state.speed;
+        el.filmstrip.classList.toggle('collapsed', !state.sidebarOpen);
+        el.btnSidebar.classList.toggle('active', state.sidebarOpen);
+        el.tabPart1.classList.toggle('active', state.deckId === 'part1');
+        el.tabPart2.classList.toggle('active', state.deckId === 'part2');
+      }
+
+      function populateCategories() {
+        const deck = getDeck();
+        el.catFilter.innerHTML = '<option value="ALL">Tất cả (' + deck.slides.length + ' câu)</option>';
+        (deck.categories || []).forEach(cat => {
+          const cnt = deck.slides.filter(s => s.category === cat).length;
+          const opt = document.createElement('option');
+          opt.value = cat;
+          opt.textContent = cat + ' (' + cnt + ')';
+          el.catFilter.appendChild(opt);
+        });
+        el.catFilter.value = state.category;
+      }
+
+      function filterSlides(resetIdx = true) {
+        const deck = getDeck();
+        state.filteredSlides = state.category === 'ALL'
+          ? deck.slides
+          : deck.slides.filter(s => s.category === state.category);
+        if (resetIdx || state.slideIdx >= state.filteredSlides.length) {
+          state.slideIdx = 0;
+        }
+        renderFilmstrip();
+        loadCurrentSlide(false);
+      }
+
+      function renderFilmstrip() {
+        const slides = state.filteredSlides;
+        el.filmstripList.innerHTML = slides.map((s, idx) => {
+          const numStr = String(s.num).padStart(2, '0');
+          if (s.image) {
+            return (
+              '<button class="thumb-card' + (idx === state.slideIdx ? ' active' : '') + '" data-idx="' + idx + '">' +
+                '<div class="thumb-top-row"><span>' + numStr + '</span></div>' +
+                '<img class="thumb-img" src="' + escapeHtml(s.image) + '" loading="lazy" alt="' + numStr + '" />' +
+              '</button>'
+            );
+          }
+          const shortTag = P2_SHORT_TAGS[s.category] || s.category;
+          return (
+            '<button class="thumb-card' + (idx === state.slideIdx ? ' active' : '') + '" data-idx="' + idx + '">' +
+              '<div class="thumb-top-row"><span>' + numStr + '</span></div>' +
+              '<div class="thumb-tag">' + escapeHtml(shortTag) + '</div>' +
+            '</button>'
+          );
+        }).join('');
+        updateFilmstripActive();
+      }
+
+      function updateFilmstripActive() {
+        const cards = el.filmstripList.querySelectorAll('.thumb-card');
+        cards.forEach((c, idx) => c.classList.toggle('active', idx === state.slideIdx));
+        const active = cards[state.slideIdx];
+        if (active) active.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+        el.filmstripCount.textContent = state.filteredSlides.length
+          ? (state.slideIdx + 1) + ' / ' + state.filteredSlides.length
+          : '0 / 0';
+      }
+
+      function getCategoryTips(slide) {
+        if (!slide) return [];
+        if (Array.isArray(slide.categoryTips) && slide.categoryTips.length) return slide.categoryTips;
+        const deck = getDeck();
+        const match = deck && deck.slides.find(s => s.category === slide.category && Array.isArray(s.categoryTips) && s.categoryTips.length);
+        return match ? match.categoryTips : [];
+      }
+
+      function renderSegmentCard(seg, si) {
+        const isQ = seg.id === 'Q';
+        const showAns = isAnswerVisible() && seg.isAnswer;
+        const wordsHtml = seg.words.map((w, wi) =>
+          '<span class="w" data-seg="' + si + '" data-widx="' + wi + '">' + escapeHtml(w.w) + '</span>'
+        ).join(' ');
+        const glossHtml = seg.gloss
+          ? '<span class="inline-gloss">' + escapeHtml(seg.gloss) + '</span>'
+          : '';
+
+        return (
+          '<div class="seg-card' + (isQ ? ' is-question' : '') + (showAns ? ' reveal-correct' : '') + '" data-seg="' + si + '">' +
+            '<span class="seg-badge">' + escapeHtml(seg.id) + '</span>' +
+            '<div class="seg-body">' +
+              '<div class="seg-text">' + wordsHtml + '</div>' +
+              glossHtml +
+            '</div>' +
+            '<div class="seg-status">' +
+              (showAns ? '<span class="ans-pill">✓ Đáp án</span>' : '') +
+              '<span class="seg-play-icon">▶</span>' +
+            '</div>' +
+          '</div>'
+        );
+      }
+
+      function renderVocabPanel(slide) {
+        const vocab = slide.vocab || [];
+        const hints = isAnswerVisible() ? (slide.hints || []) : [];
+        if (!vocab.length && !hints.length) return '';
+        return (
+          '<div class="vocab-panel">' +
+            '<div class="vocab-list">' +
+              vocab.map(v => '<div class="vocab-line">' + escapeHtml(v) + '</div>').join('') +
+              hints.map(h => '<div class="hint-line">⚡ ' + escapeHtml(h) + '</div>').join('') +
+            '</div>' +
+          '</div>'
+        );
+      }
+
+      function renderSlide() {
+        const slide = getSlide();
+        if (!slide) {
+          el.slideCanvas.innerHTML = '<div style="padding:60px;text-align:center;">Không có slide phù hợp.</div>';
+          return;
+        }
+
+        const textVis = isTextVisible();
+        const vocabVis = isVocabVisible();
+        const ansVis = isAnswerVisible();
+
+        el.slideCanvas.classList.toggle('text-hidden', !textVis);
+        el.slideCanvas.classList.toggle('vocab-hidden', !vocabVis);
+
+        const deckLabel = slide.deck === 'part1' ? 'PART 1' : 'PART 2';
+        const srcBadge = slide.etsRef || '';
+        const catTips = getCategoryTips(slide);
+        const hasCatTips = catTips.length > 0;
+
+        const playTxt = !el.audio.paused ? '⏸ Dừng' : (state.isLoopPausing ? '🔁 Đang lặp...' : '▶ Phát');
+        const textBtnTxt = textVis ? '🙈 Ẩn chữ' : '👁️ Hiện chữ';
+        const ansBtnTxt = ansVis ? '✅ Ẩn đáp án' : '✅ Hiện đáp án';
+        const loopTxt = state.loopOn ? '🔁 Lặp 1 câu: BẬT' : '🔁 Lặp 1 câu: TẮT';
+
+        const dotsHtml =
+          '<div class="step-dots" title="Tiến trình trình chiếu">' +
+            [1, 2, 3].map(st =>
+              '<span class="step-dot' + (state.revealStep >= st ? ' filled' : '') + '"></span>'
+            ).join('') +
+          '</div>';
+
+        const topHtml =
+          '<div class="slide-top">' +
+            '<div class="slide-badges">' +
+              '<span class="badge-num">' + deckLabel + ' • CÂU ' + slide.num + '</span>' +
+              '<span class="badge-cat" title="' + escapeHtml(slide.categorySub || '') + '">' + escapeHtml(slide.category) + '</span>' +
+              (srcBadge ? '<span class="badge-src">' + escapeHtml(srcBadge) + '</span>' : '') +
+            '</div>' +
+            '<div class="slide-actions">' +
+              '<button type="button" class="act-btn primary" id="btnPlay">' + playTxt + '</button>' +
+              '<button type="button" class="act-btn' + (textVis ? ' text-on' : '') + '" id="btnTextToggle">' + textBtnTxt + '</button>' +
+              '<button type="button" class="act-btn' + (ansVis ? ' ans-on' : '') + '" id="btnAnsToggle">' + ansBtnTxt + '</button>' +
+              '<button type="button" class="act-btn' + (state.loopOn ? ' loop-on' : '') + '" id="btnLoop">' + loopTxt + '</button>' +
+              (hasCatTips
+                ? '<button type="button" class="tip-btn' + (state.showInlineTips ? ' active' : '') + '" id="btnInlineTips">📌 Mẹo</button>'
+                : '') +
+              dotsHtml +
+              '<button type="button" class="step-nav-btn" id="btnSlidePrev"' + (state.slideIdx <= 0 ? ' disabled' : '') + ' title="Câu trước">‹</button>' +
+              '<button type="button" class="step-nav-btn" id="btnSlideNext"' + (state.slideIdx >= state.filteredSlides.length - 1 ? ' disabled' : '') + ' title="Câu sau">›</button>' +
+            '</div>' +
+          '</div>';
+
+        const tipsHtml = (hasCatTips && state.showInlineTips)
+          ? '<div class="cat-tips-box">' +
+              '<ul class="cat-tips-list">' +
+                catTips.map(t => '<li>' + escapeHtml(t) + '</li>').join('') +
+              '</ul>' +
+            '</div>'
+          : '';
+
+        const cardsHtml = '<div class="sentences-stack">' + slide.segments.map((sg, i) => renderSegmentCard(sg, i)).join('') + '</div>';
+        const vocabHtml = renderVocabPanel(slide);
+
+        let bodyHtml = '';
+        if (slide.deck === 'part1') {
+          bodyHtml =
+            '<div class="p1-grid">' +
+              '<div class="photo-stage" id="photoStage" title="Bấm để phóng to ảnh">' +
+                '<img src="' + escapeHtml(slide.image) + '" alt="Part 1 Câu ' + slide.num + '" />' +
+                '<span class="photo-zoom-hint">🔍 Phóng to</span>' +
+              '</div>' +
+              '<div class="p1-right">' +
+                cardsHtml +
+                vocabHtml +
+              '</div>' +
+            '</div>';
+        } else {
+          bodyHtml =
+            '<div class="p2-grid' + (!vocabHtml ? ' no-vocab' : '') + '">' +
+              '<div class="p2-left">' +
+                '<div class="q-big-num">Câu ' + slide.num + '</div>' +
+                cardsHtml +
+              '</div>' +
+              vocabHtml +
+            '</div>';
+        }
+
+        el.slideCanvas.innerHTML = topHtml + tipsHtml + bodyHtml;
+
+        wireSlideButtons(slide);
+        syncHighlightsNow();
+      }
+
+      function wireSlideButtons(slide) {
+        const sPrev = document.getElementById('btnSlidePrev');
+        const sNext = document.getElementById('btnSlideNext');
+        if (sPrev) sPrev.onclick = () => goSlide(state.slideIdx - 1);
+        if (sNext) sNext.onclick = () => goSlide(state.slideIdx + 1);
+
+        const tipBtn = document.getElementById('btnInlineTips');
+        if (tipBtn) {
+          tipBtn.onclick = () => {
+            state.showInlineTips = !state.showInlineTips;
+            renderSlide();
+          };
+        }
+
+        const photoStage = document.getElementById('photoStage');
+        if (photoStage) {
+          photoStage.onclick = () => {
+            el.lightboxImg.src = slide.image;
+            el.lightbox.classList.add('open');
+          };
+        }
+
+        const btnPlay = document.getElementById('btnPlay');
+        if (btnPlay) {
+          btnPlay.onclick = async () => {
+            cancelLoopTimer();
+            if (el.audio.paused) {
+              const ok = await prepareSlideAudio(slide);
+              if (!ok) return;
+              if (state.loopOn) {
+                const seg = slide.segments[state.lockedSegIdx];
+                if (seg && (el.audio.currentTime < seg.start || el.audio.currentTime >= seg.end)) {
+                  el.audio.currentTime = seg.start;
+                }
+              }
+              el.audio.playbackRate = state.speed;
+              el.audio.play().catch(() => {});
+            } else {
+              el.audio.pause();
+            }
+          };
+        }
+
+        const btnTextToggle = document.getElementById('btnTextToggle');
+        if (btnTextToggle) {
+          btnTextToggle.onclick = () => {
+            if (isTextVisible()) {
+              state.revealStep = 0;
+              state.answerForced = false;
+            } else {
+              state.revealStep = 1;
+            }
+            renderSlide();
+          };
+        }
+
+        const btnAnsToggle = document.getElementById('btnAnsToggle');
+        if (btnAnsToggle) {
+          btnAnsToggle.onclick = () => toggleAnswer();
+        }
+
+        const btnLoop = document.getElementById('btnLoop');
+        if (btnLoop) {
+          btnLoop.onclick = () => {
+            state.loopOn = !state.loopOn;
+            localStorage.setItem(LS_LOOP, String(state.loopOn));
+            if (!state.loopOn) cancelLoopTimer();
+            btnLoop.classList.toggle('loop-on', state.loopOn);
+            btnLoop.textContent = state.loopOn ? '🔁 Lặp 1 câu: BẬT' : '🔁 Lặp 1 câu: TẮT';
+            syncHighlightsNow();
+          };
+        }
+      }
+
+      function toggleAnswer() {
+        const slide = getSlide();
+        if (!slide) return;
+        const currentlyOn = isAnswerVisible();
+        if (currentlyOn) {
+          state.answerForced = false;
+          if (state.revealStep >= 3) {
+            state.revealStep = slideHasVocab(slide) ? 2 : 1;
+          }
+        } else {
+          if (state.revealStep === 2 || (state.revealStep === 1 && !slideHasVocab(slide))) {
+            state.revealStep = 3;
+            state.answerForced = false;
+          } else {
+            state.answerForced = true;
+          }
+        }
+        renderSlide();
+      }
+
+      function stepForward() {
+        const slide = getSlide();
+        if (!slide) return;
+        const hasV = slideHasVocab(slide);
+
+        if (state.revealStep === 0) {
+          state.revealStep = 1;
+          renderSlide();
+        } else if (state.revealStep === 1) {
+          state.revealStep = hasV ? 2 : 3;
+          renderSlide();
+        } else if (state.revealStep === 2) {
+          if (state.answerForced) {
+            state.revealStep = 3;
+            state.answerForced = false;
+            if (state.slideIdx < state.filteredSlides.length - 1) {
+              goSlide(state.slideIdx + 1);
+            } else {
+              renderSlide();
+            }
+          } else {
+            state.revealStep = 3;
+            renderSlide();
+          }
+        } else {
+          if (state.slideIdx < state.filteredSlides.length - 1) {
+            goSlide(state.slideIdx + 1);
+          }
+        }
+      }
+
+      function stepBackward() {
+        const slide = getSlide();
+        if (!slide) return;
+        const hasV = slideHasVocab(slide);
+
+        if (state.revealStep === 3) {
+          state.revealStep = hasV ? 2 : 1;
+          state.answerForced = false;
+          renderSlide();
+        } else if (state.revealStep === 2) {
+          state.revealStep = 1;
+          renderSlide();
+        } else if (state.revealStep === 1) {
+          state.revealStep = 0;
+          state.answerForced = false;
+          renderSlide();
+        } else {
+          if (state.slideIdx > 0) {
+            goSlide(state.slideIdx - 1);
+          }
+        }
+      }
+
+      function getBlobUrlForAudio(url) {
+        if (!state.audioBlobCache.has(url)) {
+          const p = fetch(url)
+            .then(r => {
+              if (!r.ok) throw new Error('HTTP ' + r.status);
+              return r.blob();
+            })
+            .then(b => URL.createObjectURL(b))
+            .catch(() => url);
+          state.audioBlobCache.set(url, p);
+        }
+        return state.audioBlobCache.get(url);
+      }
+
+      function waitForAudioMetadata() {
+        if (el.audio.readyState >= 1) return Promise.resolve();
+        return new Promise(resolve => {
+          const done = () => {
+            el.audio.removeEventListener('loadedmetadata', done);
+            resolve();
+          };
+          el.audio.addEventListener('loadedmetadata', done, { once: true });
+        });
+      }
+
+      async function prepareSlideAudio(slide) {
+        const audioUrl = slide.audio;
+        if (state.loadedSlideAudioUrl === audioUrl && state.readyPromise) {
+          return state.readyPromise;
+        }
+        state.loadedSlideAudioUrl = audioUrl;
+        const p = (async () => {
+          const resolvedSrc = await getBlobUrlForAudio(audioUrl);
+          if (getSlide()?.audio !== audioUrl) return false;
+          if (el.audio.getAttribute('src') !== resolvedSrc) {
+            el.audio.src = resolvedSrc;
+            el.audio.load();
+          }
+          await waitForAudioMetadata();
+          return getSlide()?.audio === audioUrl;
+        })();
+        state.readyPromise = p;
+        return p;
+      }
+
+      function loadCurrentSlide(autoplay = false) {
+        cancelLoopTimer();
+        el.audio.pause();
+        state.revealStep = 0;
+        state.answerForced = false;
+        state.activeSegIdx = -1;
+        state.activeWordIdx = -1;
+        state.lockedSegIdx = 0;
+        state.loadedSlideAudioUrl = null;
+        state.readyPromise = null;
+
+        const slide = getSlide();
+        if (!slide) return;
+
+        el.audio.playbackRate = state.speed;
+        updateFilmstripActive();
+        renderSlide();
+
+        prepareSlideAudio(slide).then(stillHere => {
+          if (stillHere && autoplay) {
+            el.audio.playbackRate = state.speed;
+            el.audio.play().catch(() => {});
+          }
+        });
+      }
+
+      function goSlide(idx) {
+        if (idx < 0 || idx >= state.filteredSlides.length) return;
+        state.slideIdx = idx;
+        loadCurrentSlide(false);
+      }
+
+      async function playSegment(segIdx, wordIdx = null) {
+        const slide = getSlide();
+        if (!slide || !slide.segments[segIdx]) return;
+        cancelLoopTimer();
+
+        const seg = slide.segments[segIdx];
+        let targetTime = seg.start;
+        if (wordIdx !== null && seg.words[wordIdx]) {
+          targetTime = Math.max(seg.start, seg.words[wordIdx].s - 0.04);
+        }
+        state.lockedSegIdx = segIdx;
+
+        const ok = await prepareSlideAudio(slide);
+        if (!ok) return;
+
+        el.audio.currentTime = targetTime;
+        el.audio.playbackRate = state.speed;
+        el.audio.play().catch(() => {});
+        syncHighlightsNow();
+      }
+
+      function clearWordClasses(card) {
+        card.querySelectorAll('.w.w-active, .w.w-spoken').forEach(sp => {
+          sp.classList.remove('w-active', 'w-spoken');
+        });
+      }
+
+      function syncHighlightsNow() {
+        const slide = getSlide();
+        if (!slide) return;
+
+        const t = el.audio.currentTime || 0;
+
+        let foundSeg = -1;
+        if (t > 0.01 || !el.audio.paused) {
+          for (let i = 0; i < slide.segments.length; i++) {
+            const sg = slide.segments[i];
+            if (t >= sg.cueStart && t <= sg.end + 0.04) {
+              foundSeg = i;
+              break;
+            }
+          }
+        }
+
+        if (state.loopOn && !el.audio.paused && !state.isLoopPausing) {
+          const loopSeg = slide.segments[state.lockedSegIdx] || slide.segments[0];
+          if (loopSeg && t >= loopSeg.end) {
+            el.audio.pause();
+            state.isLoopPausing = true;
+            const btnPlay = document.getElementById('btnPlay');
+            if (btnPlay) btnPlay.textContent = '🔁 Đang lặp...';
+            state.loopPauseTimer = setTimeout(() => {
+              state.isLoopPausing = false;
+              state.loopPauseTimer = null;
+              if (!state.loopOn) return;
+              el.audio.currentTime = loopSeg.start;
+              el.audio.play().catch(() => {});
+            }, 340);
+            return;
+          }
+        }
+
+        let foundWord = -1;
+        if (foundSeg >= 0) {
+          const words = slide.segments[foundSeg].words;
+          for (let wi = 0; wi < words.length; wi++) {
+            const w = words[wi];
+            if (t >= w.s - 0.03 && t <= w.e + 0.05) {
+              foundWord = wi;
+              break;
+            }
+          }
+          state.lockedSegIdx = foundSeg;
+        }
+
+        const cards = el.slideCanvas.querySelectorAll('.seg-card');
+        cards.forEach((card, si) => {
+          const isAct = si === foundSeg;
+          card.classList.toggle('active', isAct);
+          card.classList.toggle('loop-locked', state.loopOn && si === state.lockedSegIdx);
+
+          if (!isAct) {
+            clearWordClasses(card);
+            return;
+          }
+          const words = slide.segments[si].words;
+          const spans = card.querySelectorAll('.w');
+          spans.forEach((sp, wi) => {
+            const w = words[wi];
+            const isCurr = wi === foundWord;
+            const isPast = !isCurr && w && t > w.e;
+            sp.classList.toggle('w-active', isCurr);
+            sp.classList.toggle('w-spoken', isPast);
+          });
+        });
+
+        state.activeSegIdx = foundSeg;
+        state.activeWordIdx = foundWord;
+      }
+
+      function tickLoop() {
+        syncHighlightsNow();
+        if (!el.audio.paused) {
+          state.rafId = requestAnimationFrame(tickLoop);
+        } else {
+          state.rafId = null;
+        }
+      }
+
+      // GLOBAL EVENT WIRING
+      el.deckTabs.addEventListener('click', e => {
+        const btn = e.target.closest('.deck-tab');
+        if (!btn || btn.dataset.deck === state.deckId) return;
+        state.deckId = btn.dataset.deck;
+        state.category = 'ALL';
+        applyGlobalPreferences();
+        populateCategories();
+        filterSlides(true);
+      });
+
+      el.catFilter.addEventListener('change', () => {
+        state.category = el.catFilter.value;
+        filterSlides(true);
+      });
+
+      el.speedSelect.addEventListener('change', () => {
+        state.speed = parseFloat(el.speedSelect.value) || 1;
+        localStorage.setItem(LS_SPEED, String(state.speed));
+        el.audio.playbackRate = state.speed;
+      });
+
+      el.filmstripList.addEventListener('click', e => {
+        const card = e.target.closest('.thumb-card');
+        if (!card) return;
+        goSlide(parseInt(card.dataset.idx, 10));
+      });
+
+      el.slideCanvas.addEventListener('click', e => {
+        const wSpan = e.target.closest('.w');
+        if (wSpan && isTextVisible()) {
+          playSegment(parseInt(wSpan.dataset.seg, 10), parseInt(wSpan.dataset.widx, 10));
+          return;
+        }
+        const card = e.target.closest('.seg-card');
+        if (card) {
+          playSegment(parseInt(card.dataset.seg, 10), null);
+        }
+      });
+
+      el.btnSidebar.onclick = () => {
+        state.sidebarOpen = !state.sidebarOpen;
+        applyGlobalPreferences();
+      };
+
+      el.btnTheme.onclick = () => {
+        state.darkOn = !state.darkOn;
+        localStorage.setItem(LS_THEME, state.darkOn ? 'dark' : 'light');
+        applyGlobalPreferences();
+      };
+
+      el.btnFullscreen.onclick = () => {
+        if (!document.fullscreenElement) {
+          document.documentElement.requestFullscreen?.().catch(() => {});
+        } else {
+          document.exitFullscreen?.().catch(() => {});
+        }
+      };
+
+      el.btnTheory.onclick = () => {
+        const deck = getDeck();
+        if (!deck || !deck.theory) return;
+        el.theoryModalTitle.textContent = deck.theory.title;
+        el.theoryModalBody.innerHTML = deck.theory.sections.map(sec =>
+          '<div class="theory-sec">' +
+            '<h4>' + escapeHtml(sec.heading) + '</h4>' +
+            '<ul>' + sec.bullets.map(b => '<li>' + escapeHtml(b) + '</li>').join('') + '</ul>' +
+          '</div>'
+        ).join('');
+        el.theoryModal.classList.add('open');
+      };
+      el.btnCloseTheory.onclick = () => el.theoryModal.classList.remove('open');
+      el.theoryModal.onclick = e => { if (e.target === el.theoryModal) el.theoryModal.classList.remove('open'); };
+      el.lightbox.onclick = () => el.lightbox.classList.remove('open');
+
+      el.audio.addEventListener('play', () => {
+        const btnPlay = document.getElementById('btnPlay');
+        if (btnPlay) btnPlay.textContent = '⏸ Dừng';
+        if (!state.rafId) state.rafId = requestAnimationFrame(tickLoop);
+      });
+      el.audio.addEventListener('pause', () => {
+        const btnPlay = document.getElementById('btnPlay');
+        if (btnPlay) btnPlay.textContent = state.isLoopPausing ? '🔁 Đang lặp...' : '▶ Phát';
+        syncHighlightsNow();
+      });
+      el.audio.addEventListener('ended', async () => {
+        if (state.loopOn) {
+          const slide = getSlide();
+          const seg = slide && slide.segments[state.lockedSegIdx];
+          if (seg) {
+            const ok = await prepareSlideAudio(slide);
+            if (ok) {
+              el.audio.currentTime = seg.start;
+              el.audio.play().catch(() => {});
+              return;
+            }
+          }
+        }
+        const btnPlay = document.getElementById('btnPlay');
+        if (btnPlay) btnPlay.textContent = '▶ Phát';
+        syncHighlightsNow();
+      });
+      el.audio.addEventListener('timeupdate', syncHighlightsNow);
+
+      document.addEventListener('keydown', e => {
+        const tag = (document.activeElement && document.activeElement.tagName || '').toLowerCase();
+        if (tag === 'select' || tag === 'input' || tag === 'textarea') return;
+        if (e.key === 'Escape') {
+          el.theoryModal.classList.remove('open');
+          el.lightbox.classList.remove('open');
+          return;
+        }
+        if (e.key === 'ArrowRight') {
+          e.preventDefault();
+          stepForward();
+        } else if (e.key === 'ArrowLeft') {
+          e.preventDefault();
+          stepBackward();
+        } else if (e.key === 'PageDown') {
+          e.preventDefault();
+          goSlide(state.slideIdx + 1);
+        } else if (e.key === 'PageUp') {
+          e.preventDefault();
+          goSlide(state.slideIdx - 1);
+        } else if (e.key === 'ArrowUp') {
+          e.preventDefault();
+          toggleAnswer();
+        } else if (e.code === 'Space') {
+          e.preventDefault();
+          document.getElementById('btnPlay')?.click();
+        } else if (['1', '2', '3', '4'].includes(e.key)) {
+          const idx = parseInt(e.key, 10) - 1;
+          const slide = getSlide();
+          if (slide && slide.segments[idx]) playSegment(idx, null);
+        } else if (e.key.toLowerCase() === 'l') {
+          document.getElementById('btnLoop')?.click();
+        } else if (e.key.toLowerCase() === 's') {
+          el.btnSidebar.click();
+        } else if (e.key.toLowerCase() === 'f') {
+          el.btnFullscreen.click();
+        }
+      });
+
+      // INIT
+      applyGlobalPreferences();
+      fetch('slides-data/slides-data.json')
+        .then(r => {
+          if (!r.ok) throw new Error('HTTP ' + r.status);
+          return r.json();
+        })
+        .then(data => {
+          state.data = data;
+          const p1 = data.decks.find(d => d.id === 'part1');
+          const p2 = data.decks.find(d => d.id === 'part2');
+          if (p1) el.tabPart1.textContent = '🖼️ ' + p1.shortTitle + ' (' + p1.slides.length + ')';
+          if (p2) el.tabPart2.textContent = '💬 ' + p2.shortTitle + ' (' + p2.slides.length + ')';
+          populateCategories();
+          filterSlides(true);
+        })
+        .catch(err => {
+          el.slideCanvas.innerHTML =
+            '<div style="padding:40px;color:#dc2626;font-weight:700;">Lỗi tải slides-data/slides-data.json: ' +
+            escapeHtml(err.message) + '</div>';
+        });
+    })();
+  </script>
+</body>
+</html>
