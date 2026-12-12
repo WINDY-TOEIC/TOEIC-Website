@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Windy TOEIC — Thống kê Traffic (Teacher Mode)</title>
+  <link rel="icon" href="logo.png" type="image/png" />
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+    :root {
+      --brand: #003366;
+      --brand-2: #0b4a8b;
+      --accent: #2563eb;
+      --accent-soft: #eff6ff;
+      --bg: #eef3f9;
+      --card: #ffffff;
+      --card-sub: #f8fafc;
+      --text: #0f172a;
+      --muted: #475569;
+      --soft: #64748b;
+      --border: #dbe3ee;
+      --green: #10b981;
+      --green-bg: #ecfdf5;
+      --amber: #f59e0b;
+      --amber-bg: #fffbeb;
+      --red: #ef4444;
+    }
+
+    body.dark {
+      --brand: #0b162c;
+      --brand-2: #162a4f;
+      --accent: #60a5fa;
+      --accent-soft: rgba(59, 130, 246, 0.16);
+      --bg: #070d19;
+      --card: #111c33;
+      --card-sub: #182542;
+      --text: #f1f5f9;
+      --muted: #cbd5e1;
+      --soft: #94a3b8;
+      --border: #253556;
+      --green-bg: rgba(16, 185, 129, 0.16);
+      --amber-bg: rgba(245, 158, 11, 0.14);
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: 'Inter', 'Segoe UI', Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+
+    .topbar {
+      background: linear-gradient(90deg, var(--brand), var(--brand-2));
+      color: #fff;
+      padding: 12px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 17px;
+      color: #fff;
+      text-decoration: none;
+    }
+    .brand img {
+      width: 32px;
+      height: 32px;
+      border-radius: 6px;
+      background: #fff;
+      padding: 2px;
+    }
+    .badge-gv {
+      font-size: 11px;
+      font-weight: 800;
+      background: #f59e0b;
+      color: #111827;
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+    .hdr-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+    .btn-top {
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      color: #fff;
+      padding: 7px 14px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      font-family: inherit;
+    }
+    .btn-top:hover { background: rgba(255, 255, 255, 0.28); }
+
+    .container {
+      max-width: 1280px;
+      margin: 22px auto 40px;
+      padding: 0 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .gate-card, .section-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px 22px;
+      box-shadow: 0 8px 24px -12px rgba(15, 23, 42, 0.12);
+    }
+    .gate-card {
+      max-width: 540px;
+      margin: 60px auto;
+      text-align: center;
+    }
+    .section-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+      flex-wrap: wrap;
+    }
+    .section-head h2 {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--text);
+    }
+    .sub-note { font-size: 12.5px; color: var(--soft); font-weight: 600; }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    .kpi {
+      background: var(--card-sub);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 13px 16px;
+    }
+    .kpi.highlight { background: var(--accent-soft); border-color: rgba(37, 99, 235, 0.3); }
+    .kpi.green { background: var(--green-bg); border-color: rgba(16, 185, 129, 0.35); }
+    .kpi-label { font-size: 12px; font-weight: 700; color: var(--soft); text-transform: uppercase; }
+    .kpi-val { font-size: 26px; font-weight: 800; margin-top: 3px; color: var(--text); }
+    .kpi-sub { font-size: 12px; color: var(--muted); margin-top: 2px; font-weight: 600; }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 18px;
+      margin-bottom: 16px;
+    }
+    @media (max-width: 900px) { .two-col { grid-template-columns: 1fr; } }
+
+    .panel {
+      background: var(--card-sub);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 14px 16px;
+    }
+    .panel h3 { margin: 0 0 10px; font-size: 14.5px; font-weight: 800; color: var(--muted); }
+
+    .chart-bars {
+      height: 150px;
+      display: flex;
+      align-items: flex-end;
+      gap: 6px;
+      padding-top: 20px;
+    }
+    .bar-col {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      height: 100%;
+      justify-content: flex-end;
+      gap: 4px;
+      min-width: 0;
+    }
+    .bar-num { font-size: 11px; font-weight: 700; color: var(--muted); }
+    .bar-fill {
+      width: 100%;
+      max-width: 30px;
+      background: linear-gradient(180deg, #3b82f6, #1d4ed8);
+      border-radius: 5px 5px 2px 2px;
+      min-height: 3px;
+      transition: height 0.25s ease;
+    }
+    .bar-fill.green { background: linear-gradient(180deg, #34d399, #059669); }
+    .bar-lbl { font-size: 10.5px; color: var(--soft); font-weight: 600; white-space: nowrap; }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+    th, td {
+      padding: 8px 10px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+    }
+    th {
+      font-size: 11.5px;
+      text-transform: uppercase;
+      color: var(--soft);
+      font-weight: 800;
+    }
+    .table-wrap { max-height: 300px; overflow-y: auto; }
+
+    .setup-box {
+      background: var(--amber-bg);
+      border: 1px solid rgba(245, 158, 11, 0.45);
+      border-left: 5px solid var(--amber);
+      border-radius: 11px;
+      padding: 15px 18px;
+      font-size: 13.5px;
+    }
+    .setup-box pre {
+      background: #0f172a;
+      color: #e2e8f0;
+      padding: 12px;
+      border-radius: 8px;
+      overflow-x: auto;
+      font-size: 12px;
+      line-height: 1.45;
+      margin: 10px 0 0;
+      max-height: 240px;
+    }
+    .btn-primary {
+      background: #2563eb;
+      color: #fff;
+      border: none;
+      padding: 8px 15px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 13px;
+      cursor: pointer;
+      font-family: inherit;
+      text-decoration: none;
+      display: inline-block;
+    }
+    .btn-primary:hover { background: #1d4ed8; }
+    .pill-tag {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 700;
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="index.html">
+      <img src="logo.png" alt="Windy TOEIC" onerror="this.style.display='none'" />
+      <span>WINDY TOEIC</span>
+      <span class="badge-gv">TEACHER MODE • TRAFFIC</span>
+    </a>
+    <div class="hdr-actions">
+      <button class="btn-top" id="btnRefresh">🔄 Làm mới</button>
+      <button class="btn-top" id="btnTheme">🌙</button>
+      <a class="btn-top" href="index.html">← Về trang chủ</a>
+    </div>
+  </header>
+
+  <main class="container" id="mainContainer"></main>
+
+  <script>
+    (function () {
+      'use strict';
+
+      var GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzWAINM3W5jAJA0Jhv4Ha_kPPApcrbVi4ANAY0gQ6oB2gUuLv4loTglWov4dwEXTQdz/exec";
+
+      var APPS_SCRIPT_SNIPPET = [
+        "// Thêm đoạn này vào doGet(e) trong Google Apps Script hiện tại của bạn:",
+        "// if (action === 'logVisit') return handleLogVisit(e);",
+        "// if (action === 'getTraffic') return handleGetTraffic(e);",
+        "",
+        "function jsonOut(obj) {",
+        "  return ContentService.createTextOutput(JSON.stringify(obj)).setMimeType(ContentService.MimeType.JSON);",
+        "}",
+        "",
+        "function getTrafficSheet() {",
+        "  var ss = SpreadsheetApp.getActiveSpreadsheet();",
+        "  var sh = ss.getSheetByName('Traffic');",
+        "  if (!sh) {",
+        "    sh = ss.insertSheet('Traffic');",
+        "    sh.appendRow(['Time', 'Page', 'Detail', 'VisitorId', 'User', 'Device']);",
+        "  }",
+        "  return sh;",
+        "}",
+        "",
+        "function handleLogVisit(e) {",
+        "  var p = e.parameter || {};",
+        "  var sh = getTrafficSheet();",
+        "  sh.appendRow([new Date(), p.page || 'index.html', p.detail || '', p.vid || '', p.user || 'Khách', p.device || 'Desktop']);",
+        "  return jsonOut({ ok: true });",
+        "}",
+        "",
+        "function handleGetTraffic(e) {",
+        "  var days = Math.max(1, parseInt((e.parameter && e.parameter.days) || '30', 10));",
+        "  var sh = getTrafficSheet();",
+        "  var vals = sh.getDataRange().getValues();",
+        "  var tz = 'Asia/Ho_Chi_Minh';",
+        "  var now = new Date();",
+        "  var todayStr = Utilities.formatDate(now, tz, 'yyyy-MM-dd');",
+        "  var cut7 = now.getTime() - 7 * 86400000;",
+        "  var cutN = now.getTime() - days * 86400000;",
+        "  var today = 0, week = 0, month = 0, total = Math.max(0, vals.length - 1);",
+        "  var vids = {}, mob = 0, desk = 0, dayMap = {}, pageMap = {}, recent = [];",
+        "  for (var i = 1; i < vals.length; i++) {",
+        "    var dt = new Date(vals[i][0]);",
+        "    var ts = dt.getTime();",
+        "    if (isNaN(ts)) continue;",
+        "    var dStr = Utilities.formatDate(dt, tz, 'yyyy-MM-dd');",
+        "    if (dStr === todayStr) today++;",
+        "    if (ts >= cut7) week++;",
+        "    if (ts >= cutN) {",
+        "      month++;",
+        "      dayMap[dStr] = (dayMap[dStr] || 0) + 1;",
+        "      var pg = String(vals[i][1] || 'index.html') + (vals[i][2] ? ' (' + vals[i][2] + ')' : '');",
+        "      pageMap[pg] = (pageMap[pg] || 0) + 1;",
+        "      if (vals[i][3]) vids[vals[i][3]] = true;",
+        "      if (String(vals[i][5]) === 'Mobile') mob++; else desk++;",
+        "    }",
+        "  }",
+        "  for (var j = vals.length - 1; j >= 1 && recent.length < 25; j--) {",
+        "    recent.push({",
+        "      time: Utilities.formatDate(new Date(vals[j][0]), tz, 'HH:mm dd/MM'),",
+        "      page: String(vals[j][1] || ''), detail: String(vals[j][2] || ''),",
+        "      user: String(vals[j][4] || 'Khách'), device: String(vals[j][5] || '')",
+        "    });",
+        "  }",
+        "  var daily = Object.keys(dayMap).sort().map(function(k){ return { date: k, count: dayMap[k] }; });",
+        "  var topPages = Object.keys(pageMap).map(function(k){ return { page: k, count: pageMap[k] }; }).sort(function(a,b){ return b.count - a.count; }).slice(0, 12);",
+        "  return jsonOut({ ok: true, summary: { today: today, week: week, month: month, total: total, uniqueVisitors: Object.keys(vids).length, mobile: mob, desktop: desk }, daily: daily, topPages: topPages, recent: recent });",
+        "}"
+      ].join("\n");
+
+      function isTeacherMode() {
+        var cls = (localStorage.getItem('win_classCode') || '').trim();
+        var name = (localStorage.getItem('win_studentName') || '').trim().toLowerCase();
+        return cls === '1' && name === 'admin';
+      }
+
+      function escapeHtml(s) {
+        return String(s == null ? '' : s)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      function applyTheme() {
+        var dark = localStorage.getItem('win_dark_mode') === 'true' || localStorage.getItem('win_dark_mode') === '1';
+        document.body.classList.toggle('dark', dark);
+        document.getElementById('btnTheme').textContent = dark ? '☀️' : '🌙';
+      }
+
+      function dayKeyLocal(d) {
+        var y = d.getFullYear();
+        var m = String(d.getMonth() + 1).padStart(2, '0');
+        var day = String(d.getDate()).padStart(2, '0');
+        return y + '-' + m + '-' + day;
+      }
+
+      function parseSheetTime(raw) {
+        if (!raw) return null;
+        var s = String(raw).trim();
+        if (s.indexOf('T') !== -1 || /^\d{4}-\d{2}-\d{2}/.test(s)) {
+          var dIso = new Date(s);
+          return isNaN(dIso.getTime()) ? null : dIso;
+        }
+        var m = s.match(/(\d{1,2})[\/\-](\d{1,2})[\/\-](\d{4})(?:\s+(\d{1,2}):(\d{2}))?/);
+        if (m) {
+          var a = parseInt(m[1], 10);
+          var b = parseInt(m[2], 10);
+          var y = parseInt(m[3], 10);
+          var hh = parseInt(m[4] || '12', 10);
+          var mm = parseInt(m[5] || '0', 10);
+          var day = a, mon = b;
+          if (b > 12) { mon = a; day = b; }
+          var dVn = new Date(y, mon - 1, day, hh, mm);
+          return isNaN(dVn.getTime()) ? null : dVn;
+        }
+        var dFb = new Date(s);
+        return isNaN(dFb.getTime()) ? null : dFb;
+      }
+
+      function render14DayBars(dayMap, isGreen) {
+        var cols = [];
+        var now = new Date();
+        for (var i = 13; i >= 0; i--) {
+          var d = new Date(now.getFullYear(), now.getMonth(), now.getDate() - i);
+          var key = dayKeyLocal(d);
+          cols.push({
+            label: d.getDate() + '/' + (d.getMonth() + 1),
+            count: dayMap[key] || 0
+          });
+        }
+        var maxV = Math.max(1, Math.max.apply(null, cols.map(function (c) { return c.count; })));
+        return '<div class="chart-bars">' + cols.map(function (c) {
+          var h = Math.round((c.count / maxV) * 100);
+          return (
+            '<div class="bar-col" title="' + escapeHtml(c.label + ': ' + c.count) + '">' +
+              '<span class="bar-num">' + (c.count || '') + '</span>' +
+              '<div class="bar-fill' + (isGreen ? ' green' : '') + '" style="height:' + Math.max(4, h) + '%"></div>' +
+              '<span class="bar-lbl">' + escapeHtml(c.label) + '</span>' +
+            '</div>'
+          );
+        }).join('') + '</div>';
+      }
+
+      function renderTrafficSection(container, data) {
+        if (!data || !data.ok || !data.summary) {
+          container.innerHTML =
+            '<div class="section-head">' +
+              '<h2>🌐 Lượt truy cập Website (Pageviews &amp; Visitors)</h2>' +
+              '<span class="sub-note">Chưa bật endpoint Traffic trên Google Apps Script</span>' +
+            '</div>' +
+            '<div class="setup-box">' +
+              '<div><b>Bộ đếm trên web đã sẵn sàng</b> (gửi từ tất cả 5 trang qua <code>traffic-tracker.js</code>). Bạn chỉ cần dán đoạn code bên dưới vào file <b>Google Apps Script</b> hiện tại rồi <b>Deploy → New deployment</b> là số liệu truy cập sẽ tự chảy về sheet <code>Traffic</code> và hiện tại đây:</div>' +
+              '<div style="margin-top:10px;"><button class="btn-primary" id="btnCopyGas">📋 Copy code Google Apps Script</button> <span id="copyStatus" style="margin-left:8px;font-weight:700;color:#059669;"></span></div>' +
+              '<pre>' + escapeHtml(APPS_SCRIPT_SNIPPET) + '</pre>' +
+            '</div>';
+
+          var btnCopy = document.getElementById('btnCopyGas');
+          if (btnCopy) {
+            btnCopy.onclick = function () {
+              navigator.clipboard.writeText(APPS_SCRIPT_SNIPPET).then(function () {
+                document.getElementById('copyStatus').textContent = '✓ Đã copy!';
+              }).catch(function () {});
+            };
+          }
+          return;
+        }
+
+        var sm = data.summary;
+        var dayMap = {};
+        (data.daily || []).forEach(function (d) { dayMap[d.date] = d.count; });
+
+        var topRows = (data.topPages || []).map(function (p) {
+          return '<tr><td>' + escapeHtml(p.page) + '</td><td><b>' + escapeHtml(p.count) + '</b></td></tr>';
+        }).join('') || '<tr><td colspan="2">Chưa có dữ liệu</td></tr>';
+
+        var recRows = (data.recent || []).map(function (r) {
+          return '<tr><td>' + escapeHtml(r.time) + '</td><td><b>' + escapeHtml(r.page + (r.detail ? ' • ' + r.detail : '')) + '</b></td><td>' + escapeHtml(r.user) + '</td><td><span class="pill-tag">' + escapeHtml(r.device) + '</span></td></tr>';
+        }).join('') || '<tr><td colspan="4">Chưa có lượt truy cập</td></tr>';
+
+        container.innerHTML =
+          '<div class="section-head">' +
+            '<h2>🌐 Lượt truy cập Website (Pageviews &amp; Visitors)</h2>' +
+            '<span class="sub-note">Nguồn: Google Sheet → Traffic</span>' +
+          '</div>' +
+          '<div class="kpi-grid">' +
+            '<div class="kpi highlight"><div class="kpi-label">Hôm nay</div><div class="kpi-val">' + escapeHtml(sm.today) + '</div><div class="kpi-sub">lượt xem trang</div></div>' +
+            '<div class="kpi"><div class="kpi-label">7 ngày qua</div><div class="kpi-val">' + escapeHtml(sm.week) + '</div><div class="kpi-sub">lượt xem trang</div></div>' +
+            '<div class="kpi"><div class="kpi-label">30 ngày / Tổng</div><div class="kpi-val">' + escapeHtml(sm.month) + ' <span style="font-size:15px;color:var(--soft);">/ ' + escapeHtml(sm.total) + '</span></div><div class="kpi-sub">lượt xem</div></div>' +
+            '<div class="kpi green"><div class="kpi-label">Người dùng (30 ngày)</div><div class="kpi-val">' + escapeHtml(sm.uniqueVisitors) + '</div><div class="kpi-sub">Desktop: ' + escapeHtml(sm.desktop) + ' • Mobile: ' + escapeHtml(sm.mobile) + '</div></div>' +
+          '</div>' +
+          '<div class="two-col">' +
+            '<div class="panel"><h3>📈 Lượt truy cập 14 ngày gần nhất</h3>' + render14DayBars(dayMap, false) + '</div>' +
+            '<div class="panel"><h3>🔥 Trang &amp; Đề thi xem nhiều (30 ngày)</h3><div class="table-wrap"><table><thead><tr><th>Trang / Đề</th><th>Lượt</th></tr></thead><tbody>' + topRows + '</tbody></table></div></div>' +
+          '</div>' +
+          '<div class="panel"><h3>🕒 25 lượt truy cập gần nhất</h3><div class="table-wrap"><table><thead><tr><th>Thời gian</th><th>Trang / Đề</th><th>Người dùng</th><th>Thiết bị</th></tr></thead><tbody>' + recRows + '</tbody></table></div></div>';
+      }
+
+      function renderSubmissionsSection(container, rows) {
+        var now = new Date();
+        var todayKey = dayKeyLocal(now);
+        var cut7 = now.getTime() - 7 * 86400000;
+        var cut30 = now.getTime() - 30 * 86400000;
+        var today = 0, week = 0, month = 0;
+        var students = {}, dayMap = {}, testMap = {}, classMap = {}, parsed = [];
+
+        (Array.isArray(rows) ? rows : []).forEach(function (r) {
+          var dt = parseSheetTime(r.time);
+          var who = ((r.className || '') + '|' + (r.name || '')).toLowerCase().trim();
+          if (who && who !== '|') students[who] = true;
+          var tName = String(r.test || 'Khác').trim();
+          testMap[tName] = (testMap[tName] || 0) + 1;
+          var cName = String(r.className || 'GUEST').trim();
+          classMap[cName] = (classMap[cName] || 0) + 1;
+
+          if (dt) {
+            var key = dayKeyLocal(dt);
+            dayMap[key] = (dayMap[key] || 0) + 1;
+            if (key === todayKey) today++;
+            if (dt.getTime() >= cut7) week++;
+            if (dt.getTime() >= cut30) month++;
+          }
+          parsed.push({ row: r, dt: dt });
+        });
+
+        parsed.sort(function (a, b) {
+          var ta = a.dt ? a.dt.getTime() : 0;
+          var tb = b.dt ? b.dt.getTime() : 0;
+          return tb - ta;
+        });
+
+        var topTests = Object.keys(testMap).map(function (k) { return { name: k, cnt: testMap[k] }; })
+          .sort(function (a, b) { return b.cnt - a.cnt; }).slice(0, 10);
+        var topClasses = Object.keys(classMap).map(function (k) { return { name: k, cnt: classMap[k] }; })
+          .sort(function (a, b) { return b.cnt - a.cnt; }).slice(0, 8);
+
+        var recHtml = parsed.slice(0, 20).map(function (p) {
+          var r = p.row;
+          var timeDisp = p.dt
+            ? (String(p.dt.getHours()).padStart(2, '0') + ':' + String(p.dt.getMinutes()).padStart(2, '0') + ' ' + p.dt.getDate() + '/' + (p.dt.getMonth() + 1) + '/' + p.dt.getFullYear())
+            : String(r.time || '');
+          return '<tr><td>' + escapeHtml(timeDisp) + '</td><td>' + escapeHtml(r.className || '') + '</td><td><b>' + escapeHtml(r.name || '') + '</b></td><td>' + escapeHtml(r.test || '') + '</td><td><span class="pill-tag">' + escapeHtml(r.score || '') + '</span></td></tr>';
+        }).join('') || '<tr><td colspan="5">Chưa có dữ liệu nộp bài</td></tr>';
+
+        container.innerHTML =
+          '<div class="section-head">' +
+            '<h2>📝 Hoạt động làm bài thực tế (Dữ liệu nộp bài hiện tại)</h2>' +
+            '<span class="sub-note">Đang lấy trực tiếp từ hệ thống Bảng Vàng &amp; Thử Thách</span>' +
+          '</div>' +
+          '<div class="kpi-grid">' +
+            '<div class="kpi green"><div class="kpi-label">Nộp bài hôm nay</div><div class="kpi-val">' + today + '</div><div class="kpi-sub">bài thi / thử thách</div></div>' +
+            '<div class="kpi"><div class="kpi-label">7 ngày qua</div><div class="kpi-val">' + week + '</div><div class="kpi-sub">lượt nộp</div></div>' +
+            '<div class="kpi"><div class="kpi-label">30 ngày qua</div><div class="kpi-val">' + month + '</div><div class="kpi-sub">lượt nộp</div></div>' +
+            '<div class="kpi highlight"><div class="kpi-label">Tổng lưu trữ / Học viên</div><div class="kpi-val">' + parsed.length + ' <span style="font-size:15px;color:var(--soft);">/ ' + Object.keys(students).length + ' HV</span></div><div class="kpi-sub">toàn thời gian</div></div>' +
+          '</div>' +
+          '<div class="two-col">' +
+            '<div class="panel"><h3>📊 Lượt nộp bài 14 ngày gần nhất</h3>' + render14DayBars(dayMap, true) + '</div>' +
+            '<div class="panel"><h3>🏆 Top đề thi &amp; lớp hoạt động</h3>' +
+              '<div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">' +
+                '<div class="table-wrap"><table><thead><tr><th>Đề thi</th><th>Lượt</th></tr></thead><tbody>' +
+                  topTests.map(function (t) { return '<tr><td>' + escapeHtml(t.name) + '</td><td><b>' + t.cnt + '</b></td></tr>'; }).join('') +
+                '</tbody></table></div>' +
+                '<div class="table-wrap"><table><thead><tr><th>Lớp</th><th>Lượt</th></tr></thead><tbody>' +
+                  topClasses.map(function (c) { return '<tr><td>WIN ' + escapeHtml(c.name) + '</td><td><b>' + c.cnt + '</b></td></tr>'; }).join('') +
+                '</tbody></table></div>' +
+              '</div>' +
+            '</div>' +
+          '</div>' +
+          '<div class="panel"><h3>🕒 20 lượt nộp bài gần nhất</h3><div class="table-wrap"><table><thead><tr><th>Thời gian</th><th>Lớp</th><th>Học viên</th><th>Đề thi</th><th>Điểm</th></tr></thead><tbody>' + recHtml + '</tbody></table></div></div>';
+      }
+
+      function loadAll() {
+        var main = document.getElementById('mainContainer');
+        if (!isTeacherMode()) {
+          main.innerHTML =
+            '<div class="gate-card">' +
+              '<h2 style="margin-top:0;">🔒 Khu vực dành riêng cho Giáo viên</h2>' +
+              '<p style="color:var(--muted);">Vui lòng đăng nhập tài khoản <b>Teacher Mode</b> ở trang chủ để xem thống kê traffic.</p>' +
+              '<a class="btn-primary" href="index.html">← Quay về trang chủ</a>' +
+            '</div>';
+          return;
+        }
+
+        main.innerHTML =
+          '<section class="section-card" id="trafficSec"><div class="sub-note">⏳ Đang tải số liệu truy cập website...</div></section>' +
+          '<section class="section-card" id="submitSec"><div class="sub-note">⏳ Đang tải dữ liệu hoạt động làm bài...</div></section>';
+
+        var tSec = document.getElementById('trafficSec');
+        var sSec = document.getElementById('submitSec');
+
+        fetch(GOOGLE_SCRIPT_URL + '?action=getTraffic&days=30&t=' + Date.now())
+          .then(function (r) { return r.json(); })
+          .then(function (d) { renderTrafficSection(tSec, d); })
+          .catch(function () { renderTrafficSection(tSec, null); });
+
+        fetch(GOOGLE_SCRIPT_URL + '?action=getLeaderboard&t=' + Date.now())
+          .then(function (r) { return r.json(); })
+          .then(function (d) { renderSubmissionsSection(sSec, d); })
+          .catch(function (err) {
+            sSec.innerHTML = '<div style="color:#dc2626;font-weight:700;">Không tải được dữ liệu nộp bài: ' + escapeHtml(err.message) + '</div>';
+          });
+      }
+
+      document.getElementById('btnTheme').onclick = function () {
+        var next = !(localStorage.getItem('win_dark_mode') === 'true' || localStorage.getItem('win_dark_mode') === '1');
+        localStorage.setItem('win_dark_mode', String(next));
+        applyTheme();
+      };
+      document.getElementById('btnRefresh').onclick = loadAll;
+
+      applyTheme();
+      loadAll();
+    })();
+  </script>
+</body>
+</html>

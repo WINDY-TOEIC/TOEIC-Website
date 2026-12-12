@@ -531,6 +531,7 @@
         <!-- Khi ĐÃ đăng nhập -->
         <div id="logged-in-view" class="login-box" style="display: none;">
             <span id="display-user-name" style="font-weight: 600; color: #003366; font-size: 16px;"></span>
+            <a id="teacher-traffic-btn" href="traffic.html" style="display: none; background: linear-gradient(45deg, #003366, #2563eb); color: #fff; padding: 6px 13px; border-radius: 6px; font-weight: 700; font-size: 13.5px; text-decoration: none; align-items: center; gap: 5px; box-shadow: 0 2px 6px rgba(0,51,102,0.25);">📊 Xem Traffic</a>
             <button class="btn-signout" onclick="signOut()">Sign Out</button>
         </div>
     </div>
@@ -2661,6 +2662,8 @@ function toggleThemePanel() {
         function signOut() {
             localStorage.removeItem('win_classCode');
             localStorage.removeItem('win_studentName');
+            let trBtn = document.getElementById('teacher-traffic-btn');
+            if (trBtn) trBtn.style.display = 'none';
             document.getElementById('logged-in-view').style.display = 'none';
             document.getElementById('logged-out-view').style.display = 'flex';
         }
@@ -2670,7 +2673,10 @@ function toggleThemePanel() {
             document.getElementById('logged-in-view').style.display = 'flex';
             
             // Bảo mật Teacher Mode trên Landing Page
-            if (classCode === "1" && name.toLowerCase() === "admin") {
+            let isTeacher = (classCode === "1" && name.toLowerCase() === "admin");
+            let trBtn = document.getElementById('teacher-traffic-btn');
+            if (trBtn) trBtn.style.display = isTeacher ? 'inline-flex' : 'none';
+            if (isTeacher) {
                 document.getElementById('display-user-name').innerText = "Teacher Mode";
             } else {
                 document.getElementById('display-user-name').innerText = "WIN " + classCode + " - " + name;
@@ -2992,5 +2998,6 @@ function toggleThemePanel() {
             targetDiv.scrollTop = 0;
         }
     </script>
+    <script src="traffic-tracker.js" defer></script>
 </body>
 </html>
