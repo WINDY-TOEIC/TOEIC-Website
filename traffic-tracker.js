@@ -33,6 +33,27 @@
     var user = (cls && name) ? ('WIN ' + cls + ' - ' + name) : 'Khách';
     var device = /Mobi|Android|iPhone|iPad/i.test(navigator.userAgent || '') ? 'Mobile' : 'Desktop';
 
+    if (typeof window.isWindySupabaseReady === 'function' && window.isWindySupabaseReady()) {
+      var cfg = window.WINDY_SUPABASE;
+      var endpoint = cfg.url.replace(/\/$/, '') + '/rest/v1/rpc/log_site_visit';
+      var headers = typeof window.getWindySupabaseHeaders === 'function'
+        ? window.getWindySupabaseHeaders()
+        : { 'apikey': cfg.anonKey, 'Content-Type': 'application/json' };
+      fetch(endpoint, {
+        method: 'POST',
+        headers: headers,
+        body: JSON.stringify({
+          p_page: page,
+          p_detail: detail,
+          p_vid: vid,
+          p_user: user,
+          p_device: device
+        }),
+        keepalive: true
+      }).catch(function () {});
+      return;
+    }
+
     var q = new URLSearchParams({
       action: 'logVisit',
       page: page,

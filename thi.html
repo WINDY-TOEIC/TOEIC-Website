@@ -3815,6 +3815,38 @@
                     }).catch(err => console.log("Lỗi gửi điểm: ", err));
                 })();
             }
+
+            // Đồng bộ điểm TOEIC về Supabase cho Windy LMS (chỉ gửi học viên thật, không gửi GUEST / Teacher Mode Admin)
+            if (
+                classCode !== "GUEST" &&
+                !(String(classCode || '').trim() === '1' && String(studentName || '').trim().toLowerCase() === 'admin') &&
+                typeof window.isWindySupabaseReady === 'function' &&
+                window.isWindySupabaseReady()
+            ) {
+                (function () {
+                    var cfg = window.WINDY_SUPABASE;
+                    var rpcUrl = cfg.url.replace(/\/$/, '') + '/rest/v1/rpc/record_toeic_result';
+                    var headers = typeof window.getWindySupabaseHeaders === 'function'
+                        ? window.getWindySupabaseHeaders()
+                        : { 'apikey': cfg.anonKey, 'Content-Type': 'application/json' };
+                    fetch(rpcUrl, {
+                        method: 'POST',
+                        headers: headers,
+                        body: JSON.stringify({
+                            p_class_code: String(classCode || '').trim(),
+                            p_student_name: String(studentName || 'Ẩn danh').trim(),
+                            p_test_name: String(testName || '').trim(),
+                            p_mode: String(currentMode || 'practice'),
+                            p_total_score: Number(finalTotal) || 0,
+                            p_listening_score: Number(finalL) || 0,
+                            p_reading_score: Number(finalR) || 0,
+                            p_part_scores: partStats || {},
+                            p_duration_sec: 0
+                        }),
+                        keepalive: true
+                    }).catch(function () {});
+                })();
+            }
         }
 
         // Hàm Đóng Modal & Xử lý quay về Câu 1 / Thoát
@@ -5181,6 +5213,7 @@
             if (rp) rp.scrollTop = rpTop;
         }
     </script>
+    <script src="supabase-config.js"></script>
     <script src="traffic-tracker.js" defer></script>
 </body>
 </html>
