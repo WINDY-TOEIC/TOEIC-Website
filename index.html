@@ -2847,23 +2847,39 @@ function toggleThemePanel() {
                 .replace(/"/g, "&quot;");
         }
 
+        function formatChatInline(escapedLine) {
+            return escapedLine
+                .replace(/`([^`]+)`/g, '<code style="background:rgba(0,0,0,0.07);padding:1px 5px;border-radius:4px;font-size:13px;">$1</code>')
+                .replace(/\*\*(.+?)\*\*/g, '<b>$1</b>')
+                .replace(/(^|[^*])\*([^\s*](?:[^*]*?[^\s*])?)\*(?!\*)/g, '$1<i>$2</i>');
+        }
+
         function renderAiMarkdown(text) {
-            let lines = escapeChatHtml(text).split(/\r?\n/);
+            let normalized = String(text || '')
+                .replace(/\\(?:right|longright)arrow\b/g, '→')
+                .replace(/\\to(?![a-zA-Z])/g, '→')
+                .replace(/\\Rightarrow\b/g, '⇒')
+                .replace(/\\(?:left|longleft)arrow\b/g, '←')
+                .replace(/\\Leftarrow\b/g, '⇐')
+                .replace(/\\(?:leftrightarrow|Leftrightarrow)\b/g, '↔')
+                .replace(/\\neq\b/g, '≠')
+                .replace(/\\(?:leq|le)(?![a-zA-Z])/g, '≤')
+                .replace(/\\(?:geq|ge)(?![a-zA-Z])/g, '≥')
+                .replace(/\\times(?![a-zA-Z])/g, '×')
+                .replace(/\$\s*(?=[^\d$\n])([^$\n]{1,60}?)\s*\$/g, '$1');
+            let lines = escapeChatHtml(normalized).split(/\r?\n/);
             let out = [];
             let inList = false;
             lines.forEach(rawLine => {
                 let line = rawLine.trimEnd();
-                let fmt = line
-                    .replace(/`([^`]+)`/g, '<code style="background:rgba(0,0,0,0.07);padding:1px 5px;border-radius:4px;font-size:13px;">$1</code>')
-                    .replace(/\*\*(.*?)\*\*/g, '<b>$1</b>')
-                    .replace(/\*(.*?)\*/g, '<i>$1</i>');
-                if (/^[\-\*•]\s+/.test(line)) {
+                let bulletMatch = line.match(/^\s*[\-\*•]\s+(.*)$/);
+                if (bulletMatch) {
                     if (!inList) { out.push('<ul style="margin:6px 0 6px 18px;padding:0;">'); inList = true; }
-                    out.push('<li>' + fmt.replace(/^[\-\*•]\s+/, '') + '</li>');
+                    out.push('<li>' + formatChatInline(bulletMatch[1]) + '</li>');
                 } else {
                     if (inList) { out.push('</ul>'); inList = false; }
-                    if (fmt.trim() === '') out.push('<div style="height:6px;"></div>');
-                    else out.push('<div>' + fmt + '</div>');
+                    if (line.trim() === '') out.push('<div style="height:6px;"></div>');
+                    else out.push('<div>' + formatChatInline(line) + '</div>');
                 }
             });
             if (inList) out.push('</ul>');
