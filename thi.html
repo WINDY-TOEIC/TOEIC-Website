@@ -3825,25 +3825,39 @@
             ) {
                 (function () {
                     var cfg = window.WINDY_SUPABASE;
-                    var rpcUrl = cfg.url.replace(/\/$/, '') + '/rest/v1/rpc/record_toeic_result';
+                    var displayTestEl = document.getElementById('setup-title');
+                    var displayTestName = (displayTestEl && displayTestEl.innerText ? displayTestEl.innerText.trim() : '') || String(testName || '').trim();
                     var headers = typeof window.getWindySupabaseHeaders === 'function'
                         ? window.getWindySupabaseHeaders()
                         : { 'apikey': cfg.anonKey, 'Content-Type': 'application/json' };
-                    fetch(rpcUrl, {
+                    var payload = {
+                        p_class_code: String(classCode || '').trim(),
+                        p_student_name: String(studentName || 'Ẩn danh').trim(),
+                        p_test_name: displayTestName,
+                        p_mode: String(currentMode || 'practice'),
+                        p_total_score: Number(finalTotal) || 0,
+                        p_listening_score: Number(finalL) || 0,
+                        p_reading_score: Number(finalR) || 0,
+                        p_part_scores: partStats || {},
+                        p_duration_sec: 0,
+                        p_is_leaderboard: Boolean(isValidForLeaderboard)
+                    };
+                    var baseUrl = cfg.url.replace(/\/$/, '');
+                    fetch(baseUrl + '/rest/v1/rpc/record_toeic_result_v2', {
                         method: 'POST',
                         headers: headers,
-                        body: JSON.stringify({
-                            p_class_code: String(classCode || '').trim(),
-                            p_student_name: String(studentName || 'Ẩn danh').trim(),
-                            p_test_name: String(testName || '').trim(),
-                            p_mode: String(currentMode || 'practice'),
-                            p_total_score: Number(finalTotal) || 0,
-                            p_listening_score: Number(finalL) || 0,
-                            p_reading_score: Number(finalR) || 0,
-                            p_part_scores: partStats || {},
-                            p_duration_sec: 0
-                        }),
+                        body: JSON.stringify(payload),
                         keepalive: true
+                    }).then(function (r) {
+                        if (r.status === 404) {
+                            delete payload.p_is_leaderboard;
+                            return fetch(baseUrl + '/rest/v1/rpc/record_toeic_result', {
+                                method: 'POST',
+                                headers: headers,
+                                body: JSON.stringify(payload),
+                                keepalive: true
+                            });
+                        }
                     }).catch(function () {});
                 })();
             }

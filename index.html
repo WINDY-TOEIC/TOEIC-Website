@@ -200,11 +200,11 @@
         .leaderboard-section { background: white; border-radius: 8px; padding: 20px; margin-bottom: 40px; box-shadow: 0 5px 15px rgba(0,0,0,0.05); border: 2px solid #f1c40f; position: relative; }
         .leaderboard-section h2 { margin-top: 0; color: #d35400; border-bottom: 1px solid #eee; padding-bottom: 15px; margin-bottom: 20px; font-size: 17px; white-space: nowrap; display: flex; align-items: center; justify-content: center; gap: 8px; }
         .lb-tooltip-icon { background: #d35400; color: white; border-radius: 50%; width: 22px; height: 22px; display: inline-flex; align-items: center; justify-content: center; font-size: 14px; font-weight: bold; cursor: help; position: relative; }
-        .lb-tooltip-icon::after { content: "LUẬT VINH DANH:\A 1. Phải đăng nhập Tên & Mã Lớp.\A 2. Chọn Giao diện Thi Thật.\A 3. Chọn thi Toàn bộ các Part.\A 4. Thời gian: đúng 120 phút.\A 5. Tuyệt đối KHÔNG chuyển Tab hay mở app khác khi thi.\A 6. Bảng vàng reset 6 tháng 1 lần."; position: absolute; top: 30px; left: 50%; transform: translateX(-50%); background: #333; color: #fff; padding: 10px 15px; border-radius: 6px; white-space: pre; font-size: 13px; opacity: 0; visibility: hidden; transition: 0.2s; pointer-events: none; z-index: 100; box-shadow: 0 4px 6px rgba(0,0,0,0.3); font-weight: normal; line-height: 1.5; width: max-content;}
+        .lb-tooltip-icon::after { content: "LUẬT VINH DANH:\A 1. Phải đăng nhập Tên & Mã Lớp.\A 2. Chọn Giao diện Thi Thật.\A 3. Chọn thi Toàn bộ các Part.\A 4. Thời gian: đúng 120 phút.\A 5. Tuyệt đối KHÔNG chuyển Tab hay mở app khác khi thi.\A 6. Thành tích mỗi thí sinh lưu trên Bảng Vàng đúng 6 tháng từ ngày thi."; position: absolute; top: 30px; left: 50%; transform: translateX(-50%); background: #333; color: #fff; padding: 10px 15px; border-radius: 6px; white-space: pre; font-size: 13px; opacity: 0; visibility: hidden; transition: 0.2s; pointer-events: none; z-index: 100; box-shadow: 0 4px 6px rgba(0,0,0,0.3); font-weight: normal; line-height: 1.5; width: max-content;}
         .lb-tooltip-icon:hover::after { opacity: 1; visibility: visible; }
         
         .lb-chal-tooltip { background: #009ba0; color: white; border-radius: 50%; width: 22px; height: 22px; display: inline-flex; align-items: center; justify-content: center; font-size: 14px; font-weight: bold; cursor: help; position: relative; }
-        .lb-chal-tooltip::after { content: "Reset ngày 1 mỗi tháng"; position: absolute; top: 30px; left: 50%; transform: translateX(-50%); background: #333; color: #fff; padding: 8px 12px; border-radius: 6px; white-space: nowrap; font-size: 13px; opacity: 0; visibility: hidden; transition: 0.2s; pointer-events: none; z-index: 100; box-shadow: 0 4px 6px rgba(0,0,0,0.3); font-weight: normal; }
+        .lb-chal-tooltip::after { content: "Thành tích mỗi thí sinh lưu 30 ngày từ ngày thi"; position: absolute; top: 30px; left: 50%; transform: translateX(-50%); background: #333; color: #fff; padding: 8px 12px; border-radius: 6px; white-space: nowrap; font-size: 13px; opacity: 0; visibility: hidden; transition: 0.2s; pointer-events: none; z-index: 100; box-shadow: 0 4px 6px rgba(0,0,0,0.3); font-weight: normal; }
         .lb-chal-tooltip:hover::after { opacity: 1; visibility: visible; }
         
         .lb-table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
@@ -272,8 +272,12 @@
         .btn-send-msg:hover { filter: brightness(0.8); }
         .btn-send-msg:disabled { background: #aaa; cursor: not-allowed; }
         
-        .btn-emoji-toggle { background: transparent; border: none; font-size: 24px; cursor: pointer; padding: 0; display: flex; align-items: center; justify-content: center; opacity: 0.8; transition: 0.2s; }
+        .btn-emoji-toggle { background: transparent; border: none; font-size: 22px; cursor: pointer; padding: 0; display: flex; align-items: center; justify-content: center; opacity: 0.85; transition: 0.2s; }
         .btn-emoji-toggle:hover { opacity: 1; transform: scale(1.1); }
+        .chat-img-preview-bar { display: none; align-items: center; justify-content: space-between; gap: 10px; padding: 8px 12px; background: #eef4ff; border-top: 1px solid #d0e1ff; font-size: 12.5px; color: #003366; }
+        .chat-img-preview-bar.active { display: flex; }
+        .chat-img-preview-bar img { height: 44px; width: auto; border-radius: 6px; border: 1px solid #b6d4fe; object-fit: cover; }
+        body.dark-mode .chat-img-preview-bar { background: #1e293b; border-top-color: #334155; color: #e2e8f0; }
         .emoji-panel { position: absolute; bottom: 70px; left: 10px; background: white; border: 1px solid #ccc; border-radius: 8px; padding: 10px; box-shadow: 0 4px 15px rgba(0,0,0,0.2); display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; z-index: 10; opacity: 0; visibility: hidden; transition: 0.2s; }
         .emoji-panel.active { opacity: 1; visibility: visible; }
         .emoji-item { font-size: 22px; cursor: pointer; text-align: center; transition: 0.2s; user-select: none; }
@@ -1149,7 +1153,7 @@
                     <li><b>🔍 Tra cứu nhanh (Part 5&6):</b> Nhập từ vựng để hệ thống tự động phân tích từ loại, hoặc chọn thủ công dấu hiệu nhận biết ở mục <i>"Trước... có" / "Sau... có"</i> để xem quy tắc ngữ pháp tương ứng.</li>
                     <li><b>📚 Ôn tập Ngữ pháp:</b> Tổng hợp các chủ điểm ngữ pháp TOEIC quan trọng. Cung cấp menu tra cứu nhanh các quy tắc cốt lõi.</li>
                     <li><b>📖 Sổ tay Từ vựng:</b> Lưu trữ các từ vựng đã đánh dấu (⭐) trong quá trình làm bài, hỗ trợ xem lại nghĩa, phiên âm và phát âm.</li>
-                    <li><b>💬 Trợ lý AI (Chat):</b> Hỗ trợ giải đáp các thắc mắc chuyên môn TOEIC. Tính năng này yêu cầu người dùng thiết lập API Key của Groq.</li>
+                    <li><b>💬 Trợ lý AI (Chat):</b> Tích hợp sẵn AI miễn phí — bấm biểu tượng chat góc dưới phải để hỏi trực tiếp về TOEIC (có thể dán hoặc tải ảnh chụp câu hỏi).</li>
                 </ul>
 
                 <h3 style="color: #003366; border-left: 4px solid #f39c12; padding-left: 10px; background: #fdf2e9; padding: 8px 10px; margin-top: 25px;">4. 🏆 BẢNG XẾP HẠNG VÀ THỬ THÁCH</h3>
@@ -1169,7 +1173,7 @@
                     <li>Truy cập mục <i>"Luyện thi TOEIC Speaking & Writing"</i> tại giao diện chính. Hệ thống mô phỏng cấu trúc thi thực tế, bao gồm thời gian chuẩn bị và thời gian làm bài.</li>
                     <li><b>Speaking:</b> Hỗ trợ thu âm trực tiếp qua Micro. Tính năng chấm điểm sử dụng AI để bóc băng (Transcript), đánh giá lỗi sai và cung cấp câu trả lời mẫu (kèm phát âm mẫu).</li>
                     <li><b>Writing:</b> Trả lời trực tiếp trên giao diện văn bản. AI hỗ trợ chấm điểm và nhận xét tính logic, ngữ pháp.</li>
-                    <li>(Tính năng chấm điểm AI yêu cầu cung cấp Groq API Key. Miễn phí và có hướng dẫn tích hợp tại màn hình chọn đề thi).</li>
+                    <li>(Hệ thống đã tích hợp sẵn AI nghe trực tiếp giọng nói Speaking &amp; chấm điểm Writing chuẩn ETS, không cần cài đặt API Key).</li>
                 </ul>
 
             </div>
@@ -1254,35 +1258,40 @@
         <button class="chat-btn-toggle" onclick="toggleChat()" title="Chat với AI">💬</button>
         <div class="chat-panel" id="chat-panel">
             <div class="chat-header">
-                <span>Chat với AI</span>
-                <div style="display: flex; align-items: center; gap: 10px;">
-                    <button class="btn-close-chat" style="font-size: 20px;" onclick="toggleApiSetup()" title="Cài đặt API Key">🔑</button>
+                <span>Trợ lý AI Windy TOEIC</span>
+                <div style="display: flex; align-items: center; gap: 8px;">
+                    <button class="btn-close-chat" style="font-size: 18px;" onclick="clearAiChat()" title="Đoạn chat mới">🗑️</button>
+                    <button class="btn-close-chat" style="font-size: 18px;" onclick="toggleApiSetup()" title="Key Gemini cá nhân (tùy chọn)">🔑</button>
                     <button class="btn-close-chat" onclick="toggleChat()">×</button>
                 </div>
             </div>
 
-            <!-- HƯỚNG DẪN LẤY KEY GEMINI -->
-            <div id="ai-api-setup" style="padding: 15px; background: #e3f2fd; border-bottom: 1px solid #b6d4fe; display: none;">
-                <label style="display: flex; align-items: center; font-weight: bold; color: #003366; margin-bottom: 8px; font-size: 14px;">
-                    Gemini API KEY <span style="color: #dc3545; font-size: 12px; font-weight: bold; margin-left: 8px;">* Bắt buộc</span>
+            <!-- CÀI ĐẶT KEY TÙY CHỌN -->
+            <div id="ai-api-setup" style="padding: 12px 15px; background: #eef6ff; border-bottom: 1px solid #b6d4fe; display: none;">
+                <label style="display: flex; align-items: center; font-weight: bold; color: #003366; margin-bottom: 6px; font-size: 13px;">
+                    Gemini API Key riêng <span style="color: #0f766e; font-size: 11.5px; font-weight: bold; margin-left: 8px;">(Tùy chọn • Đã có sẵn AI miễn phí)</span>
                     <div class="api-tooltip-chat" onclick="document.getElementById('ai-api-tooltip-box').classList.toggle('active')">?
                         <div class="api-tooltip-box-chat" id="ai-api-tooltip-box" onclick="event.stopPropagation()">
-                            <div style="font-weight: bold; color: #ff6b6b; margin-bottom: 5px;">HƯỚNG DẪN LẤY API KEY (MIỄN PHÍ)</div>
-                            1. Truy cập: <a href="https://aistudio.google.com/app/apikey" target="_blank">aistudio.google.com/app/apikey</a><br>
-                            2. Đăng nhập bằng tài khoản Google.<br>
-                            3. Bấm "Create API key", chọn dự án, tạo key.<br>
-                            4. Copy dãy mã dán vào ô bên dưới.
+                            <div style="font-weight: bold; color: #93c5fd; margin-bottom: 5px;">KHI NÀO CẦN KEY RIÊNG?</div>
+                            Web đã tích hợp sẵn AI miễn phí (30 câu/ngày). Chỉ cần dán thêm Key riêng tại <a href="https://aistudio.google.com/apikey" target="_blank">aistudio.google.com/apikey</a> nếu bạn muốn hỏi không giới hạn lượt/ngày.
                         </div>
                     </div>
                 </label>
-                <input type="text" autocomplete="off" spellcheck="false" id="chat-api-key" placeholder="Nhập API Key của Gemini..." style="width: 100%; padding: 10px; border-radius: 4px; border: 1px solid #ccc; font-size: 14px; outline: none; -webkit-text-security: disc; box-sizing: border-box;" oninput="saveChatAPI()">
-                <div style="text-align: right; margin-top: 5px; height: 15px;">
-                    <span id="chat-api-msg" style="color: #28a745; font-size: 13px; font-weight: bold; opacity: 0; transition: 0.3s;">Đã lưu ✔</span>
+                <input type="text" autocomplete="off" spellcheck="false" id="chat-api-key" placeholder="Để trống = dùng AI miễn phí của Windy TOEIC..." style="width: 100%; padding: 8px 10px; border-radius: 6px; border: 1px solid #cbd5e1; font-size: 13px; outline: none; -webkit-text-security: disc; box-sizing: border-box;" oninput="saveChatAPI()">
+                <div style="text-align: right; margin-top: 4px; height: 14px;">
+                    <span id="chat-api-msg" style="color: #059669; font-size: 12px; font-weight: bold; opacity: 0; transition: 0.3s;">Đã lưu ✔</span>
                 </div>
             </div>
 
             <div class="chat-body" id="chat-body">
                 <!-- Tin nhắn sẽ tự động render vào đây -->
+            </div>
+            <div class="chat-img-preview-bar" id="chat-img-preview-bar">
+                <div style="display:flex; align-items:center; gap:8px;">
+                    <img id="chat-img-preview" alt="Ảnh đính kèm" />
+                    <span style="font-weight:bold;">Đã đính kèm ảnh câu hỏi</span>
+                </div>
+                <button type="button" onclick="clearPendingChatImage()" style="background:transparent; border:none; color:#dc2626; font-weight:bold; cursor:pointer; font-size:15px;">✕</button>
             </div>
             <div class="chat-footer">
                 <div class="emoji-panel" id="emoji-panel">
@@ -1305,8 +1314,10 @@
                     <span class="emoji-item" onclick="insertEmoji('👀')">👀</span>
                     <span class="emoji-item" onclick="insertEmoji('🤔')">🤔</span>
                 </div>
-                <button class="btn-emoji-toggle" onclick="toggleEmojiPanel()">😀</button>
-                <input type="text" id="chat-input" class="chat-input" placeholder="Aa" onkeypress="if(event.key === 'Enter') sendChatMessage()">
+                <button class="btn-emoji-toggle" onclick="toggleEmojiPanel()" title="Biểu tượng">😀</button>
+                <button class="btn-emoji-toggle" onclick="document.getElementById('chat-img-input').click()" title="Gửi ảnh câu hỏi (hoặc Ctrl+V dán ảnh)">📷</button>
+                <input type="file" id="chat-img-input" accept="image/*" style="display:none;" onchange="handleChatImageFile(event)" />
+                <input type="text" id="chat-input" class="chat-input" placeholder="Hỏi TOEIC hoặc Ctrl+V dán ảnh..." onkeypress="if(event.key === 'Enter') sendChatMessage()">
                 <button class="btn-send-msg" onclick="sendChatMessage()">➤</button>
             </div>
         </div>
@@ -1374,138 +1385,200 @@
             });
         }
 
+        const LB_CACHE_KEY = 'win_lb_cache_v2';
+
+        function parseLeaderboardDate(rawTime) {
+            if (!rawTime) return null;
+            let timeStr = String(rawTime).trim();
+            if (!timeStr) return null;
+
+            // 1) ISO or timestamp string with 'T' or YYYY-MM-DD
+            if (timeStr.includes('T') || /^\d{4}-\d{2}-\d{2}/.test(timeStr)) {
+                let d = new Date(timeStr);
+                if (!isNaN(d.getTime())) return d;
+            }
+
+            // 2) Vietnamese dd/mm/yyyy or dd-mm-yyyy (with optional time)
+            let matchVN = timeStr.match(/(\d{1,2})[\/\-](\d{1,2})[\/\-](\d{4})/);
+            if (matchVN) {
+                let p1 = parseInt(matchVN[1], 10);
+                let p2 = parseInt(matchVN[2], 10);
+                let y = parseInt(matchVN[3], 10);
+                let day = p1;
+                let month = p2;
+                if (p2 > 12 && p1 <= 12) {
+                    month = p1;
+                    day = p2;
+                }
+                if (month >= 1 && month <= 12 && day >= 1 && day <= 31) {
+                    return new Date(y, month - 1, day, 23, 59, 59);
+                }
+            }
+
+            let fallback = new Date(timeStr);
+            return isNaN(fallback.getTime()) ? null : fallback;
+        }
+
+        function keepHighestScorePerPerson(arr) {
+            let uniqueMap = {};
+            (arr || []).forEach(row => {
+                if (!row) return;
+                let key = ((row.className || '') + '_' + (row.name || '')).toLowerCase().trim();
+                let scoreNum = parseInt(row.score, 10) || 0;
+                let existing = uniqueMap[key];
+                if (!existing || scoreNum > (parseInt(existing.score, 10) || 0)) {
+                    uniqueMap[key] = row;
+                }
+            });
+            return Object.values(uniqueMap);
+        }
+
+        function buildLeaderboardTableHtml(dataArray, isChallenge = false) {
+            const escapeHtml = (unsafe) => {
+                return (unsafe || '').toString().replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#039;");
+            };
+
+            let scoreHeader = isChallenge ? "Số câu" : "Điểm";
+            let tableHtml = `<table class="lb-table"><tr><th style="text-align:center; width:12%;">Top</th><th style="text-align:center; width:15%;">Lớp</th><th style="text-align:center; width:35%;">Thí sinh</th><th style="text-align:center; width:26%;">Đề Thi</th><th style="text-align:center; width:12%;">${scoreHeader}</th></tr>`;
+            dataArray.forEach((row, index) => {
+                let rankClass = "lb-rank";
+                let rankTrophy = index + 1;
+                if (index === 0) { rankClass += " top-1"; rankTrophy = "🏆&nbsp;1"; }
+                else if (index === 1) { rankClass += " top-2"; rankTrophy = "🥈&nbsp;2"; }
+                else if (index === 2) { rankClass += " top-3"; rankTrophy = "🥉&nbsp;3"; }
+
+                let cleanClass = escapeHtml((row.className || '').replace(/^WIN\s*/i, '').trim());
+                let safeName = escapeHtml(row.name);
+                let testName = escapeHtml(isChallenge ? "1p Part 5" : row.test);
+
+                tableHtml += `<tr>
+                    <td class="${rankClass}" style="white-space: nowrap;">${rankTrophy}</td>
+                    <td style="text-align:center; font-weight:600; color:#555;">${cleanClass}</td>
+                    <td style="font-weight:600; color:#003366; text-align:center;">${safeName}</td>
+                    <td style="text-align:center; line-height:1.4; font-size:12px;">${testName}</td>
+                    <td class="lb-score" style="text-align:center;">${row.score}</td>
+                </tr>`;
+            });
+            return tableHtml + '</table>';
+        }
+
+        function filterAndRenderLeaderboards(rawMainRows, rawChalRows, saveCache) {
+            let mainContainer = document.getElementById('lb-container');
+            let chalContainer = document.getElementById('lb-challenge-container');
+            if (!mainContainer || !chalContainer) return;
+
+            let now = new Date();
+            let sixMonthsAgo = new Date(now);
+            sixMonthsAgo.setMonth(sixMonthsAgo.getMonth() - 6);
+            let thirtyDaysAgo = new Date(now.getTime() - 30 * 24 * 60 * 60 * 1000);
+
+            let mainFiltered = (rawMainRows || []).filter(row => {
+                let d = parseLeaderboardDate(row.time);
+                return d && d >= sixMonthsAgo && (parseInt(row.score, 10) || 0) > 0;
+            });
+            let chalFiltered = (rawChalRows || []).filter(row => {
+                let d = parseLeaderboardDate(row.time);
+                return d && d >= thirtyDaysAgo && (parseInt(row.score, 10) || 0) > 0;
+            });
+
+            let mainData = keepHighestScorePerPerson(mainFiltered)
+                .sort((a, b) => (parseInt(b.score, 10) || 0) - (parseInt(a.score, 10) || 0))
+                .slice(0, 10);
+            let chalData = keepHighestScorePerPerson(chalFiltered)
+                .sort((a, b) => (parseInt(b.score, 10) || 0) - (parseInt(a.score, 10) || 0))
+                .slice(0, 10);
+
+            if (mainData.length === 0) mainContainer.innerHTML = '<div class="lb-loading">Chưa có thành tích nào trong 6 tháng qua.</div>';
+            else mainContainer.innerHTML = buildLeaderboardTableHtml(mainData, false);
+
+            if (chalData.length === 0) chalContainer.innerHTML = '<div class="lb-loading">Chưa có ai tham gia thử thách trong 30 ngày qua.</div>';
+            else chalContainer.innerHTML = buildLeaderboardTableHtml(chalData, true);
+
+            if (saveCache) {
+                try {
+                    localStorage.setItem(LB_CACHE_KEY, JSON.stringify({ main: mainData, challenge: chalData, savedAt: Date.now() }));
+                } catch (e) {}
+            }
+        }
+
         function loadLeaderboardData() {
-            let noCacheUrl = GOOGLE_SCRIPT_URL + "?action=getLeaderboard&t=" + new Date().getTime();
-            
+            let mainContainer = document.getElementById('lb-container');
+            let chalContainer = document.getElementById('lb-challenge-container');
+            let hasRenderedInstant = false;
+
+            // 1. Hiện tức thì (< 50ms) từ cache local nếu đã từng truy cập
+            try {
+                let cachedRaw = localStorage.getItem(LB_CACHE_KEY);
+                if (cachedRaw) {
+                    let cached = JSON.parse(cachedRaw);
+                    if (cached && (Array.isArray(cached.main) || Array.isArray(cached.challenge))) {
+                        filterAndRenderLeaderboards(cached.main || [], cached.challenge || [], false);
+                        hasRenderedInstant = true;
+                    }
+                }
+            } catch (e) {}
+
+            let supaMain = [];
+            let supaChal = [];
+            let sheetMain = [];
+            let sheetChal = [];
+            let supaDone = false;
+            let sheetDone = false;
+
+            const renderMerged = (shouldCache) => {
+                filterAndRenderLeaderboards([...supaMain, ...sheetMain], [...supaChal, ...sheetChal], shouldCache);
+            };
+
+            // 2. Đường siêu tốc Supabase (~150ms cho cả khách mới vào lần đầu)
+            if (typeof window.isWindySupabaseReady === 'function' && window.isWindySupabaseReady()) {
+                let cfg = window.WINDY_SUPABASE;
+                let rpcUrl = cfg.url.replace(/\/$/, '') + '/rest/v1/rpc/get_windy_leaderboards';
+                let headers = typeof window.getWindySupabaseHeaders === 'function'
+                    ? window.getWindySupabaseHeaders()
+                    : { 'apikey': cfg.anonKey, 'Content-Type': 'application/json' };
+
+                fetch(rpcUrl, { method: 'POST', headers: headers, body: '{}' })
+                    .then(r => r.ok ? r.json() : null)
+                    .then(res => {
+                        supaDone = true;
+                        if (res && res.ok) {
+                            supaMain = Array.isArray(res.main) ? res.main : [];
+                            supaChal = Array.isArray(res.challenge) ? res.challenge : [];
+                            if (supaMain.length > 0 || supaChal.length > 0 || sheetDone) {
+                                hasRenderedInstant = true;
+                                renderMerged(sheetDone);
+                            }
+                        }
+                    })
+                    .catch(() => { supaDone = true; });
+            } else {
+                supaDone = true;
+            }
+
+            // 3. Nguồn Google Apps Script cũ chạy song song để gộp lịch sử & giữ nguyên dữ liệu đã có
+            let noCacheUrl = GOOGLE_SCRIPT_URL + "?action=getLeaderboard&t=" + Date.now();
             fetch(noCacheUrl)
                 .then(res => res.json())
                 .then(data => {
-                    let mainContainer = document.getElementById('lb-container');
-                    let chalContainer = document.getElementById('lb-challenge-container');
-                    
-                    if (!data || data.length === 0) {
-                        mainContainer.innerHTML = '<div class="lb-loading">Chưa có ai ghi danh lên bảng vàng.</div>';
-                        chalContainer.innerHTML = '<div class="lb-loading">Chưa có ai tham gia thử thách.</div>';
-                        return;
-                    }
-
-                    // Lấy thời gian hiện tại
-                    let now = new Date();
-                    let currentMonth = now.getMonth() + 1;
-                    let currentYear = now.getFullYear();
-                    let currentHalfYear = Math.ceil(currentMonth / 6);
-
-                    let mainData = [];
-                    let chalData = [];
-
-                    data.forEach(row => {
-                        let isMatchMain = false;
-                        let isMatchChal = false;
-                        
-                        if (row.time) {
-                            let timeStr = String(row.time).trim();
-                            let y = 0;
-                            
-                            if (timeStr.includes('T')) {
-                                let d = new Date(timeStr);
-                                if (!isNaN(d.getTime())) {
-                                    let m1 = d.getMonth() + 1;
-                                    let m2 = d.getDate();
-                                    y = d.getFullYear();
-                                    
-                                    if (y === currentYear) {
-                                        if (Math.ceil(m1 / 6) === currentHalfYear || Math.ceil(m2 / 6) === currentHalfYear) isMatchMain = true;
-                                        if (m1 === currentMonth || m2 === currentMonth) isMatchChal = true;
-                                    }
-                                }
-                            } else {
-                                let matchVN = timeStr.match(/(\d{1,2})[\/\-](\d{1,2})[\/\-](\d{4})/);
-                                if (matchVN) {
-                                    let p1 = parseInt(matchVN[1]);
-                                    let p2 = parseInt(matchVN[2]);
-                                    y = parseInt(matchVN[3]);
-                                    
-                                    if (y === currentYear) {
-                                        if (Math.ceil(p1 / 6) === currentHalfYear || Math.ceil(p2 / 6) === currentHalfYear) isMatchMain = true;
-                                        if (p1 === currentMonth || p2 === currentMonth) isMatchChal = true;
-                                    }
-                                }
-                            }
-                        }
-
-                        let testName = String(row.test || "").trim().toUpperCase();
-
-                        if (testName === "THỬ THÁCH PART 5") {
-                            if (isMatchChal) chalData.push(row);
-                        } else {
-                            if (isMatchMain) mainData.push(row);
-                        }
-                    });
-
-                    // Lọc giữ lại 1 kết quả DUY NHẤT có ĐIỂM CAO NHẤT của mỗi người
-                    function keepHighestScorePerPerson(arr) {
-                        let uniqueMap = {};
-                        arr.forEach(row => {
-                            let key = ((row.className || '') + '_' + (row.name || '')).toLowerCase().trim();
-                            let scoreNum = parseInt(row.score) || 0;
-                            if (!uniqueMap[key] || scoreNum > (parseInt(uniqueMap[key].score) || 0)) {
-                                uniqueMap[key] = row;
-                            }
+                    sheetDone = true;
+                    if (Array.isArray(data)) {
+                        data.forEach(row => {
+                            let testName = String(row.test || "").trim().toUpperCase();
+                            if (testName === "THỬ THÁCH PART 5") sheetChal.push(row);
+                            else sheetMain.push(row);
                         });
-                        return Object.values(uniqueMap);
                     }
-
-                    // Loại bỏ trùng lặp tên người chơi (chỉ lấy điểm cao nhất)
-                    mainData = keepHighestScorePerPerson(mainData);
-                    chalData = keepHighestScorePerPerson(chalData);
-
-                    // Sắp xếp điểm từ cao xuống thấp
-                    mainData.sort((a, b) => parseInt(b.score) - parseInt(a.score));
-                    chalData.sort((a, b) => parseInt(b.score) - parseInt(a.score));
-
-                    // Cắt lấy số lượng Top hiển thị
-                    mainData = mainData.slice(0, 10); // Top 10 Bảng Vàng
-                    chalData = chalData.slice(0, 10); // Top 10 Thử Thách
-                    
-                    // Hàm tạo code HTML chung cho 2 bảng (Bảo vệ XSS theo Lỗi số 2)
-                    function buildTableHtml(dataArray, isChallenge = false) {
-                        const escapeHtml = (unsafe) => {
-                            return (unsafe || '').toString().replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#039;");
-                        };
-
-                        let scoreHeader = isChallenge ? "Số câu" : "Điểm";
-                        let tableHtml = `<table class="lb-table"><tr><th style="text-align:center; width:12%;">Top</th><th style="text-align:center; width:15%;">Lớp</th><th style="text-align:center; width:35%;">Thí sinh</th><th style="text-align:center; width:26%;">Đề Thi</th><th style="text-align:center; width:12%;">${scoreHeader}</th></tr>`;
-                        dataArray.forEach((row, index) => {
-                            let rankClass = "lb-rank";
-                            let rankTrophy = index + 1;
-                            if (index === 0) { rankClass += " top-1"; rankTrophy = "🏆&nbsp;1"; }
-                            else if (index === 1) { rankClass += " top-2"; rankTrophy = "🥈&nbsp;2"; }
-                            else if (index === 2) { rankClass += " top-3"; rankTrophy = "🥉&nbsp;3"; }
-                            
-                            let cleanClass = escapeHtml((row.className || '').replace(/^WIN\s*/i, '').trim());
-                            let safeName = escapeHtml(row.name);
-                            let testName = escapeHtml(isChallenge ? "1p Part 5" : row.test);
-
-                            tableHtml += `<tr>
-                                <td class="${rankClass}" style="white-space: nowrap;">${rankTrophy}</td>
-                                <td style="text-align:center; font-weight:600; color:#555;">${cleanClass}</td>
-                                <td style="font-weight:600; color:#003366; text-align:center;">${safeName}</td>
-                                <td style="text-align:center; line-height:1.4; font-size:12px;">${testName}</td>
-                                <td class="lb-score" style="text-align:center;">${row.score}</td>
-                            </tr>`;
-                        });
-                        return tableHtml + '</table>';
-                    }
-                    
-                    // Trải dữ liệu ra giao diện
-                    if(mainData.length === 0) mainContainer.innerHTML = '<div class="lb-loading">Chưa có ai ghi danh tháng này.</div>';
-                    else mainContainer.innerHTML = buildTableHtml(mainData);
-                    
-                    if(chalData.length === 0) chalContainer.innerHTML = '<div class="lb-loading">Chưa có ai tham gia thử thách tháng này.</div>';
-                    else chalContainer.innerHTML = buildTableHtml(chalData, true);
+                    hasRenderedInstant = true;
+                    renderMerged(true);
                 })
-                .catch(err => {
-                    document.getElementById('lb-container').innerHTML = '<div class="lb-loading" style="color:red;">Lỗi tải dữ liệu. Vui lòng thử lại sau!</div>';
+                .catch(() => {
+                    sheetDone = true;
+                    if (!hasRenderedInstant && supaDone && mainContainer && chalContainer) {
+                        mainContainer.innerHTML = '<div class="lb-loading" style="color:red;">Lỗi tải dữ liệu. Vui lòng thử lại sau!</div>';
+                        chalContainer.innerHTML = '<div class="lb-loading" style="color:red;">Lỗi tải dữ liệu. Vui lòng thử lại sau!</div>';
+                    } else if (supaDone && (supaMain.length > 0 || supaChal.length > 0)) {
+                        renderMerged(true);
+                    }
                 });
         }
 
@@ -1854,6 +1927,31 @@
                         fetch(submitUrl, { mode: 'no-cors' }).then(() => {
                             setTimeout(loadLeaderboardData, 1500); 
                         });
+
+                        // Đồng bộ song song về Supabase Leaderboard V2 (siêu tốc + lưu 30 ngày)
+                        if (typeof window.isWindySupabaseReady === 'function' && window.isWindySupabaseReady()) {
+                            let cfg = window.WINDY_SUPABASE;
+                            let headers = typeof window.getWindySupabaseHeaders === 'function'
+                                ? window.getWindySupabaseHeaders()
+                                : { 'apikey': cfg.anonKey, 'Content-Type': 'application/json' };
+                            fetch(cfg.url.replace(/\/$/, '') + '/rest/v1/rpc/record_toeic_result_v2', {
+                                method: 'POST',
+                                headers: headers,
+                                body: JSON.stringify({
+                                    p_class_code: classCode,
+                                    p_student_name: name,
+                                    p_test_name: testName,
+                                    p_mode: 'challenge',
+                                    p_total_score: Number(cScore) || 0,
+                                    p_listening_score: 0,
+                                    p_reading_score: 0,
+                                    p_part_scores: {},
+                                    p_duration_sec: 60,
+                                    p_is_leaderboard: true
+                                }),
+                                keepalive: true
+                            }).then(() => setTimeout(loadLeaderboardData, 350)).catch(() => {});
+                        }
                     })();
                 } else {
                     showChallengeReview();
@@ -2728,18 +2826,86 @@ function toggleThemePanel() {
             }
         });
 
-        // --- HỆ THỐNG KHUNG CHAT VỚI AI (GROQ API) ---
-        let aiChatHistory = [
-            { role: "system", content: "Bạn am hiểu TOEIC, nhiệt tình, chuyên nghiệp. Hãy giải thích mọi thứ bằng tiếng Việt thật ngắn gọn, dễ hiểu và súc tích và xưng hô phù hợp cách user xưng hô." }
-        ];
+        // --- HỆ THỐNG KHUNG CHAT VỚI AI (VERCEL PROXY + GEMINI AUTO-MODEL FALLBACK) ---
+        const WINDY_AI_API_BASE = "https://windy-lms.vercel.app";
+        const CHAT_HISTORY_KEY = "win_ai_chat_history_v1";
+        const CHAT_DAILY_KEY = "win_ai_chat_daily_v1";
+        const CHAT_DAILY_LIMIT = 30;
+        let pendingChatImage = null; // { base64, mimeType, previewUrl }
+
+        let aiChatHistory = [];
+        try {
+            let savedChat = JSON.parse(localStorage.getItem(CHAT_HISTORY_KEY) || "[]");
+            if (Array.isArray(savedChat)) aiChatHistory = savedChat.slice(-24);
+        } catch (e) {}
+
+        function escapeChatHtml(str) {
+            return String(str || "")
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;");
+        }
+
+        function renderAiMarkdown(text) {
+            let lines = escapeChatHtml(text).split(/\r?\n/);
+            let out = [];
+            let inList = false;
+            lines.forEach(rawLine => {
+                let line = rawLine.trimEnd();
+                let fmt = line
+                    .replace(/`([^`]+)`/g, '<code style="background:rgba(0,0,0,0.07);padding:1px 5px;border-radius:4px;font-size:13px;">$1</code>')
+                    .replace(/\*\*(.*?)\*\*/g, '<b>$1</b>')
+                    .replace(/\*(.*?)\*/g, '<i>$1</i>');
+                if (/^[\-\*•]\s+/.test(line)) {
+                    if (!inList) { out.push('<ul style="margin:6px 0 6px 18px;padding:0;">'); inList = true; }
+                    out.push('<li>' + fmt.replace(/^[\-\*•]\s+/, '') + '</li>');
+                } else {
+                    if (inList) { out.push('</ul>'); inList = false; }
+                    if (fmt.trim() === '') out.push('<div style="height:6px;"></div>');
+                    else out.push('<div>' + fmt + '</div>');
+                }
+            });
+            if (inList) out.push('</ul>');
+            return out.join('');
+        }
+
+        function persistChatHistory() {
+            try {
+                let storable = aiChatHistory.slice(-24).map(m => ({ role: m.role, content: m.content, hasImage: !!m.hasImage }));
+                localStorage.setItem(CHAT_HISTORY_KEY, JSON.stringify(storable));
+            } catch (e) {}
+        }
+
+        function renderSavedChatMessages() {
+            let chatBody = document.getElementById('chat-body');
+            if (!chatBody) return;
+            if (!aiChatHistory.length) {
+                chatBody.innerHTML = '<div style="text-align:center; font-size:13px; color:#555; margin-top:12px; background:#eaf2ff; padding:10px 12px; border-radius:8px; border:1px solid #cfe0ff;">👋 Xin chào! Tôi là <b>Trợ lý AI Windy TOEIC</b>.<br>Hỏi ngữ pháp, từ vựng hoặc dán <b>Ctrl+V</b> ảnh câu hỏi để tôi giải thích ngay (miễn phí, không cần API Key).</div>';
+                return;
+            }
+            chatBody.innerHTML = '';
+            aiChatHistory.forEach(item => {
+                if (item.role === 'user') {
+                    let badge = item.hasImage ? '<div style="font-size:11px;opacity:0.85;margin-bottom:4px;">📷 [Ảnh đính kèm]</div>' : '';
+                    chatBody.insertAdjacentHTML('beforeend', `<div class="chat-msg mine">${badge}${escapeChatHtml(item.content).replace(/\n/g, '<br>')}</div>`);
+                } else {
+                    chatBody.insertAdjacentHTML('beforeend', `<div class="chat-msg other"><div class="msg-sender">Trợ lý AI</div>${renderAiMarkdown(item.content)}</div>`);
+                }
+            });
+            chatBody.scrollTop = chatBody.scrollHeight;
+        }
+
+        function clearAiChat() {
+            aiChatHistory = [];
+            localStorage.removeItem(CHAT_HISTORY_KEY);
+            clearPendingChatImage();
+            renderSavedChatMessages();
+        }
 
         function toggleApiSetup() {
             let setupBox = document.getElementById('ai-api-setup');
-            if (setupBox.style.display === 'none' || setupBox.style.display === '') {
-                setupBox.style.display = 'block';
-            } else {
-                setupBox.style.display = 'none';
-            }
+            setupBox.style.display = (setupBox.style.display === 'none' || setupBox.style.display === '') ? 'block' : 'none';
         }
 
         function saveChatAPI() {
@@ -2748,156 +2914,172 @@ function toggleThemePanel() {
             let msg = document.getElementById('chat-api-msg');
             msg.style.opacity = 1;
             setTimeout(() => { msg.style.opacity = 0; }, 1500);
-            
-            // LUÔN MỞ KHÓA CHAT DÙ NHẬP BẤT KỲ CÁI GÌ
-            let inputField = document.getElementById('chat-input');
-            let sendBtn = document.querySelector('.btn-send-msg');
-            inputField.disabled = false;
-            sendBtn.disabled = false;
-            inputField.placeholder = "Nhập câu hỏi của bạn...";
-            
-            // Thu gọn bảng sau 1 giây nếu có nhập chữ (bất kể chữ gì)
-            if (key !== '') {
-                setTimeout(() => { document.getElementById('ai-api-setup').style.display = 'none'; }, 1000);
+        }
+
+        function compressChatImageFile(file) {
+            return new Promise((resolve, reject) => {
+                let reader = new FileReader();
+                reader.onload = function (ev) {
+                    let img = new Image();
+                    img.onload = function () {
+                        let scale = Math.min(1, 1024 / Math.max(img.width, img.height));
+                        let canvas = document.createElement('canvas');
+                        canvas.width = Math.round(img.width * scale);
+                        canvas.height = Math.round(img.height * scale);
+                        let ctx = canvas.getContext('2d');
+                        ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+                        let dataUrl = canvas.toDataURL('image/jpeg', 0.82);
+                        resolve({
+                            base64: dataUrl.split(',')[1],
+                            mimeType: 'image/jpeg',
+                            previewUrl: dataUrl
+                        });
+                    };
+                    img.onerror = reject;
+                    img.src = ev.target.result;
+                };
+                reader.onerror = reject;
+                reader.readAsDataURL(file);
+            });
+        }
+
+        async function handleChatImageFile(event) {
+            let file = event.target.files && event.target.files[0];
+            if (!file) return;
+            try {
+                pendingChatImage = await compressChatImageFile(file);
+                document.getElementById('chat-img-preview').src = pendingChatImage.previewUrl;
+                document.getElementById('chat-img-preview-bar').classList.add('active');
+            } catch (e) {}
+            event.target.value = '';
+        }
+
+        function clearPendingChatImage() {
+            pendingChatImage = null;
+            let bar = document.getElementById('chat-img-preview-bar');
+            if (bar) bar.classList.remove('active');
+        }
+
+        // Hỗ trợ dán ảnh chụp màn hình câu hỏi (Ctrl+V) ngay vào ô chat
+        document.addEventListener('DOMContentLoaded', function () {
+            let chatInput = document.getElementById('chat-input');
+            if (chatInput) {
+                chatInput.addEventListener('paste', async function (e) {
+                    let items = e.clipboardData && e.clipboardData.items;
+                    if (!items) return;
+                    for (let i = 0; i < items.length; i++) {
+                        if (items[i].type && items[i].type.indexOf('image/') === 0) {
+                            e.preventDefault();
+                            let file = items[i].getAsFile();
+                            if (file) {
+                                pendingChatImage = await compressChatImageFile(file);
+                                document.getElementById('chat-img-preview').src = pendingChatImage.previewUrl;
+                                document.getElementById('chat-img-preview-bar').classList.add('active');
+                            }
+                            break;
+                        }
+                    }
+                });
             }
+        });
+
+        function checkChatDailyQuota(hasCustomKey) {
+            if (hasCustomKey) return true;
+            let today = new Date().toISOString().slice(0, 10);
+            let rec = { date: today, count: 0 };
+            try {
+                let parsed = JSON.parse(localStorage.getItem(CHAT_DAILY_KEY) || 'null');
+                if (parsed && parsed.date === today) rec = parsed;
+            } catch (e) {}
+            if (rec.count >= CHAT_DAILY_LIMIT) return false;
+            rec.count += 1;
+            localStorage.setItem(CHAT_DAILY_KEY, JSON.stringify(rec));
+            return true;
         }
 
         function toggleChat() {
             let panel = document.getElementById('chat-panel');
             panel.classList.toggle('active');
-            
+
             let inputField = document.getElementById('chat-input');
             let sendBtn = document.querySelector('.btn-send-msg');
             let apiKey = localStorage.getItem('win_gemini_api_key') || "";
-            
             document.getElementById('chat-api-key').value = apiKey;
 
-            // TUYỆT ĐỐI KHÔNG BAO GIỜ KHÓA - LUÔN MỞ
             inputField.disabled = false;
             sendBtn.disabled = false;
-            inputField.placeholder = "Nhập câu hỏi của bạn...";
+            inputField.placeholder = "Hỏi TOEIC hoặc Ctrl+V dán ảnh...";
+            document.getElementById('ai-api-setup').style.display = 'none';
 
-            // Tự mở bảng API nếu chưa có key
-            if (!apiKey) {
-                document.getElementById('ai-api-setup').style.display = 'block';
-            } else {
-                document.getElementById('ai-api-setup').style.display = 'none';
-            }
-
-            if(panel.classList.contains('active')) {
-                let chatBody = document.getElementById('chat-body');
-                if (chatBody.innerHTML.trim() === "") {
-                    chatBody.innerHTML = '<div style="text-align:center; font-size:13px; color:#666; margin-top:15px; background: #eee; padding: 8px; border-radius: 4px;">Xin chào! Tôi là AI Hỗ trợ học TOEIC. Bạn cần hỏi gì?</div>';
-                }
-                
+            if (panel.classList.contains('active')) {
+                renderSavedChatMessages();
                 inputField.focus();
-                setTimeout(() => { chatBody.scrollTop = chatBody.scrollHeight; }, 100);
             }
         }
 
         async function sendChatMessage() {
             let input = document.getElementById('chat-input');
             let msg = input.value.trim();
-            let apiKey = localStorage.getItem('win_gemini_api_key');
-            
-            if(!msg || !apiKey) return;
+            let userApiKey = (localStorage.getItem('win_gemini_api_key') || "").trim();
+            let attached = pendingChatImage;
 
+            if (!msg && !attached) return;
+            if (!checkChatDailyQuota(Boolean(userApiKey))) {
+                let chatBody = document.getElementById('chat-body');
+                chatBody.insertAdjacentHTML('beforeend', `<div class="chat-msg other"><div class="msg-sender">Trợ lý AI</div>Bạn đã dùng hết ${CHAT_DAILY_LIMIT} lượt hỏi AI miễn phí hôm nay. Bạn có thể quay lại vào ngày mai hoặc bấm biểu tượng 🔑 ở trên để gắn Gemini Key cá nhân dùng không giới hạn.</div>`);
+                chatBody.scrollTop = chatBody.scrollHeight;
+                return;
+            }
+
+            let displayText = msg || "Giải thích giúp mình câu hỏi TOEIC trong ảnh này.";
             let chatBody = document.getElementById('chat-body');
-            
-            // In câu hỏi của người dùng
-            let userHtml = `
-                <div class="chat-msg mine">
-                    ${msg.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")}
-                </div>`;
-            chatBody.insertAdjacentHTML('beforeend', userHtml);
-            
+            let imgHtml = attached ? `<div style="margin-bottom:6px;"><img src="${attached.previewUrl}" style="max-width:100%;max-height:140px;border-radius:6px;" /></div>` : '';
+            chatBody.insertAdjacentHTML('beforeend', `<div class="chat-msg mine">${imgHtml}${escapeChatHtml(displayText).replace(/\n/g, '<br>')}</div>`);
+
             input.value = '';
+            clearPendingChatImage();
             chatBody.scrollTop = chatBody.scrollHeight;
 
-            // In dòng AI đang gõ
             let typingId = "typing-" + Date.now();
-            let aiHtml = `
-                <div class="chat-msg other" id="${typingId}">
-                    <div class="msg-sender">Trợ lý AI</div>
-                    <i>⏳ Đang suy nghĩ...</i>
-                </div>`;
-            chatBody.insertAdjacentHTML('beforeend', aiHtml);
+            chatBody.insertAdjacentHTML('beforeend', `<div class="chat-msg other" id="${typingId}"><div class="msg-sender">Trợ lý AI</div><i>⏳ Đang suy nghĩ...</i></div>`);
             chatBody.scrollTop = chatBody.scrollHeight;
 
-            aiChatHistory.push({ role: "user", content: msg });
+            let newEntry = { role: "user", content: displayText, hasImage: Boolean(attached) };
+            let requestMessages = [...aiChatHistory, newEntry].slice(-12).map((m, idx, arr) => {
+                let item = { role: m.role, content: m.content };
+                if (idx === arr.length - 1 && attached) {
+                    item.imageBase64 = attached.base64;
+                    item.imageMimeType = attached.mimeType;
+                }
+                return item;
+            });
+
+            aiChatHistory.push(newEntry);
 
             try {
-                // Lấy danh sách các model từ Google Gemini API
-                let modelsRes = await fetch("https://generativelanguage.googleapis.com/v1beta/models?key=" + apiKey);
-                if (!modelsRes.ok) throw new Error("Lỗi API Key");
-                
-                let modelsData = await modelsRes.json();
-                
-                // Lọc lấy các model chứa chữ "flash", không dùng vision hay nhúng
-                let flashModels = modelsData.models
-                    .map(m => m.name.replace('models/', ''))
-                    .filter(m => m.includes('flash') && !m.includes('vision') && !m.includes('embedding'));
-                
-                // Sắp xếp tên giảm dần để model phiên bản mới nhất tự động lên đầu tiên
-                flashModels.sort((a, b) => b.localeCompare(a));
-                
-                // Mặc định luôn gắn "gemini-3.0-flash" làm model dự bị lót đáy theo yêu cầu
-                if (!flashModels.includes('gemini-3.0-flash')) {
-                    flashModels.push('gemini-3.0-flash'); 
-                }
-
                 let reply = "";
-                let success = false;
-                let lastError = null;
-
-                // Vòng lặp thử từng model, nếu quá tải thì Regress về cái trước đó 1 bậc
-                for (let i = 0; i < flashModels.length; i++) {
-                    let selectedModel = flashModels[i];
-                    try {
-                        let res = await fetch("https://generativelanguage.googleapis.com/v1beta/openai/chat/completions", {
-                            method: "POST",
-                            headers: {
-                                "Authorization": `Bearer ${apiKey}`,
-                                "Content-Type": "application/json"
-                            },
-                            body: JSON.stringify({
-                                model: selectedModel, 
-                                messages: aiChatHistory,
-                                temperature: 0.3
-                            })
-                        });
-
-                        if (!res.ok) {
-                            if (res.status === 429 || res.status >= 500 || res.status === 404) {
-                                throw new Error(`Quá tải/Lỗi model ${selectedModel}`);
-                            } else {
-                                throw new Error("Lỗi API Key không hợp lệ.");
-                            }
-                        }
-                        
-                        let data = await res.json();
-                        reply = data.choices[0].message.content;
-                        success = true;
-                        break; 
-                    } catch (e) {
-                        lastError = e;
-                        if (e.message.includes("không hợp lệ")) {
-                            break; 
-                        }
-                    }
+                let resp = await fetch(`${WINDY_AI_API_BASE}/api/chat`, {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({
+                        messages: requestMessages,
+                        userApiKey: userApiKey || undefined
+                    })
+                });
+                let data = await resp.json().catch(() => ({}));
+                if (resp.ok && data.ok && data.reply) {
+                    reply = data.reply;
+                } else {
+                    throw new Error(data.error || "Không kết nối được AI");
                 }
-
-                if (!success) throw lastError;
 
                 aiChatHistory.push({ role: "assistant", content: reply });
-                
-                let formattedReply = reply.replace(/\*\*(.*?)\*\*/g, '<b>$1</b>').replace(/\*(.*?)\*/g, '<i>$1</i>').replace(/\n/g, '<br>');
-                
-                document.getElementById(typingId).innerHTML = `<div class="msg-sender">Trợ lý AI</div>${formattedReply}`;
-                
+                persistChatHistory();
+
+                document.getElementById(typingId).innerHTML = `<div class="msg-sender">Trợ lý AI</div>${renderAiMarkdown(reply)}`;
             } catch (err) {
-                document.getElementById(typingId).innerHTML = `<div class="msg-sender">Trợ lý AI</div><b style="color:red;">❌ Lỗi: Vui lòng kiểm tra lại API Key hoặc mạng. Trợ lý đang bận.</b>`;
                 aiChatHistory.pop();
+                document.getElementById(typingId).innerHTML = `<div class="msg-sender">Trợ lý AI</div><b style="color:red;">❌ ${escapeChatHtml(err && err.message ? err.message : 'Trợ lý AI đang bận, vui lòng thử lại sau.')}</b>`;
             }
             chatBody.scrollTop = chatBody.scrollHeight;
         }
