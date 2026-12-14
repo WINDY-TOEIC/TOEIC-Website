@@ -1155,7 +1155,12 @@
                     
                     audioStream = stream;
                     let chosenMime = pickSupportedAudioMime();
-                    mediaRecorder = chosenMime ? new MediaRecorder(stream, { mimeType: chosenMime }) : new MediaRecorder(stream);
+                    try {
+                        let recOpts = chosenMime ? { mimeType: chosenMime, audioBitsPerSecond: 32000 } : { audioBitsPerSecond: 32000 };
+                        mediaRecorder = new MediaRecorder(stream, recOpts);
+                    } catch (recErr) {
+                        mediaRecorder = chosenMime ? new MediaRecorder(stream, { mimeType: chosenMime }) : new MediaRecorder(stream);
+                    }
                     audioChunks = [];
                     
                     mediaRecorder.ondataavailable = e => {
