@@ -2881,7 +2881,7 @@ function toggleThemePanel() {
             let chatBody = document.getElementById('chat-body');
             if (!chatBody) return;
             if (!aiChatHistory.length) {
-                chatBody.innerHTML = '<div style="text-align:center; font-size:13px; color:#555; margin-top:12px; background:#eaf2ff; padding:10px 12px; border-radius:8px; border:1px solid #cfe0ff;">👋 Xin chào! Tôi là <b>Trợ lý AI Windy TOEIC</b>.<br>Hỏi ngữ pháp, từ vựng hoặc dán <b>Ctrl+V</b> ảnh câu hỏi để tôi giải thích ngay (miễn phí, không cần API Key).</div>';
+                chatBody.innerHTML = '<div style="text-align:center; font-size:13px; color:#555; margin-top:12px; background:#eaf2ff; padding:10px 12px; border-radius:8px; border:1px solid #cfe0ff;">👋 Xin chào! Tôi là Trợ lý AI Windy TOEIC. Bạn có câu hỏi gì không?</div>';
                 return;
             }
             chatBody.innerHTML = '';
