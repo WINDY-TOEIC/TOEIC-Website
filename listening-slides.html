@@ -872,6 +872,7 @@
         <select class="cat-select" id="catFilter" title="Lọc theo chủ đề / dạng bài">
           <option value="ALL">Tất cả chủ đề</option>
         </select>
+        <button class="hdr-btn" id="btnCopyLink" title="Copy link dẫn thẳng tới phần đang chọn">🔗 Copy link</button>
         <select class="speed-select" id="speedSelect" title="Tốc độ phát">
           <option value="0.7">0.7x</option>
           <option value="0.8">0.8x</option>
@@ -942,7 +943,55 @@
         'Bài tập vận dụng': 'VẬN DỤNG',
       };
 
-      const urlDeck = new URLSearchParams(window.location.search).get('deck');
+      const CAT_SLUGS = {
+        'Thực hành mô tả tranh': 'mo-ta-tranh',
+        'Luyện chép chính tả': 'chinh-ta',
+        'Dạng 1 – WHAT': 'what',
+        'Dạng 2 – WHEN': 'when',
+        'Dạng 3 – WHERE': 'where',
+        'Dạng 4 – WHO': 'who',
+        'Dạng 5 – WHY': 'why',
+        'Dạng 6 – WHICH': 'which',
+        'Dạng 7 – HOW': 'how',
+        'Dạng 8 – WOULD YOU LIKE': 'would',
+        'Dạng 9 – YES/NO & TAG': 'yes-no',
+        'Dạng 10 – KHẲNG ĐỊNH / PHỦ ĐỊNH': 'khang-dinh',
+        'Bài tập vận dụng': 'van-dung',
+      };
+
+      function normalizeCatKey(str) {
+        return String(str || '')
+          .normalize('NFD')
+          .replace(/[\u0300-\u036f]/g, '')
+          .replace(/đ/gi, 'd')
+          .toLowerCase()
+          .replace(/[^a-z0-9]+/g, '-')
+          .replace(/^-+|-+$/g, '');
+      }
+
+      function categoryToSlug(cat) {
+        if (!cat || cat === 'ALL') return '';
+        return CAT_SLUGS[cat] || normalizeCatKey(cat);
+      }
+
+      function resolveCategoryFromUrl(deck, rawCat) {
+        const clean = String(rawCat || '').trim();
+        if (!clean || clean.toLowerCase() === 'all') return 'ALL';
+        const cats = (deck && deck.categories) || [];
+        const rawNorm = normalizeCatKey(clean);
+        const exact = cats.find(c => c === clean);
+        if (exact) return exact;
+        const bySlug = cats.find(c => categoryToSlug(c) === rawNorm);
+        if (bySlug) return bySlug;
+        const byNorm = cats.find(c => normalizeCatKey(c) === rawNorm);
+        if (byNorm) return byNorm;
+        const byPartial = cats.find(c => normalizeCatKey(c).includes(rawNorm));
+        return byPartial || 'ALL';
+      }
+
+      const urlParams = new URLSearchParams(window.location.search);
+      const urlDeck = urlParams.get('deck');
+      const urlCat = (urlParams.get('cat') || urlParams.get('topic') || '').trim();
       const initialDeck = (urlDeck === 'part2' || urlDeck === 'part1') ? urlDeck : 'part1';
 
       const state = {
@@ -975,6 +1024,7 @@
         tabPart1: document.getElementById('tabPart1'),
         tabPart2: document.getElementById('tabPart2'),
         catFilter: document.getElementById('catFilter'),
+        btnCopyLink: document.getElementById('btnCopyLink'),
         speedSelect: document.getElementById('speedSelect'),
         btnSidebar: document.getElementById('btnSidebar'),
         btnTheory: document.getElementById('btnTheory'),
@@ -1033,6 +1083,18 @@
           state.loopPauseTimer = null;
         }
         state.isLoopPausing = false;
+      }
+
+      function syncUrlState() {
+        try {
+          const url = new URL(window.location.href);
+          url.searchParams.set('deck', state.deckId);
+          url.searchParams.delete('topic');
+          const slug = categoryToSlug(state.category);
+          if (slug) url.searchParams.set('cat', slug);
+          else url.searchParams.delete('cat');
+          window.history.replaceState(null, '', url.toString());
+        } catch {}
       }
 
       function applyGlobalPreferences() {
@@ -1587,12 +1649,29 @@
         applyGlobalPreferences();
         populateCategories();
         filterSlides(true);
+        syncUrlState();
       });
 
       el.catFilter.addEventListener('change', () => {
         state.category = el.catFilter.value;
         filterSlides(true);
+        syncUrlState();
       });
+
+      if (el.btnCopyLink) {
+        el.btnCopyLink.onclick = async () => {
+          syncUrlState();
+          const url = window.location.href;
+          try {
+            await navigator.clipboard.writeText(url);
+            const orig = el.btnCopyLink.textContent;
+            el.btnCopyLink.textContent = '✓ Đã copy';
+            setTimeout(() => { el.btnCopyLink.textContent = orig; }, 1800);
+          } catch {
+            window.prompt('Copy đường dẫn bài này:', url);
+          }
+        };
+      }
 
       el.speedSelect.addEventListener('change', () => {
         state.speed = parseFloat(el.speedSelect.value) || 1;
@@ -1734,8 +1813,21 @@
           const p2 = data.decks.find(d => d.id === 'part2');
           if (p1) el.tabPart1.textContent = '🖼️ ' + p1.shortTitle + ' (' + p1.slides.length + ')';
           if (p2) el.tabPart2.textContent = '💬 ' + p2.shortTitle + ' (' + p2.slides.length + ')';
+          let targetDeck = getDeck();
+          let resolvedCat = resolveCategoryFromUrl(targetDeck, urlCat);
+          if (resolvedCat === 'ALL' && urlCat && !urlDeck) {
+            const otherDeck = data.decks.find(d => d.id !== state.deckId);
+            const otherCat = resolveCategoryFromUrl(otherDeck, urlCat);
+            if (otherDeck && otherCat !== 'ALL') {
+              state.deckId = otherDeck.id;
+              resolvedCat = otherCat;
+            }
+          }
+          state.category = resolvedCat;
+          applyGlobalPreferences();
           populateCategories();
           filterSlides(true);
+          syncUrlState();
         })
         .catch(err => {
           el.slideCanvas.innerHTML =
