@@ -1419,15 +1419,48 @@
             return isNaN(fallback.getTime()) ? null : fallback;
         }
 
+        function normalizeLeaderboardPersonKey(row) {
+            let rawClass = String(row.className || '').trim().replace(/^win\s*/i, '').replace(/\s+/g, '');
+            let cleanClass = rawClass.replace(/^0+(?=\d)/, '').toLowerCase();
+            let cleanName = String(row.name || '')
+                .normalize('NFD')
+                .replace(/[\u0300-\u036f]/g, '')
+                .replace(/đ/gi, 'd')
+                .toLowerCase()
+                .replace(/\s+/g, ' ')
+                .trim();
+            return cleanClass + '_' + cleanName;
+        }
+
         function keepHighestScorePerPerson(arr) {
             let uniqueMap = {};
+            const hasAccent = (str) => /[^\x00-\x7F]/.test(String(str || ''));
             (arr || []).forEach(row => {
                 if (!row) return;
-                let key = ((row.className || '') + '_' + (row.name || '')).toLowerCase().trim();
+                let key = normalizeLeaderboardPersonKey(row);
                 let scoreNum = parseInt(row.score, 10) || 0;
                 let existing = uniqueMap[key];
-                if (!existing || scoreNum > (parseInt(existing.score, 10) || 0)) {
+                if (!existing) {
                     uniqueMap[key] = row;
+                    return;
+                }
+                let existingScore = parseInt(existing.score, 10) || 0;
+                if (scoreNum > existingScore) {
+                    uniqueMap[key] = row;
+                    return;
+                }
+                if (scoreNum === existingScore) {
+                    let rowAccented = hasAccent(row.name);
+                    let existingAccented = hasAccent(existing.name);
+                    if (rowAccented && !existingAccented) {
+                        uniqueMap[key] = row;
+                    } else if (rowAccented === existingAccented) {
+                        let rowDate = parseLeaderboardDate(row.time);
+                        let existingDate = parseLeaderboardDate(existing.time);
+                        if (rowDate && (!existingDate || rowDate > existingDate)) {
+                            uniqueMap[key] = row;
+                        }
+                    }
                 }
             });
             return Object.values(uniqueMap);
