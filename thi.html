@@ -4872,7 +4872,7 @@
                         ${normType === 'chat' ? '<div class="ets-phone-top"><span class="ets-phone-cam"></span></div>' : ''}
                         <div class="ets-phone-screen">
                             ${(doc.messages || []).map(msg => {
-                                let metaStr = msg.time ? `${escapeReadingHtml(msg.sender || '')} (${escapeReadingHtml(msg.time)})` : escapeReadingHtml(msg.sender || '');
+                                let metaStr = msg.time ? `${inline(String(msg.sender || ''))} (${inline(String(msg.time))})` : inline(String(msg.sender || ''));
                                 return `
                                 <div class="ets-chat-row ${msg.side === 'right' ? 'is-right' : 'is-left'}">
                                     <div class="ets-chat-bubble">
@@ -4898,7 +4898,7 @@
                 let metaRows = Object.entries(doc.meta || {}).map(([k, v]) => `
                     <div class="ets-email-row">
                         <span class="ets-email-label">${escapeReadingHtml(k)}:</span>
-                        <span class="ets-email-val">${escapeReadingHtml(v)}</span>
+                        <span class="ets-email-val">${inline(String(v == null ? '' : v))}</span>
                     </div>`).join('');
                 return `
                 <div class="ets-doc ets-doc-email">
@@ -4940,7 +4940,7 @@
                 let memoRows = Object.entries(doc.meta || {}).map(([k, v]) => `
                     <div class="ets-memo-row">
                         <span class="ets-memo-k">${escapeReadingHtml(k)}:</span>
-                        <span>${escapeReadingHtml(v)}</span>
+                        <span>${inline(String(v == null ? '' : v))}</span>
                     </div>`).join('');
                 return `
                 <div class="ets-doc ets-doc-memo">
