@@ -5,6 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Windy TOEIC — Listening Slides &amp; Shadowing</title>
   <link rel="icon" href="logo.png" type="image/png" />
+  <script src="windy-protect.js"></script>
+  <script src="windy-vault-client.js"></script>
   <style>
     @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
 
@@ -1802,10 +1804,16 @@
 
       // INIT
       applyGlobalPreferences();
-      fetch('slides-data/slides-data.json')
-        .then(r => {
-          if (!r.ok) throw new Error('HTTP ' + r.status);
-          return r.json();
+      ((window.WindyVault && !window.WindyVault.isUnavailable())
+        ? window.WindyVault.getSlides('slides-data').then(v => (v && v.data) ? v.data : null).catch(() => null)
+        : Promise.resolve(null)
+      )
+        .then(vaultData => {
+          if (vaultData) return vaultData;
+          return fetch('slides-data/slides-data.json').then(r => {
+            if (!r.ok) throw new Error('HTTP ' + r.status);
+            return r.json();
+          });
         })
         .then(data => {
           state.data = data;

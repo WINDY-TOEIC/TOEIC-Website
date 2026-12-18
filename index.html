@@ -5,6 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Windy TOEIC - Hệ Thống Ôn Luyện</title>
     <link rel="icon" href="logo.png" type="image/x-icon">
+    <script src="windy-protect.js"></script>
+    <script src="windy-vault-client.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
     <style>
         @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap');
@@ -36,7 +38,7 @@
         
         .container { 
             max-width: 96%; 
-            margin: 28px auto 40px; 
+            margin: 22px auto 40px; 
             padding: 0 20px; 
             display: flex;
             gap: 30px; 
@@ -329,31 +331,139 @@
         body.dark-mode .c-review-exp { background: #2a2a2a; border-left-color: #5ba4e5; color: #e0e0e0; }
         body.dark-mode .c-review-exp * { color: #e0e0e0 !important; font-size: 16px !important; }
 
-        /* --- THUMBNAIL KÊNH YOUTUBE WINDY TOEIC --- */
-        .yt-thumb-link {
-            display: block;
-            margin-bottom: 28px;
+        /* --- BANNER NGANG KÊNH YOUTUBE WINDY TOEIC (~6:1, CỠ BANNER HEADER) --- */
+        .yt-wide-wrap {
+            max-width: 96%;
+            margin: 18px auto 0;
+            padding: 0 20px;
+        }
+        .yt-wide-banner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 172px;
             border-radius: 12px;
             overflow: hidden;
-            box-shadow: 0 6px 20px rgba(0, 35, 90, 0.16);
-            border: 1px solid #e1e4e8;
-            transition: transform 0.22s ease, box-shadow 0.22s ease;
+            position: relative;
             text-decoration: none;
+            color: #ffffff;
+            background: linear-gradient(105deg, #071738 0%, #102452 52%, #261d3d 76%, #55222f 92%, #742d32 100%);
+            border: 1px solid rgba(255,255,255,0.18);
+            box-shadow: 0 6px 22px rgba(7, 23, 56, 0.22);
+            transition: transform 0.22s ease, box-shadow 0.22s ease;
         }
-        .yt-thumb-link:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 12px 28px rgba(0, 35, 90, 0.24);
+        .yt-wide-banner:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 28px rgba(7, 23, 56, 0.30);
         }
-        .yt-thumb-link img {
+        .yt-wide-left {
+            flex: 1;
+            min-width: 0;
+            padding: 14px 20px 14px 28px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            gap: 6px;
+            position: relative;
+            z-index: 2;
+        }
+        .yt-wide-top {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+        .yt-wide-logo {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            background: #ffffff;
+            padding: 2px;
+            box-sizing: border-box;
+            object-fit: contain;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.25);
+        }
+        .yt-wide-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: linear-gradient(90deg, #b91c1c, #dc2626);
+            border: 1px solid rgba(255,255,255,0.28);
+            color: #ffffff;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 0.6px;
+            text-transform: uppercase;
+            padding: 3px 11px;
+            border-radius: 999px;
+            box-shadow: 0 2px 8px rgba(185, 28, 28, 0.35);
+        }
+        .yt-wide-title {
+            font-size: 26px;
+            font-weight: 800;
+            line-height: 1.15;
+            letter-spacing: 0.3px;
+            text-transform: uppercase;
+            background: linear-gradient(180deg, #ffffff 18%, #ffcf70 65%, #f59e0b 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            filter: drop-shadow(0 2px 6px rgba(0,0,0,0.45));
+        }
+        .yt-wide-sub {
+            font-size: 13.5px;
+            color: rgba(255,255,255,0.92);
+            line-height: 1.35;
+            font-weight: 500;
+        }
+        .yt-wide-actions {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-top: 2px;
+            flex-wrap: wrap;
+        }
+        .yt-wide-cta {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            background: linear-gradient(90deg, #ff512f, #dd2424);
+            color: #ffffff;
+            font-size: 13px;
+            font-weight: 700;
+            padding: 7px 16px;
+            border-radius: 999px;
+            border: 1px solid rgba(255,255,255,0.35);
+            box-shadow: 0 4px 12px rgba(221, 36, 36, 0.4);
+            transition: filter 0.2s ease, transform 0.2s ease;
+        }
+        .yt-wide-banner:hover .yt-wide-cta {
+            filter: brightness(1.08);
+            transform: translateX(2px);
+        }
+        .yt-wide-note {
+            font-size: 12px;
+            color: rgba(255,255,255,0.78);
+        }
+        .yt-wide-right {
+            height: 100%;
+            display: flex;
+            align-items: flex-end;
+            justify-content: flex-end;
+            flex-shrink: 0;
+            position: relative;
+            z-index: 1;
+            pointer-events: none;
+        }
+        .yt-wide-right img {
+            height: 100%;
+            width: auto;
             display: block;
-            width: 100%;
-            height: auto;
-            aspect-ratio: 16 / 9;
             object-fit: cover;
+            object-position: top right;
         }
-        body.dark-mode .yt-thumb-link {
-            border-color: #333;
-            box-shadow: 0 6px 22px rgba(0, 0, 0, 0.5);
+        body.dark-mode .yt-wide-banner {
+            border-color: rgba(255,255,255,0.22);
+            box-shadow: 0 8px 26px rgba(0, 0, 0, 0.52);
         }
 
         /* --- GIAO DIỆN ĐIỆN THOẠI  (MOBILE RESPONSIVE) --- */
@@ -363,7 +473,17 @@
             /* Tăng độ cao Banner (padding trên/dưới) để các nút không bao giờ đè lên Logo và Text */
             header { padding: 80px 10px 90px 10px !important; display: flex; flex-direction: column; align-items: center; position: relative; }
             
-            .yt-thumb-link { margin-bottom: 18px; border-radius: 10px; }
+            .yt-wide-wrap { margin: 14px auto 0; padding: 0 10px; }
+            .yt-wide-banner { height: auto; min-height: 132px; border-radius: 10px; align-items: stretch; }
+            .yt-wide-left { padding: 12px 6px 12px 14px; gap: 5px; }
+            .yt-wide-logo { width: 22px; height: 22px; }
+            .yt-wide-pill { font-size: 9.5px; padding: 2px 8px; }
+            .yt-wide-title { font-size: 16px; }
+            .yt-wide-sub { font-size: 11.5px; }
+            .yt-wide-cta { font-size: 11.5px; padding: 6px 12px; }
+            .yt-wide-note { display: none; }
+            .yt-wide-right { width: 126px; align-items: flex-end; }
+            .yt-wide-right img { height: 136px; width: 100%; object-fit: cover; object-position: top center; }
 
             /* ÉP BUỘC CHIA DỌC 100% */
             .container { display: block !important; padding: 0 10px; margin: 10px auto; }
@@ -569,15 +689,31 @@
         </div>
     </div>
 
+    <!-- BANNER NGANG KÊNH YOUTUBE WINDY TOEIC -->
+    <div class="yt-wide-wrap">
+        <a href="https://www.youtube.com/@windytoeic-q2z" target="_blank" rel="noopener noreferrer" class="yt-wide-banner" aria-label="Xem kênh YouTube chính thức của Windy TOEIC">
+            <div class="yt-wide-left">
+                <div class="yt-wide-top">
+                    <img src="logo.png" alt="Windy TOEIC" class="yt-wide-logo">
+                    <span class="yt-wide-pill">▶ KÊNH YOUTUBE CHÍNH THỨC • @windytoeic-q2z</span>
+                </div>
+                <div class="yt-wide-title">GIẢI CHI TIẾT ĐỀ THI TOEIC</div>
+                <div class="yt-wide-sub">Học miễn phí • Chuyên giải đề ETS, YBM mới nhất • Phân tích chi tiết từng câu, mẹo làm bài nhanh</div>
+                <div class="yt-wide-actions">
+                    <span class="yt-wide-cta">▶ CLICK XEM NGAY TRÊN YOUTUBE →</span>
+                    <span class="yt-wide-note">Đăng ký kênh để không bỏ lỡ video mới nhất!</span>
+                </div>
+            </div>
+            <div class="yt-wide-right" aria-hidden="true">
+                <img src="youtube-phong-panel.png" alt="">
+            </div>
+        </a>
+    </div>
+
     <div class="container">
 
         <!-- CỘT TRÁI: CHỨA DANH SÁCH ĐỀ THI -->
         <div class="left-col">
-
-        <!-- THUMBNAIL KÊNH YOUTUBE WINDY TOEIC -->
-        <a href="https://www.youtube.com/@windytoeic-q2z" target="_blank" rel="noopener noreferrer" class="yt-thumb-link" aria-label="Xem kênh YouTube chính thức của Windy TOEIC">
-            <img src="youtube-banner.jpg" alt="Windy TOEIC - Kênh YouTube Chính Thức Giải Chi Tiết Đề Thi TOEIC">
-        </a>
         
         <!-- ĐÃ DI CHUYỂN NÚT THỬ THÁCH LÊN HEADER -->
 
@@ -1409,8 +1545,8 @@
             checkAvailableTests(); // Quét các đề chưa có data
         };
 
-        // Hàm đi đêm kiểm tra xem file dữ liệu có tồn tại không
-        function checkAvailableTests() {
+        // Hàm đi đêm kiểm tra xem file dữ liệu có tồn tại không (ưu tiên Vault API nếu đã kích hoạt)
+        function applyAvailableTestsFallback() {
             document.querySelectorAll('.test-card').forEach(card => {
                 let url = card.getAttribute('href');
                 let testMatch = url.match(/\?test=([^&]+)/);
@@ -1440,6 +1576,36 @@
                     });
                 }
             });
+        }
+
+        function checkAvailableTests() {
+            if (!window.WindyVault || typeof window.WindyVault.getCatalog !== 'function') {
+                applyAvailableTestsFallback();
+                return;
+            }
+            window.WindyVault.getCatalog()
+                .then(cat => {
+                    if (!cat || !Array.isArray(cat.tests)) {
+                        applyAvailableTestsFallback();
+                        return;
+                    }
+                    let lrSet = new Set(cat.tests);
+                    let swSet = new Set(Array.isArray(cat.sw) ? cat.sw : []);
+                    document.querySelectorAll('.test-card').forEach(card => {
+                        let url = card.getAttribute('href') || '';
+                        let testMatch = url.match(/\?test=([^&]+)/);
+                        if (!testMatch) return;
+                        let testName = decodeURI(testMatch[1]);
+                        let ok = url.includes('thi-sw.html') ? swSet.has(testName) : lrSet.has(testName);
+                        if (!ok) {
+                            card.classList.add('disabled-test');
+                            card.href = "javascript:void(0)";
+                        }
+                    });
+                })
+                .catch(() => {
+                    applyAvailableTestsFallback();
+                });
         }
 
         const LB_CACHE_KEY = 'win_lb_cache_v2';
@@ -1687,6 +1853,17 @@
         let cPart5PoolPromise = null;
         let cPart5Deck = [];
         let cLoadToken = 0;
+        let cVaultSeenStems = [];
+        let cUsingVaultMode = false;
+        let cVaultFetchingMore = false;
+
+        function getNormalizedP5Stem(sq) {
+            return String((sq && sq.title) || '')
+                .replace(/^(\d+\.|Câu\s+\d+\:?)\s*/i, '')
+                .replace(/\s+/g, ' ')
+                .trim()
+                .toLowerCase();
+        }
 
         function shufflePart5FisherYates(arr) {
             for (let i = arr.length - 1; i > 0; i--) {
@@ -1792,28 +1969,64 @@
             document.getElementById('c-review-area').style.display = 'none'; 
         }
 
-        function initCGame(mode) {
+        async function initCGame(mode) {
             clearInterval(cTimer);
             const myToken = ++cLoadToken;
             cMode = mode;
             document.getElementById('c-mode-select').style.display = 'none';
             document.getElementById('c-loading').style.display = 'block';
 
-            loadAllPart5Pool()
-            .then(pool => {
+            try {
+                let usedVault = false;
+                if (window.WindyVault && !window.WindyVault.isUnavailable()) {
+                    if (cUsingVaultMode && cPart5Deck.length >= 25) {
+                        usedVault = true;
+                    } else {
+                        let vaultBatch = await window.WindyVault.getPart5Batch(60, cVaultSeenStems);
+                        if (vaultBatch && Array.isArray(vaultBatch.questions) && vaultBatch.questions.length > 0) {
+                            usedVault = true;
+                            cUsingVaultMode = true;
+                            let deckStems = new Set(cPart5Deck.map(getNormalizedP5Stem));
+                            vaultBatch.questions.forEach(sq => {
+                                let ns = getNormalizedP5Stem(sq);
+                                if (ns && !deckStems.has(ns)) {
+                                    deckStems.add(ns);
+                                    cPart5Deck.push(sq);
+                                    cVaultSeenStems.push(ns);
+                                }
+                            });
+                            if (cVaultSeenStems.length > 800) {
+                                cVaultSeenStems = cVaultSeenStems.slice(-600);
+                            }
+                        }
+                    }
+                }
+
+                if (!usedVault) {
+                    cUsingVaultMode = false;
+                    let pool = await loadAllPart5Pool();
+                    let modalCheck = document.getElementById('challenge-modal');
+                    if (myToken !== cLoadToken || !modalCheck || !modalCheck.classList.contains('active')) return;
+                    if (!pool || pool.length === 0) {
+                        alert("Không tải được dữ liệu câu hỏi Part 5. Vui lòng thử lại!");
+                        closeChallenge();
+                        return;
+                    }
+                    // Rút từ bộ bài đã xáo trộn chuẩn Fisher-Yates (hết vòng mới xáo trộn lại toàn bộ, không lặp giữa các lượt chơi)
+                    if (cPart5Deck.length < Math.min(80, pool.length)) {
+                        cPart5Deck = shufflePart5FisherYates(pool.slice());
+                    }
+                }
+
                 let modal = document.getElementById('challenge-modal');
                 if (myToken !== cLoadToken || !modal || !modal.classList.contains('active')) return;
 
-                if (!pool || pool.length === 0) {
+                if (!cPart5Deck || cPart5Deck.length === 0) {
                     alert("Không tải được dữ liệu câu hỏi Part 5. Vui lòng thử lại!");
                     closeChallenge();
                     return;
                 }
 
-                // Rút từ bộ bài đã xáo trộn chuẩn Fisher-Yates (hết vòng mới xáo trộn lại toàn bộ, không lặp giữa các lượt chơi)
-                if (cPart5Deck.length < Math.min(80, pool.length)) {
-                    cPart5Deck = shufflePart5FisherYates(pool.slice());
-                }
                 cQuestions = cPart5Deck.slice();
                 cIndex = 0;
                 cScore = 0;
@@ -1843,12 +2056,11 @@
                         if (cTimeLeft <= 0) endChallenge();
                     }, 1000);
                 }
-            })
-            .catch(err => {
+            } catch (err) {
                 if (myToken !== cLoadToken) return;
-                alert("Lỗi kết nối dữ liệu. Vui lòng thử lại!");
+                alert(err && err.message ? err.message : "Lỗi kết nối dữ liệu. Vui lòng thử lại!");
                 closeChallenge();
-            });
+            }
         }
 
         function loadNextCQuestion() {
@@ -1856,6 +2068,31 @@
             isAnswered = false;
             document.getElementById('c-score-ui').innerText = cScore;
             document.getElementById('c-unlimited-actions').style.display = 'none'; // Ẩn giải thích
+
+            // Nếu đang chạy chế độ Vault và sắp hết lượt nạp, âm thầm nạp thêm 60 câu nữa cho chế độ Không giới hạn
+            if (cUsingVaultMode && !cVaultFetchingMore && (cQuestions.length - cIndex) <= 10 && window.WindyVault && !window.WindyVault.isUnavailable()) {
+                cVaultFetchingMore = true;
+                window.WindyVault.getPart5Batch(60, cVaultSeenStems)
+                    .then(more => {
+                        if (more && Array.isArray(more.questions) && more.questions.length > 0) {
+                            let curSet = new Set(cQuestions.map(getNormalizedP5Stem));
+                            more.questions.forEach(sq => {
+                                let ns = getNormalizedP5Stem(sq);
+                                if (ns && !curSet.has(ns)) {
+                                    curSet.add(ns);
+                                    cQuestions.push(sq);
+                                    cPart5Deck.push(sq);
+                                    cVaultSeenStems.push(ns);
+                                }
+                            });
+                            if (cVaultSeenStems.length > 800) {
+                                cVaultSeenStems = cVaultSeenStems.slice(-600);
+                            }
+                        }
+                    })
+                    .catch(() => {})
+                    .finally(() => { cVaultFetchingMore = false; });
+            }
             
             let sq = cQuestions[cIndex];
             let cleanTitle = sq.title.replace(/^(\d+\.|Câu\s+\d+\:?)\s*/i, '');
@@ -2555,10 +2792,20 @@
         }
 
         function loadGrammarData() {
-            fetch('Data/grammar.txt?v=' + new Date().getTime()) 
-            .then(res => {
-                if(!res.ok) throw new Error("Không tìm thấy file");
-                return res.text();
+            const getTextPromise = (window.WindyVault && !window.WindyVault.isUnavailable())
+                ? window.WindyVault.getGrammar()
+                    .then(v => (v && typeof v.text === 'string' ? v.text : null))
+                    .catch(() => null)
+                : Promise.resolve(null);
+
+            getTextPromise
+            .then(vaultText => {
+                if (vaultText !== null) return vaultText;
+                return fetch('Data/grammar.txt?v=' + new Date().getTime())
+                    .then(res => {
+                        if (!res.ok) throw new Error("Không tìm thấy file");
+                        return res.text();
+                    });
             })
             .then(text => {
                 grammarDataLoaded = true;

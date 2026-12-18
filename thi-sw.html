@@ -5,6 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Windy TOEIC - Speaking & Writing</title>
     <link rel="icon" href="logo.png" type="image/x-icon">
+    <script src="windy-protect.js"></script>
+    <script src="windy-vault-client.js"></script>
     <style>
         body { font-family: Arial, sans-serif; background-color: #f4f6f9; margin: 0; color: #333; line-height: 1.5; zoom: 1.25; }
         * { box-sizing: border-box; }
@@ -405,6 +407,17 @@
                 let fetchPromises = skillsToFetch.map(skill => {
                     let filePath = encodeURI(`SW/${currentTestName}/${currentTestName} ${skill}.json`);
                     let noCacheUrl = filePath + "?v=" + new Date().getTime();
+
+                    if (window.WindyVault && !window.WindyVault.isUnavailable()) {
+                        return window.WindyVault.getSW(currentTestName, skill)
+                            .then(v => {
+                                if (v && v.data) return v.data;
+                                return fetch(noCacheUrl).then(res => {
+                                    if (!res.ok) throw new Error(`Không tìm thấy file: ${decodeURI(filePath)}`);
+                                    return res.json();
+                                });
+                            });
+                    }
                     
                     return fetch(noCacheUrl).then(res => {
                         if (!res.ok) throw new Error(`Không tìm thấy file: ${decodeURI(filePath)}`);

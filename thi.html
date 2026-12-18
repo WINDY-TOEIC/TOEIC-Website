@@ -5,6 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Windy TOEIC - Đang Làm Bài</title>
     <link rel="icon" href="logo.png" type="image/x-icon">
+    <script src="windy-protect.js"></script>
+    <script src="windy-vault-client.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
     <style>
         @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
@@ -1462,27 +1464,82 @@
             let displayName = fileName.replace(".txt", "").replace(".json", "").replace(/-/g, " ").toUpperCase();
             document.getElementById('setup-title').innerText = displayName;
             
-            const dataPromise = fetch('Data/' + encodeURIComponent(fileName))
-                .then(response => {
-                    if (!response.ok) throw new Error("Không thể tải file dữ liệu nội bộ.");
-                    return response.text();
-                });
-            const tsPromise = testSlug
-                ? fetch('timestamps/' + encodeURIComponent(testSlug) + '.json')
-                    .then(r => r.ok ? r.json() : null)
-                    .catch(() => null)
-                : Promise.resolve(null);
-            const passagePromise = testSlug
-                ? fetch('passages/' + encodeURIComponent(testSlug) + '.json')
-                    .then(r => r.ok ? r.json() : null)
-                    .catch(() => null)
+            let vaultTestSlug = testSlug || fileName.replace(/\.(txt|json)$/i, '');
+            window.windyVaultStripped = false;
+            window._vaultTestSlug = vaultTestSlug;
+
+            window.ensureVaultAnswersUnlocked = async function() {
+                if (!window.windyVaultStripped) return true;
+                if (!window.WindyVault) return false;
+                try {
+                    let unlocked = await window.WindyVault.unlockAnswers(window._vaultTestSlug);
+                    if (!unlocked || !Array.isArray(unlocked.flatAnswers)) return false;
+                    let pos = 0;
+                    (fullData || []).forEach(group => {
+                        if (group && Array.isArray(group.sub_questions)) {
+                            group.sub_questions.forEach(sq => {
+                                let entry = unlocked.flatAnswers[pos++];
+                                if (!entry || !sq) return;
+                                sq.explanation = entry.explanation || '';
+                                if (Array.isArray(sq.choices)) {
+                                    sq.choices.forEach(ch => {
+                                        if (ch) ch.choice_right_answer = (ch.choice === entry.rightChoice);
+                                    });
+                                }
+                            });
+                        }
+                    });
+                    if (unlocked.passage) {
+                        window.testPassages = unlocked.passage;
+                    }
+                    savedNotes = {};
+                    currentGroupId = -1;
+                    window.windyVaultStripped = false;
+                    return true;
+                } catch (e) {
+                    return false;
+                }
+            };
+
+            const loadBundlePromise = (window.WindyVault && !window.WindyVault.isUnavailable())
+                ? window.WindyVault.getTest(vaultTestSlug, 'setup')
+                    .then(v => {
+                        if (v && v.data) {
+                            window.windyVaultStripped = Boolean(v.stripped);
+                            return [JSON.stringify(v.data), v.timestamp || null, v.passage || null];
+                        }
+                        return null;
+                    })
+                    .catch(err => {
+                        if (err && /quá nhanh|rate/i.test(String(err.message || ''))) throw err;
+                        return null;
+                    })
                 : Promise.resolve(null);
 
-            Promise.all([dataPromise, tsPromise, passagePromise])
+            loadBundlePromise
+            .then(vaultResult => {
+                if (vaultResult) return vaultResult;
+                const dataPromise = fetch('Data/' + encodeURIComponent(fileName))
+                    .then(response => {
+                        if (!response.ok) throw new Error("Không thể tải file dữ liệu nội bộ.");
+                        return response.text();
+                    });
+                const tsPromise = testSlug
+                    ? fetch('timestamps/' + encodeURIComponent(testSlug) + '.json')
+                        .then(r => r.ok ? r.json() : null)
+                        .catch(() => null)
+                    : Promise.resolve(null);
+                const passagePromise = testSlug
+                    ? fetch('passages/' + encodeURIComponent(testSlug) + '.json')
+                        .then(r => r.ok ? r.json() : null)
+                        .catch(() => null)
+                    : Promise.resolve(null);
+                return Promise.all([dataPromise, tsPromise, passagePromise]);
+            })
             .then(([text, tsJson, passJson]) => {
                 window.testTimestamps = tsJson || null;
                 window.testPassages = passJson || null;
-                let json = JSON.parse(text);
+                let json = JSON.parse(String(text).replace(/^\uFEFF/, ''));
                 fullData = json.data.data.questions;
                 extractParts();
                 document.getElementById('loading-msg').classList.add('hidden');
@@ -1594,7 +1651,7 @@
 
         let studentInfo = ""; // Biến lưu thông tin học viên
 
-        function startTest(mode) {
+        async function startTest(mode) {
             // Lấy thông tin đã lưu từ trang ngoài (Đã sửa lỗi biến để gửi lên Google Sheet)
             classCode = localStorage.getItem('win_classCode') || "";
             studentName = localStorage.getItem('win_studentName') || "";
@@ -1613,10 +1670,18 @@
                 studentName = "Khách Không Đăng Nhập";
             }
 
+            if (window.WindyProtect && typeof window.WindyProtect.refreshWatermark === 'function') {
+                window.WindyProtect.refreshWatermark();
+            }
+
             let urlParams2 = new URLSearchParams(window.location.search);
             let isResume = urlParams2.get('resume');
             let isHistoryView = urlParams2.get('historyIndex');
             let partsSuffix = urlParams2.get('partsSuffix');
+
+            if (window.windyVaultStripped && (mode === 'practice' || isTeacherAccount() || isHistoryView !== null)) {
+                await window.ensureVaultAnswersUnlocked();
+            }
 
             window.progressKey = `win_progress_${fileName}`;
             if (isResume === '1' && partsSuffix) {
@@ -3640,10 +3705,18 @@
             }
         });
 
-        function submitTest() {
+        async function submitTest() {
             if(isSubmitted) return;
             if(answeredQuestions < totalQuestions) {
                 if(!confirm(`Bạn mới làm ${answeredQuestions}/${totalQuestions} câu. Xác nhận nộp bài?`)) return;
+            }
+
+            if (window.windyVaultStripped) {
+                let unlockedOk = await window.ensureVaultAnswersUnlocked();
+                if (!unlockedOk) {
+                    alert("Không thể kết nối máy chủ để chấm điểm. Vui lòng kiểm tra mạng rồi bấm Nộp Bài lại!");
+                    return;
+                }
             }
             
             isSubmitted = true;
