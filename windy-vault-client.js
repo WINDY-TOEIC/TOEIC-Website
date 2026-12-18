@@ -2,7 +2,6 @@
     'use strict';
 
     var VAULT_API_URL = window.WINDY_VAULT_URL || 'https://windy-lms.vercel.app/api/exam-vault';
-    var vaultUnavailable = false;
     var activeProbes = 0;
 
     function getStudentKey() {
@@ -35,13 +34,18 @@
         return JSON.parse(jsonStr);
     }
 
-    async function callVault(payload, timeoutMs) {
-        if (vaultUnavailable) return null;
-        activeProbes++;
+    function sleepMs(ms) {
+        return new Promise(function (resolve) { setTimeout(resolve, ms); });
+    }
+
+    function isTransientStatus(status) {
+        return status === 502 || status === 503 || status === 504;
+    }
+
+    async function callVaultOnce(body, timeoutMs) {
         var controller = typeof AbortController === 'function' ? new AbortController() : null;
-        var timer = controller ? setTimeout(function () { controller.abort(); }, timeoutMs || 7000) : null;
+        var timer = controller ? setTimeout(function () { controller.abort(); }, timeoutMs || 12000) : null;
         try {
-            var body = Object.assign({ studentKey: getStudentKey() }, payload || {});
             var res = await fetch(VAULT_API_URL, {
                 method: 'POST',
                 headers: {
@@ -52,15 +56,32 @@
                 signal: controller ? controller.signal : undefined
             });
             if (timer) clearTimeout(timer);
+            return { ok: true, res: res };
+        } catch (err) {
+            if (timer) clearTimeout(timer);
+            return { ok: false, err: err };
+        }
+    }
 
+    async function callVault(payload, timeoutMs) {
+        activeProbes++;
+        try {
+            var body = Object.assign({ studentKey: getStudentKey() }, payload || {});
+            var attempt = await callVaultOnce(body, timeoutMs);
+
+            if (!attempt.ok || (attempt.res && isTransientStatus(attempt.res.status))) {
+                await sleepMs(600);
+                attempt = await callVaultOnce(body, timeoutMs);
+            }
+
+            if (!attempt.ok || !attempt.res) {
+                return null;
+            }
+
+            var res = attempt.res;
             if (res.status === 429) {
                 var rateErr = await res.json().catch(function () { return {}; });
                 throw new Error(rateErr.message || 'Bạn tải đề quá nhanh, vui lòng đợi vài phút rồi thử lại.');
-            }
-            // Fall back smoothly when Vault API route / service key isn't active yet
-            if (res.status === 404 || res.status === 405 || res.status === 501 || res.status === 502 || res.status === 503) {
-                vaultUnavailable = true;
-                return null;
             }
             if (!res.ok) {
                 return null;
@@ -68,12 +89,9 @@
             var rawJson = await res.json();
             return unpackVault(rawJson);
         } catch (err) {
-            if (timer) clearTimeout(timer);
             if (err && /quá nhanh|rate/i.test(String(err.message || ''))) {
                 throw err;
             }
-            // Network timeout / unreachable -> fallback safely to static files if still present
-            vaultUnavailable = true;
             return null;
         } finally {
             activeProbes = Math.max(0, activeProbes - 1);
@@ -82,16 +100,16 @@
 
     window.WindyVault = {
         isUnavailable: function () {
-            return vaultUnavailable;
+            return false;
         },
         getCatalog: function () {
-            return callVault({ action: 'catalog' }, 5000);
+            return callVault({ action: 'catalog' }, 10000);
         },
         getTest: function (slug, mode) {
-            return callVault({ action: 'get_test', slug: slug, mode: mode || 'setup' }, 12000);
+            return callVault({ action: 'get_test', slug: slug, mode: mode || 'setup' }, 15000);
         },
         unlockAnswers: function (slug) {
-            return callVault({ action: 'unlock_answers', slug: slug }, 10000);
+            return callVault({ action: 'unlock_answers', slug: slug }, 15000);
         },
         getPart5Batch: function (count, excludeStems) {
             return callVault(
@@ -100,17 +118,17 @@
                     count: count || 60,
                     excludeStems: Array.isArray(excludeStems) ? excludeStems : []
                 },
-                10000
+                12000
             );
         },
         getGrammar: function () {
-            return callVault({ action: 'get_grammar' }, 8000);
+            return callVault({ action: 'get_grammar' }, 12000);
         },
         getSW: function (testName, skill) {
-            return callVault({ action: 'get_sw', testName: testName, skill: skill }, 10000);
+            return callVault({ action: 'get_sw', testName: testName, skill: skill }, 12000);
         },
         getSlides: function (slug) {
-            return callVault({ action: 'get_slides', slug: slug }, 10000);
+            return callVault({ action: 'get_slides', slug: slug }, 12000);
         }
     };
 })();
