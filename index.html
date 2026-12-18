@@ -1683,8 +1683,108 @@
         let cReviewIndex = 0; 
         let cLives = 5; 
         let cMode = 'timed'; // 'timed' hoặc 'unlimited'
+        let cPart5PoolCache = null;
+        let cPart5PoolPromise = null;
+        let cPart5Deck = [];
+        let cLoadToken = 0;
+
+        function shufflePart5FisherYates(arr) {
+            for (let i = arr.length - 1; i > 0; i--) {
+                let j;
+                if (window.crypto && typeof window.crypto.getRandomValues === 'function') {
+                    const range = i + 1;
+                    const limit = Math.floor(0x100000000 / range) * range;
+                    const buf = new Uint32Array(1);
+                    do {
+                        window.crypto.getRandomValues(buf);
+                    } while (buf[0] >= limit);
+                    j = buf[0] % range;
+                } else {
+                    j = Math.floor(Math.random() * (i + 1));
+                }
+                let tmp = arr[i];
+                arr[i] = arr[j];
+                arr[j] = tmp;
+            }
+            return arr;
+        }
+
+        function loadAllPart5Pool() {
+            if (Array.isArray(cPart5PoolCache) && cPart5PoolCache.length > 0) {
+                return Promise.resolve(cPart5PoolCache);
+            }
+            if (cPart5PoolPromise) {
+                return cPart5PoolPromise;
+            }
+
+            let seenTests = new Set();
+            let testFiles = [];
+            document.querySelectorAll('.test-card:not(.disabled-test)').forEach(card => {
+                let href = card.getAttribute('href');
+                // CHỈ gom các đề Listening & Reading (thi.html), LOẠI BỎ hoàn toàn đề S&W (thi-sw.html)
+                if (href && href.includes('thi.html?test=')) {
+                    let match = href.match(/\?test=([^&]+)/);
+                    if (match && !seenTests.has(match[1])) {
+                        seenTests.add(match[1]);
+                        testFiles.push(match[1]);
+                    }
+                }
+            });
+            if (testFiles.length === 0) testFiles = ['ets-2027-test-1', 'ets-2026-test-1'];
+
+            cPart5PoolPromise = Promise.all(
+                testFiles.map(testName =>
+                    fetch('Data/' + testName + '.txt')
+                        .then(res => (res.ok ? res.text() : null))
+                        .then(raw => {
+                            if (!raw) return null;
+                            try {
+                                return { testName: testName, json: JSON.parse(raw.replace(/^\uFEFF/, '')) };
+                            } catch (e) {
+                                return null;
+                            }
+                        })
+                        .catch(() => null)
+                )
+            ).then(results => {
+                let pool = [];
+                let seenStems = new Set();
+                results.forEach(item => {
+                    let json = item && item.json;
+                    if (!json || !json.data || !json.data.data || !Array.isArray(json.data.data.questions)) return;
+                    json.data.data.questions.forEach(q => {
+                        if (!q || !Array.isArray(q.sub_questions)) return;
+                        q.sub_questions.forEach(sq => {
+                            if (!sq || String(sq.term_name || '').trim().toUpperCase() !== 'PART 5') return;
+                            if (!Array.isArray(sq.choices) || sq.choices.length !== 4) return;
+                            if (!sq.choices.some(c => c && c.choice_right_answer)) return;
+                            let normStem = String(sq.title || '')
+                                .replace(/^(\d+\.|Câu\s+\d+\:?)\s*/i, '')
+                                .replace(/\s+/g, ' ')
+                                .trim()
+                                .toLowerCase();
+                            if (!normStem || seenStems.has(normStem)) return;
+                            seenStems.add(normStem);
+                            pool.push(Object.assign({}, sq, { _sourceTest: item.testName }));
+                        });
+                    });
+                });
+                if (pool.length > 0) {
+                    cPart5PoolCache = pool;
+                }
+                cPart5PoolPromise = null;
+                return pool;
+            }).catch(err => {
+                cPart5PoolPromise = null;
+                throw err;
+            });
+
+            return cPart5PoolPromise;
+        }
 
         function startChallenge() {
+            clearInterval(cTimer);
+            cLoadToken++;
             document.getElementById('challenge-modal').classList.add('active');
             document.getElementById('c-mode-select').style.display = 'flex';
             document.getElementById('c-loading').style.display = 'none';
@@ -1693,73 +1793,59 @@
         }
 
         function initCGame(mode) {
+            clearInterval(cTimer);
+            const myToken = ++cLoadToken;
             cMode = mode;
             document.getElementById('c-mode-select').style.display = 'none';
             document.getElementById('c-loading').style.display = 'block';
 
-            let testFiles = [];
-            document.querySelectorAll('.test-card:not(.disabled-test)').forEach(card => {
-                let href = card.getAttribute('href');
-                // CHỈ gom các đề Listening & Reading (thi.html), LOẠI BỎ hoàn toàn đề S&W (thi-sw.html)
-                if (href && href.includes('thi.html?test=')) {
-                    let match = href.match(/\?test=([^&]+)/);
-                    if (match) testFiles.push(match[1]);
+            loadAllPart5Pool()
+            .then(pool => {
+                let modal = document.getElementById('challenge-modal');
+                if (myToken !== cLoadToken || !modal || !modal.classList.contains('active')) return;
+
+                if (!pool || pool.length === 0) {
+                    alert("Không tải được dữ liệu câu hỏi Part 5. Vui lòng thử lại!");
+                    closeChallenge();
+                    return;
                 }
-            });
-            if (testFiles.length === 0) testFiles = ['ets-2026-test-1']; 
-            
-            // Bắt đầu tải cùng lúc TẤT CẢ các bộ đề đang có trên màn hình
-            let fetchPromises = testFiles.map(testName => 
-                fetch('Data/' + testName + '.txt')
-                .then(res => res.json())
-                .catch(err => null)
-            );
-            
-            // Khi đã tải xong tất cả, tiến hành gộp câu hỏi
-            Promise.all(fetchPromises)
-            .then(results => {
-                cQuestions = [];
-                
-                // Đi qua từng bộ đề, gom toàn bộ câu hỏi Part 5 cho vào chung 1 giỏ
-                results.forEach(json => {
-                    if (json && json.data && json.data.data && json.data.data.questions) {
-                        let p5Groups = json.data.data.questions.filter(q => q.sub_questions && q.sub_questions.length > 0 && q.sub_questions[0].term_name.trim().toUpperCase() === 'PART 5');
-                        p5Groups.forEach(g => { g.sub_questions.forEach(sq => cQuestions.push(sq)); });
-                    }
-                });
-                
-                // Trộn ngẫu nhiên (xáo bài) toàn bộ cái giỏ câu hỏi khổng lồ đó
-                cQuestions.sort(() => Math.random() - 0.5);
-                
+
+                // Rút từ bộ bài đã xáo trộn chuẩn Fisher-Yates (hết vòng mới xáo trộn lại toàn bộ, không lặp giữa các lượt chơi)
+                if (cPart5Deck.length < Math.min(80, pool.length)) {
+                    cPart5Deck = shufflePart5FisherYates(pool.slice());
+                }
+                cQuestions = cPart5Deck.slice();
                 cIndex = 0;
                 cScore = 0;
                 cHistory = [];
-                
+
                 if (cMode === 'timed') {
                     cTimeLeft = 60;
-                    cLives = 5; 
+                    cLives = 5;
                     document.getElementById('c-lives-ui').style.display = 'block';
                     document.getElementById('c-timer-ui').style.display = 'block';
-                    document.getElementById('c-lives-ui').innerText = "❤️❤️❤️❤️❤️"; 
+                    document.getElementById('c-lives-ui').innerText = "❤️❤️❤️❤️❤️";
+                    document.getElementById('c-timer-ui').innerText = "60s";
                 } else {
                     document.getElementById('c-lives-ui').style.display = 'none';
                     document.getElementById('c-timer-ui').style.display = 'none';
                 }
-                
+
                 document.getElementById('c-loading').style.display = 'none';
                 document.getElementById('c-game-area').style.display = 'flex';
-                
+
                 loadNextCQuestion();
-                
+
                 if (cMode === 'timed') {
                     cTimer = setInterval(() => {
                         cTimeLeft--;
-                        document.getElementById('c-timer-ui').innerText = cTimeLeft + "s";
+                        document.getElementById('c-timer-ui').innerText = Math.max(0, cTimeLeft) + "s";
                         if (cTimeLeft <= 0) endChallenge();
                     }, 1000);
                 }
             })
             .catch(err => {
+                if (myToken !== cLoadToken) return;
                 alert("Lỗi kết nối dữ liệu. Vui lòng thử lại!");
                 closeChallenge();
             });
@@ -1792,6 +1878,9 @@
                 userChoice: userChoice,
                 isRight: isRight
             });
+            if (cPart5Deck.length > 0 && cPart5Deck[0] === cQuestions[cIndex]) {
+                cPart5Deck.shift();
+            }
 
             // Hiển thị màu đúng/sai lên tất cả các nút
             let buttons = document.getElementById('c-options-ui').querySelectorAll('.c-opt-btn');
@@ -2110,6 +2199,7 @@
 
         function closeChallenge() {
             clearInterval(cTimer);
+            cLoadToken++;
             document.getElementById('challenge-modal').classList.remove('active');
         }
 
