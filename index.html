@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Windy TOEIC - Hệ Thống Ôn Luyện</title>
     <link rel="icon" href="logo.png" type="image/x-icon">
+    <link rel="preconnect" href="https://windy-lms.vercel.app" crossorigin>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@500;600;700;800&display=swap" rel="stylesheet">
@@ -1946,6 +1947,7 @@
         let cVaultSeenStems = [];
         let cUsingVaultMode = false;
         let cVaultFetchingMore = false;
+        let cVaultPrefetchPromise = null;
 
         function getNormalizedP5Stem(sq) {
             return String((sq && sq.title) || '')
@@ -2056,7 +2058,10 @@
             document.getElementById('c-mode-select').style.display = 'flex';
             document.getElementById('c-loading').style.display = 'none';
             document.getElementById('c-game-area').style.display = 'none';
-            document.getElementById('c-review-area').style.display = 'none'; 
+            document.getElementById('c-review-area').style.display = 'none';
+            if (window.WindyVault && !window.WindyVault.isUnavailable() && cPart5Deck.length < 25 && !cVaultPrefetchPromise) {
+                cVaultPrefetchPromise = window.WindyVault.getPart5Batch(30, cVaultSeenStems).catch(() => null);
+            }
         }
 
         async function initCGame(mode) {
@@ -2072,7 +2077,14 @@
                     if (cUsingVaultMode && cPart5Deck.length >= 25) {
                         usedVault = true;
                     } else {
-                        let vaultBatch = await window.WindyVault.getPart5Batch(60, cVaultSeenStems);
+                        let pendingPrefetch = cVaultPrefetchPromise;
+                        cVaultPrefetchPromise = null;
+                        let vaultBatch = pendingPrefetch
+                            ? await pendingPrefetch
+                            : await window.WindyVault.getPart5Batch(30, cVaultSeenStems);
+                        if ((!vaultBatch || !Array.isArray(vaultBatch.questions) || vaultBatch.questions.length === 0) && pendingPrefetch) {
+                            vaultBatch = await window.WindyVault.getPart5Batch(30, cVaultSeenStems);
+                        }
                         if (vaultBatch && Array.isArray(vaultBatch.questions) && vaultBatch.questions.length > 0) {
                             usedVault = true;
                             cUsingVaultMode = true;
@@ -2159,10 +2171,10 @@
             document.getElementById('c-score-ui').innerText = cScore;
             document.getElementById('c-unlimited-actions').style.display = 'none'; // Ẩn giải thích
 
-            // Nếu đang chạy chế độ Vault và sắp hết lượt nạp, âm thầm nạp thêm 60 câu nữa cho chế độ Không giới hạn
+            // Nếu đang chạy chế độ Vault và sắp hết lượt nạp, âm thầm nạp thêm 35 câu nữa cho chế độ Không giới hạn
             if (cUsingVaultMode && !cVaultFetchingMore && (cQuestions.length - cIndex) <= 10 && window.WindyVault && !window.WindyVault.isUnavailable()) {
                 cVaultFetchingMore = true;
-                window.WindyVault.getPart5Batch(60, cVaultSeenStems)
+                window.WindyVault.getPart5Batch(35, cVaultSeenStems)
                     .then(more => {
                         if (more && Array.isArray(more.questions) && more.questions.length > 0) {
                             let curSet = new Set(cQuestions.map(getNormalizedP5Stem));

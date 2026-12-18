@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Windy TOEIC - Đang Làm Bài</title>
     <link rel="icon" href="logo.png" type="image/x-icon">
+    <link rel="preconnect" href="https://windy-lms.vercel.app" crossorigin>
     <script src="windy-protect.js"></script>
     <script src="windy-vault-client.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
@@ -1506,7 +1507,7 @@
                     .then(v => {
                         if (v && v.data) {
                             window.windyVaultStripped = Boolean(v.stripped);
-                            return [JSON.stringify(v.data), v.timestamp || null, v.passage || null];
+                            return [v.data, v.timestamp || null, v.passage || null];
                         }
                         return null;
                     })
@@ -1539,7 +1540,7 @@
             .then(([text, tsJson, passJson]) => {
                 window.testTimestamps = tsJson || null;
                 window.testPassages = passJson || null;
-                let json = JSON.parse(String(text).replace(/^\uFEFF/, ''));
+                let json = (typeof text === 'string') ? JSON.parse(text.replace(/^\uFEFF/, '')) : text;
                 fullData = json.data.data.questions;
                 extractParts();
                 document.getElementById('loading-msg').classList.add('hidden');

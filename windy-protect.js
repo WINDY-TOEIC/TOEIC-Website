@@ -181,6 +181,16 @@
 
         var label = getWatermarkLabel();
         var el = document.getElementById('windy-watermark-layer');
+        if (
+            el &&
+            lastWmLabel === label &&
+            el.style.display !== 'none' &&
+            el.style.visibility !== 'hidden' &&
+            parseFloat(el.style.opacity || '0') >= 0.05 &&
+            el.style.backgroundImage
+        ) {
+            return;
+        }
         if (!el) {
             el = document.createElement('div');
             el.id = 'windy-watermark-layer';
@@ -195,6 +205,7 @@
         el.style.cssText =
             'position:fixed !important;inset:0 !important;width:100vw !important;height:100vh !important;' +
             'pointer-events:none !important;user-select:none !important;z-index:9990 !important;' +
+            'contain:strict !important;' +
             'opacity:0.065 !important;background-repeat:repeat !important;display:block !important;visibility:visible !important;';
         el.style.backgroundImage = expectedBg;
     }
@@ -219,10 +230,13 @@
     // 3. Soft Recoverable DevTools Detection Shield (non-Teacher, non-localhost, exam/study pages only)
     function startDevToolsShield() {
         if (!isExamPage() || isLocalHost()) return;
+        if (window.matchMedia && window.matchMedia('(pointer: coarse)').matches && !window.matchMedia('(pointer: fine)').matches) {
+            return;
+        }
 
         var shieldId = 'windy-devtools-shield-overlay';
         function checkDockedDevTools() {
-            if (!document.body) return;
+            if (!document.body || document.hidden) return;
             var existing = document.getElementById(shieldId);
             if (isTeacherMode()) {
                 if (existing) existing.remove();
@@ -259,7 +273,7 @@
             }
         }
 
-        setInterval(checkDockedDevTools, 1200);
+        setInterval(checkDockedDevTools, 2000);
     }
 
     injectProtectionStyles();

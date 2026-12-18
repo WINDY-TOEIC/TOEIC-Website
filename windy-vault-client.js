@@ -2,7 +2,10 @@
     'use strict';
 
     var VAULT_API_URL = window.WINDY_VAULT_URL || 'https://windy-lms.vercel.app/api/exam-vault';
+    var SUPPORTS_GZIP = typeof DecompressionStream === 'function' && typeof Response === 'function';
+    var CACHE_TTL_MS = 10 * 60 * 1000;
     var activeProbes = 0;
+    var inflightCatalog = null;
 
     function getStudentKey() {
         try {
@@ -15,7 +18,36 @@
         }
     }
 
-    function unpackVault(resp) {
+    function readSessionCache(key, ttlMs) {
+        try {
+            var raw = sessionStorage.getItem(key);
+            if (!raw) return null;
+            var parsed = JSON.parse(raw);
+            if (!parsed || typeof parsed.ts !== 'number' || (Date.now() - parsed.ts) > (ttlMs || CACHE_TTL_MS)) {
+                sessionStorage.removeItem(key);
+                return null;
+            }
+            return parsed.data;
+        } catch (e) {
+            return null;
+        }
+    }
+
+    function writeSessionCache(key, value) {
+        try {
+            sessionStorage.removeItem(key);
+            sessionStorage.setItem(key, JSON.stringify({ ts: Date.now(), data: value }));
+        } catch (e) {
+            try {
+                sessionStorage.removeItem('wv_last_test_v2');
+                if (key !== 'wv_last_test_v2') {
+                    sessionStorage.setItem(key, JSON.stringify({ ts: Date.now(), data: value }));
+                }
+            } catch (e2) {}
+        }
+    }
+
+    async function unpackVault(resp) {
         if (!resp || !resp.ok || !resp.n || !resp.d) return null;
         var nonceBin = atob(resp.n);
         var dataBin = atob(resp.d);
@@ -29,6 +61,11 @@
         var plain = new Uint8Array(dLen);
         for (var i = 0; i < dLen; i++) {
             plain[i] = dataBin.charCodeAt(i) ^ nonce[i % nLen];
+        }
+        if (resp.v === 2 && SUPPORTS_GZIP) {
+            var ds = new Response(plain).body.pipeThrough(new DecompressionStream('gzip'));
+            var text = await new Response(ds).text();
+            return JSON.parse(text);
         }
         var jsonStr = new TextDecoder('utf-8').decode(plain);
         return JSON.parse(jsonStr);
@@ -66,7 +103,7 @@
     async function callVault(payload, timeoutMs) {
         activeProbes++;
         try {
-            var body = Object.assign({ studentKey: getStudentKey() }, payload || {});
+            var body = Object.assign({ studentKey: getStudentKey(), gz: SUPPORTS_GZIP }, payload || {});
             var attempt = await callVaultOnce(body, timeoutMs);
 
             if (!attempt.ok || (attempt.res && isTransientStatus(attempt.res.status))) {
@@ -87,7 +124,7 @@
                 return null;
             }
             var rawJson = await res.json();
-            return unpackVault(rawJson);
+            return await unpackVault(rawJson);
         } catch (err) {
             if (err && /quá nhanh|rate/i.test(String(err.message || ''))) {
                 throw err;
@@ -102,11 +139,35 @@
         isUnavailable: function () {
             return false;
         },
-        getCatalog: function () {
-            return callVault({ action: 'catalog' }, 10000);
+        getCatalog: async function () {
+            var cached = readSessionCache('wv_cat_v2', CACHE_TTL_MS);
+            if (cached) return cached;
+            if (inflightCatalog) return inflightCatalog;
+            inflightCatalog = callVault({ action: 'catalog' }, 10000)
+                .then(function (res) {
+                    if (res && Array.isArray(res.tests)) {
+                        writeSessionCache('wv_cat_v2', res);
+                    }
+                    return res;
+                })
+                .finally(function () {
+                    inflightCatalog = null;
+                });
+            return inflightCatalog;
         },
-        getTest: function (slug, mode) {
-            return callVault({ action: 'get_test', slug: slug, mode: mode || 'setup' }, 15000);
+        getTest: async function (slug, mode) {
+            var normMode = String(mode || 'setup').toLowerCase();
+            if (normMode !== 'practice') {
+                var cached = readSessionCache('wv_last_test_v2', CACHE_TTL_MS);
+                if (cached && cached.slug === slug && cached.payload && cached.payload.data) {
+                    return cached.payload;
+                }
+            }
+            var res = await callVault({ action: 'get_test', slug: slug, mode: mode || 'setup' }, 15000);
+            if (res && res.data && normMode !== 'practice' && res.stripped) {
+                writeSessionCache('wv_last_test_v2', { slug: slug, payload: res });
+            }
+            return res;
         },
         unlockAnswers: function (slug) {
             return callVault({ action: 'unlock_answers', slug: slug }, 15000);
@@ -115,20 +176,33 @@
             return callVault(
                 {
                     action: 'part5_batch',
-                    count: count || 60,
+                    count: count || 30,
                     excludeStems: Array.isArray(excludeStems) ? excludeStems : []
                 },
                 12000
             );
         },
-        getGrammar: function () {
-            return callVault({ action: 'get_grammar' }, 12000);
+        getGrammar: async function () {
+            var cached = readSessionCache('wv_gram_v2', CACHE_TTL_MS);
+            if (cached) return cached;
+            var res = await callVault({ action: 'get_grammar' }, 12000);
+            if (res && typeof res.text === 'string') {
+                writeSessionCache('wv_gram_v2', res);
+            }
+            return res;
         },
         getSW: function (testName, skill) {
             return callVault({ action: 'get_sw', testName: testName, skill: skill }, 12000);
         },
-        getSlides: function (slug) {
-            return callVault({ action: 'get_slides', slug: slug }, 12000);
+        getSlides: async function (slug) {
+            var key = 'wv_sl_v2_' + slug;
+            var cached = readSessionCache(key, CACHE_TTL_MS);
+            if (cached) return cached;
+            var res = await callVault({ action: 'get_slides', slug: slug }, 12000);
+            if (res && res.data) {
+                writeSessionCache(key, res);
+            }
+            return res;
         }
     };
 })();
