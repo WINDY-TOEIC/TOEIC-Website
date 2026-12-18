@@ -5,6 +5,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Windy TOEIC - Hệ Thống Ôn Luyện</title>
     <link rel="icon" href="logo.png" type="image/x-icon">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@500;600;700;800&display=swap" rel="stylesheet">
     <script src="windy-protect.js"></script>
     <script src="windy-vault-client.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
@@ -331,57 +334,77 @@
         body.dark-mode .c-review-exp { background: #2a2a2a; border-left-color: #5ba4e5; color: #e0e0e0; }
         body.dark-mode .c-review-exp * { color: #e0e0e0 !important; font-size: 16px !important; }
 
-        /* --- BANNER NGANG KÊNH YOUTUBE WINDY TOEIC (~6:1, CỠ BANNER HEADER) --- */
+        /* --- BANNER NGANG KÊNH YOUTUBE WINDY TOEIC (3-ZONE HERO BANNER) --- */
         .yt-wide-wrap {
             max-width: 96%;
             margin: 18px auto 0;
             padding: 0 20px;
         }
         .yt-wide-banner {
+            font-family: 'Be Vietnam Pro', 'Segoe UI', system-ui, -apple-system, sans-serif;
             display: flex;
-            align-items: center;
+            align-items: stretch;
             justify-content: space-between;
-            height: 172px;
-            border-radius: 12px;
+            height: 186px;
+            border-radius: 14px;
             overflow: hidden;
             position: relative;
             text-decoration: none;
             color: #ffffff;
-            background: linear-gradient(105deg, #071738 0%, #102452 52%, #261d3d 76%, #55222f 92%, #742d32 100%);
+            background: linear-gradient(102deg, #071738 0%, #0d214f 44%, #1f1b3f 68%, #4d1f2f 88%, #6d2930 100%);
             border: 1px solid rgba(255,255,255,0.18);
-            box-shadow: 0 6px 22px rgba(7, 23, 56, 0.22);
+            box-shadow: 0 8px 26px rgba(7, 23, 56, 0.24);
             transition: transform 0.22s ease, box-shadow 0.22s ease;
+        }
+        .yt-wide-banner::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background:
+                radial-gradient(circle at 22% 18%, rgba(56, 189, 248, 0.14), transparent 46%),
+                radial-gradient(circle at 78% 50%, rgba(245, 158, 11, 0.14), transparent 45%);
+            pointer-events: none;
+            z-index: 0;
         }
         .yt-wide-banner:hover {
             transform: translateY(-2px);
-            box-shadow: 0 12px 28px rgba(7, 23, 56, 0.30);
+            box-shadow: 0 14px 32px rgba(7, 23, 56, 0.34);
+        }
+        .yt-wide-content {
+            flex: 1;
+            min-width: 0;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 24px;
+            padding: 18px 24px 18px 32px;
+            position: relative;
+            z-index: 2;
         }
         .yt-wide-left {
             flex: 1;
             min-width: 0;
-            padding: 14px 20px 14px 28px;
             display: flex;
             flex-direction: column;
             justify-content: center;
-            gap: 6px;
-            position: relative;
-            z-index: 2;
+            gap: 9px;
         }
         .yt-wide-top {
             display: flex;
             align-items: center;
-            gap: 10px;
+            gap: 9px;
             flex-wrap: wrap;
         }
         .yt-wide-logo {
-            width: 30px;
-            height: 30px;
+            width: 28px;
+            height: 28px;
             border-radius: 50%;
             background: #ffffff;
             padding: 2px;
             box-sizing: border-box;
             object-fit: contain;
-            box-shadow: 0 2px 6px rgba(0,0,0,0.25);
+            box-shadow: 0 2px 6px rgba(0,0,0,0.28);
+            flex-shrink: 0;
         }
         .yt-wide-pill {
             display: inline-flex;
@@ -392,48 +415,86 @@
             color: #ffffff;
             font-size: 11px;
             font-weight: 700;
-            letter-spacing: 0.6px;
+            letter-spacing: 0.4px;
             text-transform: uppercase;
-            padding: 3px 11px;
+            padding: 4px 11px;
             border-radius: 999px;
             box-shadow: 0 2px 8px rgba(185, 28, 28, 0.35);
+            white-space: nowrap;
+        }
+        .yt-wide-handle {
+            display: inline-flex;
+            align-items: center;
+            background: rgba(255,255,255,0.1);
+            border: 1px solid rgba(255,255,255,0.18);
+            color: rgba(255,255,255,0.92);
+            font-size: 11px;
+            font-weight: 600;
+            padding: 4px 10px;
+            border-radius: 999px;
+            white-space: nowrap;
         }
         .yt-wide-title {
-            font-size: 26px;
+            font-family: 'Be Vietnam Pro', 'Segoe UI', system-ui, -apple-system, sans-serif;
+            font-size: clamp(22px, 2.05vw, 30px);
             font-weight: 800;
-            line-height: 1.15;
-            letter-spacing: 0.3px;
+            line-height: 1.18;
+            letter-spacing: -0.2px;
             text-transform: uppercase;
-            background: linear-gradient(180deg, #ffffff 18%, #ffcf70 65%, #f59e0b 100%);
+            background: linear-gradient(180deg, #ffffff 15%, #ffe08a 68%, #f59e0b 100%);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
-            filter: drop-shadow(0 2px 6px rgba(0,0,0,0.45));
+            filter: drop-shadow(0 2px 6px rgba(0,0,0,0.42));
         }
-        .yt-wide-sub {
-            font-size: 13.5px;
-            color: rgba(255,255,255,0.92);
-            line-height: 1.35;
-            font-weight: 500;
-        }
-        .yt-wide-actions {
+        .yt-wide-tags {
             display: flex;
-            align-items: center;
-            gap: 12px;
-            margin-top: 2px;
             flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 2px;
+        }
+        .yt-wide-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            font-size: 12px;
+            font-weight: 600;
+            color: rgba(255,255,255,0.94);
+            background: rgba(255,255,255,0.08);
+            border: 1px solid rgba(255,255,255,0.15);
+            padding: 4px 11px;
+            border-radius: 999px;
+            white-space: nowrap;
+        }
+        .yt-wide-tag-check {
+            color: #fbbf24;
+            font-weight: 800;
+        }
+        .yt-wide-cta-col {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 7px;
+            flex-shrink: 0;
+            padding: 14px 20px;
+            border-radius: 12px;
+            background: rgba(255,255,255,0.06);
+            border: 1px solid rgba(255,255,255,0.12);
+            backdrop-filter: blur(6px);
         }
         .yt-wide-cta {
             display: inline-flex;
             align-items: center;
-            gap: 7px;
-            background: linear-gradient(90deg, #ff512f, #dd2424);
+            gap: 8px;
+            background: linear-gradient(90deg, #ff4b2b, #d91c1c);
             color: #ffffff;
-            font-size: 13px;
+            font-size: 13.5px;
             font-weight: 700;
-            padding: 7px 16px;
+            padding: 10px 22px;
             border-radius: 999px;
             border: 1px solid rgba(255,255,255,0.35);
-            box-shadow: 0 4px 12px rgba(221, 36, 36, 0.4);
+            box-shadow: 0 6px 18px rgba(217, 28, 28, 0.45);
+            white-space: nowrap;
             transition: filter 0.2s ease, transform 0.2s ease;
         }
         .yt-wide-banner:hover .yt-wide-cta {
@@ -441,8 +502,11 @@
             transform: translateX(2px);
         }
         .yt-wide-note {
-            font-size: 12px;
-            color: rgba(255,255,255,0.78);
+            font-size: 11.5px;
+            font-weight: 500;
+            color: rgba(255,255,255,0.82);
+            text-align: center;
+            white-space: nowrap;
         }
         .yt-wide-right {
             height: 100%;
@@ -460,10 +524,18 @@
             display: block;
             object-fit: cover;
             object-position: top right;
+            -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 14%, #000 100%);
+            mask-image: linear-gradient(to right, transparent 0%, #000 14%, #000 100%);
         }
         body.dark-mode .yt-wide-banner {
             border-color: rgba(255,255,255,0.22);
             box-shadow: 0 8px 26px rgba(0, 0, 0, 0.52);
+        }
+
+        @media (max-width: 1320px) {
+            .yt-wide-content { padding: 14px 16px 14px 22px; gap: 14px; }
+            .yt-wide-cta-col { padding: 10px 14px; }
+            .yt-wide-cta { font-size: 12.5px; padding: 9px 16px; }
         }
 
         /* --- GIAO DIỆN ĐIỆN THOẠI  (MOBILE RESPONSIVE) --- */
@@ -474,16 +546,21 @@
             header { padding: 80px 10px 90px 10px !important; display: flex; flex-direction: column; align-items: center; position: relative; }
             
             .yt-wide-wrap { margin: 14px auto 0; padding: 0 10px; }
-            .yt-wide-banner { height: auto; min-height: 132px; border-radius: 10px; align-items: stretch; }
-            .yt-wide-left { padding: 12px 6px 12px 14px; gap: 5px; }
+            .yt-wide-banner { height: auto; min-height: 148px; border-radius: 12px; align-items: stretch; }
+            .yt-wide-content { flex-direction: column; align-items: flex-start; justify-content: center; gap: 8px; padding: 14px 8px 14px 14px; }
+            .yt-wide-left { gap: 6px; }
             .yt-wide-logo { width: 22px; height: 22px; }
             .yt-wide-pill { font-size: 9.5px; padding: 2px 8px; }
-            .yt-wide-title { font-size: 16px; }
-            .yt-wide-sub { font-size: 11.5px; }
-            .yt-wide-cta { font-size: 11.5px; padding: 6px 12px; }
+            .yt-wide-handle { display: none; }
+            .yt-wide-title { font-size: 18px; }
+            .yt-wide-tags { gap: 5px; }
+            .yt-wide-tag { font-size: 10.5px; padding: 3px 8px; }
+            .yt-wide-tag:nth-child(n+3) { display: none; }
+            .yt-wide-cta-col { background: transparent; border: none; padding: 0; align-items: flex-start; backdrop-filter: none; }
+            .yt-wide-cta { font-size: 11.5px; padding: 7px 14px; }
             .yt-wide-note { display: none; }
-            .yt-wide-right { width: 126px; align-items: flex-end; }
-            .yt-wide-right img { height: 136px; width: 100%; object-fit: cover; object-position: top center; }
+            .yt-wide-right { width: 132px; height: auto; align-self: flex-end; align-items: flex-end; }
+            .yt-wide-right img { height: 152px; width: 100%; object-fit: cover; object-position: top center; }
 
             /* ÉP BUỘC CHIA DỌC 100% */
             .container { display: block !important; padding: 0 10px; margin: 10px auto; }
@@ -692,16 +769,29 @@
     <!-- BANNER NGANG KÊNH YOUTUBE WINDY TOEIC -->
     <div class="yt-wide-wrap">
         <a href="https://www.youtube.com/@windytoeic-q2z" target="_blank" rel="noopener noreferrer" class="yt-wide-banner" aria-label="Xem kênh YouTube chính thức của Windy TOEIC">
-            <div class="yt-wide-left">
-                <div class="yt-wide-top">
-                    <img src="logo.png" alt="Windy TOEIC" class="yt-wide-logo">
-                    <span class="yt-wide-pill">▶ KÊNH YOUTUBE CHÍNH THỨC • @windytoeic-q2z</span>
+            <div class="yt-wide-content">
+                <div class="yt-wide-left">
+                    <div class="yt-wide-top">
+                        <img src="logo.png" alt="Windy TOEIC" class="yt-wide-logo">
+                        <span class="yt-wide-pill">
+                            <svg width="14" height="10" viewBox="0 0 24 17" fill="currentColor" aria-hidden="true"><path d="M23.5 2.7A3 3 0 0 0 21.4.6C19.5 0 12 0 12 0S4.5 0 2.6.6A3 3 0 0 0 .5 2.7C0 4.6 0 8.5 0 8.5s0 3.9.5 5.8a3 3 0 0 0 2.1 2.1C4.5 17 12 17 12 17s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1c.5-1.9.5-5.8.5-5.8s0-3.9-.5-5.8zM9.6 12.1V4.9l6.3 3.6-6.3 3.6z"/></svg>
+                            KÊNH YOUTUBE CHÍNH THỨC
+                        </span>
+                        <span class="yt-wide-handle">@windytoeic-q2z</span>
+                    </div>
+                    <div class="yt-wide-title">GIẢI CHI TIẾT ĐỀ THI TOEIC</div>
+                    <div class="yt-wide-tags">
+                        <span class="yt-wide-tag"><span class="yt-wide-tag-check">✓</span> Giải đề ETS &amp; YBM mới nhất</span>
+                        <span class="yt-wide-tag"><span class="yt-wide-tag-check">✓</span> Phân tích chi tiết từng câu</span>
+                        <span class="yt-wide-tag"><span class="yt-wide-tag-check">✓</span> Mẹo tăng điểm 990+ miễn phí</span>
+                    </div>
                 </div>
-                <div class="yt-wide-title">GIẢI CHI TIẾT ĐỀ THI TOEIC</div>
-                <div class="yt-wide-sub">Học miễn phí • Chuyên giải đề ETS, YBM mới nhất • Phân tích chi tiết từng câu, mẹo làm bài nhanh</div>
-                <div class="yt-wide-actions">
-                    <span class="yt-wide-cta">▶ CLICK XEM NGAY TRÊN YOUTUBE →</span>
-                    <span class="yt-wide-note">Đăng ký kênh để không bỏ lỡ video mới nhất!</span>
+                <div class="yt-wide-cta-col">
+                    <span class="yt-wide-cta">
+                        <svg width="15" height="11" viewBox="0 0 24 17" fill="currentColor" aria-hidden="true"><path d="M23.5 2.7A3 3 0 0 0 21.4.6C19.5 0 12 0 12 0S4.5 0 2.6.6A3 3 0 0 0 .5 2.7C0 4.6 0 8.5 0 8.5s0 3.9.5 5.8a3 3 0 0 0 2.1 2.1C4.5 17 12 17 12 17s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1c.5-1.9.5-5.8.5-5.8s0-3.9-.5-5.8zM9.6 12.1V4.9l6.3 3.6-6.3 3.6z"/></svg>
+                        XEM NGAY TRÊN YOUTUBE →
+                    </span>
+                    <span class="yt-wide-note">Học miễn phí • Đăng ký nhận video mới mỗi tuần</span>
                 </div>
             </div>
             <div class="yt-wide-right" aria-hidden="true">
