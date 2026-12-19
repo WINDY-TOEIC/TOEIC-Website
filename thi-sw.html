@@ -1,0 +1,1791 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Windy TOEIC - Speaking & Writing</title>
+    <link rel="icon" href="logo.png" type="image/x-icon">
+    <link rel="preconnect" href="https://windy-lms.vercel.app" crossorigin>
+    <script src="windy-protect.js"></script>
+    <script src="windy-vault-client.js"></script>
+    <style>
+        body { font-family: Arial, sans-serif; background-color: #f4f6f9; margin: 0; color: #333; line-height: 1.5; zoom: 1.25; }
+        * { box-sizing: border-box; }
+        .hidden { display: none !important; }
+        
+        /* Header */
+        .test-header { background-color: #003366; color: white; padding: 15px 30px; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
+        .header-left { font-size: 20px; font-weight: bold; display: flex; align-items: center; gap: 10px;}
+        .btn-exit { background-color: #dc3545; color: white; border: none; padding: 8px 15px; border-radius: 4px; cursor: pointer; font-weight: bold; transition: 0.2s;}
+        .btn-exit:hover { background-color: #c82333; }
+        
+        /* Setup Screen */
+        #setup-screen { max-width: 600px; margin: 50px auto; background: white; padding: 40px; border-radius: 8px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); text-align: center; border-top: 5px solid #0037f4;}
+        .form-group { margin-bottom: 25px; text-align: left; }
+        .form-group label { font-weight: bold; display: block; margin-bottom: 8px; color: #003366;}
+        select { width: 100%; padding: 12px; border-radius: 4px; border: 1px solid #ccc; font-size: 16px; outline: none;}
+        .btn-start { background: #28a745; color: white; border: none; padding: 15px 40px; font-size: 18px; border-radius: 6px; cursor: pointer; font-weight: bold; transition: 0.2s; text-transform: uppercase;}
+        .btn-start:hover { background: #218838; transform: translateY(-2px); box-shadow: 0 4px 10px rgba(40,167,69,0.3);}
+        
+        /* Test Screen Layout */
+        #test-screen { max-width: 1300px; margin: 20px auto; padding: 20px; display: flex; flex-direction: column; gap: 20px; }
+        
+        /* Timer Bar */
+        .timer-bar { display: flex; justify-content: space-between; align-items: center; background: white; padding: 15px 25px; border-radius: 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.05); border: 1px solid #ddd;}
+        .part-title { font-size: 20px; font-weight: bold; color: #003366; }
+        .timer-box { font-size: 24px; font-weight: bold; text-align: center; padding: 8px 30px; border-radius: 8px; min-width: 300px;}
+        .prep-time { background: #fff3cd; color: black; border: 2px solid #ffeeba; }
+        .response-time { background: #d4edda; color: black; border: 2px solid #c3e6cb; }
+        .timer-box.hidden-time { visibility: hidden; } /* Dùng visibility để không làm xô lệch layout */
+        .btn-skip { background: #6c757d; color: white; border: none; padding: 8px 20px; font-weight: bold; border-radius: 4px; cursor: pointer; transition: 0.2s; width: 150px; font-size: 15px;}
+        .btn-skip:hover { background: #5a6268; }
+        
+        .api-tooltip { background: #003366; color: white; border-radius: 50%; width: 18px; height: 18px; display: inline-flex; align-items: center; justify-content: center; font-size: 12px; font-weight: bold; cursor: pointer; position: relative; margin-left: 5px; vertical-align: middle;}
+        .api-tooltip-box { position: absolute; bottom: 25px; left: 50%; transform: translateX(-50%); background: #333; color: #fff; padding: 12px 15px; border-radius: 6px; font-size: 13px; opacity: 0; visibility: hidden; transition: 0.2s; z-index: 100; box-shadow: 0 4px 10px rgba(0,0,0,0.3); font-weight: normal; line-height: 1.6; width: max-content; text-align: left; pointer-events: none;}
+        .api-tooltip-box.active { opacity: 1; visibility: visible; pointer-events: auto; }
+        .api-tooltip-box a { color: #5ba4e5; text-decoration: none; font-weight: bold; }
+        .api-tooltip-box a:hover { text-decoration: underline; color: #90caf9; }
+        .saved-text { color: #28a745; font-size: 13px; font-weight: bold; opacity: 0; transition: opacity 0.3s; }
+        .saved-text.show { opacity: 1; }
+        
+        /* Main Content 2 Columns */
+        .content-area { display: flex; gap: 20px; min-height: 50vh; align-items: stretch;}
+        .left-col { flex: 1.2; border: 1px solid #ddd; padding: 25px; border-radius: 8px; background: white; box-shadow: 0 2px 5px rgba(0,0,0,0.05); overflow-y: auto; max-height: 60vh;}
+        .right-col { flex: 1; border: 1px solid #ddd; padding: 25px; border-radius: 8px; background: #fafafa; display: flex; flex-direction: column; align-items: center; justify-content: flex-start; box-shadow: inset 0 0 10px rgba(0,0,0,0.02);}
+        
+        /* Styling inside Left Col */
+        #intro-box { background: #e3f2fd; padding: 20px; border-radius: 6px; border-left: 4px solid #5ba4e5; margin-bottom: 20px; font-size: 19px; color: #333; line-height: 1.6;}
+        #intro-box strong { color: #003366; font-size: 21px; display: block; margin-bottom: 5px;}
+        #intro-box img { max-width: 100%; max-height: 250px; object-fit: contain; margin: 15px 0; border: 1px solid #ccc; border-radius: 4px; }
+        #media-box img { max-width: 100%; height: auto; max-height: 35vh; object-fit: contain; border: 1px solid #ccc; border-radius: 8px; display: block; margin: 0 auto 15px auto; box-shadow: 0 4px 10px rgba(0,0,0,0.15); }
+        #text-box { font-size: 23px; font-weight: 500; line-height: 1.6; color: #111;}
+        
+        /* Bắt tất cả ảnh nằm lẩn trong câu hỏi và ép thu nhỏ, xóa thanh cuộn lỗi do HTML của đề thi */
+        #text-box * { max-width: 100% !important; }
+        
+        /* Ép lề các đoạn văn khít lại, không cho tạo khoảng trắng dư thừa */
+        #text-box div, #text-box p, #text-box figure { overflow: hidden !important; margin-top: 0 !important; margin-bottom: 12px !important; }
+        
+        #text-box img {
+            max-width: 100% !important; 
+            height: auto !important; 
+            max-height: 40vh !important; 
+            object-fit: contain !important; 
+            border: 1px solid #ddd;
+            border-radius: 8px; 
+            margin: 15px auto; 
+            display: block; 
+            box-shadow: 0 4px 10px rgba(0,0,0,0.15); 
+        }
+        
+        /* Styling inside Right Col (Controls) */
+        .sw-textarea { width: 100%; flex: 1; min-height: 300px; padding: 15px; font-size: 16px; border: 2px solid #ccc; border-radius: 6px; resize: vertical; font-family: inherit; outline: none; transition: 0.2s; line-height: 1.5;}
+        .sw-textarea:focus { border-color: #5ba4e5; box-shadow: 0 0 0 3px rgba(91,164,229,0.2);}
+        .word-count { width: 100%; text-align: right; font-size: 14px; color: #666; font-weight: bold; margin-top: 10px; }
+        
+        .mic-container { display: flex; align-items: center; gap: 10px; }
+        .record-btn { background: #dc3545; color: white; border: none; width: 45px; height: 45px; border-radius: 50%; font-size: 20px; cursor: pointer; display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 10px rgba(220,53,69,0.4); transition: 0.3s; pointer-events: none; opacity: 0.5;}
+        .record-btn.active { pointer-events: auto; opacity: 1; }
+        .record-btn.recording { animation: pulseRed 1.5s infinite; background: #c82333; }
+        @keyframes pulseRed { 0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(220, 53, 69, 0.7); } 70% { transform: scale(1.1); box-shadow: 0 0 0 15px rgba(220, 53, 69, 0); } 100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(220, 53, 69, 0); } }
+        .mic-status { font-weight: bold; color: #555; font-size: 15px; white-space: nowrap; }
+        .mic-meter-wrap { width: 80px; height: 10px; background: #e2e8f0; border-radius: 99px; overflow: hidden; border: 1px solid #cbd5e1; }
+        .mic-meter-fill { height: 100%; width: 4%; background: linear-gradient(90deg, #22c55e, #f59e0b, #ef4444); transition: width 0.06s linear; }
+        .sw-hints-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 10px; width: 100%; }
+        .kw-chip { display: inline-flex; align-items: center; gap: 5px; padding: 4px 10px; border-radius: 99px; font-size: 13px; font-weight: bold; background: #f1f5f9; color: #475569; border: 1px solid #cbd5e1; transition: 0.2s; }
+        .kw-chip.hit { background: #ecfdf5; color: #047857; border-color: #6ee7b7; }
+        .guide-chip { font-size: 12.5px; color: #0369a1; background: #f0f9ff; border: 1px solid #bae6fd; padding: 4px 10px; border-radius: 6px; font-weight: 600; }
+        
+        /* Bottom Navigation */
+        .nav-controls { display: flex; justify-content: space-between; align-items: center; background: white; padding: 15px 25px; border-radius: 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.05); border: 1px solid #ddd;}
+        .btn-nav { background: #003366; color: white; border: none; padding: 10px 25px; border-radius: 4px; cursor: pointer; font-weight: bold; font-size: 16px; transition: 0.2s;}
+        .btn-nav:hover:not(:disabled) { background: #002244; }
+        .btn-nav:disabled { opacity: 0.5; cursor: not-allowed; }
+        .q-counter { font-weight: 800; font-size: 20px; color: #003366; background: #e3f2fd; padding: 5px 20px; border-radius: 20px; border: 1px solid #5ba4e5;}
+        
+        /* --- GIAO DIỆN ĐIỆN THOẠI (MOBILE RESPONSIVE S&W) --- */
+        @media (max-width: 1180px) {
+
+            body { zoom: 1 !important; transform: none !important; overflow-x: hidden; }
+            .test-header { flex-direction: column; gap: 10px; padding: 15px 10px; }
+            .header-left { font-size: 15px; width: 100%; justify-content: center; text-align: center; }
+            #setup-screen { margin: 15px 10px; padding: 20px 15px; }
+            #test-screen { padding: 10px; }
+            
+            /* Ép dọc 2 cột, đưa phần làm bài xuống dưới */
+            .content-area { flex-direction: column !important; }
+            .left-col, .right-col { flex: none !important; width: 100% !important; max-height: none !important; padding: 15px !important; overflow: visible !important; }
+            
+            /* Sắp xếp lại thanh đồng hồ */
+            .timer-bar { flex-direction: column !important; gap: 12px; padding: 15px 10px !important; }
+            .timer-bar > div { flex: none !important; width: 100% !important; justify-content: center !important; }
+            .timer-box { min-width: 0 !important; width: 100% !important; font-size: 16px !important; padding: 8px !important; }
+            .part-title { font-size: 17px !important; text-align: center; }
+            .btn-skip { width: 100% !important; padding: 10px !important; }
+            #dummy-space { display: none !important; }
+            
+            /* Sắp xếp lại thanh điều hướng */
+            .nav-controls { flex-wrap: wrap; gap: 10px; padding: 15px 10px !important; justify-content: space-between !important; }
+            .btn-nav { flex: 1; padding: 10px 5px !important; font-size: 13px !important; }
+            .q-counter { order: -1; width: 100%; text-align: center; margin-bottom: 5px; }
+            
+            /* Tối ưu chữ, khung hiển thị và Audio */
+            .api-tooltip-box { left: auto; right: -10px; transform: none; width: 90vw; }
+            .sw-zoom-btn { display: none !important; } /* Ẩn nút zoom chữ trên mobile */
+            #intro-box { font-size: 15px !important; }
+            #intro-box strong { font-size: 17px !important; }
+            #text-box { font-size: 16px !important; }
+            #student-audio-playback { max-width: 100% !important; }
+            #full-intro-screen { padding: 20px 15px !important; }
+            .mic-status { font-size: 14px !important; width: auto !important;}
+        }
+    </style>
+</head>
+<body>
+
+    <header class="test-header">
+        <div class="header-left">
+            <img src="logo.png" alt="Logo" style="height: 30px; background: white; border-radius: 4px; padding: 2px;">
+            WINDY TOEIC - SPEAKING & WRITING
+        </div>
+        <button class="btn-exit" onclick="window.location.href='index.html'">Thoát</button>
+    </header>
+
+    <!-- MÀN HÌNH CHỌN ĐỀ -->
+    <div id="setup-screen">
+        <h2 style="color: #003366; margin-top: 0; margin-bottom: 25px;">CHỌN BÀI THI S&W</h2>
+        <div class="form-group">
+            <label>Chọn bộ đề:</label>
+            <select id="sw-test-select">
+                <option value="test 1">Test 1 (Đề mô phỏng chuẩn)</option>
+                <option value="test 2">Test 2</option>
+                <option value="test 3">Test 3</option>
+                <option value="test 4">Test 4</option>
+                <option value="test 5">Test 5</option>
+                <option value="test 6">Test 6</option>
+                <option value="test 7">Test 7</option>
+                <option value="test 8">Test 8</option>
+                <option value="test 9">Test 9</option>
+                <option value="test 10">Test 10</option>
+            </select>
+        </div>
+        <div class="form-group">
+            <label>Kỹ năng:</label>
+            <select id="sw-skill-select">
+                <option value="B" selected>Cả 2</option>
+                <option value="S">Chỉ Speaking (Nói - Ghi âm)</option>
+                <option value="W">Chỉ Writing (Viết - Gõ chữ)</option>
+            </select>
+        </div>
+        <div class="form-group">
+            <label>Chế độ làm bài:</label>
+            <select id="sw-mode-select">
+                <option value="practice" selected>Luyện tập từng câu (Chấm AI ngay sau mỗi câu)</option>
+                <option value="exam">Thi thật bấm giờ (Làm hết cả đề rồi AI chấm 1 lượt)</option>
+            </select>
+        </div>
+
+        <details style="text-align: left; margin-bottom: 24px; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 10px 14px;">
+            <summary style="cursor: pointer; font-size: 13px; font-weight: bold; color: #334155;">🔑 Dùng Gemini API Key cá nhân (Tùy chọn)</summary>
+            <div style="margin-top: 10px; position: relative;">
+                <input type="text" autocomplete="off" spellcheck="false" id="groq-api-key" placeholder="Để trống = dùng AI miễn phí của Windy TOEIC..." style="width: 100%; padding: 9px 10px; border-radius: 6px; border: 1px solid #ccc; font-size: 13.5px; outline: none; -webkit-text-security: disc;" oninput="autoSaveAPI()">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 5px; font-size: 12px; color: #64748b;">
+                    <span>Lấy miễn phí tại <a href="https://aistudio.google.com/apikey" target="_blank" style="color:#0284c7;font-weight:bold;">aistudio.google.com/apikey</a></span>
+                    <span id="api-saved-msg" class="saved-text">Đã lưu ✔</span>
+                </div>
+            </div>
+        </details>
+
+        <button class="btn-start" onclick="initTest()">Bắt đầu làm bài</button>
+    </div>
+    
+    <script>
+        window.onload = function() {
+            let savedKey = localStorage.getItem('win_gemini_api_key') || '';
+            let keyInput = document.getElementById('groq-api-key');
+            if (keyInput && savedKey) keyInput.value = savedKey;
+            
+            let urlParams = new URLSearchParams(window.location.search);
+            let testParam = urlParams.get('test');
+            if (testParam) {
+                let selectBox = document.getElementById('sw-test-select');
+                if (selectBox) {
+                    selectBox.value = testParam;
+                    selectBox.parentElement.style.display = 'none'; 
+                }
+                let titleEl = document.querySelector('#setup-screen h2');
+                if (titleEl) {
+                    titleEl.innerText = testParam.toUpperCase() + " - SPEAKING & WRITING";
+                }
+            }
+        };
+
+        let apiSaveTimeout;
+        function autoSaveAPI() {
+            let el = document.getElementById('groq-api-key');
+            if (!el) return;
+            let apiKey = el.value.trim();
+            localStorage.setItem('win_gemini_api_key', apiKey);
+            let msg = document.getElementById('api-saved-msg');
+            if (msg) {
+                msg.classList.add('show');
+                clearTimeout(apiSaveTimeout);
+                apiSaveTimeout = setTimeout(() => { msg.classList.remove('show'); }, 1500);
+            }
+        }
+    </script>
+
+    <!-- MÀN HÌNH THI -->
+    <div id="test-screen" class="hidden">
+        
+        <div class="timer-bar" style="display: flex; justify-content: space-between; align-items: center;">
+            <div class="part-title" id="part-title" style="flex: 1;">TOEIC SPEAKING</div>
+            
+            <div style="display: flex; align-items: center; justify-content: center; gap: 20px; flex: 2;">
+                <div class="timer-box prep-time hidden-time" id="timer-box">PREPARATION TIME: 00:00</div>
+                <!-- Giao diện Speaking (Mic) -->
+                <div id="speaking-action" class="mic-container hidden" style="width: auto;">
+                    <div style="display: flex; align-items: center; gap: 10px;">
+                        <button class="record-btn" id="record-btn" title="Mic">🎤</button>
+                        <div class="mic-status" id="mic-status" style="width: 110px; text-align: left; color: black;">...</div>
+                        <div class="mic-meter-wrap hidden" id="mic-meter-wrap" title="Cường độ giọng nói">
+                            <div class="mic-meter-fill" id="mic-meter-fill"></div>
+                        </div>
+                        <!-- Nút Chấm điểm đã được bốc lên đây -->
+                        <button id="btn-eval-speaking" class="hidden" onclick="getFeedback('S')" style="background: #0037f4; color: white; border: none; padding: 8px 20px; border-radius: 6px; font-weight: bold; font-size: 14px; cursor: pointer; box-shadow: 0 4px 10px rgba(0,0,0,0.2); margin-left: 12px; white-space: nowrap; transition: 0.2s;">✨ Chấm Điểm</button>
+                    </div>
+                </div>
+            </div>
+            
+            <div style="flex: 1; display: flex; justify-content: flex-end;">
+                <button class="btn-skip hidden" id="btn-skip-prep" onclick="skipPrepTime()">Skip</button>
+                <div style="width: 150px;" id="dummy-space"></div> <!-- Chỗ trống ảo để giữ layout khi ẩn nút Skip -->
+            </div>
+        </div>
+        
+        <!-- Khung hướng dẫn Full màn hình -->
+        <div id="full-intro-screen" class="hidden" style="background: white; border-radius: 8px; padding: 40px; box-shadow: 0 2px 5px rgba(0,0,0,0.05); border: 1px solid #ddd; min-height: 50vh; display: flex; flex-direction: column; align-items: center; justify-content: center; width: 100%;">
+            <div style="width: 100%; max-width: 900px; margin-bottom: 30px;">
+                <div id="intro-box" style="font-size: 17px;"></div>
+            </div>
+            <button onclick="hideIntroAndShowQuestion()" style="background: #0037f4; color: white; border: none; padding: 12px 35px; border-radius: 6px; font-size: 18px; font-weight: bold; cursor: pointer; transition: 0.2s; box-shadow: 0 4px 10px rgba(0,0,0,0.15);">Tiếp tục (Continue) →</button>
+        </div>
+
+        <div class="content-area" id="main-workspace">
+            <!-- Cột trái: Câu hỏi, Hình ảnh, Audio -->
+            <div class="left-col" id="left-panel" style="position: relative; padding-top: 45px;">
+                <div style="position: absolute; top: 10px; right: 20px; z-index: 10;">
+                    <button class="sw-zoom-btn" onclick="zoomSWText(1)" title="Phóng to" style="background: #f8f9fa; border: 1px solid #ccc; border-radius: 4px; cursor: pointer; font-size: 14px; padding: 2px 10px; margin-left: 5px; color: #333; font-weight: bold; box-shadow: 0 1px 2px rgba(0,0,0,0.1);">🔍+</button>
+                    <button class="sw-zoom-btn" onclick="zoomSWText(-1)" title="Thu nhỏ" style="background: #f8f9fa; border: 1px solid #ccc; border-radius: 4px; cursor: pointer; font-size: 14px; padding: 2px 10px; margin-left: 5px; color: #333; font-weight: bold; box-shadow: 0 1px 2px rgba(0,0,0,0.1);">🔍-</button>
+                </div>
+                <div id="media-box"></div>
+                <div id="text-box" style="margin-top: 0;"></div>
+            </div>
+
+            <!-- Cột phải: Khu vực Tương tác -->
+            <div class="right-col" id="right-panel" style="position: relative;">
+                
+                <!-- Giao diện Feedback Speaking (Đã dời sang cột phải) -->
+                <div id="practice-feedback-speaking" class="hidden" style="width: 100%; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: flex-start; padding-top: 0;">
+                    <audio id="student-audio-playback" controls style="width: 100%; max-width: 400px; margin-bottom: 20px;"></audio>
+                    <div id="eval-result-speaking" style="display: none; width: 100%; background: #fff; border: 1px solid #5ba4e5; border-radius: 6px; padding: 20px; text-align: left; font-size: 16px; line-height: 1.6; overflow-y: auto; max-height: 50vh;"></div>
+                </div>
+
+                <!-- Giao diện Writing -->
+                <div id="writing-action" class="hidden" style="width: 100%; height: 100%; display: flex; flex-direction: column;">
+                    <div class="sw-hints-bar" id="writing-hints-bar"></div>
+                    <textarea class="sw-textarea" id="writing-input" placeholder="Bắt đầu gõ câu trả lời của bạn vào đây..." disabled oninput="onWritingInputChange()"></textarea>
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 15px;">
+                        <div style="display: flex; gap: 15px;">
+                            <button id="btn-submit-w" onclick="submitWritingEarly()" style="background: #28a745; color: white; border: none; padding: 10px 25px; border-radius: 6px; font-weight: bold; font-size: 15px; cursor: pointer; box-shadow: 0 4px 6px rgba(40,167,69,0.3); transition: 0.2s; white-space: nowrap;">Nộp Bài</button>
+                            <button id="btn-eval-writing" class="hidden" onclick="getFeedback('W')" style="background: #0037f4; color: white; border: none; padding: 10px 25px; border-radius: 6px; font-weight: bold; font-size: 15px; cursor: pointer; box-shadow: 0 4px 6px rgba(0,55,244,0.3); transition: 0.2s; white-space: nowrap;">✨ Chấm Điểm</button>
+                        </div>
+                        <div class="word-count" style="margin-top: 0; font-size: 15px;">Word count: <span id="word-count-num">0</span></div>
+                    </div>
+                    <div id="eval-result-writing" style="display: none; background: #fff; border: 1px solid #5ba4e5; border-radius: 6px; padding: 15px; text-align: left; font-size: 15px; line-height: 1.6; margin-top: 15px; max-height: 250px; overflow-y: auto;"></div>
+                </div>
+            </div> <!-- Đóng thẻ right-col -->
+        </div> <!-- ĐÓNG THẺ content-area TẠI ĐÂY ĐỂ TRẢ NAV VỀ ĐÚNG VỊ TRÍ -->
+
+        <div class="nav-controls">>
+            <button class="btn-nav" id="btn-prev" onclick="changeQuestion(-1)">← Câu trước</button>
+            <div class="q-counter" id="q-counter">Câu 1</div>
+            <button class="btn-nav" id="btn-next" onclick="changeQuestion(1)">Câu tiếp →</button>
+        </div>
+    </div>
+
+    <script>
+        const WINDY_LMS_BASE = "https://windy-lms.vercel.app";
+        let currentTestName = "";
+        let currentSkill = "";
+        let swData = null;
+        let currentQIndex = 0; 
+        let totalQuestions = 0; 
+        let swScores = {}; // BỘ NHỚ LƯU ĐIỂM S&W
+        let swAnswers = {}; // BỘ NHỚ LƯU TOÀN BỘ BÀI LÀM (AUDIO / WRITING / NHẬN XÉT) XUYÊN SUỐT ĐỀ THI
+        
+        let swTimerInterval;
+        let currentPhase = "prep"; 
+        let timeLeft = 0;
+        let currentMode = "practice"; // Khai báo biến an toàn chống lỗi văng nút Bắt đầu
+        let activeSharedTimerId = null;
+        let recordingQIndex = 0;
+        let micMeterCtx = null;
+        let micMeterRaf = null;
+        let activeTtsAudio = null;
+        let ttsSessionToken = 0;
+        
+        function playBeep() {
+            try {
+                let ctx = new (window.AudioContext || window.webkitAudioContext)();
+                let osc = ctx.createOscillator();
+                let gainNode = ctx.createGain();
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(800, ctx.currentTime);
+                gainNode.gain.setValueAtTime(0.1, ctx.currentTime);
+                osc.connect(gainNode);
+                gainNode.connect(ctx.destination);
+                osc.start();
+                osc.stop(ctx.currentTime + 0.3);
+            } catch(e) {}
+        }
+        
+        let currentSWTransSize = 23; // Cỡ chữ mặc định
+
+        function zoomSWText(step) {
+            currentSWTransSize += step * 2;
+            if (currentSWTransSize < 16) currentSWTransSize = 16;
+            if (currentSWTransSize > 35) currentSWTransSize = 35;
+            
+            // Ép cỡ chữ lên toàn bộ văn bản cột trái
+            document.querySelectorAll('#text-box, #intro-box, #text-box *, #intro-box *').forEach(el => {
+                if(el.tagName !== 'IMG' && el.tagName !== 'AUDIO' && el.tagName !== 'STRONG' && el.className !== 'sw-zoom-btn') {
+                    el.style.fontSize = currentSWTransSize + 'px';
+                }
+            });
+            // Giữ cho thẻ Tiêu đề in đậm to hơn một chút
+            document.querySelectorAll('#intro-box strong').forEach(el => {
+                el.style.fontSize = (currentSWTransSize + 2) + 'px';
+            });
+        }
+
+        function getRealSkill(index) {
+            if (currentSkill === 'S') return 'S';
+            if (currentSkill === 'W') return 'W';
+            return index < 11 ? 'S' : 'W';
+        }
+
+        function hideIntroAndShowQuestion() {
+            document.getElementById('full-intro-screen').classList.add('hidden');
+            document.getElementById('main-workspace').classList.remove('hidden');
+            document.querySelector('.nav-controls').classList.remove('hidden'); 
+            document.querySelector('.timer-bar').style.display = 'flex'; // Hiện lại thanh đồng hồ
+            
+            // Kích hoạt Audio và Đồng hồ tính giờ sau khi học viên đã bấm Continue
+            if (typeof triggerQuestionStart === 'function') {
+                triggerQuestionStart();
+            }
+        }
+
+        // HÀM 1: BẤM NÚT BẮT ĐẦU TỪ MÀN HÌNH SETUP
+        function initTest() {
+            try {
+                currentTestName = document.getElementById('sw-test-select').value;
+                currentSkill = document.getElementById('sw-skill-select').value;
+                
+                // Tránh lỗi văng code nếu vô tình thiếu mất menu chọn chế độ
+                let modeSelect = document.getElementById('sw-mode-select');
+                currentMode = modeSelect ? modeSelect.value : "practice"; 
+                
+                let keyEl = document.getElementById('groq-api-key');
+                let apiKey = keyEl ? keyEl.value.trim() : '';
+                if (apiKey) localStorage.setItem('win_gemini_api_key', apiKey);
+                swScores = {};
+                swAnswers = {};
+
+                let skillsToFetch = currentSkill === 'B' ? ['S', 'W'] : [currentSkill];
+                
+                let fetchPromises = skillsToFetch.map(skill => {
+                    let filePath = encodeURI(`SW/${currentTestName}/${currentTestName} ${skill}.json`);
+                    let noCacheUrl = filePath + "?v=" + new Date().getTime();
+
+                    if (window.WindyVault && !window.WindyVault.isUnavailable()) {
+                        return window.WindyVault.getSW(currentTestName, skill)
+                            .then(v => {
+                                if (v && v.data) return v.data;
+                                return fetch(noCacheUrl).then(res => {
+                                    if (!res.ok) throw new Error(`Không tìm thấy file: ${decodeURI(filePath)}`);
+                                    return res.json();
+                                });
+                            });
+                    }
+                    
+                    return fetch(noCacheUrl).then(res => {
+                        if (!res.ok) throw new Error(`Không tìm thấy file: ${decodeURI(filePath)}`);
+                        return res.json();
+                    });
+                });
+
+                Promise.all(fetchPromises)
+                    .then(results => {
+                        if (results.length === 1) {
+                            swData = results[0];
+                        } else {
+                            swData = {
+                                questions: results[0].questions.concat(results[1].questions),
+                                intro: results[0].intro.concat(results[1].intro),
+                                sub_intro: results[0].sub_intro 
+                            };
+                        }
+                        totalQuestions = swData.questions.length;
+                        currentQIndex = 0;
+                        
+                        document.getElementById('setup-screen').classList.add('hidden');
+                        
+                        // KIỂM TRA: Nếu có thi Speaking thì bung bảng xin quyền Mic chuyên nghiệp trước khi vào thi
+                        // NẾU ĐÃ CẤP QUYỀN LẦN ĐẦU RỒI THÌ KHÔNG HIỆN BẢNG NỮA
+                        let hasMicPermission = localStorage.getItem('win_mic_granted');
+                        if ((currentSkill === 'B' || currentSkill === 'S') && !hasMicPermission) {
+                            showMicPermissionModal();
+                        } else {
+                            document.getElementById('test-screen').classList.remove('hidden');
+                            renderQuestion();
+                        }
+                    })
+                    .catch(err => alert("Lỗi khi tải đề: " + err.message));
+            } catch (error) {
+                alert("Lỗi hệ thống: " + error.message);
+            }
+        }
+
+        // HÀM 2: IN NỘI DUNG CÂU HỎI RA MÀN HÌNH
+        function renderQuestion() {
+            if (!swData) return;
+            
+            let qData = swData.questions[currentQIndex];
+            let realSkill = getRealSkill(currentQIndex);
+            
+            // 1. Cập nhật UI theo Kỹ năng thật sự của câu đó
+            document.getElementById('part-title').innerText = realSkill === 'S' ? "TOEIC SPEAKING" : "TOEIC WRITING";
+            
+            // KHÔI PHỤC BÀI LÀM ĐÃ LƯU CỦA CÂU HIỆN TẠI (KHÔNG XÓA AUDIO/TEXT KHI CHUYỂN CÂU)
+            let savedAns = swAnswers[currentQIndex] || {};
+            window.currentAudioBlob = savedAns.audioBlob || null;
+
+            let spFeedback = document.getElementById('practice-feedback-speaking');
+            let playbackEl = document.getElementById('student-audio-playback');
+            let spEvalBtn = document.getElementById('btn-eval-speaking');
+            let spEval = document.getElementById('eval-result-speaking');
+
+            if (realSkill === 'S' && savedAns.audioUrl) {
+                if (playbackEl) { playbackEl.src = savedAns.audioUrl; }
+                if (spFeedback) spFeedback.classList.remove('hidden');
+                if (spEvalBtn && currentMode === 'practice') spEvalBtn.classList.remove('hidden');
+                else if (spEvalBtn) spEvalBtn.classList.add('hidden');
+            } else {
+                if (playbackEl) { playbackEl.removeAttribute('src'); playbackEl.load(); }
+                if (spFeedback) spFeedback.classList.add('hidden');
+                if (spEvalBtn) spEvalBtn.classList.add('hidden');
+            }
+
+            if (spEval) {
+                if (savedAns.feedbackHtml) {
+                    spEval.innerHTML = savedAns.feedbackHtml;
+                    spEval.style.display = 'block';
+                } else {
+                    spEval.style.display = 'none';
+                    spEval.innerHTML = '';
+                }
+            }
+
+            let wrEvalBtn = document.getElementById('btn-eval-writing');
+            let wrEval = document.getElementById('eval-result-writing');
+            if (wrEvalBtn) {
+                if (realSkill === 'W' && savedAns.submitted && currentMode === 'practice') wrEvalBtn.classList.remove('hidden');
+                else wrEvalBtn.classList.add('hidden');
+            }
+            if (wrEval) {
+                if (realSkill === 'W' && savedAns.feedbackHtml) {
+                    wrEval.innerHTML = savedAns.feedbackHtml;
+                    wrEval.style.display = 'block';
+                } else {
+                    wrEval.style.display = 'none';
+                    wrEval.innerHTML = '';
+                }
+            }
+
+            if (realSkill === 'S') {
+                document.getElementById('speaking-action').classList.remove('hidden');
+                document.getElementById('right-panel').classList.remove('hidden'); 
+                document.getElementById('writing-action').classList.add('hidden');
+            } else {
+                document.getElementById('speaking-action').classList.add('hidden');
+                document.getElementById('right-panel').classList.remove('hidden');
+                document.getElementById('writing-action').classList.remove('hidden');
+            }
+
+            document.getElementById('q-counter').innerText = `Câu ${currentQIndex + 1} / ${totalQuestions}`;
+            
+            // Lưu Gemini API Key tùy chọn (nếu có nhập)
+            let optKeyEl = document.getElementById('groq-api-key');
+            if (optKeyEl && optKeyEl.value.trim()) localStorage.setItem('win_gemini_api_key', optKeyEl.value.trim());
+
+            // 2. Cập nhật nội dung Cột Trái (Media + Chữ)
+            let mediaHtml = "";
+            if (qData.audio_src && qData.audio_src !== "") {
+                mediaHtml = `<audio controls style="width: 100%; margin-bottom: 15px;"><source src="${qData.audio_src}" type="audio/mpeg"></audio>`;
+            }
+            
+            // Xử lý logic bóc tách Intro theo từng cụm câu hỏi (ĐÃ FIX LẠI SỐ INDEX CHUẨN XÁC)
+            let introHtml = "";
+            let introIndex = -1;
+            let shouldShowIntro = false;
+            let localQIndex = (currentSkill === 'B' && realSkill === 'W') ? currentQIndex - 11 : currentQIndex;
+            
+            if (realSkill === 'S') {
+                if (localQIndex === 0) { introIndex = 0; shouldShowIntro = true; } // Q1-2
+                else if (localQIndex === 2) { introIndex = 1; shouldShowIntro = true; } // Q3-4
+                else if (localQIndex === 4) { introIndex = 2; shouldShowIntro = true; } // Q5-7
+                else if (localQIndex === 7) { introIndex = 3; shouldShowIntro = true; } // Q8-10
+                else if (localQIndex === 10) { introIndex = 4; shouldShowIntro = true; } // Q11
+            } else {
+                if (localQIndex === 0) { introIndex = 0; shouldShowIntro = true; } // W Q1-5
+                else if (localQIndex === 5) { introIndex = 1; shouldShowIntro = true; } // W Q6-7
+                else if (localQIndex === 7) { introIndex = 2; shouldShowIntro = true; } // W Q8
+                if (currentSkill === 'B' && shouldShowIntro) introIndex += 5; 
+            }
+
+            // BỘ LỌC: GIỮ CHẶT HÌNH ẢNH LỊCH TRÌNH CHO Q8-10 SPEAKING
+            if (realSkill === 'S' && localQIndex >= 7 && localQIndex <= 9) {
+                let persistentImgHtml = "";
+                // 1. Quét tìm ảnh trong Hướng dẫn của cụm này
+                if (swData.intro && swData.intro[3]) {
+                    let matches = swData.intro[3].content.match(/<img[^>]+>/gi);
+                    if (matches) persistentImgHtml += matches.join('');
+                }
+                // 2. Quét tìm ảnh trong nội dung câu hỏi số 8 (phòng hờ JSON đặt nhầm ảnh vào text)
+                if (swData.questions && swData.questions[7] && swData.questions[7].question) {
+                    let matches = swData.questions[7].question.match(/<img[^>]+>/gi);
+                    if (matches) persistentImgHtml += matches.join('');
+                }
+                
+                // Đảm bảo chèn ảnh vào mediaHtml và gắn thêm thuộc tính chống lỗi
+                if (persistentImgHtml && !mediaHtml.includes('<img')) {
+                    persistentImgHtml = persistentImgHtml.replace(/<img/gi, '<img onerror="this.style.display=\\\'none\\\'"');
+                    mediaHtml += persistentImgHtml;
+                }
+            }
+
+            document.getElementById('media-box').innerHTML = mediaHtml;
+            
+            // Data Sanitization: Clean up redundant images and formatting
+            let rawQText = qData.question || "";
+            if (realSkill === 'S' && localQIndex >= 7 && localQIndex <= 9) {
+                rawQText = rawQText.replace(/<img[^>]+>/gi, '');
+            }
+            
+            // LỌC ĐỊNH DẠNG TỐI ĐA: Quét sạch mọi khoảng trắng thừa
+            rawQText = rawQText.replace(/<(p|div)>\s*(?:<br\s*\/?>|&nbsp;|\s)*<\/\1>/gi, ''); // Xóa sạch các thẻ <p> hoặc <div> rỗng
+            rawQText = rawQText.replace(/(?:<br\s*\/?>\s*){3,}/gi, '<br><br>'); // Gom tất cả các thẻ <br> liên tiếp nhau lại, ép tối đa chỉ được cách 1 dòng trống
+            
+            // TƯỚC QUYỀN TỰ ĐỘNG PHÁT AUDIO (AUTOPLAY) TỪ MÃ HTML CỦA ĐỀ THI
+            rawQText = rawQText.replace(/autoplay/gi, '');
+            
+            // BỘ LỌC BỔ SUNG: GIỮ CHẶT TÌNH HUỐNG (SITUATION) TRÊN MÀN HÌNH CHO Q5-7 SPEAKING
+            if (realSkill === 'S' && localQIndex >= 4 && localQIndex <= 6 && swData.sub_intro) {
+                let situationHtml = `<div style="margin-bottom: 15px; border-bottom: 1px dashed #ccc; padding-bottom: 10px; font-size: 19px; color: #003366;"><strong>Situation:</strong> ${swData.sub_intro.content}</div>`;
+                rawQText = situationHtml + rawQText;
+            }
+            
+            document.getElementById('text-box').innerHTML = rawQText;
+
+            if (shouldShowIntro && introIndex !== -1 && swData.intro && swData.intro[introIndex]) {
+                let rawIntro = swData.intro[introIndex].content;
+                
+                // Data Sanitization: Format layout and clean up redundant tags
+                rawIntro = rawIntro.replace(/(Directions)\s*(?:<[^>]+>|\s)*:/gi, '$1:');
+                rawIntro = rawIntro.replace(/(clicking on)\s*(?:<[^>]+>|\s)*(Next)\s*(?:<[^>]+>|\s)*\./gi, '$1 $2.');
+                rawIntro = rawIntro.replace(/(click on)\s*(?:<[^>]+>|\s)*(Back)\s*(?:<[^>]+>|\s)*\./gi, '$1 $2.');
+                rawIntro = rawIntro.replace(/(Click on)\s*(?:<[^>]+>|\s)*(Continue)\s*(?:<[^>]+>|\s)*(to go on\.)/gi, '$1 $2 $3');
+                
+                // Xử lý riêng cho Hướng dẫn Writing Q1-5 (Thu nhỏ chữ và chèn ảnh nội bộ)
+                if (realSkill === 'W' && localQIndex === 0) {
+                    // Chèn đường dẫn ảnh có sẵn trong thư mục máy tính của bạn
+                    rawIntro = rawIntro.replace(/<img[^>]*>/i, '<img src="Sample/sample 1.png" alt="Example Image" style="max-width:100%; max-height:220px; object-fit:contain; border-radius:8px; margin: 15px 0; border: 1px solid #ccc; display: block;">');
+                    
+                    // Ép toàn bộ các thẻ (kể cả in đậm, p, div) bên trong hướng dẫn này phải nhỏ lại
+                    rawIntro = '<style>#intro-w-q1, #intro-w-q1 * { font-size: 14.5px !important; line-height: 1.5 !important; }</style><div id="intro-w-q1">' + rawIntro + '</div>';
+                } else {
+                    rawIntro = rawIntro.replace(/<img/gi, '<img onerror="this.style.display=\\\'none\\\'"');
+                }
+                
+                introHtml += rawIntro;
+            }
+
+            if (realSkill === 'S' && localQIndex >= 4 && localQIndex <= 6 && swData.sub_intro) {
+                if (localQIndex === 4) {
+                    introHtml += `<div style="margin-top: 15px; border-top: 1px dashed #ccc; padding-top: 10px;"><strong>Situation:</strong> ${swData.sub_intro.content}</div>`;
+                }
+            }
+
+            let introBox = document.getElementById('intro-box');
+            let fullIntroScreen = document.getElementById('full-intro-screen');
+            let mainWorkspace = document.getElementById('main-workspace');
+
+            if (!window.seenIntros) window.seenIntros = [];
+
+            window.triggerQuestionStart = function() {
+                
+                let micStatus = document.getElementById('mic-status');
+                if (micStatus) {
+                    micStatus.innerText = "...";
+                    micStatus.style.color = "black";
+                }
+
+                document.getElementById('timer-box').classList.remove('hidden-time');
+                
+                // ƯU TIÊN TÌM AUDIO Ở CÂU HỎI HIỆN TẠI TRƯỚC. CHỈ TÌM AUDIO HƯỚNG DẪN NẾU KHUNG HƯỚNG DẪN ĐANG MỞ.
+                let audioEl = document.querySelector('#media-box audio') || document.querySelector('#text-box audio');
+                if (!audioEl && !document.getElementById('full-intro-screen').classList.contains('hidden')) {
+                    audioEl = document.querySelector('#intro-box audio');
+                }
+                
+                // GIẢM ÂM LƯỢNG MẶC ĐỊNH XUỐNG 60% (~ GIẢM 5dB) CHỐNG GIẬT MÌNH
+                if (audioEl) audioEl.volume = 0.6;
+                
+                let timeConfig = getQuestionTime(currentQIndex);
+                let isSharedRunning = (timeConfig.shared && timeConfig.sharedId === activeSharedTimerId && swTimerInterval);
+
+                // HÀM CHẠY AUDIO (Tách riêng để gọi sau khi hết 45s)
+                window.playAudioSequence = function() {
+                    document.getElementById('timer-box').className = "timer-box prep-time";
+                    document.getElementById('timer-box').innerText = "🔊";
+                    document.getElementById('btn-skip-prep').classList.add('hidden');
+                    document.getElementById('dummy-space').style.display = "block";
+
+                    // BỎ KHÓA AUDIO: Cho phép thanh Audio sáng lên và hoạt động bình thường
+                    if (audioEl) {
+                        audioEl.style.pointerEvents = 'auto';
+                        audioEl.style.opacity = '1';
+                    }
+
+                    // Ép trình duyệt đọc lại thẻ <source> trước khi play để tránh lỗi DOM chưa load xong
+                    audioEl.load();
+
+                    let playPromise = audioEl.play();
+                    if (playPromise !== undefined) {
+                        playPromise.catch(e => {
+                            console.log("Trình duyệt chặn Play:", e);
+                            // TUYỆT ĐỐI KHÔNG GỌI startQuestionTimer() Ở ĐÂY NỮA!
+                            // Nếu bị chặn, Audio sẽ đứng im và ĐỒNG HỒ SẼ CHỜ học viên tự bấm nút Play bằng tay.
+                        });
+                    }
+                    
+                    // ĐỒNG HỒ CHỈ ĐƯỢC CHẠY KHI AUDIO THỰC SỰ ĐÃ PHÁT XONG
+                    audioEl.onended = function() { 
+                        startQuestionTimer(); 
+                    };
+                    
+                    // CHỈ KHỞI ĐỘNG ĐỒNG HỒ NGAY LẬP TỨC NẾU FILE AUDIO THỰC SỰ BỊ HỎNG 404 KHÔNG TÌM THẤY
+                    let sourceEl = audioEl.querySelector('source');
+                    if (sourceEl) {
+                        sourceEl.onerror = function() { startQuestionTimer(); };
+                    }
+                    audioEl.onerror = function() { startQuestionTimer(); };
+                };
+
+                if (audioEl && !isSharedRunning) {
+                    let realS = getRealSkill(currentQIndex);
+                    let localQ = (currentSkill === 'B' && realS === 'W') ? currentQIndex - 11 : currentQIndex;
+
+                    // ĐẶC THÙ CÂU 8 SPEAKING: CHO 45 GIÂY ĐỌC BẢNG BIỂU TRƯỚC KHI AUDIO NÓI
+                    if (realS === 'S' && localQ === 7) {
+                        clearInterval(swTimerInterval);
+                        currentPhase = "reading"; // Chế độ đọc đề
+                        timeLeft = 45;
+
+                        // KHÓA THANH AUDIO TRONG 45S ĐỌC ĐỀ CHỐNG BẤM NHẦM
+                        if (audioEl) {
+                            audioEl.style.pointerEvents = 'none';
+                            audioEl.style.opacity = '0.5';
+                        }
+
+                        document.getElementById('timer-box').className = "timer-box prep-time";
+                        document.getElementById('timer-box').innerText = "Reading Time: 00:45";
+                        document.getElementById('btn-skip-prep').innerText = "Skip";
+                        document.getElementById('btn-skip-prep').classList.remove('hidden');
+                        document.getElementById('dummy-space').style.display = "none";
+
+                        swTimerInterval = setInterval(() => {
+                            timeLeft--;
+                            let m = Math.floor(timeLeft / 60);
+                            let s = timeLeft % 60;
+                            let timeStr = (m < 10 ? "0" + m : m) + ":" + (s < 10 ? "0" + s : s);
+                            document.getElementById('timer-box').innerText = `Reading Time: ${timeStr}`;
+
+                            if (timeLeft <= 0) {
+                                clearInterval(swTimerInterval);
+                                playBeep();
+                                window.playAudioSequence(); // Hết 45s đọc thì bật Audio câu hỏi
+                            }
+                        }, 1000);
+                    } else {
+                        window.playAudioSequence(); // Các câu khác thì phát Audio luôn
+                    }
+                } else {
+                    startQuestionTimer();
+                }
+            };
+
+            // KIỂM TRA: LUÔN HIỆN KHUNG HƯỚNG DẪN KHI QUAY LẠI CÂU ĐẦU TIÊN CỦA MỖI PART
+            if (introHtml.trim() !== "") {
+                
+                introBox.innerHTML = introHtml;
+                fullIntroScreen.classList.remove('hidden');
+                mainWorkspace.classList.add('hidden');
+                
+                // ẨN HOÀN TOÀN THANH ĐỒNG HỒ VÀ THANH CHUYỂN CÂU KHI ĐANG ĐỌC HƯỚNG DẪN
+                document.querySelector('.timer-bar').style.display = 'none'; 
+                document.querySelector('.nav-controls').classList.add('hidden'); 
+                
+                clearInterval(swTimerInterval);
+            } else {
+                introBox.innerHTML = ""; // XÓA SẠCH RÁC AUDIO CỦA CÂU TRƯỚC ĐỂ KHÔNG BẮT NHẦM
+                fullIntroScreen.classList.add('hidden');
+                mainWorkspace.classList.remove('hidden');
+                document.querySelector('.timer-bar').style.display = 'flex'; 
+                document.querySelector('.nav-controls').classList.remove('hidden');
+                
+                // Trả về lệnh gốc chạy ngay lập tức để giữ quyền User Gesture (Bấm nút chuyển câu)
+                if (typeof triggerQuestionStart === 'function') {
+                    triggerQuestionStart();
+                }
+            }
+            
+            document.getElementById('btn-prev').disabled = (currentQIndex === 0);
+            
+            // LOGIC MỚI: Ở câu cuối cùng, biến nút Next thành nút TỔNG KẾT
+            let btnNext = document.getElementById('btn-next');
+            if (currentQIndex === totalQuestions - 1) {
+                btnNext.innerHTML = "📊 TỔNG KẾT";
+                btnNext.disabled = false;
+                btnNext.style.background = "#28a745"; // Đổi màu xanh lá
+                btnNext.onclick = showSWSummary;
+            } else {
+                btnNext.innerHTML = "Câu tiếp →";
+                btnNext.disabled = false;
+                btnNext.style.background = "#003366"; // Trả về màu xanh dương cũ
+                btnNext.onclick = function() { changeQuestion(1); };
+            }
+            
+            if (realSkill === 'W') {
+                let txtArea = document.getElementById('writing-input');
+                let restoredText = (swAnswers[currentQIndex] && swAnswers[currentQIndex].text) || "";
+                txtArea.value = restoredText;
+                txtArea.disabled = false;
+                onWritingInputChange();
+
+                let submitBtn = document.getElementById('btn-submit-w');
+                if (submitBtn) {
+                    submitBtn.style.display = (swAnswers[currentQIndex] && swAnswers[currentQIndex].submitted && currentMode === 'practice') ? 'none' : 'block';
+                }
+            }
+            
+            // Ép giữ nguyên cỡ chữ hiện tại cho câu hỏi mới load
+            zoomSWText(0);
+        }
+
+        function extractWritingQ15Keywords(qData) {
+            let tmp = document.createElement('div');
+            tmp.innerHTML = (qData && qData.question) || '';
+            let raw = (tmp.innerText || tmp.textContent || '').replace(/\s+/g, ' ').trim();
+            if (!raw) return [];
+            let sepIdx = raw.indexOf('/') !== -1 ? raw.indexOf('/') : raw.indexOf('-');
+            if (sepIdx === -1) return [];
+            let w1 = raw.slice(0, sepIdx).trim();
+            let w2 = raw.slice(sepIdx + 1).trim();
+            return [w1, w2].filter(Boolean);
+        }
+
+        function hasWordOrInflection(essayLower, keyword) {
+            let cleanKw = String(keyword || '').toLowerCase().trim();
+            if (!cleanKw) return false;
+            if (cleanKw.includes(' ')) {
+                return essayLower.includes(cleanKw);
+            }
+            let stem = cleanKw.length >= 4 ? cleanKw.slice(0, cleanKw.length - 1) : cleanKw;
+            let esc = stem.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+            return new RegExp('\\b' + esc, 'i').test(essayLower);
+        }
+
+        function updateWritingHints(index) {
+            let bar = document.getElementById('writing-hints-bar');
+            if (!bar || !swData || !swData.questions[index]) return;
+            let realSkill = getRealSkill(index);
+            if (realSkill !== 'W') { bar.innerHTML = ''; return; }
+            let localQ = (currentSkill === 'B') ? index - 11 : index;
+            let txtArea = document.getElementById('writing-input');
+            let valLower = (txtArea ? txtArea.value : '').toLowerCase();
+
+            if (localQ <= 4) {
+                let kws = extractWritingQ15Keywords(swData.questions[index]);
+                if (kws.length >= 2) {
+                    bar.innerHTML = '<span style="font-size:12.5px;font-weight:bold;color:#334155;">Từ bắt buộc:</span>' +
+                        kws.map(kw => {
+                            let hit = hasWordOrInflection(valLower, kw);
+                            return `<span class="kw-chip ${hit ? 'hit' : ''}">${hit ? '✓ ' : ''}${kw}</span>`;
+                        }).join('') +
+                        '<span class="guide-chip">Viết đúng 1 câu hoàn chỉnh</span>';
+                    return;
+                }
+            }
+            if (localQ <= 6) {
+                bar.innerHTML = '<span class="guide-chip">📧 Email phản hồi (Q6-7): Nên viết khoảng 80–150 từ, đủ tất cả yêu cầu đề.</span>';
+            } else {
+                bar.innerHTML = '<span class="guide-chip">📝 Opinion Essay (Q8): Khuyến nghị ≥ 300 từ (Mở bài • 2–3 Thân bài • Kết bài).</span>';
+            }
+        }
+
+        function onWritingInputChange() {
+            let txtArea = document.getElementById('writing-input');
+            if (!txtArea) return;
+            let val = txtArea.value || '';
+            let wc = val.trim().split(/\s+/).filter(w => w.length > 0).length;
+            let wcEl = document.getElementById('word-count-num');
+            if (wcEl) wcEl.innerText = wc;
+            if (!swAnswers[currentQIndex]) swAnswers[currentQIndex] = {};
+            swAnswers[currentQIndex].skill = 'W';
+            swAnswers[currentQIndex].text = val;
+            updateWritingHints(currentQIndex);
+        }
+
+        // HÀM 3: XỬ LÝ CHUYỂN CÂU
+        function changeQuestion(step) {
+            if (getRealSkill(currentQIndex) === 'W') {
+                onWritingInputChange();
+            }
+            if (activeTtsAudio) {
+                activeTtsAudio.pause();
+                activeTtsAudio = null;
+            }
+            ttsSessionToken++;
+            document.querySelectorAll('audio').forEach(a => {
+                a.onended = null; 
+                a.onerror = null; 
+                a.querySelectorAll('source').forEach(s => s.onerror = null);
+                a.pause(); 
+                a.removeAttribute('src'); 
+                a.load(); 
+            });
+            
+            if (typeof audioStream !== 'undefined' && audioStream) {
+                audioStream.getTracks().forEach(track => track.stop());
+            }
+            
+            if ('speechSynthesis' in window) {
+                window.speechSynthesis.cancel();
+            }
+            
+            let newIndex = currentQIndex + step;
+            if (newIndex >= 0 && newIndex < totalQuestions) {
+                
+                // KIỂM TRA BẢO TOÀN ĐỒNG HỒ: Nếu lật câu mà vẫn nằm trong nhóm dùng chung thì KHÔNG ĐƯỢC XÓA GIỜ
+                let oldTimeConfig = getQuestionTime(currentQIndex);
+                let newTimeConfig = getQuestionTime(newIndex);
+                if (!(oldTimeConfig.shared && newTimeConfig.shared && oldTimeConfig.sharedId === newTimeConfig.sharedId)) {
+                    clearInterval(swTimerInterval); // Xóa đồng hồ
+                    swTimerInterval = null;
+                    activeSharedTimerId = null;
+                }
+                
+                stopRecording(); // Tắt mic nếu đang thu dở mà bấm qua câu
+                currentQIndex = newIndex;
+                renderQuestion();
+            }
+        }
+
+        // HÀM 4: QUẢN LÝ THỜI GIAN TOEIC S&W
+        function getQuestionTime(index) {
+            let realSkill = getRealSkill(index);
+            let localQIndex = (currentSkill === 'B' && realSkill === 'W') ? index - 11 : index;
+
+            if (realSkill === 'S') {
+                if (localQIndex <= 1) return { prep: 45, res: 45 }; 
+                if (localQIndex <= 3) return { prep: 45, res: 30 }; 
+                if (localQIndex <= 6) return { prep: 3, res: (localQIndex === 6 ? 30 : 15) }; 
+                if (localQIndex <= 9) return { prep: 3, res: (localQIndex === 9 ? 30 : 15) }; 
+                return { prep: 45, res: 60 }; 
+            } else {
+                // Phân bổ ID chung cho các câu Writing xài chung đồng hồ
+                if (localQIndex <= 4) return { prep: 0, res: 8 * 60, shared: true, sharedId: 'W_Q1_5' }; 
+                if (localQIndex <= 6) return { prep: 0, res: 10 * 60, shared: false }; 
+                return { prep: 0, res: 30 * 60, shared: false }; 
+            }
+        }
+
+        function startQuestionTimer() {
+            let timeConfig = getQuestionTime(currentQIndex);
+            let timerBox = document.getElementById('timer-box');
+            
+            // CHỐNG RESET: Nếu hệ thống đang đếm giờ của 1 nhóm dùng chung (Ví dụ Writing Q1-Q5), thì bỏ qua khởi tạo
+            if (timeConfig.shared && timeConfig.sharedId === activeSharedTimerId && swTimerInterval) {
+                updateTimerUI(); // Chỉ render lại chữ ra màn hình
+                return;
+            }
+
+            clearInterval(swTimerInterval);
+            activeSharedTimerId = timeConfig.shared ? timeConfig.sharedId : null;
+            
+            if (timeConfig.prep > 0) {
+                currentPhase = "prep";
+                timeLeft = timeConfig.prep;
+                timerBox.className = "timer-box prep-time";
+            } else {
+                currentPhase = "response";
+                timeLeft = timeConfig.res;
+                timerBox.className = "timer-box response-time";
+                
+                // Mở bài mà không có prep (vd: Writing) thì bóp còi luôn
+                playBeep(); 
+                // Kích hoạt Mic ngay lập tức nếu là Speaking (trường hợp hiếm nhưng phòng hờ)
+                if (getRealSkill(currentQIndex) === 'S') startRecording();
+            }
+
+            updateTimerUI();
+
+            swTimerInterval = setInterval(() => {
+                timeLeft--;
+                if (timeLeft <= 0) {
+                    if (currentPhase === "prep") {
+                        playBeep(); // Hết chuẩn bị -> Kêu TÍT
+                        currentPhase = "response";
+                        timeLeft = timeConfig.res;
+                        timerBox.className = "timer-box response-time";
+                        
+                        // Bật Mic ghi âm khi hết giờ chuẩn bị
+                        if (getRealSkill(currentQIndex) === 'S') startRecording();
+                        
+                    } else {
+                        clearInterval(swTimerInterval);
+                        timerBox.innerText = "TIME UP!";
+                        playBeep(); // Hết giờ làm bài -> TÍT
+                        
+                        // Tắt Mic
+                        if (getRealSkill(currentQIndex) === 'S') stopRecording();
+                        
+                        // Xử lý Hành động theo Chế độ
+                        if (currentMode === 'exam') {
+                            if (getRealSkill(currentQIndex) === 'S') {
+                                setTimeout(() => {
+                                    if (currentQIndex < totalQuestions - 1) changeQuestion(1);
+                                    else showSWSummary();
+                                }, 1500);
+                            } else {
+                                onWritingInputChange();
+                                if (!swAnswers[currentQIndex]) swAnswers[currentQIndex] = {};
+                                swAnswers[currentQIndex].submitted = true;
+                            }
+                        } else {
+                            if (getRealSkill(currentQIndex) === 'S') {
+                                if (document.getElementById('mic-guide-text')) document.getElementById('mic-guide-text').style.display = 'none';
+                                document.getElementById('practice-feedback-speaking').classList.remove('hidden');
+                                document.getElementById('btn-eval-speaking').classList.remove('hidden');
+                            } else {
+                                onWritingInputChange();
+                                if (!swAnswers[currentQIndex]) swAnswers[currentQIndex] = {};
+                                swAnswers[currentQIndex].submitted = true;
+                                document.getElementById('btn-eval-writing').classList.remove('hidden');
+                            }
+                        }
+                        return;
+                    }
+                }
+                updateTimerUI();
+            }, 1000);
+        }
+
+        function updateTimerUI() {
+            let m = Math.floor(timeLeft / 60);
+            let s = timeLeft % 60;
+            let timeStr = (m < 10 ? "0" + m : m) + ":" + (s < 10 ? "0" + s : s);
+            let titleStr = currentPhase === "prep" ? "Preparation Time" : "Response Time";
+            document.getElementById('timer-box').innerText = `${titleStr}: ${timeStr}`;
+            
+            let btnSkip = document.getElementById('btn-skip-prep');
+            let dummySpace = document.getElementById('dummy-space');
+            
+            // MỚI: Hiện nút Skip trong giờ Chuẩn bị, HOẶC trong giờ Ghi âm của phần Speaking
+            let showSkip = (currentPhase === "prep" || (currentPhase === "response" && getRealSkill(currentQIndex) === 'S')) && timeLeft > 0;
+            
+            if (showSkip) {
+                btnSkip.innerText = currentPhase === "prep" ? "Skip" : "Nộp sớm";
+                btnSkip.classList.remove('hidden');
+                dummySpace.style.display = "none";
+            } else {
+                btnSkip.classList.add('hidden');
+                dummySpace.style.display = "block";
+            }
+        }
+
+        // HÀM BỔ SUNG: NỘP BÀI WRITING 
+        function submitWritingEarly() {
+            clearInterval(swTimerInterval);
+            swTimerInterval = null;
+            activeSharedTimerId = null;
+            onWritingInputChange();
+            if (!swAnswers[currentQIndex]) swAnswers[currentQIndex] = {};
+            swAnswers[currentQIndex].submitted = true;
+            document.getElementById('timer-box').innerText = "ĐÃ NỘP";
+            document.getElementById('writing-input').disabled = true; 
+            
+            let submitBtn = document.getElementById('btn-submit-w');
+            if(submitBtn) submitBtn.style.display = 'none';
+            
+            if (currentMode === 'practice') {
+                let evalBtn = document.getElementById('btn-eval-writing');
+                if (evalBtn) evalBtn.classList.remove('hidden');
+            } else if (currentQIndex < totalQuestions - 1) {
+                changeQuestion(1);
+            } else {
+                showSWSummary();
+            }
+        }
+
+        // HÀM 5: BẤM NÚT BỎ QUA THỜI GIAN
+        function skipPrepTime() {
+            if (currentPhase === "reading") {
+                clearInterval(swTimerInterval);
+                playBeep();
+                if (typeof window.playAudioSequence === 'function') window.playAudioSequence();
+            }
+            else if (currentPhase === "prep") {
+                let timeConfig = getQuestionTime(currentQIndex); 
+                currentPhase = "response";
+                timeLeft = timeConfig.res;
+                
+                let timerBox = document.getElementById('timer-box');
+                timerBox.className = "timer-box response-time";
+                
+                playBeep(); 
+                updateTimerUI(); 
+                
+                if (getRealSkill(currentQIndex) === 'S') startRecording();
+            } 
+            else if (currentPhase === "response" && getRealSkill(currentQIndex) === 'S') {
+                clearInterval(swTimerInterval);
+                document.getElementById('timer-box').innerText = "ĐÃ NỘP";
+                playBeep();
+                
+                stopRecording();
+                
+                let btnSkip = document.getElementById('btn-skip-prep');
+                if(btnSkip) btnSkip.classList.add('hidden');
+                let dummySpace = document.getElementById('dummy-space');
+                if(dummySpace) dummySpace.style.display = "block";
+                
+                if (currentMode === 'exam') {
+                    setTimeout(() => {
+                        if (currentQIndex < totalQuestions - 1) changeQuestion(1);
+                        else showSWSummary();
+                    }, 1500);
+                } else {
+                    let fbBtn = document.getElementById('practice-feedback-speaking');
+                    if(fbBtn) fbBtn.classList.remove('hidden');
+                    let spEvalBtn = document.getElementById('btn-eval-speaking');
+                    if(spEvalBtn) spEvalBtn.classList.remove('hidden');
+                }
+            }
+        }
+
+        // HÀM 6: QUẢN LÝ GHI ÂM + THANH SÓNG ÂM MICRO + SAFARI MIME FIX
+        let mediaRecorder;
+        let audioChunks = [];
+        let audioStream;
+
+        function stopMicMeter() {
+            if (micMeterRaf) {
+                cancelAnimationFrame(micMeterRaf);
+                micMeterRaf = null;
+            }
+            if (micMeterCtx) {
+                try { micMeterCtx.close(); } catch (e) {}
+                micMeterCtx = null;
+            }
+            let wrap = document.getElementById('mic-meter-wrap');
+            let fill = document.getElementById('mic-meter-fill');
+            if (wrap) wrap.classList.add('hidden');
+            if (fill) fill.style.width = '4%';
+        }
+
+        function startMicMeter(stream) {
+            stopMicMeter();
+            try {
+                let wrap = document.getElementById('mic-meter-wrap');
+                let fill = document.getElementById('mic-meter-fill');
+                if (!wrap || !fill) return;
+                let AudioCtx = window.AudioContext || window.webkitAudioContext;
+                if (!AudioCtx) return;
+
+                micMeterCtx = new AudioCtx();
+                let source = micMeterCtx.createMediaStreamSource(stream);
+                let analyser = micMeterCtx.createAnalyser();
+                analyser.fftSize = 128;
+                source.connect(analyser);
+                let dataArray = new Uint8Array(analyser.frequencyBinCount);
+                wrap.classList.remove('hidden');
+
+                const tick = () => {
+                    if (!micMeterCtx) return;
+                    analyser.getByteFrequencyData(dataArray);
+                    let sum = 0;
+                    for (let i = 0; i < dataArray.length; i++) sum += dataArray[i];
+                    let avg = sum / Math.max(1, dataArray.length);
+                    let pct = Math.min(100, Math.max(5, Math.round((avg / 95) * 100)));
+                    fill.style.width = pct + '%';
+                    micMeterRaf = requestAnimationFrame(tick);
+                };
+                tick();
+            } catch (e) {}
+        }
+
+        function pickSupportedAudioMime() {
+            if (typeof MediaRecorder === 'undefined' || typeof MediaRecorder.isTypeSupported !== 'function') return '';
+            let prefs = ['audio/webm;codecs=opus', 'audio/webm', 'audio/mp4', 'audio/ogg;codecs=opus'];
+            for (let m of prefs) {
+                if (MediaRecorder.isTypeSupported(m)) return m;
+            }
+            return '';
+        }
+
+        function startRecording() {
+            try {
+                const recIdx = currentQIndex;
+                recordingQIndex = recIdx;
+                navigator.mediaDevices.getUserMedia({ audio: true }).then(stream => {
+                    let micLabel = stream.getAudioTracks()[0].label || '';
+                    if (micLabel.toLowerCase().includes("stereo mix") || micLabel.toLowerCase().includes("mix")) {
+                        alert("⚠️ CẢNH BÁO: Trình duyệt đang dùng 'Stereo Mix'. File ghi âm có thể không có tiếng giọng nói của bạn! Hãy đổi Micro ở biểu tượng trên thanh địa chỉ.");
+                    }
+                    
+                    audioStream = stream;
+                    let chosenMime = pickSupportedAudioMime();
+                    try {
+                        let recOpts = chosenMime ? { mimeType: chosenMime, audioBitsPerSecond: 32000 } : { audioBitsPerSecond: 32000 };
+                        mediaRecorder = new MediaRecorder(stream, recOpts);
+                    } catch (recErr) {
+                        mediaRecorder = chosenMime ? new MediaRecorder(stream, { mimeType: chosenMime }) : new MediaRecorder(stream);
+                    }
+                    audioChunks = [];
+                    
+                    mediaRecorder.ondataavailable = e => {
+                        if (e.data && e.data.size > 0) audioChunks.push(e.data);
+                    };
+                    
+                    mediaRecorder.onstop = () => {
+                        let finalMime = (mediaRecorder && mediaRecorder.mimeType) || chosenMime || 'audio/webm';
+                        let blob = new Blob(audioChunks, { type: finalMime });
+                        let audioUrl = URL.createObjectURL(blob);
+
+                        if (!swAnswers[recIdx]) swAnswers[recIdx] = {};
+                        swAnswers[recIdx].skill = 'S';
+                        swAnswers[recIdx].audioBlob = blob;
+                        swAnswers[recIdx].audioUrl = audioUrl;
+                        swAnswers[recIdx].mimeType = finalMime;
+
+                        if (currentQIndex === recIdx) {
+                            window.currentAudioBlob = blob;
+                            let playbackEl = document.getElementById('student-audio-playback');
+                            if (playbackEl) {
+                                playbackEl.src = audioUrl;
+                                playbackEl.load();
+                            }
+                        }
+
+                        if (audioStream) {
+                            audioStream.getTracks().forEach(track => track.stop());
+                        }
+                        stopMicMeter();
+                    };
+                    
+                    mediaRecorder.start();
+                    startMicMeter(stream);
+                    
+                    document.getElementById('record-btn').classList.add('recording');
+                    document.getElementById('mic-status').innerText = "Đang Ghi Âm...";
+                    document.getElementById('mic-status').style.color = "#dc3545";
+                }).catch(() => {
+                    document.getElementById('mic-status').innerText = "Vui lòng cấp quyền Micro!";
+                    document.getElementById('mic-status').style.color = "#dc3545";
+                });
+            } catch(e) {
+                console.error("Mic error:", e);
+            }
+        }
+
+        function stopRecording() {
+            stopMicMeter();
+            if (typeof mediaRecorder !== 'undefined' && mediaRecorder && mediaRecorder.state !== 'inactive') {
+                mediaRecorder.stop();
+                document.getElementById('record-btn').classList.remove('recording');
+                document.getElementById('mic-status').innerText = "Hoàn thành!";
+                document.getElementById('mic-status').style.color = "#28a745";
+            }
+        }
+
+        // HELPER CHUYỂN BLOB / ẢNH SANG BASE64 CHO GEMINI MULTIMODAL
+        function blobToBase64(blob) {
+            return new Promise((resolve, reject) => {
+                let reader = new FileReader();
+                reader.onloadend = () => {
+                    let res = String(reader.result || '');
+                    resolve(res.includes(',') ? res.split(',')[1] : res);
+                };
+                reader.onerror = reject;
+                reader.readAsDataURL(blob);
+            });
+        }
+
+        async function getImagePayloadForQuestion(qIndex) {
+            if (!swData || !swData.questions[qIndex]) return null;
+            let qData = swData.questions[qIndex];
+            let htmlSource = qData.question || '';
+            let realS = getRealSkill(qIndex);
+            let localQ = (currentSkill === 'B' && realS === 'W') ? qIndex - 11 : qIndex;
+            if (realS === 'S' && localQ >= 7 && localQ <= 9 && swData.intro && swData.intro[3]) {
+                htmlSource += ' ' + (swData.intro[3].content || '');
+            }
+            if (realS === 'S' && localQ >= 7 && localQ <= 9 && swData.questions[7]) {
+                htmlSource += ' ' + (swData.questions[7].question || '');
+            }
+
+            let m = htmlSource.match(/src=["']([^"']+)["']/i);
+            if (!m || !m[1] || m[1].includes('sample 1.png') || m[1].includes('placehold')) return null;
+            let src = m[1];
+            let filename = src.split('/').pop();
+
+            let imgPayload = await new Promise((resolve) => {
+                let img = new Image();
+                img.crossOrigin = 'anonymous';
+                img.onload = () => {
+                    try {
+                        let scale = Math.min(1, 960 / Math.max(img.width, img.height));
+                        let canvas = document.createElement('canvas');
+                        canvas.width = Math.round(img.width * scale);
+                        canvas.height = Math.round(img.height * scale);
+                        let ctx = canvas.getContext('2d');
+                        ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+                        let dataUrl = canvas.toDataURL('image/jpeg', 0.8);
+                        resolve({ base64: dataUrl.split(',')[1], mimeType: 'image/jpeg', filename });
+                    } catch (e) {
+                        resolve({ base64: '', mimeType: '', filename });
+                    }
+                };
+                img.onerror = () => resolve({ base64: '', mimeType: '', filename });
+                img.src = encodeURI(src);
+            });
+            return imgPayload;
+        }
+
+        async function getGroundTruthDescription(filename) {
+            if (!filename) return '';
+            try {
+                if (typeof window._swDescriptionsText !== 'string') {
+                    let r = await fetch('SW Media/descriptions.txt');
+                    window._swDescriptionsText = r.ok ? await r.text() : '';
+                }
+                let lines = window._swDescriptionsText.split('\n');
+                let found = false;
+                let desc = '';
+                for (let line of lines) {
+                    line = line.trim();
+                    if (line === filename) found = true;
+                    else if (found) {
+                        if (line.endsWith('.jpg') || line.endsWith('.png') || line.endsWith('.jpeg') || line.startsWith('test ')) break;
+                        if (line) desc += line + ' ';
+                    }
+                }
+                return desc.trim();
+            } catch (e) {
+                return '';
+            }
+        }
+
+        function escapeSwHtml(s) {
+            return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+        }
+
+        function buildStructuredFeedbackHtml(r, skillType) {
+            let html = '';
+            if (skillType === 'S' && r.transcript) {
+                html += `<div style="background:#f4f6f9;padding:10px 12px;border-radius:6px;margin-bottom:12px;font-style:italic;border-left:4px solid #475569;color:#1e293b;"><b>🎙️ Giọng nói AI nghe được:</b> "${escapeSwHtml(r.transcript)}"</div>`;
+            }
+            html += `<div style="color:#d35400;font-size:18px;margin-bottom:10px;"><b>ĐIỂM THÔ ƯỚC LƯỢNG:</b> ${r.score}/${r.maxScore}</div>`;
+            if (skillType === 'S' && r.pronunciation) {
+                html += `<div style="margin-bottom:6px;"><b>🗣️ Phát âm &amp; Ngữ điệu:</b> ${escapeSwHtml(r.pronunciation)}</div>`;
+            }
+            if (r.fluency) {
+                html += `<div style="margin-bottom:6px;"><b>⏱️ ${skillType === 'S' ? 'Độ trôi chảy' : 'Mạch lạc & Liên kết'}:</b> ${escapeSwHtml(r.fluency)}</div>`;
+            }
+            if (r.grammarVocab) {
+                html += `<div style="margin-bottom:6px;"><b>✍️ Ngữ pháp &amp; Từ vựng:</b> ${escapeSwHtml(r.grammarVocab)}</div>`;
+            }
+            if (r.taskRelevance) {
+                html += `<div style="margin-bottom:6px;"><b>🎯 Mức độ bám sát đề:</b> ${escapeSwHtml(r.taskRelevance)}</div>`;
+            }
+            if (r.overallFeedback) {
+                html += `<div style="margin-bottom:8px;"><b>💡 Nhận xét chung:</b> ${escapeSwHtml(r.overallFeedback)}</div>`;
+            }
+            if (r.suggestedAnswer) {
+                html += `<div class="ai-suggestion-box" style="color:#065f46;background:#ecfdf5;border:1px solid #a7f3d0;padding:12px;border-radius:8px;margin-top:10px;">
+                    <b>Gợi ý làm bài (Suggested Answer):
+                    <button type="button" onclick="speakSuggestion(this)" style="background:transparent;border:none;cursor:pointer;font-size:18px;padding:0;margin-left:5px;vertical-align:middle;" title="Nghe đọc mẫu">🔊</button></b><br>
+                    <span class="suggestion-text" style="display:inline-block;margin-top:4px;line-height:1.55;">${escapeSwHtml(r.suggestedAnswer)}</span>
+                </div>`;
+            }
+            return html;
+        }
+
+        // HÀM 7: CHẤM 1 CÂU BẤT KỲ QUA VERCEL PROXY (GEMINI AUDIO/VISION MULTIMODAL)
+        async function gradeQuestionByIndex(qIndex) {
+            let qData = swData.questions[qIndex];
+            let realS = getRealSkill(qIndex);
+            let localQ = (currentSkill === 'B' && realS === 'W') ? qIndex - 11 : qIndex;
+            let ans = swAnswers[qIndex] || {};
+
+            let tmpDiv = document.createElement('div');
+            tmpDiv.innerHTML = qData.question || '';
+            let cleanQText = (tmpDiv.innerText || tmpDiv.textContent || '').replace(/\s+/g, ' ').trim();
+            if (realS === 'S' && localQ >= 4 && localQ <= 6 && swData.sub_intro) {
+                let sDiv = document.createElement('div');
+                sDiv.innerHTML = swData.sub_intro.content || '';
+                cleanQText = 'Situation: ' + (sDiv.innerText || '').trim() + '\nQuestion: ' + cleanQText;
+            }
+
+            let audioBase64 = '';
+            let audioMimeType = '';
+            let studentText = '';
+
+            if (realS === 'S') {
+                if (!ans.audioBlob) throw new Error(`Câu ${qIndex + 1} chưa có file ghi âm.`);
+                audioBase64 = await blobToBase64(ans.audioBlob);
+                audioMimeType = ans.mimeType || ans.audioBlob.type || 'audio/webm';
+            } else {
+                studentText = String(ans.text || '').trim();
+                if (!studentText) throw new Error(`Câu ${qIndex + 1} chưa có bài viết.`);
+            }
+
+            let imgInfo = await getImagePayloadForQuestion(qIndex);
+            let imageDesc = imgInfo && imgInfo.filename ? await getGroundTruthDescription(imgInfo.filename) : '';
+            let userApiKey = (localStorage.getItem('win_gemini_api_key') || '').trim();
+
+            let resp = await fetch(`${WINDY_LMS_BASE}/api/sw-grade`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    skillType: realS,
+                    qNum: qIndex + 1,
+                    localQIndex: localQ,
+                    questionText: cleanQText,
+                    studentText: studentText,
+                    audioBase64: audioBase64,
+                    audioMimeType: audioMimeType,
+                    imageBase64: (imgInfo && imgInfo.base64) || '',
+                    imageMimeType: (imgInfo && imgInfo.mimeType) || '',
+                    imageDesc: imageDesc,
+                    userApiKey: userApiKey || undefined
+                })
+            });
+
+            let data = await resp.json().catch(() => ({}));
+            if (!resp.ok || !data.ok || !data.result) {
+                throw new Error(data.error || `Không thể chấm câu ${qIndex + 1}`);
+            }
+
+            let html = buildStructuredFeedbackHtml(data.result, realS);
+            swScores[qIndex] = { score: data.result.score, max: data.result.maxScore };
+            if (!swAnswers[qIndex]) swAnswers[qIndex] = {};
+            swAnswers[qIndex].feedbackHtml = html;
+            swAnswers[qIndex].structured = data.result;
+            return html;
+        }
+
+        async function getFeedback(skillType) {
+            if (skillType === 'W') onWritingInputChange();
+            let resBox = document.getElementById(skillType === 'S' ? 'eval-result-speaking' : 'eval-result-writing');
+            let evalBtn = skillType === 'S' ? document.getElementById('btn-eval-speaking') : document.getElementById('btn-eval-writing');
+
+            evalBtn.disabled = true;
+            resBox.style.display = 'block';
+            resBox.innerHTML = skillType === 'S'
+                ? "<i>⏳ AI đang nghe trực tiếp giọng nói của bạn và chấm theo chuẩn ETS...</i>"
+                : "<i>⏳ AI đang chấm bài Writing theo chuẩn ETS...</i>";
+
+            try {
+                let html = await gradeQuestionByIndex(currentQIndex);
+                resBox.innerHTML = html;
+            } catch (err) {
+                resBox.innerHTML = `<b style="color:red;">Lỗi: ${escapeSwHtml(err.message)}</b>`;
+            } finally {
+                evalBtn.disabled = false;
+            }
+        }
+
+        // HÀM ĐỌC GIỌNG MẪU MP3 CHUẨN (/api/tts) KÈM FALLBACK SPEECH SYNTHESIS
+        if ('speechSynthesis' in window) {
+            window.speechSynthesis.onvoiceschanged = function() { window.speechSynthesis.getVoices(); };
+            window.speechSynthesis.getVoices();
+        }
+
+        function splitTextIntoTtsChunks(text, maxLen = 175) {
+            let clean = String(text || '').replace(/\s+/g, ' ').trim();
+            if (!clean) return [];
+            let sentences = clean.split(/(?<=[.!?])\s+/);
+            let chunks = [];
+            let cur = '';
+            for (let s of sentences) {
+                if ((cur + ' ' + s).trim().length <= maxLen) {
+                    cur = (cur + ' ' + s).trim();
+                } else {
+                    if (cur) chunks.push(cur);
+                    if (s.length <= maxLen) cur = s;
+                    else {
+                        let words = s.split(' ');
+                        cur = '';
+                        for (let w of words) {
+                            if ((cur + ' ' + w).trim().length > maxLen && cur) {
+                                chunks.push(cur);
+                                cur = w;
+                            } else {
+                                cur = (cur + ' ' + w).trim();
+                            }
+                        }
+                    }
+                }
+            }
+            if (cur) chunks.push(cur);
+            return chunks;
+        }
+
+        function fallbackSpeechSynthesis(textToRead) {
+            let utterance = new SpeechSynthesisUtterance(textToRead);
+            let voices = window.speechSynthesis.getVoices();
+            let savedVoiceName = localStorage.getItem('win_selected_voice');
+            let selectedVoice = savedVoiceName ? voices.find(v => v.name === savedVoiceName) : null;
+            if (!selectedVoice) {
+                let goodVoices = voices.filter(v => v.lang.includes('en') && !v.name.includes('Microsoft') && !v.name.includes('Windows'));
+                selectedVoice = goodVoices.find(v => v.name.includes('Google')) || goodVoices[0] || voices.find(v => v.lang === 'en-US');
+            }
+            if (selectedVoice) utterance.voice = selectedVoice;
+            else utterance.lang = 'en-US';
+            utterance.rate = 0.92;
+            utterance.volume = 0.7;
+            window.speechSynthesis.cancel();
+            window.speechSynthesis.speak(utterance);
+        }
+
+        async function speakSuggestion(btn) {
+            let container = btn.closest('.ai-suggestion-box');
+            if (!container) return;
+            let textSpan = container.querySelector('.suggestion-text');
+            let textToRead = textSpan ? textSpan.innerText.trim() : container.innerText.replace(/Gợi ý làm bài \(Suggested Answer\):/i, '').replace('🔊', '').replace('⏹️', '').trim();
+            if (!textToRead) return;
+
+            if (activeTtsAudio) {
+                activeTtsAudio.pause();
+                activeTtsAudio = null;
+                ttsSessionToken++;
+                btn.textContent = '🔊';
+                return;
+            }
+            window.speechSynthesis.cancel();
+
+            let myToken = ++ttsSessionToken;
+            let chunks = splitTextIntoTtsChunks(textToRead, 175);
+            btn.textContent = '⏹️';
+
+            for (let chunk of chunks) {
+                if (ttsSessionToken !== myToken) break;
+                try {
+                    await new Promise((resolve, reject) => {
+                        let audio = new Audio(`${WINDY_LMS_BASE}/api/tts?text=${encodeURIComponent(chunk)}&accent=us`);
+                        audio.volume = 0.85;
+                        activeTtsAudio = audio;
+                        audio.onended = resolve;
+                        audio.onerror = reject;
+                        audio.play().catch(reject);
+                    });
+                } catch (e) {
+                    activeTtsAudio = null;
+                    btn.textContent = '🔊';
+                    fallbackSpeechSynthesis(textToRead);
+                    return;
+                }
+            }
+            activeTtsAudio = null;
+            btn.textContent = '🔊';
+        }
+
+        // BẮT PHÍM TẮT MŨI TÊN TRÁI/PHẢI
+        document.addEventListener('keydown', function(event) {
+            if (document.activeElement.tagName === 'TEXTAREA' || document.activeElement.tagName === 'INPUT') return;
+            
+            let testScreen = document.getElementById('test-screen');
+            if (testScreen && !testScreen.classList.contains('hidden')) {
+                if (event.code === 'ArrowRight' || event.keyCode === 39) {
+                    event.preventDefault();
+                    if (!document.getElementById('btn-next').disabled) changeQuestion(1);
+                } else if (event.code === 'ArrowLeft' || event.keyCode === 37) {
+                    event.preventDefault();
+                    if (!document.getElementById('btn-prev').disabled) changeQuestion(-1);
+                }
+            }
+        });
+
+        // --- HÀM 8: HIỂN THỊ GIAO DIỆN XIN QUYỀN MIC CHUYÊN NGHIỆP ---
+        function showMicPermissionModal() {
+            let modalHtml = `
+            <div id="mic-setup-modal" style="position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.8); z-index: 99999; display: flex; align-items: center; justify-content: center; backdrop-filter: blur(5px);">
+                <div style="background: white; width: 550px; max-width: 90%; padding: 30px; border-radius: 12px; box-shadow: 0 10px 30px rgba(0,0,0,0.5); text-align: center;">
+                    <h2 style="color: #003366; margin-top: 0; margin-bottom: 15px; font-size: 24px;">🎙️ CẤP QUYỀN MICROPHONE</h2>
+                    <p style="font-size: 16px; color: #333; line-height: 1.6; margin-bottom: 20px;">Để hệ thống có thể thu âm mượt mà mà không làm gián đoạn thời gian làm bài của bạn, vui lòng cấp quyền truy cập Microphone.</p>
+                    <div style="background: #fff3cd; border: 1px solid #ffeeba; padding: 15px; border-radius: 8px; text-align: left; font-size: 15px; color: #111; margin-bottom: 25px;">
+                        <b>📌 HƯỚNG DẪN DÀNH CHO HỌC VIÊN:</b><br>
+                        1. Khi bảng thông báo của trình duyệt hiện ra, hãy chọn <b>"Allow while visiting the site"</b> (Cho phép khi truy cập trang web).<br>
+                        2. Tuyệt đối KHÔNG chọn "Stereo Mix" để tránh việc hệ thống không thu được giọng nói.
+                    </div>
+                    <button onclick="requestMicAndStart()" style="background: #28a745; color: white; border: none; padding: 15px 40px; font-size: 18px; font-weight: bold; border-radius: 6px; cursor: pointer; transition: 0.2s; box-shadow: 0 4px 10px rgba(40,167,69,0.3);">Đã hiểu & Cấp quyền</button>
+                </div>
+            </div>`;
+            document.body.insertAdjacentHTML('beforeend', modalHtml);
+        }
+
+        function requestMicAndStart() {
+            navigator.mediaDevices.getUserMedia({ audio: true }).then(stream => {
+                // Thu quyền thành công -> Tắt mic ngay để giải phóng phần cứng
+                stream.getTracks().forEach(track => track.stop());
+                
+                // Đánh dấu đã cấp quyền để các lần thi sau không hỏi lại bảng này nữa
+                localStorage.setItem('win_mic_granted', '1');
+                
+                // Đóng Modal và kích hoạt Test
+                document.getElementById('mic-setup-modal').remove();
+                document.getElementById('test-screen').classList.remove('hidden');
+                renderQuestion();
+            }).catch(err => {
+                alert("Bạn chưa cấp quyền Microphone. Không thể vào thi Speaking!");
+            });
+        }
+
+        // --- HÀM 9: HIỂN THỊ BẢNG TỔNG KẾT, CHẤM HÀNG LOẠT EXAM MODE & LƯU SUPABASE ---
+        function toggleSummaryDetail(idx) {
+            let detailBox = document.getElementById('sw-summary-detail');
+            if (!detailBox) return;
+            let ans = swAnswers[idx] || {};
+            if (detailBox.dataset.activeIdx === String(idx) && detailBox.style.display === 'block') {
+                detailBox.style.display = 'none';
+                detailBox.dataset.activeIdx = '';
+                return;
+            }
+            detailBox.dataset.activeIdx = String(idx);
+            let html = `<div style="font-weight:bold;color:#003366;margin-bottom:8px;">Chi tiết Câu ${idx + 1}</div>`;
+            if (ans.audioUrl) {
+                html += `<audio controls src="${ans.audioUrl}" style="width:100%;max-width:420px;margin-bottom:10px;"></audio>`;
+            }
+            if (ans.skill === 'W' && ans.text) {
+                html += `<div style="background:#fff;border:1px solid #cbd5e1;padding:10px;border-radius:6px;margin-bottom:10px;font-size:13.5px;white-space:pre-wrap;"><b>Bài viết của bạn:</b>\n${escapeSwHtml(ans.text)}</div>`;
+            }
+            html += ans.feedbackHtml || '<i>Câu này chưa được chấm điểm AI.</i>';
+            detailBox.innerHTML = html;
+            detailBox.style.display = 'block';
+        }
+
+        function buildSummaryModalInnerHtml() {
+            let rawSpeak = 0, rawWrite = 0;
+            let speakHtml = '', writeHtml = '';
+            let ungradedIndices = [];
+
+            for (let i = 0; i < totalQuestions; i++) {
+                let sType = getRealSkill(i);
+                let qNum = i + 1;
+                let ans = swAnswers[i] || {};
+                let hasAnswer = (sType === 'S') ? Boolean(ans.audioBlob) : Boolean(String(ans.text || '').trim());
+
+                if (swScores[i]) {
+                    if (sType === 'S') rawSpeak += swScores[i].score;
+                    else rawWrite += swScores[i].score;
+
+                    let row = `<div onclick="toggleSummaryDetail(${i})" style="cursor:pointer;display:flex;justify-content:space-between;align-items:center;padding:6px 4px;border-bottom:1px dashed #ccc;font-size:14px;"><span>Câu ${qNum} <span style="font-size:11px;color:#0284c7;">(Xem ▾)</span></span> <b style="color:#28a745;">${swScores[i].score}/${swScores[i].max}</b></div>`;
+                    if (sType === 'S') speakHtml += row; else writeHtml += row;
+                } else {
+                    if (hasAnswer) ungradedIndices.push(i);
+                    let statusTag = hasAnswer ? '<i style="color:#d97706;">Đã làm • Chưa chấm</i>' : '<i style="color:#999;">Chưa làm</i>';
+                    let row = `<div onclick="toggleSummaryDetail(${i})" style="cursor:pointer;display:flex;justify-content:space-between;padding:6px 4px;border-bottom:1px dashed #ccc;font-size:14px;"><span>Câu ${qNum}</span> ${statusTag}</div>`;
+                    if (sType === 'S') speakHtml += row; else writeHtml += row;
+                }
+            }
+
+            let scaledSpeak = Math.min(200, Math.round((rawSpeak / 35) * 200) || 0);
+            let scaledWrite = Math.min(200, Math.round((rawWrite / 28) * 200) || 0);
+            let totalScaled = scaledSpeak + scaledWrite;
+            let maxScale = (currentSkill === 'B') ? 400 : 200;
+            let finalScoreText = `${totalScaled}/${maxScale}`;
+
+            let colHtml = `<div style="display:flex;gap:20px;flex-wrap:wrap;">`;
+            if (currentSkill === 'S' || currentSkill === 'B') {
+                colHtml += `<div style="flex:1;min-width:220px;">
+                    <h3 style="color:#003366;border-bottom:2px solid #5ba4e5;padding-bottom:5px;margin-top:0;font-size:16px;text-align:center;">SPEAKING</h3>
+                    ${speakHtml}
+                    <div style="margin-top:10px;text-align:center;color:#dc3545;font-weight:bold;font-size:15px;">Điểm quy đổi: ${scaledSpeak}/200</div>
+                </div>`;
+            }
+            if (currentSkill === 'W' || currentSkill === 'B') {
+                colHtml += `<div style="flex:1;min-width:220px;">
+                    <h3 style="color:#003366;border-bottom:2px solid #5ba4e5;padding-bottom:5px;margin-top:0;font-size:16px;text-align:center;">WRITING</h3>
+                    ${writeHtml}
+                    <div style="margin-top:10px;text-align:center;color:#dc3545;font-weight:bold;font-size:15px;">Điểm quy đổi: ${scaledWrite}/200</div>
+                </div>`;
+            }
+            colHtml += `</div>`;
+
+            let batchBtnHtml = ungradedIndices.length > 0
+                ? `<div style="margin-bottom:14px;text-align:center;">
+                    <button id="btn-grade-all-sw" onclick="gradeAllAnsweredExam()" style="background:#0037f4;color:white;border:none;padding:11px 22px;font-size:15px;font-weight:bold;border-radius:8px;cursor:pointer;box-shadow:0 4px 10px rgba(0,55,244,0.25);">✨ Chấm toàn bộ bài thi bằng AI (${ungradedIndices.length} câu đã làm)</button>
+                    <div id="sw-batch-progress" style="margin-top:6px;font-size:13px;color:#0369a1;font-weight:bold;"></div>
+                   </div>`
+                : '';
+
+            return {
+                html: `
+                    <h2 style="color:#003366;margin-top:0;margin-bottom:12px;font-size:21px;text-align:center;text-transform:uppercase;">📊 TỔNG KẾT BÀI LÀM S&W</h2>
+                    ${batchBtnHtml}
+                    <div style="max-height:36vh;overflow-y:auto;margin-bottom:14px;background:#f8f9fa;padding:12px 15px;border-radius:8px;border:1px solid #eee;">
+                        ${colHtml}
+                    </div>
+                    <div id="sw-summary-detail" style="display:none;max-height:24vh;overflow-y:auto;background:#fff;border:1px solid #93c5fd;border-radius:8px;padding:12px;margin-bottom:14px;font-size:14px;line-height:1.5;"></div>
+                    <div style="font-size:20px;font-weight:bold;color:#dc3545;text-align:center;margin-bottom:18px;">
+                        TỔNG ĐIỂM S&W: ${finalScoreText}
+                    </div>
+                    <div style="display:flex;justify-content:space-between;gap:15px;">
+                        <button onclick="document.getElementById('sw-summary-modal').remove()" style="flex:1;background:#6c757d;color:white;border:none;padding:12px;font-size:15px;font-weight:bold;border-radius:6px;cursor:pointer;">Đóng lại</button>
+                        <button onclick="saveSWAndExit('${finalScoreText}', ${scaledSpeak}, ${scaledWrite}, ${rawSpeak}, ${rawWrite})" style="flex:1;background:#28a745;color:white;border:none;padding:12px;font-size:15px;font-weight:bold;border-radius:6px;cursor:pointer;">Lưu & Thoát</button>
+                    </div>
+                `,
+                ungradedIndices
+            };
+        }
+
+        async function gradeAllAnsweredExam() {
+            let btn = document.getElementById('btn-grade-all-sw');
+            let prog = document.getElementById('sw-batch-progress');
+            let { ungradedIndices } = buildSummaryModalInnerHtml();
+            if (!ungradedIndices.length) return;
+            if (btn) btn.disabled = true;
+
+            for (let k = 0; k < ungradedIndices.length; k++) {
+                let idx = ungradedIndices[k];
+                if (prog) prog.innerText = `⏳ Đang chấm câu ${idx + 1} (${k + 1}/${ungradedIndices.length})...`;
+                try {
+                    await gradeQuestionByIndex(idx);
+                } catch (e) {
+                    if (!swAnswers[idx]) swAnswers[idx] = {};
+                    swAnswers[idx].feedbackHtml = `<b style="color:red;">Lỗi chấm câu ${idx + 1}: ${escapeSwHtml(e.message)}</b>`;
+                }
+            }
+
+            let card = document.getElementById('sw-summary-card');
+            if (card) {
+                card.innerHTML = buildSummaryModalInnerHtml().html;
+            }
+        }
+
+        function showSWSummary() {
+            if (getRealSkill(currentQIndex) === 'W') {
+                onWritingInputChange();
+            }
+            let existing = document.getElementById('sw-summary-modal');
+            if (existing) existing.remove();
+
+            let built = buildSummaryModalInnerHtml();
+            let modalHtml = `
+            <div id="sw-summary-modal" style="position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.8);z-index:99999;display:flex;align-items:center;justify-content:center;backdrop-filter:blur(5px);">
+                <div id="sw-summary-card" style="background:white;width:720px;max-width:95%;padding:22px;border-radius:12px;box-shadow:0 10px 30px rgba(0,0,0,0.5);text-align:left;max-height:92vh;overflow-y:auto;">
+                    ${built.html}
+                </div>
+            </div>`;
+            document.body.insertAdjacentHTML('beforeend', modalHtml);
+        }
+
+        function saveSWAndExit(finalScoreText, scaledSpeak, scaledWrite, rawSpeak, rawWrite) {
+            let testName = document.getElementById('sw-test-select') ? document.getElementById('sw-test-select').options[document.getElementById('sw-test-select').selectedIndex].text : currentTestName.toUpperCase();
+            
+            let historyData = JSON.parse(localStorage.getItem('win_history') || '[]');
+            let dateStr = new Date().toLocaleString("vi-VN");
+            
+            let partStatsObj = {};
+            if (currentSkill === 'S' || currentSkill === 'B') partStatsObj["SPEAKING (Điểm thô)"] = { correct: rawSpeak, total: 35 };
+            if (currentSkill === 'W' || currentSkill === 'B') partStatsObj["WRITING (Điểm thô)"] = { correct: rawWrite, total: 28 };
+
+            let detailData = {
+                totalCorrect: (rawSpeak + rawWrite),
+                totalQuestions: (currentSkill === 'B') ? 63 : (currentSkill === 'S' ? 35 : 28),
+                listCorrect: rawSpeak,
+                readCorrect: rawWrite,
+                finalL: scaledSpeak,
+                finalR: scaledWrite,
+                partStats: partStatsObj,
+                userAnswers: {},
+                fileName: currentTestName
+            };
+            
+            historyData.unshift({ 
+                test: testName, 
+                score: finalScoreText, 
+                date: dateStr, 
+                details: detailData 
+            }); 
+            if (historyData.length > 20) historyData.pop();
+            localStorage.setItem('win_history', JSON.stringify(historyData));
+
+            // Đồng bộ kết quả S&W về Supabase cho giáo viên xem trên Windy LMS
+            try {
+                let sName = (localStorage.getItem('win_student_name') || '').trim();
+                let cCode = (localStorage.getItem('win_class_code') || '').trim();
+                if (
+                    cCode && cCode !== 'GUEST' &&
+                    !(cCode === '1' && sName.toLowerCase() === 'admin') &&
+                    typeof window.isWindySupabaseReady === 'function' && window.isWindySupabaseReady()
+                ) {
+                    let cfg = window.WINDY_SUPABASE;
+                    let headers = typeof window.getWindySupabaseHeaders === 'function'
+                        ? window.getWindySupabaseHeaders()
+                        : { 'apikey': cfg.anonKey, 'Content-Type': 'application/json' };
+                    let totalScaled = (Number(scaledSpeak) || 0) + (Number(scaledWrite) || 0);
+                    let baseUrl = cfg.url.replace(/\/$/, '');
+                    let payload = {
+                        p_class_code: cCode,
+                        p_student_name: sName || 'Ẩn danh',
+                        p_test_name: 'S&W ' + testName,
+                        p_mode: 'sw_' + currentSkill,
+                        p_total_score: Math.min(990, totalScaled),
+                        p_listening_score: Number(scaledSpeak) || 0,
+                        p_reading_score: Number(scaledWrite) || 0,
+                        p_part_scores: partStatsObj,
+                        p_duration_sec: 0,
+                        p_is_leaderboard: false
+                    };
+                    fetch(baseUrl + '/rest/v1/rpc/record_toeic_result_v2', {
+                        method: 'POST',
+                        headers: headers,
+                        body: JSON.stringify(payload),
+                        keepalive: true
+                    }).catch(() => {});
+                }
+            } catch (e) {}
+            
+            window.location.href = "index.html";
+        }
+    </script>
+    <script src="supabase-config.js"></script>
+    <script src="traffic-tracker.js" defer></script>
+</body>
+</html>
