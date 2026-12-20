@@ -1188,8 +1188,10 @@
                 <div id="part-stats-box" class="part-stats-container">
                     <!-- Javascript sẽ tự động chèn điểm từng Part vào đây -->
                 </div>
+                <div id="m-lms-sync-banner" style="display:none; margin: 12px 0 4px; padding: 9px 12px; border-radius: 8px; background: #e6f4ea; border: 1px solid #ceead6; color: #137333; font-size: 13px; font-weight: 700; text-align: center;"></div>
                 
                 <div class="modal-buttons">
+                    <button id="m-lms-return-btn" class="btn-modal-blue" style="display:none; background:#1a73e8;" onclick="returnToWindyLms()">← QUAY LẠI LỚP HỌC</button>
                     <button class="btn-modal-blue" onclick="closeScoreModal(true)">XEM ĐÁP ÁN</button>
                     <button class="btn-modal-red" onclick="closeScoreModal(false)">THOÁT</button>
                 </div>
@@ -1238,6 +1240,98 @@
         let fileParam = urlParams.get('file');
         const fileName = testParam ? (testParam + ".txt") : fileParam;
         const testSlug = fileName ? fileName.replace(/\.(txt|json)$/i, '') : '';
+
+        // Đồng bộ điểm tự động về Windy Classroom (nếu mở từ cổng lớp học)
+        window.windyLmsSyncCtx = null;
+        (function initWindyLmsSync() {
+            const LMS_CTX_KEY = 'windy_lms_sync_ctx';
+            const lmsParams = ['lms_sid', 'lms_tid', 'lms_uid', 'lms_tok', 'lms_cls', 'lms_name', 'lms_ret'];
+            function isSafeReturnUrl(raw) {
+                if (!raw) return false;
+                try {
+                    const u = new URL(raw);
+                    return (
+                        /^https:\/\/windy-lms[a-z0-9-]*\.vercel\.app$/i.test(u.origin) ||
+                        /^https:\/\/windy-staff-portal[a-z0-9-]*\.vercel\.app$/i.test(u.origin) ||
+                        u.origin.startsWith('http://localhost:') ||
+                        u.origin.startsWith('http://127.0.0.1:')
+                    );
+                } catch (e) {
+                    return false;
+                }
+            }
+            try {
+                const rawSid = urlParams.get('lms_sid');
+                const rawTid = urlParams.get('lms_tid');
+                const rawUid = urlParams.get('lms_uid');
+                const rawTok = urlParams.get('lms_tok');
+                if (rawSid && rawTid && rawUid && rawTok) {
+                    const rawCls = (urlParams.get('lms_cls') || '').trim();
+                    const rawName = (urlParams.get('lms_name') || '').trim();
+                    const rawRet = (urlParams.get('lms_ret') || '').trim();
+                    const ctx = {
+                        sessionId: rawSid.trim(),
+                        taskId: rawTid.trim(),
+                        studentId: rawUid.trim(),
+                        claimToken: rawTok.trim(),
+                        classCode: rawCls,
+                        studentName: rawName,
+                        returnUrl: isSafeReturnUrl(rawRet) ? rawRet : 'https://windy-lms.vercel.app/',
+                        slug: testSlug,
+                        savedAt: Date.now()
+                    };
+                    sessionStorage.setItem(LMS_CTX_KEY, JSON.stringify(ctx));
+                    window.windyLmsSyncCtx = ctx;
+                    if (rawCls && !localStorage.getItem('win_classCode')) localStorage.setItem('win_classCode', rawCls);
+                    if (rawName && !localStorage.getItem('win_studentName')) localStorage.setItem('win_studentName', rawName);
+                    // Xóa ngay claimToken khỏi URL để tránh lộ khi copy link
+                    const cleanUrl = new URL(window.location.href);
+                    lmsParams.forEach(k => cleanUrl.searchParams.delete(k));
+                    window.history.replaceState(null, '', cleanUrl.pathname + cleanUrl.search + cleanUrl.hash);
+                } else {
+                    const savedRaw = sessionStorage.getItem(LMS_CTX_KEY);
+                    if (savedRaw) {
+                        const saved = JSON.parse(savedRaw);
+                        const fresh = saved && (Date.now() - Number(saved.savedAt || 0)) < 12 * 3600 * 1000;
+                        if (fresh && saved.slug === testSlug && saved.sessionId && saved.taskId && saved.studentId && saved.claimToken) {
+                            if (!isSafeReturnUrl(saved.returnUrl)) saved.returnUrl = 'https://windy-lms.vercel.app/';
+                            window.windyLmsSyncCtx = saved;
+                        }
+                    }
+                }
+            } catch (e) {}
+
+            function renderLmsTopBar() {
+                if (!window.windyLmsSyncCtx || document.getElementById('windy-lms-sync-bar')) return;
+                const bar = document.createElement('div');
+                bar.id = 'windy-lms-sync-bar';
+                bar.style.cssText = 'position:fixed;bottom:14px;left:14px;z-index:9990;background:#1a73e8;color:#fff;padding:7px 12px;border-radius:999px;font-size:12px;font-weight:700;box-shadow:0 4px 12px rgba(26,115,232,0.35);display:flex;align-items:center;gap:8px;font-family:Arial,sans-serif;';
+                const label = document.createElement('span');
+                const clsTxt = window.windyLmsSyncCtx.classCode ? (' • ' + window.windyLmsSyncCtx.classCode) : '';
+                label.textContent = '✓ Đang kết nối Windy Classroom' + clsTxt + ' (Tự lưu điểm)';
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.textContent = 'Về lớp';
+                btn.style.cssText = 'background:rgba(255,255,255,0.2);border:none;color:#fff;border-radius:999px;padding:3px 9px;font-size:11px;font-weight:700;cursor:pointer;';
+                btn.onclick = function () { window.returnToWindyLms(); };
+                bar.appendChild(label);
+                bar.appendChild(btn);
+                document.body.appendChild(bar);
+            }
+
+            if (window.windyLmsSyncCtx) {
+                if (document.readyState === 'loading') {
+                    document.addEventListener('DOMContentLoaded', renderLmsTopBar);
+                } else {
+                    renderLmsTopBar();
+                }
+            }
+        })();
+
+        window.returnToWindyLms = function () {
+            const ret = (window.windyLmsSyncCtx && window.windyLmsSyncCtx.returnUrl) || 'https://windy-lms.vercel.app/';
+            window.location.href = ret;
+        };
         
         let fullData = [];      
         let studentName = "";
@@ -3742,24 +3836,33 @@
             let submitAnswersArr = flatQuestions.map((_, idx) => userAnswers[idx] || '');
             let setupTitleText = (document.getElementById('setup-title') && document.getElementById('setup-title').innerText.trim()) || '';
             let serverGraded = false;
+            let lmsSyncedOk = false;
+            const lmsSyncPayload = window.windyLmsSyncCtx ? {
+                sessionId: window.windyLmsSyncCtx.sessionId,
+                taskId: window.windyLmsSyncCtx.taskId,
+                studentId: window.windyLmsSyncCtx.studentId,
+                claimToken: window.windyLmsSyncCtx.claimToken
+            } : null;
 
             if (window.WindyVault && typeof window.WindyVault.submitExam === 'function') {
                 try {
                     let submitRes = await window.WindyVault.submitExam({
                         slug: window._vaultTestSlug,
                         examToken: window._vaultExamToken || '',
-                        classCode: String(classCode || ''),
-                        studentName: String(studentName || ''),
+                        classCode: String(classCode || (window.windyLmsSyncCtx && window.windyLmsSyncCtx.classCode) || ''),
+                        studentName: String(studentName || (window.windyLmsSyncCtx && window.windyLmsSyncCtx.studentName) || ''),
                         testDisplayName: setupTitleText,
                         mode: String(currentMode || 'practice'),
                         selectedParts: g_selectedParts,
                         wantLeaderboard: Boolean(isValidForLeaderboard),
-                        answers: submitAnswersArr
+                        answers: submitAnswersArr,
+                        lmsSync: lmsSyncPayload
                     });
                     if (submitRes && Array.isArray(submitRes.flatAnswers)) {
                         window.hydrateUnlockedVaultData(submitRes);
                         window._vaultExamToken = '';
                         serverGraded = true;
+                        lmsSyncedOk = Boolean(submitRes.verified && submitRes.verified.lmsSynced);
                     }
                 } catch (e) {}
             }
@@ -3847,6 +3950,88 @@
             document.getElementById('m-list-detail').innerText = hasListening ? `${listCorrect}/100 – ${finalL} điểm` : `— (Đề Đọc)`;
             document.getElementById('m-read-detail').innerText = `${readCorrect}/100 – ${finalR} điểm`;
             document.getElementById('m-final-score').innerText = hasListening ? `${finalTotal} điểm` : `${finalR} điểm (Reading)`;
+
+            // Đồng bộ dự phòng về Windy Classroom (nếu đề không đi qua server vault)
+            (async function syncFallbackToWindyLms() {
+                const ctx = window.windyLmsSyncCtx;
+                const banner = document.getElementById('m-lms-sync-banner');
+                const retBtn = document.getElementById('m-lms-return-btn');
+                if (!ctx) return;
+                if (retBtn) retBtn.style.display = 'inline-block';
+                if (banner) {
+                    banner.style.display = 'block';
+                    banner.style.background = '#e8f0fe';
+                    banner.style.borderColor = '#d2e3fc';
+                    banner.style.color = '#1967d2';
+                    banner.textContent = lmsSyncedOk
+                        ? '✓ Đã tự động gửi điểm về bảng điểm Windy Classroom!'
+                        : 'Đang gửi điểm về bảng điểm Windy Classroom...';
+                }
+                if (lmsSyncedOk) {
+                    if (banner) {
+                        banner.style.background = '#e6f4ea';
+                        banner.style.borderColor = '#ceead6';
+                        banner.style.color = '#137333';
+                    }
+                    return;
+                }
+                if (window.isWindySupabaseReady && window.isWindySupabaseReady()) {
+                    try {
+                        const pct = totalQuestions > 0 ? Math.round((totalCorrect / totalQuestions) * 100) : 0;
+                        const resp = await fetch(window.WINDY_SUPABASE.url.replace(/\/$/, '') + '/rest/v1/rpc/student_submit_task', {
+                            method: 'POST',
+                            headers: window.getWindySupabaseHeaders(),
+                            body: JSON.stringify({
+                                p_student_id: ctx.studentId,
+                                p_token: ctx.claimToken,
+                                p_session_id: ctx.sessionId,
+                                p_task_id: ctx.taskId,
+                                p_task_type: 'toeic_practice',
+                                p_score: totalCorrect,
+                                p_total: totalQuestions,
+                                p_percent: pct,
+                                p_photo_urls: [],
+                                p_meta: {
+                                    slug: testSlug,
+                                    testDisplayName: setupTitleText || testSlug.toUpperCase(),
+                                    mode: String(currentMode || 'practice'),
+                                    selectedParts: g_selectedParts,
+                                    listCorrect: listCorrect,
+                                    readCorrect: readCorrect,
+                                    finalL: finalL,
+                                    finalR: finalR,
+                                    finalTotal: finalTotal,
+                                    hasListening: hasListening,
+                                    partStats: partStats,
+                                    syncedFrom: 'toeic-website-fallback'
+                                }
+                            })
+                        });
+                        const data = await resp.json().catch(() => null);
+                        if (resp.ok && data && data.ok) {
+                            lmsSyncedOk = true;
+                            if (banner) {
+                                banner.style.background = '#e6f4ea';
+                                banner.style.borderColor = '#ceead6';
+                                banner.style.color = '#137333';
+                                banner.textContent = '✓ Đã tự động gửi điểm về bảng điểm Windy Classroom!';
+                            }
+                        } else if (banner) {
+                            banner.style.background = '#fef7e0';
+                            banner.style.borderColor = '#fde293';
+                            banner.style.color = '#b06000';
+                            banner.textContent = 'Chưa đồng bộ được điểm về lớp học (vui lòng chụp màn hình dự phòng).';
+                        }
+                    } catch (e) {
+                        if (banner) {
+                            banner.style.background = '#fef7e0';
+                            banner.style.borderColor = '#fde293';
+                            banner.style.color = '#b06000';
+                            banner.textContent = 'Chưa đồng bộ được điểm về lớp học (vui lòng chụp màn hình dự phòng).';
+                        }
+                    }
+                }
+            })();
 
             // HIỆN MODAL, BẮN PHÁO GIẤY VÀ PHÁT ÂM THANH
             document.getElementById('score-overlay').classList.add('active');
