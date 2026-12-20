@@ -2462,10 +2462,16 @@
                         }
 
                         let readingExtraHtml = rRevealed ? buildReadingReviewExtrasHtml(rQNumStr, rQMeta, rSlot) : '';
+                        let lQNum = qNumStr || rQNumStr || (gSq.index ? String(gSq.index) : '');
+                        let lVocab = isListeningQ ? getListeningVocab(lQNum) : null;
+                        let listeningVocabHtml = (lVocab && lVocab.length)
+                            ? `<div class="listening-vocab-wrap" style="display:${(isSubmitted || isLocked || isTeacherFull) ? 'block' : 'none'};">${buildListeningVocabHtml(lQNum, lVocab)}</div>`
+                            : '';
                         rightHtml += `<div class="explanation ${expClass}" id="exp-${gSq.index}">
                                         <h4 style="margin-top:0; color:#003366;">${headerTitle}</h4>
                                         <div class="${contentStyle}">${finalExplanation}</div>
                                         ${readingExtraHtml}
+                                        ${listeningVocabHtml}
                                      </div>`;
                     }
                     rightHtml += `</div>`;
@@ -2836,6 +2842,7 @@
                     expBox.querySelectorAll('.pre-submit-text').forEach(e => e.classList.remove('pre-submit-text'));
                     let viTrans = expBox.querySelector('.vi-translation');
                     if (viTrans) viTrans.style.display = 'block';
+                    expBox.querySelectorAll('.listening-vocab-wrap').forEach(el => { el.style.display = 'block'; });
                     expBox.querySelectorAll('b, strong').forEach(el => { el.style.fontWeight = 'bold'; });
                 }
 
@@ -3078,6 +3085,9 @@
                 }
                 return;
             }
+            document.querySelectorAll('.listening-vocab-wrap').forEach(el => {
+                el.style.display = (teacherRevealStep === 2 ? 'block' : 'none');
+            });
 
             let groupItems = [];
             for(let i=0; i<flatQuestions.length; i++) {
@@ -5259,6 +5269,54 @@
                 <div id="reading-orig-view" class="passage-content" style="display:${showOrig ? 'block' : 'none'};">
                     ${lazyOrigHtml}
                 </div>
+            </div>`;
+        }
+
+        function getListeningVocab(qNumStr) {
+            if (!window.testPassages || !window.testPassages.listeningVocab) return null;
+            let list = window.testPassages.listeningVocab[String(qNumStr)];
+            return Array.isArray(list) && list.length ? list : null;
+        }
+
+        function buildListeningVocabHtml(qNumStr, vocabList) {
+            if (!Array.isArray(vocabList) || !vocabList.length) return '';
+            let savedList = [];
+            try { savedList = JSON.parse(localStorage.getItem('win_vocab') || '[]'); } catch(e) {}
+            let savedSet = new Set(savedList.map(v => String(v.word || '').toLowerCase()));
+
+            let itemsHtml = vocabList.map(v => {
+                let w = String(v.word || '');
+                let pos = v.pos ? `(${escapeReadingHtml(v.pos)})` : '';
+                let ipa = v.ipa ? escapeReadingHtml(v.ipa) : '';
+                let mean = v.meaning ? escapeReadingHtml(v.meaning) : '';
+                let para = v.paraphrase ? `<span class="vocab-para">↔ ${escapeReadingHtml(v.paraphrase)}</span>` : '';
+                let isSaved = savedSet.has(w.toLowerCase());
+                let wArg = encodeURIComponent(w);
+                let iArg = encodeURIComponent(String(v.ipa || ''));
+                let mArg = encodeURIComponent(String(v.meaning || ''));
+                return `
+                <div class="reading-vocab-item">
+                    <div class="vocab-main">
+                        <span class="vocab-word">${escapeReadingHtml(w)}</span>
+                        ${pos ? `<span class="vocab-pos">${pos}</span>` : ''}
+                        ${ipa ? `<span class="vocab-ipa">${ipa}</span>` : ''}
+                        <span class="vocab-mean">— ${mean}</span>
+                        ${para}
+                    </div>
+                    <div class="vocab-actions">
+                        <button type="button" class="vocab-act-btn" onclick="speakReadingWord(event, decodeURIComponent('${wArg}'))" title="Nghe phát âm">🔊</button>
+                        <button type="button" class="vocab-act-btn ${isSaved ? 'is-saved' : ''}" onclick="saveReadingVocab(event, this, decodeURIComponent('${wArg}'), decodeURIComponent('${iArg}'), decodeURIComponent('${mArg}'))" title="${isSaved ? 'Đã lưu trong Sổ tay' : 'Lưu vào Sổ tay từ vựng'}">${isSaved ? '✔️' : '⭐'}</button>
+                    </div>
+                </div>`;
+            }).join('');
+
+            return `
+            <div class="reading-vocab-box" id="listening-vocab-box-${escapeReadingHtml(qNumStr)}">
+                <div class="reading-vocab-head" onclick="this.parentElement.classList.toggle('is-collapsed')">
+                    <span>📚 Từ vựng cần học (Câu ${escapeReadingHtml(qNumStr)} — ${vocabList.length} từ)</span>
+                    <span class="vocab-caret">▼</span>
+                </div>
+                <div class="reading-vocab-list">${itemsHtml}</div>
             </div>`;
         }
 
