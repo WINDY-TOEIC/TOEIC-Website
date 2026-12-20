@@ -257,66 +257,9 @@
         return 'url("data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg) + '")';
     }
 
-    var wmObserver = null;
-    var lastWmLabel = '';
-
     function ensureWatermarkLayer() {
-        if (!document.body || !isExamPage()) return;
-        if (isTeacherMode()) {
-            var old = document.getElementById('windy-watermark-layer');
-            if (old) old.remove();
-            return;
-        }
-
-        var label = getWatermarkLabel();
-        var el = document.getElementById('windy-watermark-layer');
-        if (
-            el &&
-            lastWmLabel === label &&
-            el.style.display !== 'none' &&
-            el.style.visibility !== 'hidden' &&
-            parseFloat(el.style.opacity || '0') >= 0.05 &&
-            el.style.backgroundImage
-        ) {
-            return;
-        }
-        if (!el) {
-            el = document.createElement('div');
-            el.id = 'windy-watermark-layer';
-            el.setAttribute('aria-hidden', 'true');
-            document.body.appendChild(el);
-            lastWmLabel = '';
-        }
-
-        var expectedBg = lastWmLabel === label ? el.style.backgroundImage : buildWatermarkBgUrl(label);
-        lastWmLabel = label;
-
-        el.style.cssText =
-            'position:fixed !important;inset:0 !important;width:100vw !important;height:100vh !important;' +
-            'pointer-events:none !important;user-select:none !important;z-index:9990 !important;' +
-            'contain:strict !important;' +
-            'opacity:0.065 !important;background-repeat:repeat !important;display:block !important;visibility:visible !important;';
-        el.style.backgroundImage = expectedBg;
-    }
-
-    function startWatermarkObserver() {
-        if (!document.body || !isExamPage() || wmObserver) return;
-        ensureWatermarkLayer();
-        if (typeof MutationObserver === 'function') {
-            wmObserver = new MutationObserver(function () {
-                if (isTeacherMode()) return;
-                var el = document.getElementById('windy-watermark-layer');
-                if (!el || el.style.display === 'none' || el.style.visibility === 'hidden' || parseFloat(el.style.opacity || '0') < 0.03) {
-                    ensureWatermarkLayer();
-                }
-            });
-            wmObserver.observe(document.body, { childList: true, subtree: false, attributes: true, attributeFilter: ['style', 'class', 'hidden'] });
-        }
-        window.addEventListener('storage', function () {
-            verifyTeacherSession();
-            ensureWatermarkLayer();
-        });
-        setInterval(ensureWatermarkLayer, 4000);
+        var old = document.getElementById('windy-watermark-layer');
+        if (old) old.remove();
     }
 
     // 3. Soft Recoverable DevTools Detection Shield (non-Teacher, non-localhost, exam/study pages only)
@@ -369,16 +312,17 @@
     }
 
     injectProtectionStyles();
+    window.addEventListener('storage', verifyTeacherSession);
 
     if (document.readyState === 'loading') {
         document.addEventListener('DOMContentLoaded', function () {
             verifyTeacherSession();
-            startWatermarkObserver();
+            ensureWatermarkLayer();
             startDevToolsShield();
         });
     } else {
         verifyTeacherSession();
-        startWatermarkObserver();
+        ensureWatermarkLayer();
         startDevToolsShield();
     }
 
