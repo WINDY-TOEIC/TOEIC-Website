@@ -1276,7 +1276,7 @@
         let currentReadingSize = parseInt(localStorage.getItem('win_reading_size')) || 15;
 
         function isTeacherAccount() {
-            return (classCode === "1" && studentName.toLowerCase() === "admin");
+            return Boolean(window.__windyTeacherVerified && classCode === "1" && studentName.toLowerCase() === "admin");
         }
 
         // Chỉ kích hoạt trong: (1) Chế độ Giáo viên (Practice) hoặc (2) Sau khi Học viên đã nộp bài
@@ -1665,12 +1665,32 @@
             
             if (classCode !== "" && studentName !== "") {
                 if (classCode === "1" && studentName.toLowerCase() === "admin") {
-                    studentInfo = "Teacher Mode"; // Ẩn thông tin 
+                    let okTeacher = false;
+                    if (window.WindyVault && typeof window.WindyVault.verifyTeacher === 'function') {
+                        okTeacher = await window.WindyVault.verifyTeacher();
+                    }
+                    window.__windyTeacherVerified = Boolean(okTeacher);
+                    if (okTeacher) {
+                        studentInfo = "Teacher Mode"; // Ẩn thông tin 
+                        document.querySelector('.guest-text').innerText = studentInfo;
+                    } else {
+                        try {
+                            localStorage.removeItem('win_teacherToken');
+                            localStorage.removeItem('win_classCode');
+                            localStorage.removeItem('win_studentName');
+                        } catch (e) {}
+                        studentInfo = "Guest (Khách)";
+                        document.querySelector('.guest-text').innerText = studentInfo;
+                        classCode = "GUEST";
+                        studentName = "Khách Không Đăng Nhập";
+                    }
                 } else {
+                    window.__windyTeacherVerified = false;
                     studentInfo = `WIN ${classCode} - ${studentName}`;
+                    document.querySelector('.guest-text').innerText = studentInfo;
                 }
-                document.querySelector('.guest-text').innerText = studentInfo;
             } else {
+                window.__windyTeacherVerified = false;
                 studentInfo = "Guest (Khách)";
                 document.querySelector('.guest-text').innerText = studentInfo;
                 classCode = "GUEST";

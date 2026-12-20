@@ -2,15 +2,83 @@
     'use strict';
 
     var EXAM_PAGES = ['thi.html', 'thi-sw.html', 'listening-slides.html', 'listening-part1-practice.html'];
+    var VAULT_API_URL = 'https://windy-lms.vercel.app/api/exam-vault';
+    var verifiedTeacher = false;
+    var teacherCheckSeq = 0;
 
     function isTeacherMode() {
+        return verifiedTeacher === true;
+    }
+
+    function clearSpoofedTeacherLocalStorage() {
         try {
             var c = String(localStorage.getItem('win_classCode') || '').trim();
             var n = String(localStorage.getItem('win_studentName') || '').trim().toLowerCase();
-            return c === '1' && n === 'admin';
+            localStorage.removeItem('win_teacherToken');
+            if (c === '1' && n === 'admin') {
+                localStorage.removeItem('win_classCode');
+                localStorage.removeItem('win_studentName');
+            }
+        } catch (e) {}
+    }
+
+    function verifyTeacherSession() {
+        var seq = ++teacherCheckSeq;
+        var c = '';
+        var n = '';
+        var token = '';
+        try {
+            c = String(localStorage.getItem('win_classCode') || '').trim();
+            n = String(localStorage.getItem('win_studentName') || '').trim().toLowerCase();
+            token = String(localStorage.getItem('win_teacherToken') || '').trim();
         } catch (e) {
-            return false;
+            verifiedTeacher = false;
+            ensureWatermarkLayer();
+            return Promise.resolve(false);
         }
+
+        if (c !== '1' || n !== 'admin' || !token || token.indexOf('.') === -1) {
+            verifiedTeacher = false;
+            if (c === '1' && n === 'admin') {
+                clearSpoofedTeacherLocalStorage();
+            }
+            ensureWatermarkLayer();
+            return Promise.resolve(false);
+        }
+
+        var checkPromise;
+        if (window.WindyVault && typeof window.WindyVault.verifyTeacher === 'function') {
+            checkPromise = window.WindyVault.verifyTeacher();
+        } else {
+            checkPromise = fetch(VAULT_API_URL, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'X-Windy-Client': 'web-v1'
+                },
+                body: JSON.stringify({ action: 'admin_verify', teacherToken: token })
+            })
+                .then(function (r) { return r.ok ? r.json() : null; })
+                .then(function (d) { return Boolean(d && d.ok && d.valid === true); })
+                .catch(function () { return false; });
+        }
+
+        return Promise.resolve(checkPromise).then(function (isValid) {
+            if (seq !== teacherCheckSeq) return verifiedTeacher;
+            if (isValid === true) {
+                verifiedTeacher = true;
+            } else {
+                verifiedTeacher = false;
+                clearSpoofedTeacherLocalStorage();
+            }
+            ensureWatermarkLayer();
+            return verifiedTeacher;
+        }).catch(function () {
+            if (seq !== teacherCheckSeq) return verifiedTeacher;
+            verifiedTeacher = false;
+            ensureWatermarkLayer();
+            return false;
+        });
     }
 
     function isLocalHost() {
@@ -244,7 +312,10 @@
             });
             wmObserver.observe(document.body, { childList: true, subtree: false, attributes: true, attributeFilter: ['style', 'class', 'hidden'] });
         }
-        window.addEventListener('storage', ensureWatermarkLayer);
+        window.addEventListener('storage', function () {
+            verifyTeacherSession();
+            ensureWatermarkLayer();
+        });
         setInterval(ensureWatermarkLayer, 4000);
     }
 
@@ -301,15 +372,18 @@
 
     if (document.readyState === 'loading') {
         document.addEventListener('DOMContentLoaded', function () {
+            verifyTeacherSession();
             startWatermarkObserver();
             startDevToolsShield();
         });
     } else {
+        verifyTeacherSession();
         startWatermarkObserver();
         startDevToolsShield();
     }
 
     window.WindyProtect = {
-        refreshWatermark: ensureWatermarkLayer
+        refreshWatermark: ensureWatermarkLayer,
+        reverifyTeacher: verifyTeacherSession
     };
 })();

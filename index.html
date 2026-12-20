@@ -1607,9 +1607,24 @@
         </div>
     </div>
 
+    <div id="admin-password-modal" role="dialog" aria-modal="true" aria-labelledby="admin-pass-title" style="display:none;position:fixed;inset:0;z-index:100000;background:rgba(15,23,42,0.65);backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px);align-items:center;justify-content:center;padding:18px;font-family:'Be Vietnam Pro',Arial,sans-serif;">
+        <div style="width:100%;max-width:400px;background:#ffffff;border-radius:16px;padding:26px 24px 22px;box-shadow:0 24px 60px rgba(0,0,0,0.35);border:1px solid #cbd5e1;color:#0f172a;">
+            <h3 id="admin-pass-title" style="margin:0 0 8px;font-size:19px;font-weight:800;color:#003366;">🔒 Xác thực Teacher Mode</h3>
+            <p style="margin:0 0 14px;font-size:13.5px;line-height:1.5;color:#475569;">Nhập mật khẩu Admin để mở quyền Giáo viên. Phiên đăng nhập được ký bảo mật trên server.</p>
+            <input type="password" id="admin-pass-input" autocomplete="current-password" placeholder="Nhập mật khẩu Admin..." style="width:100%;box-sizing:border-box;padding:11px 12px;border-radius:9px;border:1.5px solid #cbd5e1;font-size:14.5px;outline:none;color:#0f172a;background:#f8fafc;">
+            <div id="admin-pass-error" style="min-height:18px;margin-top:8px;font-size:12.5px;font-weight:600;color:#dc2626;"></div>
+            <div style="display:flex;justify-content:flex-end;gap:10px;margin-top:14px;">
+                <button type="button" id="admin-pass-cancel-btn" style="padding:9px 16px;border-radius:8px;border:1px solid #cbd5e1;background:#f1f5f9;color:#334155;font-weight:700;font-size:13.5px;cursor:pointer;">Hủy</button>
+                <button type="button" id="admin-pass-submit-btn" style="padding:9px 18px;border-radius:8px;border:none;background:#003366;color:#ffffff;font-weight:700;font-size:13.5px;cursor:pointer;">Đăng nhập</button>
+            </div>
+        </div>
+    </div>
+
     <script>
 
         const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzWAINM3W5jAJA0Jhv4Ha_kPPApcrbVi4ANAY0gQ6oB2gUuLv4loTglWov4dwEXTQdz/exec";
+
+        window.__windyTeacherVerified = false;
 
         window.onload = function() {
             let savedClass = localStorage.getItem('win_classCode');
@@ -1622,7 +1637,26 @@
             if (lastName) document.getElementById('home-student-name').value = lastName;
 
             if (savedClass && savedName) {
-                showLoggedIn(savedClass, savedName);
+                if (savedClass.trim() === "1" && savedName.trim().toLowerCase() === "admin") {
+                    if (window.WindyVault && typeof window.WindyVault.verifyTeacher === 'function') {
+                        window.WindyVault.verifyTeacher().then(function(isValid) {
+                            if (isValid) {
+                                window.__windyTeacherVerified = true;
+                                showLoggedIn("1", "admin");
+                                if (window.WindyProtect && typeof window.WindyProtect.reverifyTeacher === 'function') {
+                                    window.WindyProtect.reverifyTeacher();
+                                }
+                            } else {
+                                signOut();
+                            }
+                        });
+                    } else {
+                        signOut();
+                    }
+                } else {
+                    window.__windyTeacherVerified = false;
+                    showLoggedIn(savedClass, savedName);
+                }
             }
             loadBannerBg();
             loadDarkMode();
@@ -3306,42 +3340,98 @@ function toggleThemePanel() {
             }
         }
 
+        function openAdminPasswordModal() {
+            let modal = document.getElementById('admin-password-modal');
+            let input = document.getElementById('admin-pass-input');
+            let errBox = document.getElementById('admin-pass-error');
+            let submitBtn = document.getElementById('admin-pass-submit-btn');
+            let cancelBtn = document.getElementById('admin-pass-cancel-btn');
+            if (!modal || !input || !errBox || !submitBtn || !cancelBtn) return;
+
+            errBox.innerText = '';
+            input.value = '';
+            submitBtn.disabled = false;
+            submitBtn.innerText = 'Đăng nhập';
+            modal.style.display = 'flex';
+            setTimeout(function () { input.focus(); }, 30);
+
+            function closeModal() {
+                modal.style.display = 'none';
+                input.value = '';
+                errBox.innerText = '';
+                submitBtn.disabled = false;
+                submitBtn.innerText = 'Đăng nhập';
+                document.removeEventListener('keydown', onKeyDown);
+            }
+
+            async function handleSubmit() {
+                let pass = input.value;
+                if (!pass) {
+                    errBox.innerText = 'Vui lòng nhập mật khẩu Admin.';
+                    input.focus();
+                    return;
+                }
+                if (!window.WindyVault || typeof window.WindyVault.adminLogin !== 'function') {
+                    errBox.innerText = 'Chưa tải được module xác thực. Vui lòng F5 trang.';
+                    return;
+                }
+                submitBtn.disabled = true;
+                submitBtn.innerText = '⏳ Đang xác thực...';
+                errBox.innerText = '';
+
+                let res = await window.WindyVault.adminLogin(pass);
+                if (!res || !res.ok || !res.teacherToken) {
+                    errBox.innerText = (res && res.message) || 'Mật khẩu Admin không chính xác!';
+                    submitBtn.disabled = false;
+                    submitBtn.innerText = 'Đăng nhập';
+                    input.value = '';
+                    input.focus();
+                    return;
+                }
+
+                localStorage.setItem('win_teacherToken', res.teacherToken);
+                localStorage.setItem('win_classCode', '1');
+                localStorage.setItem('win_studentName', 'admin');
+                window.__windyTeacherVerified = true;
+                closeModal();
+                showLoggedIn('1', 'admin');
+                if (window.WindyProtect && typeof window.WindyProtect.reverifyTeacher === 'function') {
+                    window.WindyProtect.reverifyTeacher();
+                }
+            }
+
+            function onKeyDown(ev) {
+                if (modal.style.display !== 'flex') return;
+                if (ev.key === 'Escape') {
+                    ev.preventDefault();
+                    closeModal();
+                } else if (ev.key === 'Enter') {
+                    ev.preventDefault();
+                    handleSubmit();
+                }
+            }
+
+            submitBtn.onclick = handleSubmit;
+            cancelBtn.onclick = closeModal;
+            modal.onclick = function (ev) {
+                if (ev.target === modal) closeModal();
+            };
+            document.addEventListener('keydown', onKeyDown);
+        }
+
         async function signIn() {
             let classCode = document.getElementById('home-class-code').value.trim();
             let name = document.getElementById('home-student-name').value.trim();
             
             if (classCode !== "" && name !== "") {
-                
-                // KIỂM TRA NẾU LÀ ADMIN THÌ HỎI MẬT KHẨU
+                // KIỂM TRA NẾU LÀ ADMIN THÌ MỞ MODAL MẬT KHẨU XÁC THỰC TRÊN SERVER VERCEL
                 if (classCode === "1" && name.toLowerCase() === "admin") {
-                    let pass = prompt("Vui lòng nhập mật khẩu Admin:");
-                    if (!pass) return; // Bấm hủy thì không đăng nhập nữa
-
-                    let btn = document.querySelector('.btn-signin');
-                    let oldText = btn.innerText;
-                    btn.innerText = "⏳ Wait...";
-                    btn.disabled = true;
-
-                    try {
-                        let res = await fetch(GOOGLE_SCRIPT_URL + "?action=verifyAdmin&password=" + encodeURIComponent(pass));
-                        let data = await res.json();
-                        if (!data.success) {
-                            alert("❌ Mật khẩu Admin không chính xác!");
-                            btn.innerText = oldText;
-                            btn.disabled = false;
-                            return;
-                        }
-                    } catch (err) {
-                        alert("Lỗi kết nối máy chủ. Vui lòng thử lại!");
-                        btn.innerText = oldText;
-                        btn.disabled = false;
-                        return;
-                    }
-
-                    btn.innerText = oldText;
-                    btn.disabled = false;
+                    openAdminPasswordModal();
+                    return;
                 }
 
+                window.__windyTeacherVerified = false;
+                localStorage.removeItem('win_teacherToken');
                 localStorage.setItem('win_classCode', classCode);
                 localStorage.setItem('win_studentName', name);
                 
@@ -3349,6 +3439,9 @@ function toggleThemePanel() {
                 localStorage.setItem('win_last_name', name);
                 
                 showLoggedIn(classCode, name);
+                if (window.WindyProtect && typeof window.WindyProtect.reverifyTeacher === 'function') {
+                    window.WindyProtect.reverifyTeacher();
+                }
                 if (isChan111User(classCode, name)) showChanPlayfulNotice(true);
             } else {
                 alert("Vui lòng nhập đầy đủ Mã lớp và Họ tên để đăng nhập!");
@@ -3356,8 +3449,16 @@ function toggleThemePanel() {
         }
 
         function signOut() {
+            localStorage.removeItem('win_teacherToken');
             localStorage.removeItem('win_classCode');
             localStorage.removeItem('win_studentName');
+            window.__windyTeacherVerified = false;
+            if (window.WindyVault && typeof window.WindyVault.clearTeacherCache === 'function') {
+                window.WindyVault.clearTeacherCache();
+            }
+            if (window.WindyProtect && typeof window.WindyProtect.reverifyTeacher === 'function') {
+                window.WindyProtect.reverifyTeacher();
+            }
             let trBtn = document.getElementById('teacher-traffic-btn');
             if (trBtn) trBtn.style.display = 'none';
             document.getElementById('logged-in-view').style.display = 'none';
@@ -3368,8 +3469,8 @@ function toggleThemePanel() {
             document.getElementById('logged-out-view').style.display = 'none';
             document.getElementById('logged-in-view').style.display = 'flex';
             
-            // Bảo mật Teacher Mode trên Landing Page
-            let isTeacher = (classCode === "1" && name.toLowerCase() === "admin");
+            // Bảo mật Teacher Mode trên Landing Page (bắt buộc server xác thực token)
+            let isTeacher = Boolean(window.__windyTeacherVerified && classCode === "1" && name.toLowerCase() === "admin");
             let trBtn = document.getElementById('teacher-traffic-btn');
             if (trBtn) trBtn.style.display = isTeacher ? 'inline-flex' : 'none';
             if (isTeacher) {

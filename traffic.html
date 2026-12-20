@@ -273,16 +273,27 @@
   <main class="container" id="mainContainer"></main>
 
   <script src="supabase-config.js"></script>
+  <script src="windy-vault-client.js"></script>
   <script>
     (function () {
       'use strict';
 
-      var GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzWAINM3W5jAJA0Jhv4Ha_kPPApcrbVi4ANAY0gQ6oB2gUuLv4loTglWov4dwEXTQdz/exec";
-
-      function isTeacherMode() {
+      function hasTeacherSessionCandidate() {
         var cls = (localStorage.getItem('win_classCode') || '').trim();
         var name = (localStorage.getItem('win_studentName') || '').trim().toLowerCase();
-        return cls === '1' && name === 'admin';
+        var token = (localStorage.getItem('win_teacherToken') || '').trim();
+        return cls === '1' && name === 'admin' && token.length > 0 && token.indexOf('.') !== -1;
+      }
+
+      function clearInvalidTeacherSession() {
+        try {
+          localStorage.removeItem('win_teacherToken');
+          if ((localStorage.getItem('win_classCode') || '').trim() === '1' &&
+              (localStorage.getItem('win_studentName') || '').trim().toLowerCase() === 'admin') {
+            localStorage.removeItem('win_classCode');
+            localStorage.removeItem('win_studentName');
+          }
+        } catch (e) {}
       }
 
       function escapeHtml(s) {
@@ -509,50 +520,47 @@
           '<div class="panel"><h3>🕒 20 lượt nộp bài gần nhất</h3><div class="table-wrap"><table><thead><tr><th>Thời gian</th><th>Lớp</th><th>Học viên</th><th>Đề thi</th><th>Điểm</th></tr></thead><tbody>' + recHtml + '</tbody></table></div></div>';
       }
 
+      function renderGate(main, msg) {
+        main.innerHTML =
+          '<div class="gate-card">' +
+            '<h2 style="margin-top:0;">🔒 Khu vực dành riêng cho Giáo viên</h2>' +
+            '<p style="color:var(--muted);">' + escapeHtml(msg || 'Vui lòng đăng nhập tài khoản Teacher Mode ở trang chủ để xem thống kê traffic.') + '</p>' +
+            '<a class="btn-primary" href="index.html">← Quay về trang chủ</a>' +
+          '</div>';
+      }
+
       function loadAll() {
         var main = document.getElementById('mainContainer');
-        if (!isTeacherMode()) {
-          main.innerHTML =
-            '<div class="gate-card">' +
-              '<h2 style="margin-top:0;">🔒 Khu vực dành riêng cho Giáo viên</h2>' +
-              '<p style="color:var(--muted);">Vui lòng đăng nhập tài khoản <b>Teacher Mode</b> ở trang chủ để xem thống kê traffic.</p>' +
-              '<a class="btn-primary" href="index.html">← Quay về trang chủ</a>' +
-            '</div>';
+        if (!hasTeacherSessionCandidate()) {
+          clearInvalidTeacherSession();
+          renderGate(main);
           return;
         }
 
         main.innerHTML =
-          '<section class="section-card" id="trafficSec"><div class="sub-note">⏳ Đang tải số liệu truy cập website...</div></section>' +
+          '<section class="section-card" id="trafficSec"><div class="sub-note">⏳ Đang xác thực quyền Giáo viên &amp; tải số liệu...</div></section>' +
           '<section class="section-card" id="submitSec"><div class="sub-note">⏳ Đang tải dữ liệu hoạt động làm bài...</div></section>';
 
         var tSec = document.getElementById('trafficSec');
         var sSec = document.getElementById('submitSec');
 
-        if (typeof window.isWindySupabaseReady === 'function' && window.isWindySupabaseReady()) {
-          var cfg = window.WINDY_SUPABASE;
-          var headers = typeof window.getWindySupabaseHeaders === 'function'
-            ? window.getWindySupabaseHeaders()
-            : { 'apikey': cfg.anonKey, 'Content-Type': 'application/json' };
-          fetch(cfg.url.replace(/\/$/, '') + '/rest/v1/rpc/get_traffic_stats', {
-            method: 'POST',
-            headers: headers,
-            body: JSON.stringify({ p_days: 30 })
-          })
-            .then(function (r) { return r.json(); })
-            .then(function (d) { renderTrafficSection(tSec, d, 'Nguồn: Supabase Real-Time (chung DB với Windy LMS)'); })
-            .catch(function () { renderTrafficSection(tSec, null); });
-        } else {
-          fetch(GOOGLE_SCRIPT_URL + '?action=getTraffic&days=30&t=' + Date.now())
-            .then(function (r) { return r.json(); })
-            .then(function (d) { renderTrafficSection(tSec, d, 'Nguồn: Google Sheet → Traffic'); })
-            .catch(function () { renderTrafficSection(tSec, null); });
+        if (!window.WindyVault || typeof window.WindyVault.getAdminTraffic !== 'function') {
+          renderGate(main, 'Không thể kết nối hệ thống xác thực Giáo viên.');
+          return;
         }
 
-        fetch(GOOGLE_SCRIPT_URL + '?action=getLeaderboard&t=' + Date.now())
-          .then(function (r) { return r.json(); })
-          .then(function (d) { renderSubmissionsSection(sSec, d); })
-          .catch(function (err) {
-            sSec.innerHTML = '<div style="color:#dc2626;font-weight:700;">Không tải được dữ liệu nộp bài: ' + escapeHtml(err.message) + '</div>';
+        window.WindyVault.getAdminTraffic(30)
+          .then(function (resp) {
+            if (!resp || !resp.ok) {
+              clearInvalidTeacherSession();
+              renderGate(main, (resp && resp.message) || 'Phiên đăng nhập Giáo viên không hợp lệ hoặc đã hết hạn.');
+              return;
+            }
+            renderTrafficSection(tSec, resp.traffic, 'Nguồn: Supabase Real-Time (Xác thực Teacher Token)');
+            renderSubmissionsSection(sSec, Array.isArray(resp.submissions) ? resp.submissions : []);
+          })
+          .catch(function () {
+            renderGate(main, 'Không thể tải dữ liệu Traffic lúc này. Vui lòng thử lại.');
           });
       }
 

@@ -10,7 +10,8 @@
 
     var cls = (localStorage.getItem('win_classCode') || '').trim();
     var name = (localStorage.getItem('win_studentName') || '').trim();
-    if (cls === '1' && name.toLowerCase() === 'admin') return;
+    var hasTeacherToken = Boolean(localStorage.getItem('win_teacherToken'));
+    if (cls === '1' && name.toLowerCase() === 'admin' && hasTeacherToken) return;
 
     var page = (window.location.pathname.split('/').pop() || 'index.html');
     if (page === 'traffic.html') return;

@@ -6,6 +6,7 @@
     var CACHE_TTL_MS = 10 * 60 * 1000;
     var activeProbes = 0;
     var inflightCatalog = null;
+    var teacherVerifyCache = { token: '', valid: false, exp: 0 };
 
     function getStudentKey() {
         try {
@@ -97,6 +98,35 @@
         } catch (err) {
             if (timer) clearTimeout(timer);
             return { ok: false, err: err };
+        }
+    }
+
+    async function callVaultRaw(payload, timeoutMs) {
+        activeProbes++;
+        try {
+            var body = Object.assign({ studentKey: getStudentKey(), gz: SUPPORTS_GZIP }, payload || {});
+            var attempt = await callVaultOnce(body, timeoutMs);
+
+            if (!attempt.ok || (attempt.res && isTransientStatus(attempt.res.status))) {
+                await sleepMs(600);
+                attempt = await callVaultOnce(body, timeoutMs);
+            }
+
+            if (!attempt.ok || !attempt.res) {
+                return { status: 0, data: null };
+            }
+
+            var res = attempt.res;
+            var rawJson = await res.json().catch(function () { return null; });
+            if (rawJson && rawJson.ok && rawJson.n && rawJson.d) {
+                var unpacked = await unpackVault(rawJson);
+                return { status: res.status, data: unpacked };
+            }
+            return { status: res.status, data: rawJson };
+        } catch (err) {
+            return { status: 0, data: null };
+        } finally {
+            activeProbes = Math.max(0, activeProbes - 1);
         }
     }
 
@@ -214,6 +244,79 @@
                 writeSessionCache(key, res);
             }
             return res;
+        },
+        adminLogin: async function (password) {
+            var res = await callVaultRaw({ action: 'admin_login', password: String(password || '') }, 12000);
+            if (res.status === 200 && res.data && res.data.ok && res.data.teacherToken) {
+                teacherVerifyCache = {
+                    token: res.data.teacherToken,
+                    valid: true,
+                    exp: Date.now() + 5 * 60 * 1000
+                };
+                return {
+                    ok: true,
+                    teacherToken: res.data.teacherToken,
+                    expiresAt: res.data.expiresAt
+                };
+            }
+            return {
+                ok: false,
+                status: res.status,
+                error: (res.data && res.data.error) || 'login_failed',
+                message: (res.data && res.data.message) || 'Đăng nhập Admin thất bại. Vui lòng thử lại!'
+            };
+        },
+        verifyTeacher: async function (forceRefresh) {
+            var cls = '';
+            var name = '';
+            var token = '';
+            try {
+                cls = String(localStorage.getItem('win_classCode') || '').trim();
+                name = String(localStorage.getItem('win_studentName') || '').trim().toLowerCase();
+                token = String(localStorage.getItem('win_teacherToken') || '').trim();
+            } catch (e) {
+                teacherVerifyCache = { token: '', valid: false, exp: 0 };
+                return false;
+            }
+            if (cls !== '1' || name !== 'admin' || !token || token.indexOf('.') === -1) {
+                teacherVerifyCache = { token: '', valid: false, exp: 0 };
+                return false;
+            }
+            if (
+                !forceRefresh &&
+                teacherVerifyCache.token === token &&
+                teacherVerifyCache.valid &&
+                teacherVerifyCache.exp > Date.now()
+            ) {
+                return true;
+            }
+            var res = await callVaultRaw({ action: 'admin_verify', teacherToken: token }, 10000);
+            var isValid = Boolean(res.status === 200 && res.data && res.data.ok && res.data.valid === true);
+            teacherVerifyCache = {
+                token: token,
+                valid: isValid,
+                exp: isValid ? Date.now() + 5 * 60 * 1000 : 0
+            };
+            return isValid;
+        },
+        getAdminTraffic: async function (days) {
+            var token = '';
+            try {
+                token = String(localStorage.getItem('win_teacherToken') || '').trim();
+            } catch (e) {}
+            var res = await callVaultRaw({ action: 'admin_traffic', teacherToken: token, days: days || 30 }, 15000);
+            if (res.status === 200 && res.data && res.data.ok) {
+                return res.data;
+            }
+            return {
+                ok: false,
+                status: res.status,
+                error: (res.data && res.data.error) || 'traffic_failed',
+                message: (res.data && res.data.message) || 'Phiên đăng nhập Giáo viên không hợp lệ hoặc đã hết hạn.'
+            };
+        },
+        clearTeacherCache: function () {
+            teacherVerifyCache = { token: '', valid: false, exp: 0 };
         }
     };
 })();
