@@ -702,6 +702,172 @@
             .c-opt-btn { padding: 12px 15px; font-size: 14px; }
             .btn-close-c { top: 10px; right: 15px; }
         }
+
+        /* --- FOOTER & POLICY MODAL --- */
+        .site-footer {
+            background: #ffffff;
+            border-top: 1px solid #e2e8f0;
+            margin-top: 24px;
+            color: #475569;
+            font-size: 13.5px;
+            line-height: 1.55;
+        }
+        .site-footer-inner {
+            max-width: 96%;
+            margin: 0 auto;
+            padding: 36px 20px 26px;
+        }
+        .site-footer-grid {
+            display: grid;
+            grid-template-columns: 1.5fr 1fr 1fr 1fr;
+            gap: 28px;
+        }
+        .site-footer-brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 10px;
+        }
+        .site-footer-brand img {
+            width: 38px;
+            height: 38px;
+            border-radius: 8px;
+            background: #fff;
+            border: 1px solid #e2e8f0;
+            padding: 2px;
+            object-fit: contain;
+        }
+        .site-footer-brand strong {
+            font-size: 17px;
+            color: #003366;
+            letter-spacing: 0.4px;
+        }
+        .site-footer-desc {
+            margin: 0;
+            color: #64748b;
+            font-size: 13px;
+            max-width: 320px;
+        }
+        .site-footer h4 {
+            margin: 0 0 12px;
+            font-size: 13.5px;
+            font-weight: 700;
+            color: #0f172a;
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
+        }
+        .site-footer-links {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+        .site-footer-links a,
+        .site-footer-links button {
+            background: none;
+            border: none;
+            padding: 0;
+            margin: 0;
+            font: inherit;
+            font-size: 13px;
+            color: #475569;
+            text-decoration: none;
+            cursor: pointer;
+            text-align: left;
+            transition: color 0.15s;
+        }
+        .site-footer-links a:hover,
+        .site-footer-links button:hover {
+            color: #0037f4;
+            text-decoration: underline;
+        }
+        .site-footer-legal {
+            margin-top: 28px;
+            padding-top: 18px;
+            border-top: 1px solid #e2e8f0;
+            font-size: 12px;
+            color: #64748b;
+            line-height: 1.6;
+        }
+        .site-footer-legal p { margin: 0 0 4px; }
+        .site-footer-legal p:last-child { margin-bottom: 0; }
+
+        body.dark-mode .site-footer {
+            background: #18181b;
+            border-top-color: #27272a;
+            color: #cbd5e1;
+        }
+        body.dark-mode .site-footer-brand strong,
+        body.dark-mode .site-footer h4 { color: #f8fafc; }
+        body.dark-mode .site-footer-brand img { border-color: #3f3f46; }
+        body.dark-mode .site-footer-desc,
+        body.dark-mode .site-footer-legal { color: #94a3b8; }
+        body.dark-mode .site-footer-links a,
+        body.dark-mode .site-footer-links button { color: #cbd5e1; }
+        body.dark-mode .site-footer-links a:hover,
+        body.dark-mode .site-footer-links button:hover { color: #60a5fa; }
+        body.dark-mode .site-footer-legal { border-top-color: #27272a; }
+
+        @media (max-width: 1024px) {
+            .site-footer-grid { grid-template-columns: repeat(2, 1fr); gap: 22px; }
+        }
+        @media (max-width: 600px) {
+            .site-footer-grid { grid-template-columns: 1fr; gap: 18px; }
+            .site-footer-inner { padding: 26px 16px 20px; }
+        }
+
+        .policy-modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(15, 23, 42, 0.65);
+            backdrop-filter: blur(3px);
+            z-index: 99999;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+        }
+        .policy-modal-overlay.active { display: flex; }
+        .policy-modal-box {
+            background: #ffffff;
+            color: #1e293b;
+            border-radius: 12px;
+            max-width: 580px;
+            width: 100%;
+            max-height: 85vh;
+            overflow-y: auto;
+            padding: 24px 26px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
+            font-size: 14px;
+            line-height: 1.65;
+        }
+        .policy-modal-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            border-bottom: 1px solid #e2e8f0;
+            padding-bottom: 12px;
+            margin-bottom: 14px;
+        }
+        .policy-modal-head h3 { margin: 0; font-size: 17px; color: #003366; }
+        .policy-modal-close {
+            background: #f1f5f9;
+            border: 1px solid #cbd5e1;
+            color: #334155;
+            border-radius: 8px;
+            padding: 4px 10px;
+            font-size: 13px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+        .policy-modal-close:hover { background: #e2e8f0; }
+        body.dark-mode .policy-modal-box { background: #1e2430; color: #e2e8f0; border: 1px solid #334155; }
+        body.dark-mode .policy-modal-head { border-bottom-color: #334155; }
+        body.dark-mode .policy-modal-head h3 { color: #93c5fd; }
+        body.dark-mode .policy-modal-close { background: #334155; border-color: #475569; color: #f1f5f9; }
     </style>
     <script>
         var ua = window.navigator.userAgent.toLowerCase();
@@ -1177,7 +1343,67 @@
         </div>
 
     </div>
-    
+
+    <footer class="site-footer" aria-label="Thông tin Windy TOEIC">
+        <div class="site-footer-inner">
+            <div class="site-footer-grid">
+                <div>
+                    <div class="site-footer-brand">
+                        <img src="logo.png" alt="Windy TOEIC">
+                        <strong>WINDY TOEIC</strong>
+                    </div>
+                    <p class="site-footer-desc">
+                        Nền tảng ôn luyện TOEIC trực tuyến: bộ đề luyện tập, từ vựng Flashcards, ngữ pháp và Speaking/Writing chấm AI.
+                    </p>
+                </div>
+
+                <div>
+                    <h4>Học tập</h4>
+                    <ul class="site-footer-links">
+                        <li><a href="#main-banner">Luyện thi Listening &amp; Reading</a></li>
+                        <li><a href="thi-sw.html">Speaking &amp; Writing (AI)</a></li>
+                        <li><a href="https://windy-lms.vercel.app/?vocab=library&amp;group=quizlet">Từ vựng Flashcards</a></li>
+                        <li><a href="https://windy-lms.vercel.app/?grammar=library">Ngữ pháp TOEIC</a></li>
+                        <li><button type="button" onclick="startChallenge()">Thử thách Part 5</button></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4>Chính sách &amp; Bản quyền</h4>
+                    <ul class="site-footer-links">
+                        <li><button type="button" onclick="openPolicyModal('terms')">Điều khoản sử dụng</button></li>
+                        <li><button type="button" onclick="openPolicyModal('privacy')">Chính sách bảo mật</button></li>
+                        <li><button type="button" onclick="openPolicyModal('dmca')">Khiếu nại bản quyền (DMCA)</button></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4>Kết nối</h4>
+                    <ul class="site-footer-links">
+                        <li><a href="https://www.youtube.com/@windytoeic-q2z" target="_blank" rel="noopener noreferrer">Kênh YouTube Windy TOEIC</a></li>
+                        <li><button type="button" onclick="openGuideModal()">Hướng dẫn sử dụng</button></li>
+                        <li><button type="button" onclick="openTipsModal()">Mẹo thi TOEIC</button></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="site-footer-legal">
+                <p>TOEIC&reg; là nhãn hiệu đã đăng ký của Educational Testing Service (ETS). Windy TOEIC là nền tảng luyện thi độc lập, không liên kết, không được ETS bảo trợ hay chứng nhận.</p>
+                <p>&copy; 2026 Windy TOEIC. Bảo lưu mọi quyền.</p>
+            </div>
+        </div>
+    </footer>
+
+    <div id="policy-modal" class="policy-modal-overlay" role="dialog" aria-modal="true" aria-labelledby="policy-modal-title" onclick="if(event.target === this) closePolicyModal()">
+        <div class="policy-modal-box">
+            <div class="policy-modal-head">
+                <h3 id="policy-modal-title">Thông tin</h3>
+                <button type="button" class="policy-modal-close" onclick="closePolicyModal()">Đóng</button>
+            </div>
+            <div id="policy-modal-body"></div>
+        </div>
+    </div>
+
     <!-- MODAL THỬ THÁCH PART 5 CHƠI GAME -->
     <div id="challenge-modal" class="c-modal" onclick="if(event.target === this) closeChallenge()">
         <button class="btn-close-c" onclick="closeChallenge()">×</button>
@@ -4009,6 +4235,45 @@ function toggleThemePanel() {
                 <div style="padding-bottom:50px; line-height: 1.7; font-size: 16px;">${content}</div>
             `;
             targetDiv.scrollTop = 0;
+        }
+
+        function openPolicyModal(kind) {
+            var modal = document.getElementById('policy-modal');
+            var titleEl = document.getElementById('policy-modal-title');
+            var bodyEl = document.getElementById('policy-modal-body');
+            if (!modal || !titleEl || !bodyEl) return;
+
+            var content = {
+                terms: {
+                    title: 'Điều khoản sử dụng',
+                    html:
+                        '<p>Website <strong>Windy TOEIC</strong> phục vụ mục đích học tập và ôn luyện phi thương mại cho học viên và người tự học.</p>' +
+                        '<p>Người dùng vui lòng không sao chép, trích xuất dữ liệu hàng loạt, hay sử dụng công cụ tự động gây ảnh hưởng đến hệ thống. Điểm số hiển thị mang tính tham khảo cho quá trình ôn luyện và không thay thế chứng chỉ chính thức.</p>'
+                },
+                privacy: {
+                    title: 'Chính sách bảo mật',
+                    html:
+                        '<p>Khi bạn sử dụng chế độ khách, lịch sử làm bài và Sổ tay từ vựng được lưu cục bộ trên trình duyệt của bạn.</p>' +
+                        '<p>Khi đăng nhập lớp học, thông tin mã lớp, tên học viên và điểm làm bài chỉ được dùng để theo dõi tiến độ học tập nội bộ tại Windy TOEIC. Chúng tôi không bán hoặc chia sẻ dữ liệu cá nhân cho bên thứ ba.</p>'
+                },
+                dmca: {
+                    title: 'Khiếu nại bản quyền (DMCA)',
+                    html:
+                        '<p><strong>TOEIC&reg;</strong> là nhãn hiệu đã đăng ký của <strong>Educational Testing Service (ETS)</strong>. Windy TOEIC là nền tảng luyện thi độc lập, không liên kết và không được ETS bảo trợ hay chứng nhận.</p>' +
+                        '<p>Chúng tôi tôn trọng quyền sở hữu trí tuệ của mọi tổ chức và cá nhân. Nếu bạn là chủ sở hữu bản quyền (hoặc đại diện hợp pháp) và cho rằng bất kỳ nội dung nào trên trang cần được chỉnh sửa hoặc gỡ bỏ, vui lòng liên hệ qua kênh chính thức của Windy TOEIC kèm đường dẫn cụ thể và bằng chứng sở hữu.</p>' +
+                        '<p>Chúng tôi cam kết xác minh và xử lý gỡ bỏ nhanh trong vòng <strong>24–48 giờ</strong> làm việc.</p>'
+                }
+            };
+
+            var entry = content[kind] || content.dmca;
+            titleEl.textContent = entry.title;
+            bodyEl.innerHTML = entry.html;
+            modal.classList.add('active');
+        }
+
+        function closePolicyModal() {
+            var modal = document.getElementById('policy-modal');
+            if (modal) modal.classList.remove('active');
         }
     </script>
     <script src="supabase-config.js"></script>
