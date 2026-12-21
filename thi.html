@@ -1041,7 +1041,8 @@
             margin-bottom: 12px;
         }
         .p5-reason b, .p5-reason strong { font-weight: 700; color: #0f172a; }
-        .p5-exp code {
+        .p5-exp code,
+        .p5-exp .p5-code {
             font-family: inherit;
             font-size: 0.94em;
             font-weight: 600;
@@ -1139,7 +1140,8 @@
         body.dark-mode .p5-ans-badge { background: rgba(16, 185, 129, 0.16); color: #6ee7b7; border-color: rgba(16, 185, 129, 0.4); }
         body.dark-mode .p5-tag { background: rgba(59, 130, 246, 0.16); color: #93c5fd; border-color: rgba(59, 130, 246, 0.4); }
         body.dark-mode .p5-reason, body.dark-mode .p5-reason b, body.dark-mode .p5-reason strong { color: #f1f5f9; }
-        body.dark-mode .p5-exp code { background: #334155; color: #f8fafc; border-color: #475569; }
+        body.dark-mode .p5-exp code,
+        body.dark-mode .p5-exp .p5-code { background: #334155; color: #f8fafc; border-color: #475569; }
         body.dark-mode .p5-opt { background: #263042; border-color: #334155; color: #cbd5e1; }
         body.dark-mode .p5-opt.is-correct { background: rgba(16, 185, 129, 0.14); border-color: rgba(16, 185, 129, 0.45); color: #d1fae5; }
         body.dark-mode .p5-letter { background: #3b475c; color: #e2e8f0; }
@@ -2638,7 +2640,7 @@
                         if (isPart5Card && finalExplanation && !/class=["']?p5-exp/.test(finalExplanation)) {
                             finalExplanation = beautifyLegacyPart5Explanation(finalExplanation, rightChoiceLetter);
                         }
-                        let isStructuredP5 = isPart5Card && /class=["']?p5-exp/.test(finalExplanation || '');
+                        let isStructuredP5 = /class=["']?p5-exp/.test(finalExplanation || '');
 
                         let readingExtraHtml = rRevealed ? buildReadingReviewExtrasHtml(rQNumStr, rQMeta, rSlot) : '';
                         let lQNum = qNumStr || rQNumStr || (gSq.index ? String(gSq.index) : '');
@@ -5723,7 +5725,7 @@
                 if (lines.length < 3) return rawHtml;
 
                 let fmt = (s) => escapeReadingHtml(s)
-                    .replace(/`([^`]+)`/g, '<code>$1</code>')
+                    .replace(/`([^`]+)`/g, '<span class="p5-code">$1</span>')
                     .replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>');
 
                 let reasonLines = [];
@@ -5766,7 +5768,7 @@
                 let key = (correctChoice || '').toUpperCase();
                 let optsHtml = opts.map(o => {
                     let isOk = key && o.letter === key;
-                    return `<div class="p5-opt${isOk ? ' is-correct' : ''}"><span class="p5-letter">${o.letter}</span><div class="p5-opt-body">${fmt(o.body)}</div></div>`;
+                    return `<div class="p5-opt${isOk ? ' is-correct' : ''}"><span class="p5-letter">${o.letter}</span> <span class="p5-opt-body">${fmt(o.body)}</span></div>`;
                 }).join('');
                 let notesHtml = notes.length
                     ? `<div class="p5-notes"><div class="p5-notes-title">💡 Cấu trúc &amp; Mở rộng</div><ul>${notes.map(n => `<li>${fmt(n)}</li>`).join('')}</ul></div>`
