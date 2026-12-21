@@ -268,25 +268,6 @@
       '  border-color: rgba(255, 255, 255, 0.28);',
       '  color: rgba(255, 255, 255, 0.78);',
       '}',
-      '.xmas-season-badge {',
-      '  display: inline-flex;',
-      '  align-items: center;',
-      '  gap: 4px;',
-      '  margin-left: 10px;',
-      '  padding: 2px 10px;',
-      '  border-radius: 999px;',
-      '  background: #fef3c7;',
-      '  border: 1px solid #fcd34d;',
-      '  color: #92400e;',
-      '  font-size: 12px;',
-      '  font-weight: 700;',
-      '  vertical-align: middle;',
-      '}',
-      'body.dark-mode .xmas-season-badge {',
-      '  background: rgba(253, 230, 138, 0.14);',
-      '  border-color: rgba(253, 230, 138, 0.42);',
-      '  color: #fde68a;',
-      '}',
       '.xmas-section-watermark {',
       '  position: absolute;',
       '  top: 0;',
@@ -339,28 +320,65 @@
       '  pointer-events: none;',
       '  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.35));',
       '}',
-      '.xmas-thi-chip {',
+      '/* Setup screen festive card (thi.html & thi-sw.html) */',
+      '#setup-screen.xmas-setup-card {',
+      '  position: relative;',
+      '  overflow: hidden;',
+      '  border-top: none !important;',
+      '}',
+      '.xmas-setup-ribbon {',
+      '  position: relative;',
+      '  overflow: hidden;',
+      '  margin: calc(-1 * var(--xmas-pt, 40px)) calc(-1 * var(--xmas-pr, 40px)) 24px calc(-1 * var(--xmas-pl, 40px));',
+      '  padding: 28px 18px 16px;',
+      '  text-align: center;',
+      '  color: #fef3c7;',
+      '  background: radial-gradient(ellipse 65% 95% at 50% 45%, rgba(253, 230, 138, 0.14), rgba(18, 78, 120, 0) 70%), linear-gradient(135deg, #061c38 0%, #0b335c 58%, #124e78 100%);',
+      '}',
+      'body.dark-mode .xmas-setup-ribbon {',
+      '  background: radial-gradient(ellipse 65% 95% at 50% 45%, rgba(253, 230, 138, 0.10), rgba(9, 37, 71, 0) 70%), linear-gradient(135deg, #041226 0%, #092547 58%, #0e3a5c 100%);',
+      '}',
+      '.xmas-setup-ribbon .xmas-lights-wrap { height: 44px; }',
+      '.xmas-setup-ribbon .xmas-lights-svg { height: 44px; }',
+      '.xmas-setup-ribbon .xmas-pine-horizon { height: 34px; opacity: 0.16; }',
+      '.xmas-setup-msg {',
+      '  position: relative;',
+      '  z-index: 2;',
       '  display: inline-flex;',
       '  align-items: center;',
-      '  gap: 4px;',
-      '  margin-left: 8px;',
-      '  padding: 2px 9px;',
+      '  justify-content: center;',
+      '  gap: 7px;',
+      '  margin-top: 4px;',
+      '  padding: 4px 13px;',
       '  border-radius: 999px;',
       '  background: rgba(253, 230, 138, 0.16);',
-      '  border: 1px solid rgba(253, 230, 138, 0.42);',
-      '  color: #fef3c7;',
-      '  font-size: 11px;',
+      '  border: 1px solid rgba(253, 230, 138, 0.46);',
+      '  font-size: 12.5px;',
       '  font-weight: 700;',
-      '  letter-spacing: 0.2px;',
-      '  white-space: nowrap;',
+      '  color: #fef3c7;',
       '}',
+      '.xmas-setup-frost {',
+      '  margin: 0 calc(-1 * var(--xmas-pr, 40px)) 24px calc(-1 * var(--xmas-pl, 40px));',
+      '  margin-top: -24px;',
+      '}',
+      '.xmas-setup-wm {',
+      '  position: absolute;',
+      '  right: -24px;',
+      '  bottom: -24px;',
+      '  width: 118px;',
+      '  height: 118px;',
+      '  pointer-events: none;',
+      '  opacity: 0.08;',
+      '  z-index: 0;',
+      '}',
+      'body.dark-mode .xmas-setup-wm { opacity: 0.12; }',
       '@media (max-width: 1180px) {',
       '  .xmas-ornaments { display: none !important; }',
       '  .xmas-greeting-pill { font-size: 11px; padding: 4px 10px; }',
       '  .xmas-snow-btn { font-size: 11px; padding: 4px 10px; }',
       '  .xmas-santa-hat { top: -18px; right: -16px; width: 40px; height: 40px; }',
       '  .xmas-pine-horizon { height: 38px; opacity: 0.13; }',
-      '  .xmas-thi-chip { display: none !important; }',
+      '  .xmas-setup-msg { font-size: 11px; padding: 4px 10px; }',
       '}',
       '@media (prefers-reduced-motion: reduce) {',
       '  .xmas-bulb-dot, .xmas-ornament-cluster, .xmas-snow-dot, .xmas-snow-glyph, .xmas-page-flake { animation: none !important; }',
@@ -542,31 +560,100 @@
     }
   }
 
-  function decorateExamPage(examBanner) {
-    injectStyles();
-    wireBannerBgCompat(examBanner);
+  function decorateSetupScreen(setupEl) {
+    if (!setupEl || setupEl.classList.contains('xmas-setup-card')) return;
+    setupEl.classList.add('xmas-setup-card');
 
-    var headerLeft = examBanner.querySelector('.header-left');
-    if (headerLeft && !headerLeft.querySelector('.xmas-thi-logo-wrap')) {
-      var logo = headerLeft.querySelector('img[src="logo.png"]');
-      if (logo) {
-        var wrap = document.createElement('span');
-        wrap.className = 'xmas-thi-logo-wrap';
-        logo.parentNode.insertBefore(wrap, logo);
-        wrap.appendChild(logo);
-        wrap.insertAdjacentHTML('beforeend', createSantaHatSvg('xmas-thi-hat'));
-      }
-      var chip = document.createElement('span');
-      chip.className = 'xmas-thi-chip';
-      chip.textContent = '✦ Noel 2026';
-      headerLeft.appendChild(chip);
+    function syncPadVars() {
+      var cs = getComputedStyle(setupEl);
+      setupEl.style.setProperty('--xmas-pt', cs.paddingTop || '40px');
+      setupEl.style.setProperty('--xmas-pr', cs.paddingRight || '40px');
+      setupEl.style.setProperty('--xmas-pl', cs.paddingLeft || '40px');
     }
+    syncPadVars();
+    window.addEventListener('resize', syncPadVars);
 
-    if (!examBanner.nextElementSibling || !examBanner.nextElementSibling.classList.contains('xmas-frost-bar')) {
-      var frost = document.createElement('div');
-      frost.className = 'xmas-frost-bar xmas-frost-thi';
-      frost.setAttribute('aria-hidden', 'true');
-      examBanner.parentNode.insertBefore(frost, examBanner.nextSibling);
+    var ribbon = document.createElement('div');
+    ribbon.className = 'xmas-setup-ribbon';
+    ribbon.setAttribute('aria-hidden', 'true');
+    ribbon.innerHTML =
+      createLightsSvg() +
+      createPineHorizonSvg() +
+      '<div class="xmas-setup-msg">' +
+        '<span style="color:#fde68a;">✦</span>' +
+        '<span>Merry Christmas 2026 • Chúc bạn làm bài thật tốt!</span>' +
+        '<span style="color:#fde68a;">✦</span>' +
+      '</div>';
+    setupEl.insertBefore(ribbon, setupEl.firstChild);
+
+    var frost = document.createElement('div');
+    frost.className = 'xmas-frost-bar xmas-setup-frost';
+    frost.setAttribute('aria-hidden', 'true');
+    setupEl.insertBefore(frost, ribbon.nextSibling);
+
+    var wm = document.createElement('div');
+    wm.className = 'xmas-setup-wm';
+    wm.setAttribute('aria-hidden', 'true');
+    wm.innerHTML =
+      '<svg viewBox="0 0 100 100" fill="none" stroke="#d97706" stroke-width="2.6" stroke-linecap="round">' +
+        '<line x1="50" y1="8" x2="50" y2="92"/>' +
+        '<line x1="8" y1="50" x2="92" y2="50"/>' +
+        '<line x1="20" y1="20" x2="80" y2="80"/>' +
+        '<line x1="80" y1="20" x2="20" y2="80"/>' +
+        '<polyline points="42,20 50,28 58,20"/><polyline points="42,80 50,72 58,80"/>' +
+        '<polyline points="20,42 28,50 20,58"/><polyline points="80,42 72,50 80,58"/>' +
+        '<circle cx="50" cy="50" r="9"/>' +
+      '</svg>';
+    setupEl.appendChild(wm);
+
+    // Mount ambient snow ONLY while #setup-screen is visible; hide immediately once exam starts
+    var isMobile = window.matchMedia && window.matchMedia('(max-width: 1180px)').matches;
+    mountPageSnow(isMobile ? 7 : 14);
+    var snowEl = document.getElementById('xmas-page-snow');
+
+    function syncSetupSnowVisibility() {
+      if (!snowEl) return;
+      var hidden = setupEl.classList.contains('hidden') || getComputedStyle(setupEl).display === 'none';
+      snowEl.style.display = hidden ? 'none' : '';
+    }
+    syncSetupSnowVisibility();
+
+    if (typeof MutationObserver !== 'undefined') {
+      var obs = new MutationObserver(syncSetupSnowVisibility);
+      obs.observe(setupEl, { attributes: true, attributeFilter: ['class', 'style'] });
+    }
+  }
+
+  function decorateExamPage(examBanner, setupEl) {
+    injectStyles();
+    if (examBanner) {
+      if (examBanner.id === 'main-banner') {
+        wireBannerBgCompat(examBanner);
+      } else {
+        examBanner.classList.add('xmas-use-gradient');
+      }
+
+      var headerLeft = examBanner.querySelector('.header-left');
+      if (headerLeft && !headerLeft.querySelector('.xmas-thi-logo-wrap')) {
+        var logo = headerLeft.querySelector('img[src="logo.png"]');
+        if (logo) {
+          var wrap = document.createElement('span');
+          wrap.className = 'xmas-thi-logo-wrap';
+          logo.parentNode.insertBefore(wrap, logo);
+          wrap.appendChild(logo);
+          wrap.insertAdjacentHTML('beforeend', createSantaHatSvg('xmas-thi-hat'));
+        }
+      }
+
+      if (!examBanner.nextElementSibling || !examBanner.nextElementSibling.classList.contains('xmas-frost-bar')) {
+        var frost = document.createElement('div');
+        frost.className = 'xmas-frost-bar xmas-frost-thi';
+        frost.setAttribute('aria-hidden', 'true');
+        examBanner.parentNode.insertBefore(frost, examBanner.nextSibling);
+      }
+    }
+    if (setupEl) {
+      decorateSetupScreen(setupEl);
     }
   }
 
@@ -643,7 +730,7 @@
     mountPageSnow(isMobile ? 8 : 16);
     syncSnowState();
 
-    // First .year-section (ETS 2027) festive pill & low-opacity corner snowflake watermark
+    // First .year-section low-opacity corner snowflake watermark (no Noel badge)
     var firstSec = document.querySelector('.year-section');
     if (firstSec) {
       if (getComputedStyle(firstSec).position === 'static') {
@@ -651,13 +738,6 @@
       }
       if (!firstSec.querySelector('.xmas-section-watermark')) {
         firstSec.insertAdjacentHTML('afterbegin', createSnowflakeCornerSvg());
-      }
-      var h2 = firstSec.querySelector('h2');
-      if (h2 && !h2.querySelector('.xmas-season-badge')) {
-        var badge = document.createElement('span');
-        badge.className = 'xmas-season-badge';
-        badge.textContent = '✦ Noel 2026';
-        h2.appendChild(badge);
       }
     }
 
@@ -673,9 +753,10 @@
   }
 
   function init() {
-    var examBanner = document.querySelector('header.test-header#main-banner');
-    if (examBanner) {
-      decorateExamPage(examBanner);
+    var examBanner = document.querySelector('header.test-header');
+    var setupEl = document.getElementById('setup-screen');
+    if (examBanner || setupEl) {
+      decorateExamPage(examBanner, setupEl);
       return;
     }
     var homeBanner = document.getElementById('main-banner');
