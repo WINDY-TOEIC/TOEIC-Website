@@ -98,7 +98,7 @@
       '  pointer-events: none;',
       '  filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.35));',
       '}',
-      '.xmas-lights-svg {',
+      '.xmas-lights-wrap {',
       '  position: absolute;',
       '  top: 0;',
       '  left: 0;',
@@ -106,18 +106,29 @@
       '  height: 44px;',
       '  pointer-events: none;',
       '}',
-      '@keyframes xmasTwinkle {',
-      '  0%, 100% { opacity: 0.58; transform: scale(1); }',
-      '  50% { opacity: 1; transform: scale(1.16); }',
+      '.xmas-lights-svg {',
+      '  position: absolute;',
+      '  inset: 0;',
+      '  width: 100%;',
+      '  height: 44px;',
+      '  pointer-events: none;',
       '}',
-      '.xmas-bulb {',
-      '  transform-box: fill-box;',
-      '  transform-origin: center;',
+      '@keyframes xmasTwinkle {',
+      '  0%, 100% { opacity: 0.65; transform: translate(-50%, -50%) scale(0.95); }',
+      '  50% { opacity: 1; transform: translate(-50%, -50%) scale(1.15); }',
+      '}',
+      '.xmas-bulb-dot {',
+      '  position: absolute;',
+      '  width: 8px;',
+      '  height: 8px;',
+      '  border-radius: 50%;',
+      '  pointer-events: none;',
+      '  transform: translate(-50%, -50%);',
       '  animation: xmasTwinkle 3.2s ease-in-out infinite;',
       '}',
-      '.xmas-bulb.b2 { animation-delay: 0.9s; }',
-      '.xmas-bulb.b3 { animation-delay: 1.8s; }',
-      '.xmas-bulb.b4 { animation-delay: 2.5s; }',
+      '.xmas-bulb-dot.b2 { animation-delay: 0.9s; }',
+      '.xmas-bulb-dot.b3 { animation-delay: 1.8s; }',
+      '.xmas-bulb-dot.b4 { animation-delay: 2.5s; }',
       '@keyframes xmasSway {',
       '  0%, 100% { transform: rotate(-2.5deg); }',
       '  50% { transform: rotate(2.5deg); }',
@@ -148,13 +159,21 @@
       '  opacity: 0.16;',
       '  pointer-events: none;',
       '}',
-      '.xmas-greeting-pill {',
+      '.xmas-greeting-row {',
       '  position: relative;',
       '  z-index: 2;',
       '  display: inline-flex;',
       '  align-items: center;',
+      '  justify-content: center;',
+      '  flex-wrap: wrap;',
       '  gap: 8px;',
       '  margin-top: 8px;',
+      '  max-width: 94%;',
+      '}',
+      '.xmas-greeting-pill {',
+      '  display: inline-flex;',
+      '  align-items: center;',
+      '  gap: 8px;',
       '  padding: 5px 14px;',
       '  border-radius: 999px;',
       '  background: rgba(253, 230, 138, 0.15);',
@@ -174,19 +193,30 @@
       '}',
       '.xmas-frost-bar.xmas-frost-thi { height: 2px; }',
       '@keyframes xmasBannerFall {',
-      '  0% { transform: translateY(-14px) translateX(0px); opacity: 0; }',
-      '  12% { opacity: 0.85; }',
-      '  86% { opacity: 0.65; }',
-      '  100% { transform: translateY(255px) translateX(18px); opacity: 0; }',
+      '  0% { transform: translateY(-20px) translateX(0px) rotate(0deg); opacity: 0; }',
+      '  12% { opacity: 0.9; }',
+      '  86% { opacity: 0.72; }',
+      '  100% { transform: translateY(255px) translateX(22px) rotate(140deg); opacity: 0; }',
       '}',
       '.xmas-snow-dot {',
       '  position: absolute;',
-      '  top: -12px;',
+      '  top: -18px;',
       '  border-radius: 999px;',
       '  pointer-events: none;',
       '  animation-name: xmasBannerFall;',
       '  animation-timing-function: linear;',
       '  animation-iteration-count: infinite;',
+      '}',
+      '.xmas-snow-glyph {',
+      '  position: absolute;',
+      '  top: -22px;',
+      '  line-height: 1;',
+      '  user-select: none;',
+      '  pointer-events: none;',
+      '  animation-name: xmasBannerFall;',
+      '  animation-timing-function: linear;',
+      '  animation-iteration-count: infinite;',
+      '  text-shadow: 0 1px 6px rgba(224, 242, 254, 0.45);',
       '}',
       '.xmas-page-snow {',
       '  position: fixed;',
@@ -196,35 +226,47 @@
       '  z-index: 40;',
       '}',
       '@keyframes xmasPageFall {',
-      '  0% { transform: translateY(-20px) translateX(0px) rotate(0deg); opacity: 0; }',
-      '  10% { opacity: 0.48; }',
-      '  88% { opacity: 0.36; }',
-      '  100% { transform: translateY(105vh) translateX(26px) rotate(220deg); opacity: 0; }',
+      '  0% { transform: translateY(-28px) translateX(0px) rotate(0deg); opacity: 0; }',
+      '  10% { opacity: 0.68; }',
+      '  86% { opacity: 0.56; }',
+      '  100% { transform: translateY(106vh) translateX(34px) rotate(220deg); opacity: 0; }',
       '}',
       '.xmas-page-flake {',
       '  position: absolute;',
-      '  top: -18px;',
-      '  color: #cbd5e1;',
+      '  top: -26px;',
+      '  color: #7dd3fc;',
+      '  line-height: 1;',
       '  user-select: none;',
       '  pointer-events: none;',
       '  animation-name: xmasPageFall;',
       '  animation-timing-function: linear;',
       '  animation-iteration-count: infinite;',
-      '  text-shadow: 0 1px 4px rgba(15, 23, 42, 0.14);',
+      '  text-shadow: 0 1px 5px rgba(14, 165, 233, 0.25);',
       '}',
-      'body.dark-mode .xmas-page-flake { color: #e2e8f0; text-shadow: 0 0 6px rgba(255, 255, 255, 0.18); }',
+      'body.dark-mode .xmas-page-flake { color: #e0f2fe; text-shadow: 0 0 8px rgba(224, 242, 254, 0.35); }',
       'body.xmas-snow-off .xmas-snow-dot,',
+      'body.xmas-snow-off .xmas-snow-glyph,',
       'body.xmas-snow-off .xmas-page-snow { display: none !important; }',
       '.xmas-snow-btn {',
-      '  background: rgba(253, 230, 138, 0.22) !important;',
-      '  border: 1px solid rgba(253, 230, 138, 0.42) !important;',
-      '  color: #fef3c7 !important;',
+      '  display: inline-flex;',
+      '  align-items: center;',
+      '  gap: 5px;',
+      '  padding: 5px 12px;',
+      '  border-radius: 999px;',
+      '  font-size: 12px;',
+      '  font-weight: 600;',
+      '  cursor: pointer;',
+      '  background: rgba(253, 230, 138, 0.18);',
+      '  border: 1px solid rgba(253, 230, 138, 0.45);',
+      '  color: #fef3c7;',
       '  white-space: nowrap;',
+      '  transition: background 0.2s, opacity 0.2s;',
       '}',
+      '.xmas-snow-btn:hover { background: rgba(253, 230, 138, 0.3); }',
       'body.xmas-snow-off .xmas-snow-btn {',
-      '  background: rgba(255, 255, 255, 0.14) !important;',
-      '  border-color: rgba(255, 255, 255, 0.25) !important;',
-      '  color: rgba(255, 255, 255, 0.78) !important;',
+      '  background: rgba(255, 255, 255, 0.12);',
+      '  border-color: rgba(255, 255, 255, 0.28);',
+      '  color: rgba(255, 255, 255, 0.78);',
       '}',
       '.xmas-season-badge {',
       '  display: inline-flex;',
@@ -314,14 +356,15 @@
       '}',
       '@media (max-width: 1180px) {',
       '  .xmas-ornaments { display: none !important; }',
-      '  .xmas-greeting-pill { font-size: 11px; padding: 4px 10px; max-width: 92%; }',
+      '  .xmas-greeting-pill { font-size: 11px; padding: 4px 10px; }',
+      '  .xmas-snow-btn { font-size: 11px; padding: 4px 10px; }',
       '  .xmas-santa-hat { top: -18px; right: -16px; width: 40px; height: 40px; }',
       '  .xmas-pine-horizon { height: 38px; opacity: 0.13; }',
       '  .xmas-thi-chip { display: none !important; }',
       '}',
       '@media (prefers-reduced-motion: reduce) {',
-      '  .xmas-bulb, .xmas-ornament-cluster, .xmas-snow-dot, .xmas-page-flake { animation: none !important; }',
-      '  .xmas-snow-dot, .xmas-page-snow { display: none !important; }',
+      '  .xmas-bulb-dot, .xmas-ornament-cluster, .xmas-snow-dot, .xmas-snow-glyph, .xmas-page-flake { animation: none !important; }',
+      '  .xmas-snow-dot, .xmas-snow-glyph, .xmas-page-snow { display: none !important; }',
       '}'
     ].join('\n');
     document.head.appendChild(style);
@@ -350,17 +393,20 @@
     var colors = ['#fde68a', '#fef3c7', '#fbbf24', '#e0f2fe'];
     var bulbs = pts.map(function (p, i) {
       var c = colors[i % colors.length];
-      var cls = 'xmas-bulb b' + ((i % 4) + 1);
+      var cls = 'xmas-bulb-dot b' + ((i % 4) + 1);
+      var leftPct = (p[0] / 10).toFixed(2);
+      var topPx = p[1] + 3;
       return (
-        '<circle class="' + cls + '" cx="' + p[0] + '" cy="' + (p[1] + 4) + '" r="7.5" fill="' + c + '" opacity="0.24"/>' +
-        '<circle class="' + cls + '" cx="' + p[0] + '" cy="' + (p[1] + 4) + '" r="3.1" fill="' + c + '"/>'
+        '<span class="' + cls + '" style="left:' + leftPct + '%;top:' + topPx + 'px;background:' + c + ';box-shadow:0 0 8px 3px ' + c + '66;"></span>'
       );
     }).join('');
     return (
-      '<svg class="xmas-lights-svg" viewBox="0 0 1000 44" preserveAspectRatio="none" aria-hidden="true">' +
-        '<path d="M0,4 Q125,30 250,8 T500,10 T750,8 T1000,4" fill="none" stroke="rgba(255,255,255,0.28)" stroke-width="1.3"/>' +
+      '<div class="xmas-lights-wrap" aria-hidden="true">' +
+        '<svg class="xmas-lights-svg" viewBox="0 0 1000 44" preserveAspectRatio="none">' +
+          '<path d="M0,4 Q125,30 250,8 T500,10 T750,8 T1000,4" fill="none" stroke="rgba(255,255,255,0.28)" stroke-width="1.3"/>' +
+        '</svg>' +
         bulbs +
-      '</svg>'
+      '</div>'
     );
   }
 
@@ -423,14 +469,21 @@
 
   function createBannerSnowHtml(count) {
     var html = '';
+    var glyphs = ['❄', '❅', '❆'];
     for (var i = 0; i < count; i++) {
-      var size = (i % 4 === 0) ? 5 : (i % 3 === 0 ? 4 : 3);
-      var left = (i * 37 + 9) % 100;
-      var color = (i % 6 === 0) ? 'rgba(253, 230, 138, 0.78)' : 'rgba(255, 255, 255, 0.8)';
-      var dur = (5.4 + (i % 5) * 1.35).toFixed(2);
+      var left = (i * 37 + 9) % 98;
+      var color = (i % 6 === 0) ? 'rgba(253, 230, 138, 0.86)' : 'rgba(255, 255, 255, 0.9)';
+      var dur = (5.8 + (i % 5) * 1.4).toFixed(2);
       var delay = (-1 * (i * 0.65)).toFixed(2);
-      var blur = size >= 5 ? 'filter:blur(0.6px);' : '';
-      html += '<span class="xmas-snow-dot" style="left:' + left + '%;width:' + size + 'px;height:' + size + 'px;background:' + color + ';animation-duration:' + dur + 's;animation-delay:' + delay + 's;' + blur + '"></span>';
+      if (i % 2 === 0) {
+        var fontSize = 10 + (i % 5) * 2; // 10, 12, 14, 16, 18px
+        var glyph = glyphs[(i / 2) % glyphs.length];
+        html += '<span class="xmas-snow-glyph" style="left:' + left + '%;font-size:' + fontSize + 'px;color:' + color + ';animation-duration:' + dur + 's;animation-delay:' + delay + 's;">' + glyph + '</span>';
+      } else {
+        var size = 5 + (i % 4); // 5, 6, 7, 8px bokeh dot
+        var blur = size >= 7 ? 'filter:blur(0.7px);' : '';
+        html += '<span class="xmas-snow-dot" style="left:' + left + '%;width:' + size + 'px;height:' + size + 'px;background:' + color + ';animation-duration:' + dur + 's;animation-delay:' + delay + 's;' + blur + '"></span>';
+      }
     }
     return html;
   }
@@ -441,15 +494,16 @@
     wrap.id = 'xmas-page-snow';
     wrap.className = 'xmas-page-snow';
     wrap.setAttribute('aria-hidden', 'true');
-    var glyphs = ['❄', '•', '✦', '❄', '•'];
+    var glyphs = ['❄', '❅', '❆', '✦'];
     var html = '';
     for (var i = 0; i < count; i++) {
-      var left = (i * 29 + 7) % 98;
-      var size = (i % 3 === 0) ? 14 : (i % 2 === 0 ? 11 : 9);
-      var dur = (11 + (i % 5) * 2.4).toFixed(2);
-      var delay = (-1 * (i * 1.4)).toFixed(2);
+      var left = (i * 29 + 5) % 97;
+      var size = 15 + (i % 4) * 3; // 15, 18, 21, 24px
+      var dur = (11.5 + (i % 5) * 2.3).toFixed(2);
+      var delay = (-1 * (i * 1.3)).toFixed(2);
       var g = glyphs[i % glyphs.length];
-      html += '<span class="xmas-page-flake" style="left:' + left + '%;font-size:' + size + 'px;animation-duration:' + dur + 's;animation-delay:' + delay + 's;">' + g + '</span>';
+      var colorStyle = g === '✦' ? '' : (i % 2 === 0 ? 'color:#7dd3fc;' : 'color:#93c5fd;');
+      html += '<span class="xmas-page-flake" style="left:' + left + '%;font-size:' + size + 'px;' + colorStyle + 'animation-duration:' + dur + 's;animation-delay:' + delay + 's;">' + g + '</span>';
     }
     wrap.innerHTML = html;
     document.body.appendChild(wrap);
@@ -532,7 +586,7 @@
         createLightsSvg() +
         createOrnamentsHtml() +
         createPineHorizonSvg() +
-        createBannerSnowHtml(isMobile ? 12 : 22);
+        createBannerSnowHtml(isMobile ? 12 : 24);
       banner.insertBefore(backdrop, banner.firstChild);
     }
 
@@ -546,17 +600,34 @@
       logoWrap.insertAdjacentHTML('beforeend', createSantaHatSvg('xmas-santa-hat'));
     }
 
-    // Insert champagne greeting pill right beneath slogan <p>
-    if (!banner.querySelector('.xmas-greeting-pill')) {
+    // Insert champagne greeting pill + collision-free snow toggle row beneath slogan <p>
+    if (!banner.querySelector('.xmas-greeting-row')) {
       var slogan = banner.querySelector(':scope > p');
       if (slogan) {
+        var row = document.createElement('div');
+        row.className = 'xmas-greeting-row';
+
         var pill = document.createElement('div');
         pill.className = 'xmas-greeting-pill';
         pill.innerHTML =
           '<span class="xmas-greeting-star" aria-hidden="true">✦</span>' +
           '<span>Merry Christmas 2026 • Chúc các bạn ôn thi bứt phá 990+</span>' +
           '<span class="xmas-greeting-star" aria-hidden="true">✦</span>';
-        slogan.parentNode.insertBefore(pill, slogan.nextSibling);
+
+        var btn = document.createElement('button');
+        btn.type = 'button';
+        btn.id = 'xmas-snow-toggle';
+        btn.className = 'xmas-snow-btn';
+        btn.title = 'Bật / Tắt tuyết rơi Giáng Sinh';
+        btn.onclick = function () {
+          var nextOff = localStorage.getItem(SNOW_STORAGE_KEY) !== '0';
+          localStorage.setItem(SNOW_STORAGE_KEY, nextOff ? '0' : '1');
+          syncSnowState();
+        };
+
+        row.appendChild(pill);
+        row.appendChild(btn);
+        slogan.parentNode.insertBefore(row, slogan.nextSibling);
       }
     }
 
@@ -568,24 +639,8 @@
       banner.parentNode.insertBefore(frostBar, banner.nextSibling);
     }
 
-    // Compact snow toggle button placed cleanly inside .history-wrapper row (no overlap)
-    var histRow = banner.querySelector('.history-wrapper > div');
-    if (histRow && !document.getElementById('xmas-snow-toggle')) {
-      var btn = document.createElement('button');
-      btn.type = 'button';
-      btn.id = 'xmas-snow-toggle';
-      btn.className = 'btn-history-toggle xmas-snow-btn';
-      btn.title = 'Bật / Tắt tuyết rơi Giáng Sinh';
-      btn.onclick = function () {
-        var nextOff = localStorage.getItem(SNOW_STORAGE_KEY) !== '0';
-        localStorage.setItem(SNOW_STORAGE_KEY, nextOff ? '0' : '1');
-        syncSnowState();
-      };
-      histRow.appendChild(btn);
-    }
-
-    // Subtle page-wide ambient snowfall
-    mountPageSnow(isMobile ? 6 : 12);
+    // Larger ambient page-wide snowfall
+    mountPageSnow(isMobile ? 8 : 16);
     syncSnowState();
 
     // First .year-section (ETS 2027) festive pill & low-opacity corner snowflake watermark
