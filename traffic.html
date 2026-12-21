@@ -254,6 +254,349 @@
       background: var(--accent-soft);
       color: var(--accent);
     }
+
+    /* YouTube Creator Studio Analytics */
+    .studio-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 300px;
+      gap: 16px;
+      margin-bottom: 18px;
+      align-items: stretch;
+    }
+    @media (max-width: 980px) {
+      .studio-grid { grid-template-columns: 1fr; }
+    }
+    .studio-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .studio-head {
+      padding: 16px 20px 12px;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .studio-title {
+      margin: 0;
+      font-size: 17px;
+      font-weight: 800;
+      color: var(--text);
+      line-height: 1.3;
+    }
+    .studio-subtitle {
+      margin-top: 3px;
+      font-size: 12px;
+      color: var(--soft);
+      font-weight: 600;
+    }
+    .studio-ranges {
+      display: inline-flex;
+      background: var(--card-sub);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 3px;
+      gap: 2px;
+    }
+    .studio-range-btn {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-family: inherit;
+      transition: background 0.15s, color 0.15s;
+    }
+    .studio-range-btn:hover { color: var(--text); background: var(--accent-soft); }
+    .studio-range-btn.active {
+      background: var(--card);
+      color: var(--accent);
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.12);
+    }
+    .studio-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      background: var(--card-sub);
+    }
+    @media (max-width: 560px) {
+      .studio-tabs { grid-template-columns: 1fr; }
+    }
+    .studio-tab {
+      border: none;
+      border-top: 3px solid transparent;
+      border-right: 1px solid var(--border);
+      background: transparent;
+      padding: 12px 14px;
+      text-align: center;
+      cursor: pointer;
+      font-family: inherit;
+      color: var(--muted);
+      transition: background 0.15s, border-color 0.15s;
+    }
+    .studio-tab:last-child { border-right: none; }
+    @media (max-width: 560px) {
+      .studio-tab { border-right: none; border-bottom: 1px solid var(--border); text-align: left; }
+      .studio-tab:last-child { border-bottom: none; }
+    }
+    .studio-tab:hover { background: var(--card); }
+    .studio-tab.active {
+      background: var(--card);
+      color: var(--text);
+    }
+    .studio-tab.active[data-metric="views"] { border-top-color: #0ea5e9; }
+    .studio-tab.active[data-metric="visitors"] { border-top-color: #6366f1; }
+    .studio-tab.active[data-metric="devices"] { border-top-color: #10b981; }
+    .studio-tab-lbl {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--soft);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+    @media (max-width: 560px) {
+      .studio-tab-lbl { justify-content: flex-start; }
+    }
+    .studio-tab-val {
+      font-size: 21px;
+      font-weight: 800;
+      color: var(--text);
+      margin-top: 2px;
+      line-height: 1.2;
+    }
+    .studio-tab-sub {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--soft);
+      margin-top: 2px;
+    }
+    .dot-swatch {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      display: inline-block;
+      flex-shrink: 0;
+    }
+    .studio-chart-body {
+      padding: 16px 18px 14px;
+      position: relative;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .studio-svg-wrap {
+      position: relative;
+      width: 100%;
+      touch-action: pan-y;
+      user-select: none;
+    }
+    .studio-svg {
+      display: block;
+      width: 100%;
+      height: auto;
+      overflow: visible;
+    }
+    .studio-tooltip {
+      position: absolute;
+      top: 10px;
+      left: 0;
+      z-index: 10;
+      min-width: 196px;
+      max-width: 248px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      box-shadow: 0 12px 30px -8px rgba(15, 23, 42, 0.25);
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.12s ease;
+      font-size: 12px;
+    }
+    .studio-tooltip.show { opacity: 1; }
+    .studio-tt-title { font-weight: 800; color: var(--text); margin-bottom: 6px; font-size: 12px; }
+    .studio-tt-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin: 3px 0;
+      color: var(--muted);
+      font-weight: 600;
+    }
+    .studio-tt-row b { color: var(--text); font-weight: 800; }
+    .studio-tt-delta {
+      margin-top: 6px;
+      padding-top: 5px;
+      border-top: 1px dashed var(--border);
+      font-size: 11px;
+      font-weight: 700;
+    }
+    .studio-tt-delta.up { color: #059669; }
+    .studio-tt-delta.down { color: #dc2626; }
+    .studio-tt-delta.flat { color: var(--soft); }
+    .studio-foot {
+      margin-top: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--soft);
+    }
+    .studio-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--card-sub);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 11.5px;
+      font-weight: 700;
+    }
+
+    /* Realtime 48h Card */
+    .rt-card {
+      padding: 16px 18px;
+      gap: 12px;
+    }
+    .rt-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .rt-title {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--text);
+      margin: 0;
+    }
+    .rt-live {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: #059669;
+    }
+    body.dark .rt-live { color: #34d399; }
+    .rt-pulse {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: #10b981;
+      box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.6);
+      animation: rtPulse 1.8s infinite;
+    }
+    @keyframes rtPulse {
+      0% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.6); }
+      70% { box-shadow: 0 0 0 7px rgba(16, 185, 129, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+    }
+    .rt-block {
+      border-top: 1px solid var(--border);
+      padding-top: 11px;
+    }
+    .rt-big {
+      font-size: 26px;
+      font-weight: 800;
+      color: var(--text);
+      line-height: 1.15;
+    }
+    .rt-lbl {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--soft);
+      margin-top: 2px;
+    }
+    .rt-readout {
+      margin-top: 6px;
+      min-height: 18px;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: #0284c7;
+    }
+    body.dark .rt-readout { color: #38bdf8; }
+    .rt-bars {
+      display: flex;
+      align-items: flex-end;
+      gap: 2px;
+      height: 76px;
+      margin-top: 6px;
+      padding: 4px 0 2px;
+      border-bottom: 1px solid var(--border);
+    }
+    .rt-bar-hit {
+      flex: 1;
+      height: 100%;
+      display: flex;
+      align-items: flex-end;
+      cursor: pointer;
+      min-width: 0;
+    }
+    .rt-bar {
+      width: 100%;
+      background: #0ea5e9;
+      opacity: 0.78;
+      border-radius: 2px 2px 0 0;
+      min-height: 2px;
+      transition: opacity 0.1s, background 0.1s;
+    }
+    .rt-bar-hit:hover .rt-bar,
+    .rt-bar-hit.active .rt-bar {
+      background: #0284c7;
+      opacity: 1;
+    }
+    .rt-axis {
+      display: flex;
+      justify-content: space-between;
+      font-size: 10.5px;
+      font-weight: 600;
+      color: var(--soft);
+      margin-top: 4px;
+    }
+    .rt-top-list {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      margin-top: 8px;
+    }
+    .rt-top-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 12px;
+    }
+    .rt-top-name {
+      color: var(--muted);
+      font-weight: 600;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .rt-top-cnt {
+      font-weight: 800;
+      color: var(--text);
+      flex-shrink: 0;
+    }
   </style>
 </head>
 <body>
@@ -340,6 +683,530 @@
         return isNaN(dFb.getTime()) ? null : dFb;
       }
 
+      var nfVi = new Intl.NumberFormat('vi-VN');
+      function fmtNum(n) {
+        var x = Number(n);
+        if (!isFinite(x)) return '0';
+        return nfVi.format(Math.round(x));
+      }
+      function fmtDec(n) {
+        var x = Number(n);
+        if (!isFinite(x)) return '0';
+        return x.toFixed(1).replace('.', ',');
+      }
+
+      var studioState = {
+        range: '14d', // '24h' | '7d' | '14d' | '30d'
+        metric: 'views' // 'views' | 'visitors' | 'devices'
+      };
+
+      function niceCeiling(val) {
+        var v = Math.max(4, Math.ceil(Number(val) || 0));
+        if (v <= 8) return 8;
+        if (v <= 12) return 12;
+        if (v <= 20) return 20;
+        var mag = Math.pow(10, Math.floor(Math.log10(v)));
+        var norm = v / mag;
+        var step = norm <= 1.2 ? 1.2 : norm <= 1.6 ? 1.6 : norm <= 2 ? 2 : norm <= 2.4 ? 2.4 : norm <= 3 ? 3 : norm <= 4 ? 4 : norm <= 6 ? 6 : norm <= 8 ? 8 : 10;
+        return Math.ceil(step * mag / 4) * 4;
+      }
+
+      function buildMonotonePath(pts, baseY, topY) {
+        if (!pts.length) return '';
+        if (pts.length === 1) return 'M ' + pts[0].x.toFixed(2) + ' ' + pts[0].y.toFixed(2);
+        var n = pts.length;
+        var dx = [], dy = [], m = [], t = [];
+        for (var i = 0; i < n - 1; i++) {
+          dx.push(pts[i + 1].x - pts[i].x);
+          dy.push(pts[i + 1].y - pts[i].y);
+          m.push(dx[i] === 0 ? 0 : dy[i] / dx[i]);
+        }
+        t.push(m[0]);
+        for (var j = 1; j < n - 1; j++) {
+          if (m[j - 1] * m[j] <= 0) {
+            t.push(0);
+          } else {
+            t.push((m[j - 1] + m[j]) / 2);
+          }
+        }
+        t.push(m[n - 2]);
+        for (var k = 0; k < n - 1; k++) {
+          if (m[k] === 0) {
+            t[k] = 0;
+            t[k + 1] = 0;
+          } else {
+            var a = t[k] / m[k];
+            var b = t[k + 1] / m[k];
+            var s = a * a + b * b;
+            if (s > 9) {
+              var tau = 3 / Math.sqrt(s);
+              t[k] = tau * a * m[k];
+              t[k + 1] = tau * b * m[k];
+            }
+          }
+        }
+        var clampY = function (y) { return Math.min(baseY, Math.max(topY, y)); };
+        var d = 'M ' + pts[0].x.toFixed(2) + ' ' + clampY(pts[0].y).toFixed(2);
+        for (var p = 0; p < n - 1; p++) {
+          var h = dx[p] / 3;
+          var cp1x = pts[p].x + h;
+          var cp1y = clampY(pts[p].y + t[p] * h);
+          var cp2x = pts[p + 1].x - h;
+          var cp2y = clampY(pts[p + 1].y - t[p + 1] * h);
+          d += ' C ' + cp1x.toFixed(2) + ' ' + cp1y.toFixed(2) + ', ' + cp2x.toFixed(2) + ' ' + cp2y.toFixed(2) + ', ' + pts[p + 1].x.toFixed(2) + ' ' + clampY(pts[p + 1].y).toFixed(2);
+        }
+        return d;
+      }
+
+      function buildAreaPath(linePath, pts, baseY) {
+        if (!pts.length) return '';
+        if (pts.length === 1) return '';
+        return linePath + ' L ' + pts[pts.length - 1].x.toFixed(2) + ' ' + baseY.toFixed(2) + ' L ' + pts[0].x.toFixed(2) + ' ' + baseY.toFixed(2) + ' Z';
+      }
+
+      function formatShortDay(isoDate) {
+        var parts = String(isoDate || '').split('-');
+        if (parts.length !== 3) return String(isoDate || '');
+        return Number(parts[2]) + '/' + Number(parts[1]);
+      }
+
+      function formatFullDay(isoDate) {
+        var parts = String(isoDate || '').split('-');
+        if (parts.length !== 3) return String(isoDate || '');
+        return Number(parts[2]) + '/' + Number(parts[1]) + '/' + parts[0];
+      }
+
+      function getSeriesPoints(data, range) {
+        var now = new Date();
+        if (range === '24h') {
+          var hMap = {};
+          (Array.isArray(data.hourly) ? data.hourly : []).forEach(function (h) {
+            if (h && h.bucket) hMap[h.bucket] = h;
+            else if (h && h.hour) hMap[h.hour] = h;
+          });
+          var out = [];
+          for (var i = 23; i >= 0; i--) {
+            var dt = new Date(now.getTime() - i * 3600000);
+            var hh = String(dt.getHours()).padStart(2, '0');
+            var bKey = dayKeyLocal(dt) + ' ' + hh + ':00';
+            var hKey = hh + ':00';
+            var row = hMap[bKey] || hMap[hKey] || null;
+            out.push({
+              axis: (i === 0 || i % 4 === 0) ? (hh + 'h') : '',
+              label: hh + ':00 ' + dt.getDate() + '/' + (dt.getMonth() + 1),
+              count: Number(row && row.count) || 0,
+              visitors: Number(row && row.visitors) || 0,
+              desktop: Number(row && row.desktop) || 0,
+              mobile: Number(row && row.mobile) || 0
+            });
+          }
+          return out;
+        }
+        var nDays = range === '7d' ? 7 : range === '30d' ? 30 : 14;
+        var dMap = {};
+        (Array.isArray(data.daily) ? data.daily : []).forEach(function (d) {
+          if (d && d.date) dMap[d.date] = d;
+        });
+        var dailyOut = [];
+        for (var j = nDays - 1; j >= 0; j--) {
+          var dObj = new Date(now.getFullYear(), now.getMonth(), now.getDate() - j);
+          var dk = dayKeyLocal(dObj);
+          var dRow = dMap[dk] || null;
+          var shortLbl = dObj.getDate() + '/' + (dObj.getMonth() + 1);
+          var showStep = nDays === 30 ? 5 : nDays === 14 ? 2 : 1;
+          var showAxis = (j === 0 || j === nDays - 1 || (nDays - 1 - j) % showStep === 0);
+          dailyOut.push({
+            axis: showAxis ? shortLbl : '',
+            label: formatFullDay(dk),
+            count: Number(dRow && dRow.count) || 0,
+            visitors: Number(dRow && dRow.visitors) || 0,
+            desktop: Number(dRow && dRow.desktop) || 0,
+            mobile: Number(dRow && dRow.mobile) || 0
+          });
+        }
+        return dailyOut;
+      }
+
+      function getHourly48Series(data) {
+        if (Array.isArray(data.hourly48) && data.hourly48.length) {
+          return data.hourly48.map(function (h) {
+            return {
+              label: h.label || h.hour || '',
+              count: Number(h.count) || 0
+            };
+          });
+        }
+        return (Array.isArray(data.hourly) ? data.hourly : []).map(function (h) {
+          return {
+            label: h.hour || '',
+            count: Number(h.count) || 0
+          };
+        });
+      }
+
+      function mountStudioChart(host, data) {
+        var sm = data.summary || {};
+        var range = studioState.range;
+        var metric = studioState.metric;
+        var series = getSeriesPoints(data, range);
+        var is24h = range === '24h';
+        var rangeText = is24h ? '24 giờ qua' : (range === '7d' ? '7 ngày qua' : range === '30d' ? '30 ngày qua' : '14 ngày qua');
+        var unitText = is24h ? 'giờ' : 'ngày';
+
+        var totalViews = series.reduce(function (s, p) { return s + p.count; }, 0);
+        var avgViews = totalViews / Math.max(1, series.length);
+        var totalDesk = series.reduce(function (s, p) { return s + p.desktop; }, 0);
+        var totalMob = series.reduce(function (s, p) { return s + p.mobile; }, 0);
+        var totalDev = totalDesk + totalMob;
+        var deskShare = totalDev > 0 ? Math.round((totalDesk / totalDev) * 100) : 0;
+        var mobShare = totalDev > 0 ? (100 - deskShare) : 0;
+
+        var visitorSum = series.reduce(function (s, p) { return s + p.visitors; }, 0);
+        var hasVisitorBreakdown = visitorSum > 0;
+        var headlineVisitors = range === '30d' ? (Number(sm.uniqueVisitors) || visitorSum) : visitorSum;
+        var avgVisitors = visitorSum / Math.max(1, series.length);
+
+        var peakPoint = series.reduce(function (best, p) {
+          var pv = metric === 'visitors' ? p.visitors : metric === 'devices' ? (p.desktop + p.mobile) : p.count;
+          var bv = metric === 'visitors' ? best.visitors : metric === 'devices' ? (best.desktop + best.mobile) : best.count;
+          return pv > bv ? p : best;
+        }, series[0] || { label: '', count: 0, visitors: 0, desktop: 0, mobile: 0 });
+
+        var headlineHtml = '';
+        if (metric === 'views') {
+          headlineHtml = 'Website đạt <span style="color:#0284c7;">' + fmtNum(totalViews) + ' lượt xem</span> trong ' + rangeText;
+        } else if (metric === 'visitors') {
+          headlineHtml = range === '30d'
+            ? 'Có <span style="color:#4f46e5;">' + fmtNum(headlineVisitors) + ' người dùng duy nhất</span> trong 30 ngày qua'
+            : 'Tổng <span style="color:#4f46e5;">' + fmtNum(visitorSum) + ' lượt người/' + unitText + '</span> trong ' + rangeText;
+        } else {
+          headlineHtml = 'Desktop chiếm <span style="color:#0284c7;">' + deskShare + '%</span> • Mobile chiếm <span style="color:#059669;">' + mobShare + '%</span> (' + rangeText + ')';
+        }
+
+        // SVG geometry
+        var W = 760, H = 268;
+        var padL = 16, padR = 54, padT = 18, padB = 34;
+        var plotW = W - padL - padR;
+        var plotH = H - padT - padB;
+        var baseY = padT + plotH;
+
+        var valuesForMax = [];
+        series.forEach(function (p) {
+          if (metric === 'views') valuesForMax.push(p.count);
+          else if (metric === 'visitors') valuesForMax.push(p.visitors);
+          else { valuesForMax.push(p.desktop); valuesForMax.push(p.mobile); }
+        });
+        var rawMax = Math.max.apply(null, valuesForMax.concat([0]));
+        var yMax = niceCeiling(rawMax);
+        var xAt = function (idx) {
+          if (series.length <= 1) return padL + plotW / 2;
+          return padL + (idx / (series.length - 1)) * plotW;
+        };
+        var yAt = function (val) {
+          var v = Math.max(0, Number(val) || 0);
+          return baseY - (v / yMax) * plotH;
+        };
+
+        var primaryPts = series.map(function (p, i) {
+          return { x: xAt(i), y: yAt(metric === 'visitors' ? p.visitors : metric === 'devices' ? p.desktop : p.count) };
+        });
+        var secondaryPts = metric === 'devices' ? series.map(function (p, i) {
+          return { x: xAt(i), y: yAt(p.mobile) };
+        }) : [];
+
+        var primaryColor = metric === 'visitors' ? '#6366f1' : '#0ea5e9';
+        var secondaryColor = '#10b981';
+        var line1 = buildMonotonePath(primaryPts, baseY, padT);
+        var area1 = buildAreaPath(line1, primaryPts, baseY);
+        var line2 = secondaryPts.length ? buildMonotonePath(secondaryPts, baseY, padT) : '';
+        var area2 = secondaryPts.length ? buildAreaPath(line2, secondaryPts, baseY) : '';
+
+        var avgRefVal = metric === 'views' ? avgViews : metric === 'visitors' ? avgVisitors : 0;
+        var showAvg = metric !== 'devices' && avgRefVal > 0 && rawMax > 0;
+        var avgY = yAt(avgRefVal);
+
+        // Gridlines & right Y-axis labels
+        var ticks = 4;
+        var gridSvg = '';
+        for (var ti = 0; ti <= ticks; ti++) {
+          var tv = Math.round((yMax / ticks) * ti);
+          var ty = yAt(tv);
+          gridSvg +=
+            '<line x1="' + padL + '" y1="' + ty.toFixed(1) + '" x2="' + (W - padR) + '" y2="' + ty.toFixed(1) + '" stroke="var(--border)" stroke-width="1" />' +
+            '<text x="' + (W - padR + 8) + '" y="' + (ty + 4).toFixed(1) + '" fill="var(--soft)" font-size="11" font-weight="600">' + fmtNum(tv) + '</text>';
+        }
+
+        // X-axis labels
+        var xAxisSvg = series.map(function (p, i) {
+          if (!p.axis) return '';
+          var anchor = i === 0 ? 'start' : (i === series.length - 1 ? 'end' : 'middle');
+          return '<text x="' + xAt(i).toFixed(1) + '" y="' + (H - 10) + '" text-anchor="' + anchor + '" fill="var(--soft)" font-size="11" font-weight="600">' + escapeHtml(p.axis) + '</text>';
+        }).join('');
+
+        // Points SVG (only subtle markers for short series or single point)
+        var staticDots = '';
+        if (series.length <= 14) {
+          staticDots += primaryPts.map(function (pt) {
+            return '<circle cx="' + pt.x.toFixed(1) + '" cy="' + pt.y.toFixed(1) + '" r="2.6" fill="' + primaryColor + '" stroke="var(--card)" stroke-width="1.2" />';
+          }).join('');
+          if (secondaryPts.length) {
+            staticDots += secondaryPts.map(function (pt) {
+              return '<circle cx="' + pt.x.toFixed(1) + '" cy="' + pt.y.toFixed(1) + '" r="2.6" fill="' + secondaryColor + '" stroke="var(--card)" stroke-width="1.2" />';
+            }).join('');
+          }
+        }
+
+        var avgLineSvg = showAvg
+          ? '<line x1="' + padL + '" y1="' + avgY.toFixed(1) + '" x2="' + (W - padR) + '" y2="' + avgY.toFixed(1) + '" stroke="' + primaryColor + '" stroke-opacity="0.45" stroke-width="1.25" stroke-dasharray="5 5" />'
+          : '';
+
+        var peakLabel = metric === 'visitors'
+          ? (peakPoint.label + ': ' + fmtNum(peakPoint.visitors) + ' người')
+          : metric === 'devices'
+          ? (peakPoint.label + ': D ' + fmtNum(peakPoint.desktop) + ' • M ' + fmtNum(peakPoint.mobile))
+          : (peakPoint.label + ': ' + fmtNum(peakPoint.count) + ' lượt');
+
+        var avgPillText = metric === 'visitors'
+          ? (fmtDec(avgVisitors) + ' người/' + unitText)
+          : metric === 'devices'
+          ? ('D ' + deskShare + '% • M ' + mobShare + '%')
+          : (fmtDec(avgViews) + ' lượt/' + unitText);
+
+        // Realtime 48h sparkline
+        var h48 = getHourly48Series(data);
+        var h48Sum = sm.last_48h != null ? Number(sm.last_48h) : h48.reduce(function (s, x) { return s + x.count; }, 0);
+        var h48Max = Math.max(1, Math.max.apply(null, h48.map(function (x) { return x.count; }).concat([1])));
+        var rtBarsHtml = h48.map(function (b, idx) {
+          var pct = Math.max(b.count > 0 ? 6 : 2, Math.round((b.count / h48Max) * 100));
+          return '<div class="rt-bar-hit" data-rt-idx="' + idx + '" title="' + escapeHtml(b.label + ': ' + fmtNum(b.count) + ' lượt xem') + '"><div class="rt-bar" style="height:' + pct + '%"></div></div>';
+        }).join('');
+
+        var top3Html = (Array.isArray(data.topPages) ? data.topPages : []).slice(0, 3).map(function (p) {
+          return '<div class="rt-top-item"><span class="rt-top-name" title="' + escapeHtml(p.page) + '">' + escapeHtml(p.page) + '</span><span class="rt-top-cnt">' + fmtNum(p.count) + '</span></div>';
+        }).join('') || '<div class="rt-lbl">Chưa có dữ liệu</div>';
+
+        var subNoteVisitors = range === '30d'
+          ? ('TB ' + fmtDec(sm.avgViewsPerUser || (totalViews / Math.max(1, Number(sm.uniqueVisitors) || 1))) + ' lượt/người')
+          : (hasVisitorBreakdown ? ('TB ' + fmtDec(avgVisitors) + ' / ' + unitText) : 'Đang cập nhật');
+
+        host.innerHTML =
+          '<div class="studio-grid">' +
+            '<div class="studio-card">' +
+              '<div class="studio-head">' +
+                '<div>' +
+                  '<h3 class="studio-title">' + headlineHtml + '</h3>' +
+                  '<div class="studio-subtitle">Biểu đồ kiểu YouTube Creator Studio • Rê chuột lên đường biểu đồ để xem chi tiết từng ' + unitText + '</div>' +
+                '</div>' +
+                '<div class="studio-ranges" role="tablist" aria-label="Khoảng thời gian">' +
+                  ['24h', '7d', '14d', '30d'].map(function (rk) {
+                    var lbl = rk === '24h' ? '24 giờ' : rk === '7d' ? '7 ngày' : rk === '14d' ? '14 ngày' : '30 ngày';
+                    return '<button type="button" class="studio-range-btn' + (range === rk ? ' active' : '') + '" data-range="' + rk + '">' + lbl + '</button>';
+                  }).join('') +
+                '</div>' +
+              '</div>' +
+              '<div class="studio-tabs">' +
+                '<button type="button" class="studio-tab' + (metric === 'views' ? ' active' : '') + '" data-metric="views">' +
+                  '<div class="studio-tab-lbl"><span class="dot-swatch" style="background:#0ea5e9;"></span>Lượt xem (Views)</div>' +
+                  '<div class="studio-tab-val">' + fmtNum(totalViews) + '</div>' +
+                  '<div class="studio-tab-sub">TB ' + fmtDec(avgViews) + ' / ' + unitText + '</div>' +
+                '</button>' +
+                '<button type="button" class="studio-tab' + (metric === 'visitors' ? ' active' : '') + '" data-metric="visitors">' +
+                  '<div class="studio-tab-lbl"><span class="dot-swatch" style="background:#6366f1;"></span>Người dùng (Visitors)</div>' +
+                  '<div class="studio-tab-val">' + fmtNum(headlineVisitors) + '</div>' +
+                  '<div class="studio-tab-sub">' + subNoteVisitors + '</div>' +
+                '</button>' +
+                '<button type="button" class="studio-tab' + (metric === 'devices' ? ' active' : '') + '" data-metric="devices">' +
+                  '<div class="studio-tab-lbl"><span class="dot-swatch" style="background:#0ea5e9;"></span>Desktop vs <span class="dot-swatch" style="background:#10b981;"></span>Mobile</div>' +
+                  '<div class="studio-tab-val">' + deskShare + '% / ' + mobShare + '%</div>' +
+                  '<div class="studio-tab-sub">' + fmtNum(totalDesk) + ' D • ' + fmtNum(totalMob) + ' M</div>' +
+                '</button>' +
+              '</div>' +
+              '<div class="studio-chart-body">' +
+                '<div class="studio-svg-wrap" id="studioSvgWrap">' +
+                  '<svg class="studio-svg" id="studioSvg" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Biểu đồ lượt xem Windy TOEIC">' +
+                    '<defs>' +
+                      '<linearGradient id="ytGrad1" x1="0" y1="0" x2="0" y2="1">' +
+                        '<stop offset="0%" stop-color="' + primaryColor + '" stop-opacity="0.22" />' +
+                        '<stop offset="100%" stop-color="' + primaryColor + '" stop-opacity="0.01" />' +
+                      '</linearGradient>' +
+                      '<linearGradient id="ytGrad2" x1="0" y1="0" x2="0" y2="1">' +
+                        '<stop offset="0%" stop-color="' + secondaryColor + '" stop-opacity="0.16" />' +
+                        '<stop offset="100%" stop-color="' + secondaryColor + '" stop-opacity="0.01" />' +
+                      '</linearGradient>' +
+                    '</defs>' +
+                    gridSvg +
+                    avgLineSvg +
+                    (area1 ? '<path d="' + area1 + '" fill="url(#ytGrad1)" />' : '') +
+                    (area2 ? '<path d="' + area2 + '" fill="url(#ytGrad2)" />' : '') +
+                    (line1 ? '<path d="' + line1 + '" fill="none" stroke="' + primaryColor + '" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" />' : '') +
+                    (line2 ? '<path d="' + line2 + '" fill="none" stroke="' + secondaryColor + '" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />' : '') +
+                    staticDots +
+                    xAxisSvg +
+                    '<g id="studioHoverLayer" style="display:none;">' +
+                      '<line id="studioCrosshair" x1="0" y1="' + padT + '" x2="0" y2="' + baseY + '" stroke="var(--soft)" stroke-width="1.2" stroke-dasharray="4 4" />' +
+                      '<circle id="studioDot1Outer" cx="0" cy="0" r="8" fill="' + primaryColor + '" fill-opacity="0.2" />' +
+                      '<circle id="studioDot1" cx="0" cy="0" r="4.5" fill="' + primaryColor + '" stroke="var(--card)" stroke-width="2" />' +
+                      '<circle id="studioDot2Outer" cx="0" cy="0" r="7.5" fill="' + secondaryColor + '" fill-opacity="0.2" style="display:none;" />' +
+                      '<circle id="studioDot2" cx="0" cy="0" r="4.2" fill="' + secondaryColor + '" stroke="var(--card)" stroke-width="2" style="display:none;" />' +
+                    '</g>' +
+                  '</svg>' +
+                  '<div class="studio-tooltip" id="studioTooltip"></div>' +
+                '</div>' +
+                '<div class="studio-foot">' +
+                  '<div style="display:flex;gap:8px;flex-wrap:wrap;">' +
+                    '<span class="studio-pill">🏆 Cao nhất: <b style="color:var(--text);">' + escapeHtml(peakLabel) + '</b></span>' +
+                    '<span class="studio-pill">📊 Trung bình: <b style="color:var(--text);">' + escapeHtml(avgPillText) + '</b></span>' +
+                  '</div>' +
+                  (metric === 'visitors' && range !== '30d'
+                    ? '<span>Lưu ý: cộng dồn theo từng ' + unitText + ' (1 người vào nhiều ' + unitText + ' được tính mỗi ' + unitText + ').</span>'
+                    : (showAvg ? '<span>Đường nét đứt = mức trung bình</span>' : '<span>Xanh dương: Desktop • Xanh lá: Mobile</span>')) +
+                '</div>' +
+              '</div>' +
+            '</div>' +
+            '<div class="studio-card rt-card">' +
+              '<div class="rt-head">' +
+                '<h3 class="rt-title">Realtime</h3>' +
+                '<span class="rt-live"><span class="rt-pulse"></span>Cập nhật trực tiếp</span>' +
+              '</div>' +
+              '<div class="rt-block">' +
+                '<div class="rt-big">' + fmtNum(sm.online_5m || 0) + '</div>' +
+                '<div class="rt-lbl">Đang Online (5 phút qua)</div>' +
+              '</div>' +
+              '<div class="rt-block">' +
+                '<div class="rt-big">' + fmtNum(h48Sum) + '</div>' +
+                '<div class="rt-lbl">Lượt xem • 48 giờ qua</div>' +
+                '<div class="rt-readout" id="rtReadout">Rê chuột vào cột để xem theo giờ</div>' +
+                '<div class="rt-bars" id="rtBars">' + rtBarsHtml + '</div>' +
+                '<div class="rt-axis"><span>-48 giờ</span><span>Bây giờ</span></div>' +
+              '</div>' +
+              '<div class="rt-block">' +
+                '<div class="rt-lbl" style="font-weight:800;color:var(--muted);text-transform:uppercase;font-size:11px;">Top trang (30 ngày)</div>' +
+                '<div class="rt-top-list">' + top3Html + '</div>' +
+              '</div>' +
+            '</div>' +
+          '</div>';
+
+        // Range & metric listeners
+        host.querySelectorAll('.studio-range-btn').forEach(function (btn) {
+          btn.onclick = function () {
+            studioState.range = btn.getAttribute('data-range');
+            mountStudioChart(host, data);
+          };
+        });
+        host.querySelectorAll('.studio-tab').forEach(function (btn) {
+          btn.onclick = function () {
+            studioState.metric = btn.getAttribute('data-metric');
+            mountStudioChart(host, data);
+          };
+        });
+
+        // Realtime 48h hover readout
+        var rtReadout = host.querySelector('#rtReadout');
+        host.querySelectorAll('.rt-bar-hit').forEach(function (el) {
+          var showBar = function () {
+            var idx = Number(el.getAttribute('data-rt-idx'));
+            var item = h48[idx];
+            if (!item || !rtReadout) return;
+            host.querySelectorAll('.rt-bar-hit.active').forEach(function (a) { a.classList.remove('active'); });
+            el.classList.add('active');
+            rtReadout.textContent = item.label + ' — ' + fmtNum(item.count) + ' lượt xem';
+          };
+          el.addEventListener('pointerenter', showBar);
+          el.addEventListener('click', showBar);
+        });
+        var rtBars = host.querySelector('#rtBars');
+        if (rtBars && rtReadout) {
+          rtBars.addEventListener('pointerleave', function () {
+            host.querySelectorAll('.rt-bar-hit.active').forEach(function (a) { a.classList.remove('active'); });
+            rtReadout.textContent = 'Rê chuột vào cột để xem theo giờ';
+          });
+        }
+
+        // Main SVG hover crosshair & clamped tooltip
+        var svgWrap = host.querySelector('#studioSvgWrap');
+        var svgEl = host.querySelector('#studioSvg');
+        var hoverLayer = host.querySelector('#studioHoverLayer');
+        var crosshair = host.querySelector('#studioCrosshair');
+        var dot1 = host.querySelector('#studioDot1');
+        var dot1O = host.querySelector('#studioDot1Outer');
+        var dot2 = host.querySelector('#studioDot2');
+        var dot2O = host.querySelector('#studioDot2Outer');
+        var tooltip = host.querySelector('#studioTooltip');
+
+        if (svgWrap && svgEl && hoverLayer && tooltip && series.length > 0) {
+          var updateHover = function (clientX) {
+            var rect = svgEl.getBoundingClientRect();
+            if (!rect.width) return;
+            var svgX = ((clientX - rect.left) / rect.width) * W;
+            var clampedX = Math.max(padL, Math.min(padL + plotW, svgX));
+            var idx = series.length <= 1 ? 0 : Math.round(((clampedX - padL) / plotW) * (series.length - 1));
+            idx = Math.max(0, Math.min(series.length - 1, idx));
+            var item = series[idx];
+            var p1 = primaryPts[idx];
+            var p2 = secondaryPts[idx];
+
+            hoverLayer.style.display = '';
+            crosshair.setAttribute('x1', p1.x.toFixed(1));
+            crosshair.setAttribute('x2', p1.x.toFixed(1));
+            dot1.setAttribute('cx', p1.x.toFixed(1));
+            dot1.setAttribute('cy', p1.y.toFixed(1));
+            dot1O.setAttribute('cx', p1.x.toFixed(1));
+            dot1O.setAttribute('cy', p1.y.toFixed(1));
+
+            if (p2) {
+              dot2.style.display = '';
+              dot2O.style.display = '';
+              dot2.setAttribute('cx', p2.x.toFixed(1));
+              dot2.setAttribute('cy', p2.y.toFixed(1));
+              dot2O.setAttribute('cx', p2.x.toFixed(1));
+              dot2O.setAttribute('cy', p2.y.toFixed(1));
+            } else {
+              dot2.style.display = 'none';
+              dot2O.style.display = 'none';
+            }
+
+            var deltaHtml = '';
+            if (idx > 0) {
+              var prev = series[idx - 1];
+              var curVal = metric === 'visitors' ? item.visitors : item.count;
+              var prevVal = metric === 'visitors' ? prev.visitors : prev.count;
+              if (prevVal > 0) {
+                var pct = Math.round(((curVal - prevVal) / prevVal) * 100);
+                var cls = pct > 0 ? 'up' : pct < 0 ? 'down' : 'flat';
+                var arrow = pct > 0 ? '▲ +' : pct < 0 ? '▼ ' : '• ';
+                deltaHtml = '<div class="studio-tt-delta ' + cls + '">' + arrow + pct + '% so với ' + unitText + ' trước</div>';
+              } else if (curVal > 0) {
+                deltaHtml = '<div class="studio-tt-delta up">▲ Mới tăng từ 0</div>';
+              }
+            }
+
+            tooltip.innerHTML =
+              '<div class="studio-tt-title">' + escapeHtml(item.label) + '</div>' +
+              '<div class="studio-tt-row"><span><span class="dot-swatch" style="background:#0ea5e9;margin-right:5px;"></span>Lượt xem</span><b>' + fmtNum(item.count) + '</b></div>' +
+              '<div class="studio-tt-row"><span><span class="dot-swatch" style="background:#6366f1;margin-right:5px;"></span>Người dùng</span><b>' + fmtNum(item.visitors) + '</b></div>' +
+              '<div class="studio-tt-row"><span>Desktop</span><b>' + fmtNum(item.desktop) + '</b></div>' +
+              '<div class="studio-tt-row"><span><span class="dot-swatch" style="background:#10b981;margin-right:5px;"></span>Mobile</span><b>' + fmtNum(item.mobile) + '</b></div>' +
+              deltaHtml;
+            tooltip.classList.add('show');
+
+            var wrapW = svgWrap.clientWidth || rect.width;
+            var px = (p1.x / W) * rect.width;
+            var ttW = tooltip.offsetWidth || 210;
+            var left = px + 16;
+            if (left + ttW > wrapW - 6) left = px - ttW - 16;
+            left = Math.max(6, Math.min(wrapW - ttW - 6, left));
+            tooltip.style.left = left.toFixed(0) + 'px';
+          };
+
+          svgWrap.addEventListener('pointermove', function (e) { updateHover(e.clientX); });
+          svgWrap.addEventListener('pointerdown', function (e) { updateHover(e.clientX); });
+          svgWrap.addEventListener('pointerleave', function () {
+            hoverLayer.style.display = 'none';
+            tooltip.classList.remove('show');
+          });
+        }
+      }
+
       function render14DayBars(dayMap, isGreen) {
         var cols = [];
         var now = new Date();
@@ -364,35 +1231,6 @@
         }).join('') + '</div>';
       }
 
-      function render24HourBars(hourly) {
-        var cols = [];
-        var hourMap = {};
-        (Array.isArray(hourly) ? hourly : []).forEach(function (h) {
-          hourMap[h.hour] = h.count || 0;
-        });
-        var now = new Date();
-        for (var i = 23; i >= 0; i--) {
-          var d = new Date(now.getTime() - i * 3600000);
-          var lbl = String(d.getHours()).padStart(2, '0') + ':00';
-          cols.push({
-            label: lbl,
-            shortLabel: (i % 4 === 0 || i === 0) ? String(d.getHours()).padStart(2, '0') + 'h' : '',
-            count: hourMap[lbl] || 0
-          });
-        }
-        var maxV = Math.max(1, Math.max.apply(null, cols.map(function (c) { return c.count; })));
-        return '<div class="chart-bars">' + cols.map(function (c) {
-          var h = Math.round((c.count / maxV) * 100);
-          return (
-            '<div class="bar-col" title="' + escapeHtml(c.label + ': ' + c.count) + ' lượt">' +
-              '<span class="bar-num">' + (c.count || '') + '</span>' +
-              '<div class="bar-fill" style="height:' + Math.max(4, h) + '%"></div>' +
-              '<span class="bar-lbl">' + escapeHtml(c.shortLabel) + '</span>' +
-            '</div>'
-          );
-        }).join('') + '</div>';
-      }
-
       function renderTrafficSection(container, data, sourceLabel) {
         if (!data || !data.ok || !data.summary) {
           var ready = typeof window.isWindySupabaseReady === 'function' && window.isWindySupabaseReady();
@@ -410,11 +1248,22 @@
         }
 
         var sm = data.summary;
-        var dayMap = {};
-        (data.daily || []).forEach(function (d) { dayMap[d.date] = d.count; });
+        var totalDevViews = (Number(sm.desktop) || 0) + (Number(sm.mobile) || 0);
+        var deskPct = totalDevViews > 0 ? Math.round(((Number(sm.desktop) || 0) / totalDevViews) * 100) : 0;
+        var mobPct = totalDevViews > 0 ? (100 - deskPct) : 0;
+        var avgViews = sm.avgViewsPerUser != null
+          ? Number(sm.avgViewsPerUser)
+          : ((Number(sm.month) || 0) / Math.max(1, Number(sm.uniqueVisitors) || 1));
+        var hasDeviceUsers = sm.desktopUsers != null || sm.mobileUsers != null;
+        var usersSub = hasDeviceUsers
+          ? ('Desktop: ' + fmtNum(sm.desktopUsers || 0) + ' • Mobile: ' + fmtNum(sm.mobileUsers || 0) + ' • TB ' + fmtDec(avgViews) + ' lượt/người')
+          : ('TB ' + fmtDec(avgViews) + ' lượt xem / người');
+        var usersOverlapTitle = (hasDeviceUsers && (Number(sm.desktopUsers || 0) + Number(sm.mobileUsers || 0) > Number(sm.uniqueVisitors || 0)))
+          ? ' title="Một số người dùng truy cập bằng cả Desktop và Mobile nên tổng 2 thiết bị nhỉnh hơn số người duy nhất."'
+          : '';
 
         var topRows = (data.topPages || []).map(function (p) {
-          return '<tr><td>' + escapeHtml(p.page) + '</td><td><b>' + escapeHtml(p.count) + '</b></td></tr>';
+          return '<tr><td>' + escapeHtml(p.page) + '</td><td><b>' + fmtNum(p.count) + '</b></td></tr>';
         }).join('') || '<tr><td colspan="2">Chưa có dữ liệu</td></tr>';
 
         var recRows = (data.recent || []).map(function (r) {
@@ -430,21 +1279,21 @@
             '<span class="sub-note">' + escapeHtml(sourceLabel || 'Nguồn: Supabase Real-Time') + '</span>' +
           '</div>' +
           '<div class="kpi-grid">' +
-            '<div class="kpi green"><div class="kpi-label">Đang Online (5p)</div><div class="kpi-val">' + escapeHtml(online5m) + '</div><div class="kpi-sub">người đang xem web</div></div>' +
-            '<div class="kpi highlight"><div class="kpi-label">1 giờ qua</div><div class="kpi-val">' + escapeHtml(last1h) + '</div><div class="kpi-sub">lượt xem gần nhất</div></div>' +
-            '<div class="kpi highlight"><div class="kpi-label">Hôm nay</div><div class="kpi-val">' + escapeHtml(sm.today) + '</div><div class="kpi-sub">lượt xem trang</div></div>' +
-            '<div class="kpi"><div class="kpi-label">7 ngày qua</div><div class="kpi-val">' + escapeHtml(sm.week) + '</div><div class="kpi-sub">lượt xem trang</div></div>' +
-            '<div class="kpi"><div class="kpi-label">30 ngày / Tổng</div><div class="kpi-val">' + escapeHtml(sm.month) + ' <span style="font-size:15px;color:var(--soft);">/ ' + escapeHtml(sm.total) + '</span></div><div class="kpi-sub">lượt xem</div></div>' +
-            '<div class="kpi"><div class="kpi-label">Người dùng (30 ngày)</div><div class="kpi-val">' + escapeHtml(sm.uniqueVisitors) + '</div><div class="kpi-sub">Desktop: ' + escapeHtml(sm.desktop) + ' • Mobile: ' + escapeHtml(sm.mobile) + '</div></div>' +
+            '<div class="kpi green"><div class="kpi-label">Đang Online (5p)</div><div class="kpi-val">' + fmtNum(online5m) + '</div><div class="kpi-sub">người đang xem web</div></div>' +
+            '<div class="kpi highlight"><div class="kpi-label">1 giờ qua</div><div class="kpi-val">' + fmtNum(last1h) + '</div><div class="kpi-sub">lượt xem gần nhất</div></div>' +
+            '<div class="kpi highlight"><div class="kpi-label">Hôm nay</div><div class="kpi-val">' + fmtNum(sm.today) + '</div><div class="kpi-sub">lượt xem trang</div></div>' +
+            '<div class="kpi"><div class="kpi-label">7 ngày qua</div><div class="kpi-val">' + fmtNum(sm.week) + '</div><div class="kpi-sub">lượt xem trang</div></div>' +
+            '<div class="kpi"><div class="kpi-label">Lượt xem (30 ngày / Tổng)</div><div class="kpi-val">' + fmtNum(sm.month) + ' <span style="font-size:14px;color:var(--soft);">/ ' + fmtNum(sm.total) + '</span></div><div class="kpi-sub">Desktop: ' + fmtNum(sm.desktop) + ' (' + deskPct + '%) • Mobile: ' + fmtNum(sm.mobile) + ' (' + mobPct + '%)</div></div>' +
+            '<div class="kpi"' + usersOverlapTitle + '><div class="kpi-label">Người dùng duy nhất (30 ngày)</div><div class="kpi-val">' + fmtNum(sm.uniqueVisitors) + '</div><div class="kpi-sub">' + escapeHtml(usersSub) + '</div></div>' +
           '</div>' +
-          '<div class="two-col">' +
-            '<div class="panel"><h3>⏱️ Lưu lượng 24 giờ gần nhất (theo giờ)</h3>' + render24HourBars(data.hourly) + '</div>' +
-            '<div class="panel"><h3>📈 Lượt truy cập 14 ngày gần nhất</h3>' + render14DayBars(dayMap, false) + '</div>' +
-          '</div>' +
+          '<div id="studioChartHost"></div>' +
           '<div class="two-col">' +
             '<div class="panel"><h3>🔥 Trang &amp; Đề thi xem nhiều (30 ngày)</h3><div class="table-wrap"><table><thead><tr><th>Trang / Đề</th><th>Lượt</th></tr></thead><tbody>' + topRows + '</tbody></table></div></div>' +
             '<div class="panel"><h3>🕒 25 lượt truy cập gần nhất</h3><div class="table-wrap"><table><thead><tr><th>Thời gian</th><th>Trang / Đề</th><th>Người dùng</th><th>Thiết bị</th></tr></thead><tbody>' + recRows + '</tbody></table></div></div>' +
           '</div>';
+
+        var studioHost = container.querySelector('#studioChartHost');
+        if (studioHost) mountStudioChart(studioHost, data);
       }
 
       function renderSubmissionsSection(container, rows) {
