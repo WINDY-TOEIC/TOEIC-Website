@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+Disallow: /TOEIC-Website/traffic.html
+Sitemap: https://windy-toeic.github.io/TOEIC-Website/sitemap.xml
