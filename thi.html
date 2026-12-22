@@ -1742,6 +1742,53 @@
             window._vaultTestSlug = vaultTestSlug;
             window._vaultExamToken = '';
 
+            const WINDY_MEDIA_SHARD_MAP = {
+                'ets 2027': 'https://windy-toeic.github.io/TOEIC-Media-1',
+                'ets 2026': 'https://windy-toeic.github.io/TOEIC-Media-1',
+                'ets 2022': 'https://windy-toeic.github.io/TOEIC-Media-1',
+                'ets 2024': 'https://windy-toeic.github.io/TOEIC-Media-2',
+                'ets 2023': 'https://windy-toeic.github.io/TOEIC-Media-2',
+                'hacker 2': 'https://windy-toeic.github.io/TOEIC-Media-3',
+                'ets 2020': 'https://windy-toeic.github.io/TOEIC-Media-3',
+                'hacker 3': 'https://windy-toeic.github.io/TOEIC-Media-4',
+                'ets 2019': 'https://windy-toeic.github.io/TOEIC-Media-4',
+                'ets 2018': 'https://windy-toeic.github.io/TOEIC-Media-4'
+            };
+            function findWindyMediaShard(folderName) {
+                if (!folderName) return null;
+                let decoded = folderName;
+                try { decoded = decodeURIComponent(folderName); } catch (e) {}
+                let low = decoded.trim().toLowerCase();
+                for (const prefix in WINDY_MEDIA_SHARD_MAP) {
+                    if (low.startsWith(prefix)) return WINDY_MEDIA_SHARD_MAP[prefix];
+                }
+                return null;
+            }
+            function rewriteWindyMediaString(str) {
+                if (typeof str !== 'string' || !str.includes('Media/')) return str;
+                return str.replace(/(^|["'=(\s>]|&quot;)(?:\.\/)?(Media\/([^/"'<>\\&]+)\/)/g, function(full, lead, mediaPart, folder) {
+                    let base = findWindyMediaShard(folder);
+                    if (!base) return full;
+                    return lead + base + '/' + mediaPart;
+                });
+            }
+            function rewriteWindyMediaDeep(val) {
+                if (typeof val === 'string') return rewriteWindyMediaString(val);
+                if (Array.isArray(val)) {
+                    for (let i = 0; i < val.length; i++) val[i] = rewriteWindyMediaDeep(val[i]);
+                    return val;
+                }
+                if (val && typeof val === 'object') {
+                    for (const k in val) {
+                        if (Object.prototype.hasOwnProperty.call(val, k)) {
+                            val[k] = rewriteWindyMediaDeep(val[k]);
+                        }
+                    }
+                    return val;
+                }
+                return val;
+            }
+
             window.hydrateUnlockedVaultData = function(unlocked) {
                 if (!unlocked || !Array.isArray(unlocked.flatAnswers)) return false;
                 let pos = 0;
@@ -1750,7 +1797,7 @@
                         group.sub_questions.forEach(sq => {
                             let entry = unlocked.flatAnswers[pos++];
                             if (!entry || !sq) return;
-                            sq.explanation = entry.explanation || '';
+                            sq.explanation = rewriteWindyMediaString(entry.explanation || '');
                             if (Array.isArray(sq.choices)) {
                                 sq.choices.forEach(ch => {
                                     if (ch) ch.choice_right_answer = (ch.choice === entry.rightChoice);
@@ -1760,7 +1807,7 @@
                     }
                 });
                 if (unlocked.passage) {
-                    window.testPassages = unlocked.passage;
+                    window.testPassages = rewriteWindyMediaDeep(unlocked.passage);
                 }
                 savedNotes = {};
                 currentGroupId = -1;
@@ -1817,9 +1864,9 @@
             })
             .then(([text, tsJson, passJson]) => {
                 window.testTimestamps = tsJson || null;
-                window.testPassages = passJson || null;
+                window.testPassages = rewriteWindyMediaDeep(passJson || null);
                 let json = (typeof text === 'string') ? JSON.parse(text.replace(/^\uFEFF/, '')) : text;
-                fullData = json.data.data.questions;
+                fullData = rewriteWindyMediaDeep(json.data.data.questions);
                 extractParts();
                 document.getElementById('loading-msg').classList.add('hidden');
                 
