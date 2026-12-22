@@ -23,8 +23,10 @@
         
         /* --- MÀN HÌNH SETUP --- */
         #setup-screen { max-width: 800px; margin: 40px auto; background: white; padding: 40px; border-radius: 8px; box-shadow: 0 2px 10px rgba(0,0,0,0.05); }
-        .setup-header { border-bottom: 2px solid #eee; padding-bottom: 15px; margin-bottom: 30px; }
+        .setup-header { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; border-bottom: 2px solid #eee; padding-bottom: 15px; margin-bottom: 30px; }
         .setup-header h1 { color: #043b5c; font-size: 24px; margin: 0; text-transform: uppercase; }
+        .btn-setup-home { display: inline-flex; align-items: center; gap: 6px; padding: 8px 14px; border-radius: 6px; background: #f1f5f9; border: 1px solid #cbd5e1; color: #0f3460; font-size: 13.5px; font-weight: 700; text-decoration: none; white-space: nowrap; transition: background 0.15s, border-color 0.15s; }
+        .btn-setup-home:hover { background: #e2e8f0; border-color: #94a3b8; }
         
         .form-group { margin-bottom: 25px; }
         .form-group label { font-weight: 600; display: block; margin-bottom: 10px; }
@@ -198,6 +200,8 @@
         body.dark-mode { background-color: #121212; color: #e0e0e0; }
         body.dark-mode #setup-screen { background: #1e1e1e; box-shadow: none; }
         body.dark-mode .setup-header h1 { color: #5ba4e5; }
+        body.dark-mode .btn-setup-home { background: #2a2f3a; border-color: #475569; color: #e2e8f0; }
+        body.dark-mode .btn-setup-home:hover { background: #334155; }
         body.dark-mode .form-group select { background: #333; color: #fff; border-color: #555; }
         body.dark-mode .part-selection { border-color: #333; }
         body.dark-mode .part-item { background: #2a2a2a; border-color: #444; }
@@ -1204,6 +1208,7 @@
     <div id="setup-screen">
         <div class="setup-header">
             <h1 id="setup-title">Đang tải dữ liệu...</h1>
+            <a href="index.html" class="btn-setup-home">&#8592; Về Trang Chủ</a>
         </div>
         
         <div id="loading-msg" style="text-align: center; padding: 20px; font-weight: 600;">Hệ thống đang nạp dữ liệu, vui lòng đợi...</div>
