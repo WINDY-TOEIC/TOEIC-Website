@@ -83,6 +83,8 @@
     resizeHandler: null,
     docClickHandler: null,
     visibilityHandler: null,
+    ghostGuardHandler: null,
+    catchGuards: [],
     rafId: null,
     lastFrameTs: 0,
     spawnAcc: 0,
@@ -470,7 +472,7 @@
       '.tet-bill.is-jackpot { filter: drop-shadow(0 5px 11px rgba(245, 158, 11, 0.45)); }',
       '.tet-bill svg, .tet-bill img { width: 100%; height: 100%; display: block; pointer-events: none; user-select: none; -webkit-user-drag: none; }',
       '.tet-bill.is-caught {',
-      '  pointer-events: none !important;',
+      '  pointer-events: auto; cursor: default;',
       '  animation: tetBillPop 0.28s ease-out forwards;',
       '}',
       '@keyframes tetBillPop {',
@@ -1103,6 +1105,34 @@
     state.bills = [];
   }
 
+  function registerCatchGuard(x, y) {
+    var now = Date.now();
+    state.catchGuards = state.catchGuards.filter(function (g) { return g.until >= now; });
+    state.catchGuards.push({ x: x, y: y, until: now + 650 });
+    if (state.catchGuards.length > 6) {
+      state.catchGuards = state.catchGuards.slice(state.catchGuards.length - 6);
+    }
+  }
+
+  function isBlockedByCatchGuard(ev) {
+    if (ev.clientX === 0 && ev.clientY === 0 && ev.detail === 0) return false;
+    var now = Date.now();
+    state.catchGuards = state.catchGuards.filter(function (g) { return g.until >= now; });
+    for (var i = 0; i < state.catchGuards.length; i++) {
+      var g = state.catchGuards[i];
+      if (Math.hypot(ev.clientX - g.x, ev.clientY - g.y) <= 56) {
+        return true;
+      }
+    }
+    return false;
+  }
+
+  function swallowBillEvent(ev) {
+    ev.preventDefault();
+    ev.stopPropagation();
+    ev.stopImmediatePropagation();
+  }
+
   function spawnBill(initialSpread) {
     var layer = document.getElementById('tet-money-layer');
     if (!layer) return;
@@ -1155,11 +1185,23 @@
       caught: false
     };
 
+    el.addEventListener('touchstart', function (ev) {
+      swallowBillEvent(ev);
+      if (bill.caught) return;
+      var t = ev.touches && ev.touches[0];
+      catchBill(bill, t ? t.clientX : 0, t ? t.clientY : 0);
+    }, { passive: false });
+
     el.addEventListener('pointerdown', function (ev) {
-      ev.preventDefault();
-      ev.stopPropagation();
-      catchBill(bill, ev.clientX, ev.clientY);
+      swallowBillEvent(ev);
+      if (!bill.caught) catchBill(bill, ev.clientX, ev.clientY);
     });
+
+    el.addEventListener('touchend', swallowBillEvent, { passive: false });
+    el.addEventListener('pointerup', swallowBillEvent);
+    el.addEventListener('mousedown', swallowBillEvent);
+    el.addEventListener('mouseup', swallowBillEvent);
+    el.addEventListener('click', swallowBillEvent);
 
     layer.appendChild(el);
     state.bills.push(bill);
@@ -1201,6 +1243,7 @@
     var rect = bill.el.getBoundingClientRect();
     var fx = Number.isFinite(clientX) && clientX > 0 ? clientX : (rect.left + rect.width / 2);
     var fy = Number.isFinite(clientY) && clientY > 0 ? clientY : (rect.top + rect.height / 2);
+    registerCatchGuard(fx, fy);
 
     var w = loadWallet();
     w.balance += bill.def.val;
@@ -1281,6 +1324,17 @@
       state.lastFrameTs = 0;
     };
     document.addEventListener('visibilitychange', state.visibilityHandler);
+
+    state.ghostGuardHandler = function (ev) {
+      if (isBlockedByCatchGuard(ev)) {
+        ev.preventDefault();
+        ev.stopPropagation();
+        ev.stopImmediatePropagation();
+      }
+    };
+    document.addEventListener('click', state.ghostGuardHandler, { capture: true, passive: false });
+    document.addEventListener('mouseup', state.ghostGuardHandler, { capture: true, passive: false });
+    document.addEventListener('mousedown', state.ghostGuardHandler, { capture: true, passive: false });
   }
 
   function stopMoneyGame() {
@@ -1292,6 +1346,13 @@
       document.removeEventListener('visibilitychange', state.visibilityHandler);
       state.visibilityHandler = null;
     }
+    if (state.ghostGuardHandler) {
+      document.removeEventListener('click', state.ghostGuardHandler, true);
+      document.removeEventListener('mouseup', state.ghostGuardHandler, true);
+      document.removeEventListener('mousedown', state.ghostGuardHandler, true);
+      state.ghostGuardHandler = null;
+    }
+    state.catchGuards = [];
     state.bills = [];
     var layer = document.getElementById('tet-money-layer');
     if (layer && layer.parentNode) layer.parentNode.removeChild(layer);
