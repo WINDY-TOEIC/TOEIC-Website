@@ -3313,6 +3313,30 @@
             }
             isTransCollapsed = false;
             applyTranscriptCollapseUI();
+
+            let groupItems = [];
+            for(let i=0; i<flatQuestions.length; i++) {
+                if(flatQuestions[i].groupId === currentGroupId) groupItems.push(i);
+            }
+
+            if (teacherRevealStep === 2 && action !== 'sync') {
+                groupItems.forEach(qIdx => {
+                    let correctObj = flatQuestions[qIdx] && flatQuestions[qIdx].sq && flatQuestions[qIdx].sq.choices
+                        ? flatQuestions[qIdx].sq.choices.find(c => c.choice_right_answer)
+                        : null;
+                    let correctChoice = correctObj ? correctObj.choice : null;
+                    if (!correctChoice) return;
+                    if (!userAnswers[qIdx]) {
+                        answeredQuestions++;
+                        let cntEl = document.getElementById('answered-count');
+                        if (cntEl) cntEl.innerText = answeredQuestions;
+                        let gridBtn = document.getElementById(`grid-btn-${qIdx}`);
+                        if (gridBtn) gridBtn.classList.add('answered');
+                    }
+                    userAnswers[qIdx] = correctChoice;
+                });
+            }
+
             if (getPassageGroup(currentGroupId) && (prevStep === 2) !== (teacherRevealStep === 2)) {
                 refreshReadingGroupPreservingScroll(true);
                 if (action !== 'sync') {
@@ -3323,11 +3347,6 @@
             document.querySelectorAll('.listening-vocab-wrap').forEach(el => {
                 el.style.display = (teacherRevealStep === 2 ? 'block' : 'none');
             });
-
-            let groupItems = [];
-            for(let i=0; i<flatQuestions.length; i++) {
-                if(flatQuestions[i].groupId === currentGroupId) groupItems.push(i);
-            }
 
             // Bước 1 & 2: CHỈ hiện Transcript Tiếng Anh, GIẤU Giải thích và Lời dịch tiếng Việt
             if (teacherRevealStep >= 1) {
@@ -3444,6 +3463,10 @@
                     let correctChoice = correctObj ? correctObj.choice : null;
                     document.querySelectorAll(`input[name="q-${qIdx}"]`).forEach(input => {
                         let label = input.parentElement;
+                        label.classList.remove('correct', 'wrong');
+                        if (correctChoice && action !== 'sync') {
+                            input.checked = (input.value === correctChoice);
+                        }
                         if (input.value === correctChoice) label.classList.add('correct');
                         else if (input.checked && input.value !== correctChoice) label.classList.add('wrong');
                     });
