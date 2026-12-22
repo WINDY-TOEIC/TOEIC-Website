@@ -786,14 +786,14 @@
             else if (h && h.hour) hMap[h.hour] = h;
           });
           var out = [];
-          for (var i = 23; i >= 0; i--) {
+          for (var i = 23; i >= 1; i--) {
             var dt = new Date(now.getTime() - i * 3600000);
             var hh = String(dt.getHours()).padStart(2, '0');
             var bKey = dayKeyLocal(dt) + ' ' + hh + ':00';
             var hKey = hh + ':00';
             var row = hMap[bKey] || hMap[hKey] || null;
             out.push({
-              axis: (i === 0 || i % 4 === 0) ? (hh + 'h') : '',
+              axis: (i === 1 || i === 23 || (23 - i) % 4 === 0) ? (hh + 'h') : '',
               label: hh + ':00 ' + dt.getDate() + '/' + (dt.getMonth() + 1),
               count: Number(row && row.count) || 0,
               visitors: Number(row && row.visitors) || 0,
@@ -803,19 +803,19 @@
           }
           return out;
         }
-        var nDays = range === '7d' ? 7 : range === '30d' ? 30 : 14;
+        var startOffset = range === '7d' ? 7 : range === '30d' ? 29 : 14;
         var dMap = {};
         (Array.isArray(data.daily) ? data.daily : []).forEach(function (d) {
           if (d && d.date) dMap[d.date] = d;
         });
         var dailyOut = [];
-        for (var j = nDays - 1; j >= 0; j--) {
+        for (var j = startOffset; j >= 1; j--) {
           var dObj = new Date(now.getFullYear(), now.getMonth(), now.getDate() - j);
           var dk = dayKeyLocal(dObj);
           var dRow = dMap[dk] || null;
           var shortLbl = dObj.getDate() + '/' + (dObj.getMonth() + 1);
-          var showStep = nDays === 30 ? 5 : nDays === 14 ? 2 : 1;
-          var showAxis = (j === 0 || j === nDays - 1 || (nDays - 1 - j) % showStep === 0);
+          var showStep = range === '30d' ? 5 : range === '14d' ? 2 : 1;
+          var showAxis = (j === 1 || j === startOffset || (startOffset - j) % showStep === 0);
           dailyOut.push({
             axis: showAxis ? shortLbl : '',
             label: formatFullDay(dk),
@@ -996,7 +996,6 @@
               '<div class="studio-head">' +
                 '<div>' +
                   '<h3 class="studio-title">' + headlineHtml + '</h3>' +
-                  '<div class="studio-subtitle">Biểu đồ kiểu YouTube Creator Studio • Rê chuột lên đường biểu đồ để xem chi tiết từng ' + unitText + '</div>' +
                 '</div>' +
                 '<div class="studio-ranges" role="tablist" aria-label="Khoảng thời gian">' +
                   ['24h', '7d', '14d', '30d'].map(function (rk) {
@@ -1058,9 +1057,9 @@
                     '<span class="studio-pill">🏆 Cao nhất: <b style="color:var(--text);">' + escapeHtml(peakLabel) + '</b></span>' +
                     '<span class="studio-pill">📊 Trung bình: <b style="color:var(--text);">' + escapeHtml(avgPillText) + '</b></span>' +
                   '</div>' +
-                  (metric === 'visitors' && range !== '30d'
-                    ? '<span>Lưu ý: cộng dồn theo từng ' + unitText + ' (1 người vào nhiều ' + unitText + ' được tính mỗi ' + unitText + ').</span>'
-                    : (showAvg ? '<span>Đường nét đứt = mức trung bình</span>' : '<span>Xanh dương: Desktop • Xanh lá: Mobile</span>')) +
+                  (metric === 'devices'
+                    ? '<span>Xanh dương: Desktop • Xanh lá: Mobile</span>'
+                    : (!is24h ? '<span>Số liệu hôm nay cập nhật sau 00:00</span>' : '')) +
                 '</div>' +
               '</div>' +
             '</div>' +
@@ -1277,7 +1276,6 @@
         container.innerHTML =
           '<div class="section-head">' +
             '<h2>🌐 Lượt truy cập Website (Pageviews &amp; Visitors)</h2>' +
-            '<span class="sub-note">' + escapeHtml(sourceLabel || 'Nguồn: Supabase Real-Time') + '</span>' +
           '</div>' +
           '<div class="kpi-grid">' +
             '<div class="kpi green"><div class="kpi-label">Đang Online (5p)</div><div class="kpi-val">' + fmtNum(online5m) + '</div><div class="kpi-sub">người đang xem web</div></div>' +
@@ -1406,7 +1404,7 @@
               renderGate(main, (resp && resp.message) || 'Phiên đăng nhập Giáo viên không hợp lệ hoặc đã hết hạn.');
               return;
             }
-            renderTrafficSection(tSec, resp.traffic, 'Nguồn: Supabase Real-Time (Xác thực Teacher Token)');
+            renderTrafficSection(tSec, resp.traffic);
             renderSubmissionsSection(sSec, Array.isArray(resp.submissions) ? resp.submissions : []);
           })
           .catch(function () {
