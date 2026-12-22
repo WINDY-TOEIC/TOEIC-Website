@@ -267,6 +267,7 @@
       '  z-index: 1;',
       '}',
       '#main-banner.seasonal-home-banner { position: relative; z-index: 50; }',
+      '.login-wrapper { z-index: 60; }',
       '#main-banner.seasonal-home-banner > h1,',
       '#main-banner.seasonal-home-banner > p { position: relative; z-index: 2; }',
       '.seasonal-logo-wrap {',
