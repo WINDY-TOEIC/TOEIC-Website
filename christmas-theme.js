@@ -2,13 +2,33 @@
   'use strict';
 
   var THEME_STORAGE_KEY = 'win_seasonal_theme';
+  var THEME_SEASON_KEY = 'win_seasonal_theme_season';
   var SNOW_STORAGE_KEY = 'win_xmas_snow';
   var MONEY_STORAGE_KEY = 'win_tet_money';
   var SOUND_STORAGE_KEY = 'win_tet_sound';
   var WALLET_STORAGE_KEY = 'win_tet_wallet_v1';
+  var BILL_IMG_VERSION = '2026tet4';
 
-  var DEFAULT_THEME = 'tet';
   var VALID_THEMES = { tet: true, xmas: true, normal: true };
+  var THEME_CYCLE = { xmas: 'tet', tet: 'normal', normal: 'xmas' };
+
+  function getScheduledTheme(now) {
+    var dObj = now || new Date();
+    var m = dObj.getMonth() + 1;
+    var d = dObj.getDate();
+    if (m === 12 || (m === 1 && d <= 14)) return 'xmas';
+    if ((m === 1 && d >= 15) || (m === 2 && d <= 25)) return 'tet';
+    return 'normal';
+  }
+
+  function saveThemeChoice(mode) {
+    try {
+      localStorage.setItem(THEME_STORAGE_KEY, mode);
+      localStorage.setItem(THEME_SEASON_KEY, getScheduledTheme());
+    } catch (e) {}
+  }
+
+  var DEFAULT_THEME = getScheduledTheme();
 
   var BILL_DEFS = [
     {
@@ -88,11 +108,13 @@
       if (qXmas === '1' || qXmas === 'true') return 'xmas';
       if (qXmas === '0' || qXmas === 'false') return 'normal';
     } catch (e) {}
+    var scheduled = getScheduledTheme();
     try {
       var saved = (localStorage.getItem(THEME_STORAGE_KEY) || '').toLowerCase();
-      if (VALID_THEMES[saved]) return saved;
+      var savedSeason = (localStorage.getItem(THEME_SEASON_KEY) || '').toLowerCase();
+      if (VALID_THEMES[saved] && savedSeason === scheduled) return saved;
     } catch (e) {}
-    return DEFAULT_THEME;
+    return scheduled;
   }
 
   function createEmptyWallet() {
@@ -128,7 +150,7 @@
   }
 
   function isMoneyEnabled() {
-    try { return localStorage.getItem(MONEY_STORAGE_KEY) !== '0'; } catch (e) { return true; }
+    try { return localStorage.getItem(MONEY_STORAGE_KEY) === '1'; } catch (e) { return false; }
   }
 
   function isSoundEnabled() {
@@ -288,8 +310,28 @@
       '  font-weight: 600;',
       '  cursor: pointer;',
       '  white-space: nowrap;',
-      '  transition: background 0.2s, opacity 0.2s;',
+      '  transition: background 0.2s, opacity 0.2s, transform 0.12s;',
       '}',
+      '.ws-quick-theme-btn:hover { transform: translateY(-1px); }',
+      '.ws-normal-theme-btn {',
+      '  background: rgba(255, 255, 255, 0.16);',
+      '  border: 1px solid rgba(255, 255, 255, 0.4);',
+      '  color: #ffffff;',
+      '  backdrop-filter: blur(2px);',
+      '}',
+      '.ws-normal-theme-btn:hover { background: rgba(255, 255, 255, 0.28); }',
+      '.tet-quick-theme-btn {',
+      '  background: rgba(251, 191, 36, 0.2);',
+      '  border: 1px solid rgba(253, 230, 138, 0.56);',
+      '  color: #fef3c7;',
+      '}',
+      '.tet-quick-theme-btn:hover { background: rgba(251, 191, 36, 0.34); }',
+      '.xmas-quick-theme-btn {',
+      '  background: rgba(253, 230, 138, 0.16);',
+      '  border: 1px solid rgba(253, 230, 138, 0.45);',
+      '  color: #fef3c7;',
+      '}',
+      '.xmas-quick-theme-btn:hover { background: rgba(253, 230, 138, 0.3); }',
       '.seasonal-divider-bar { height: 3px; width: 100%; }',
       '.seasonal-divider-bar.is-thi { height: 2px; }',
       '.seasonal-section-watermark {',
@@ -416,17 +458,17 @@
       '#tet-money-layer {',
       '  position: fixed; inset: 0; overflow: hidden; pointer-events: none; z-index: 40;',
       '}',
-      'body.tet-money-off #tet-money-layer { display: none !important; }',
+      'body.tet-money-off #tet-money-layer, body.tet-money-off #tet-wallet-widget { display: none !important; }',
       '.tet-bill {',
-      '  position: absolute; top: 0; left: 0; width: 118px; height: 54px;',
+      '  position: absolute; top: 0; left: 0; width: 132px; height: 59px;',
       '  pointer-events: auto; cursor: pointer; user-select: none; -webkit-user-select: none;',
       '  touch-action: manipulation; will-change: transform, opacity;',
-      '  filter: drop-shadow(0 4px 8px rgba(15, 23, 42, 0.28));',
+      '  filter: drop-shadow(0 5px 10px rgba(15, 23, 42, 0.32));',
       '  transition: filter 0.12s ease;',
       '}',
-      '.tet-bill:hover { filter: drop-shadow(0 6px 12px rgba(251, 191, 36, 0.65)) brightness(1.04); }',
-      '.tet-bill.is-jackpot { filter: drop-shadow(0 4px 10px rgba(245, 158, 11, 0.45)); }',
-      '.tet-bill svg { width: 100%; height: 100%; display: block; }',
+      '.tet-bill:hover { filter: drop-shadow(0 7px 14px rgba(251, 191, 36, 0.72)) brightness(1.04); }',
+      '.tet-bill.is-jackpot { filter: drop-shadow(0 5px 11px rgba(245, 158, 11, 0.45)); }',
+      '.tet-bill svg, .tet-bill img { width: 100%; height: 100%; display: block; pointer-events: none; user-select: none; -webkit-user-drag: none; }',
       '.tet-bill.is-caught {',
       '  pointer-events: none !important;',
       '  animation: tetBillPop 0.28s ease-out forwards;',
@@ -628,7 +670,7 @@
       '  .xmas-setup-msg, .tet-setup-msg { font-size: 11px; padding: 4px 10px; }',
       '}',
       '@media (max-width: 640px) {',
-      '  .tet-bill { width: 92px; height: 42px; }',
+      '  .tet-bill { width: 98px; height: 44px; }',
       '  #tet-wallet-widget { left: 10px; bottom: 12px; }',
       '  .tet-wallet-pill { padding: 7px 12px; font-size: 12.5px; }',
       '  .tet-wallet-popover { width: 232px; }',
@@ -994,7 +1036,7 @@
           ev.stopPropagation();
           var target = btn.getAttribute('data-ws-theme');
           if (!VALID_THEMES[target]) return;
-          try { localStorage.setItem(THEME_STORAGE_KEY, target); } catch (e) {}
+          saveThemeChoice(target);
           applySeasonalTheme(target);
         });
       });
@@ -1045,6 +1087,22 @@
     return BILL_DEFS[BILL_DEFS.length - 1];
   }
 
+  function preloadBillImages() {
+    if (state.billsPreloaded) return;
+    state.billsPreloaded = true;
+    BILL_DEFS.forEach(function (def) {
+      var img = new Image();
+      img.src = 'assets/bills/' + def.val + '.webp?v=' + BILL_IMG_VERSION;
+    });
+  }
+
+  function clearActiveBills() {
+    state.bills.forEach(function (b) {
+      if (b.el && b.el.parentNode) b.el.parentNode.removeChild(b.el);
+    });
+    state.bills = [];
+  }
+
   function spawnBill(initialSpread) {
     var layer = document.getElementById('tet-money-layer');
     if (!layer) return;
@@ -1052,8 +1110,8 @@
     var def = pickRandomBillDef();
     var vw = window.innerWidth || 1280;
     var vh = window.innerHeight || 720;
-    var billW = isMobile ? 92 : 118;
-    var billH = isMobile ? 42 : 54;
+    var billW = isMobile ? 98 : 132;
+    var billH = isMobile ? 44 : 59;
     var pad = 16;
     var baseX = pad + Math.random() * Math.max(40, vw - billW - pad * 2);
     var startY = initialSpread ? (Math.random() * (vh * 0.72) - billH) : (-billH - Math.random() * 40);
@@ -1070,7 +1128,15 @@
     el.setAttribute('role', 'button');
     el.setAttribute('aria-label', 'Nhặt tờ ' + def.label + ' đồng');
     el.setAttribute('data-bill-val', String(def.val));
-    el.innerHTML = createBillSvg(def, billId);
+
+    var img = document.createElement('img');
+    img.src = 'assets/bills/' + def.val + '.webp?v=' + BILL_IMG_VERSION;
+    img.alt = 'Tờ ' + def.label + ' đồng';
+    img.draggable = false;
+    img.onerror = function () {
+      el.innerHTML = createBillSvg(def, billId);
+    };
+    el.appendChild(img);
 
     var bill = {
       id: billId,
@@ -1202,6 +1268,7 @@
     document.body.appendChild(layer);
 
     if (!state.examActive && isMoneyEnabled() && !isReducedMotion()) {
+      preloadBillImages();
       var isMobile = window.matchMedia && window.matchMedia('(max-width: 640px)').matches;
       var seedCount = isMobile ? 3 : 5;
       for (var i = 0; i < seedCount; i++) spawnBill(true);
@@ -1328,9 +1395,26 @@
     document.body.classList.toggle('tet-money-off', !on);
     var btn = document.getElementById('tet-money-toggle');
     if (btn) {
-      btn.textContent = on ? '🧧 Tiền rơi' : '🧧 Tiền rơi: Tắt';
+      btn.textContent = on ? '🧧 Tiền rơi: Bật' : '🧧 Tiền rơi: Tắt';
       btn.setAttribute('aria-pressed', on ? 'true' : 'false');
     }
+  }
+
+  function createQuickThemeBtn(mode) {
+    var btn = document.createElement('button');
+    btn.type = 'button';
+    btn.id = 'ws-quick-theme-btn';
+    var modeCls = mode === 'tet' ? 'tet-quick-theme-btn' : (mode === 'xmas' ? 'xmas-quick-theme-btn' : 'ws-normal-theme-btn');
+    var label = mode === 'tet' ? '🎨 Theme: 🧧 Tết' : (mode === 'xmas' ? '🎨 Theme: 🎄 Noel' : '🎨 Theme: Mặc định');
+    btn.className = 'seasonal-toggle-btn ws-quick-theme-btn ' + modeCls;
+    btn.textContent = label;
+    btn.title = 'Bấm để đổi giao diện: Giáng Sinh → Tết → Mặc định';
+    btn.onclick = function () {
+      var next = THEME_CYCLE[state.theme] || 'xmas';
+      saveThemeChoice(next);
+      applySeasonalTheme(next);
+    };
+    return btn;
   }
 
   function syncSnowState() {
@@ -1531,18 +1615,28 @@
 
       if (mode === 'tet') {
         pill.className = 'seasonal-greeting-pill tet-greeting-pill';
-        pill.innerHTML = '<span>✦</span><span>Chúc Mừng Năm Mới • Rước Lộc 990+ TOEIC</span><span>✦</span>';
+        pill.innerHTML = '<span>✦</span><span>Chúc Mừng Năm Mới • Rước Lộc 990+</span><span>✦</span>';
         btn.id = 'tet-money-toggle';
         btn.className = 'seasonal-toggle-btn tet-toggle-btn';
         btn.title = 'Bật / Tắt tiền lì xì rơi';
         btn.onclick = function () {
-          var nextOff = isMoneyEnabled();
-          try { localStorage.setItem(MONEY_STORAGE_KEY, nextOff ? '0' : '1'); } catch (e) {}
+          var nextOn = !isMoneyEnabled();
+          try { localStorage.setItem(MONEY_STORAGE_KEY, nextOn ? '1' : '0'); } catch (e) {}
           syncMoneyState();
+          if (nextOn) {
+            preloadBillImages();
+            if (!state.examActive && !isReducedMotion() && state.bills.length === 0) {
+              var seedMob = window.matchMedia && window.matchMedia('(max-width: 640px)').matches;
+              var seedN = seedMob ? 3 : 5;
+              for (var s = 0; s < seedN; s++) spawnBill(true);
+            }
+          } else {
+            clearActiveBills();
+          }
         };
       } else {
         pill.className = 'seasonal-greeting-pill xmas-greeting-pill';
-        pill.innerHTML = '<span>✦</span><span>Merry Christmas 2026 • Bứt phá 990+</span><span>✦</span>';
+        pill.innerHTML = '<span>✦</span><span>Merry Christmas 2026</span><span>✦</span>';
         btn.id = 'xmas-snow-toggle';
         btn.className = 'seasonal-toggle-btn xmas-snow-btn';
         btn.title = 'Bật / Tắt tuyết rơi Giáng Sinh';
@@ -1554,6 +1648,7 @@
       }
       row.appendChild(pill);
       row.appendChild(btn);
+      row.appendChild(createQuickThemeBtn(mode));
       slogan.parentNode.insertBefore(row, slogan.nextSibling);
     }
 
@@ -1598,7 +1693,20 @@
     state.theme = mode;
     injectThemeSwitcher();
 
-    if (mode === 'normal') return;
+    if (mode === 'normal') {
+      var normalExam = document.querySelector('header.test-header') || document.getElementById('setup-screen');
+      var normalBanner = document.getElementById('main-banner');
+      if (!normalExam && normalBanner) {
+        var normalSlogan = normalBanner.querySelector(':scope > p');
+        if (normalSlogan) {
+          var nRow = document.createElement('div');
+          nRow.className = 'seasonal-greeting-row';
+          nRow.appendChild(createQuickThemeBtn('normal'));
+          normalSlogan.parentNode.insertBefore(nRow, normalSlogan.nextSibling);
+        }
+      }
+      return;
+    }
     document.body.classList.add(mode === 'tet' ? 'tet-active' : 'xmas-active');
 
     var examBanner = document.querySelector('header.test-header');
@@ -1617,7 +1725,7 @@
     get: function () { return state.theme; },
     set: function (mode) {
       if (!VALID_THEMES[mode]) return state.theme;
-      try { localStorage.setItem(THEME_STORAGE_KEY, mode); } catch (e) {}
+      saveThemeChoice(mode);
       applySeasonalTheme(mode);
       return mode;
     },
