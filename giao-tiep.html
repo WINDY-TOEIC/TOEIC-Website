@@ -16,6 +16,7 @@
     <link rel="apple-touch-icon" sizes="180x180" href="https://windy-toeic.github.io/TOEIC-Website/apple-touch-icon.png">
     <link rel="preconnect" href="https://windy-lms.vercel.app" crossorigin>
     <script src="windy-protect.js"></script>
+    <script src="windy-vault-client.js"></script>
     <style>
         :root {
             --bg: #f1f5f9;
@@ -275,6 +276,8 @@
         }
         .quota-pill.low { background: var(--warn-bg); color: var(--warn); border-color: var(--warn-bd); }
         .quota-pill.empty { background: var(--bad-bg); color: var(--bad); border-color: var(--bad-bd); }
+        .quota-pill.teacher { background: #e0f2fe; color: #0369a1; border-color: #7dd3fc; }
+        body.dark-mode .quota-pill.teacher { background: rgba(56, 189, 248, 0.2); color: #7dd3fc; border-color: rgba(56, 189, 248, 0.45); }
 
         /* CLEAN "Hiện tiếng Việt" TOGGLE */
         .vi-toggle {
@@ -741,7 +744,7 @@
                         <input type="checkbox" id="vi-toggle-input">
                         <span class="toggle-track"></span>
                     </label>
-                    <span class="quota-pill" id="quota-pill" title="Lượt chấm miễn phí còn lại hôm nay">25/25</span>
+                    <span class="quota-pill" id="quota-pill" title="Lượt chấm miễn phí còn lại hôm nay">150/150</span>
                 </div>
             </div>
 
@@ -864,7 +867,12 @@
             'use strict';
 
             const API_BASE = 'https://windy-lms.vercel.app';
-            const DAILY_LIMIT = 25;
+            const DAILY_LIMIT = 150;
+            let isTeacherVerified = false;
+            function getTeacherToken() {
+                try { return String(localStorage.getItem('win_teacherToken') || '').trim(); }
+                catch { return ''; }
+            }
             const MAX_RECORD_MS = 12000;
             const TARGET_SR = 16000;
             const GAUGE_CIRC = 2 * Math.PI * 50; // 314.16
@@ -1005,12 +1013,19 @@
                 updateQuotaPill();
             }
             function updateQuotaPill() {
-                const left = Math.max(0, DAILY_LIMIT - getDailyUsed());
                 const pill = el('quota-pill');
+                pill.classList.remove('low', 'empty', 'teacher');
+                if (isTeacherVerified) {
+                    pill.textContent = 'GV • ∞';
+                    pill.title = 'Chế độ Giáo viên — không giới hạn';
+                    pill.classList.add('teacher');
+                    return;
+                }
+                const left = Math.max(0, DAILY_LIMIT - getDailyUsed());
                 pill.textContent = `${left}/${DAILY_LIMIT}`;
-                pill.classList.remove('low', 'empty');
+                pill.title = 'Lượt chấm miễn phí còn lại hôm nay';
                 if (left === 0) pill.classList.add('empty');
-                else if (left <= 5) pill.classList.add('low');
+                else if (left <= 10) pill.classList.add('low');
             }
 
             function getCurrentTopic() {
@@ -1170,8 +1185,8 @@
             async function startRecording() {
                 const info = getActiveSentenceInfo();
                 if (!info) return;
-                if (getDailyUsed() >= DAILY_LIMIT) {
-                    showAlert('Bạn đã dùng hết <b>25 lượt chấm miễn phí hôm nay</b>. Quay lại vào ngày mai nhé!', false);
+                if (!isTeacherVerified && getDailyUsed() >= DAILY_LIMIT) {
+                    showAlert('Bạn đã dùng hết <b>150 lượt chấm miễn phí hôm nay</b>. Quay lại vào ngày mai nhé!', false);
                     return;
                 }
                 clearAlert();
@@ -1412,6 +1427,7 @@
                             text: info.text,
                             expectedIntonation: info.intonation,
                             audioBase64: arrayBufferToBase64(wavAb),
+                            teacherToken: getTeacherToken() || undefined,
                         }),
                     });
                     const data = await resp.json().catch(() => ({}));
@@ -1429,7 +1445,7 @@
                         return;
                     }
 
-                    incDailyUsed();
+                    if (!isTeacherVerified) incDailyUsed();
                     lastResult = data;
                     setStatus('', '');
                     renderResult(data);
@@ -1679,6 +1695,14 @@
             async function init() {
                 initDarkMode();
                 updateQuotaPill();
+                if (window.WindyVault && typeof window.WindyVault.verifyTeacher === 'function') {
+                    window.WindyVault.verifyTeacher().then((ok) => {
+                        if (ok) {
+                            isTeacherVerified = true;
+                            updateQuotaPill();
+                        }
+                    }).catch(() => {});
+                }
                 applyViToggle(showVi);
                 bindEvents();
 
