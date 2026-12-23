@@ -280,44 +280,7 @@
         body.dark-mode { background-color: #121212; color: #e0e0e0; }
         body.dark-mode .year-section { background: #1e1e1e; border-color: #333; box-shadow: none; }
         body.dark-mode .year-section h2 { color: #fff; border-bottom-color: #333; }
-        body.dark-mode .sw-heading-bar { border-bottom-color: #333; }
-        body.dark-mode .sw-heading-bar h2 { color: #fff; }
         body.dark-mode .pron-badge-free { background: rgba(22, 163, 74, 0.22); color: #4ade80; border-color: rgba(74, 222, 128, 0.45); }
-        .sw-heading-bar {
-            display: flex;
-            flex-wrap: wrap;
-            align-items: center;
-            justify-content: space-between;
-            gap: 12px;
-            border-bottom: 1px solid #e1e4e8;
-            padding-bottom: 14px;
-            margin-bottom: 22px;
-        }
-        .sw-heading-bar h2 {
-            margin: 0 !important;
-            padding: 0 !important;
-            border-bottom: none !important;
-        }
-        .btn-pron-inline {
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-            background: linear-gradient(135deg, #003366, #0284c7);
-            color: #fff;
-            text-decoration: none;
-            font-size: 13px;
-            font-weight: 700;
-            padding: 8px 14px;
-            border-radius: 999px;
-            box-shadow: 0 3px 10px rgba(2, 132, 199, 0.24);
-            transition: transform 0.15s ease, opacity 0.15s ease;
-            white-space: nowrap;
-        }
-        .btn-pron-inline:hover {
-            transform: translateY(-1px);
-            opacity: 0.94;
-            color: #fff;
-        }
         .pron-badge-free {
             display: inline-block;
             font-size: 11px;
@@ -1357,10 +1320,7 @@
 
         <!-- BỘ ĐỀ TOEIC SPEAKING & WRITING -->
         <div class="year-section">
-            <div class="sw-heading-bar">
-                <h2>✍️ Luyện thi TOEIC Speaking &amp; Writing</h2>
-                <a href="phat-am.html" class="btn-pron-inline">🎙️ Luyện Phát Âm IPA (AI) →</a>
-            </div>
+            <h2>✍️ Luyện thi TOEIC Speaking & Writing</h2>
             <div class="test-grid">
                 <a href="thi-sw.html?test=test%201" class="test-card"><span class="test-number">Test 1</span><span class="test-tag">S&W</span></a>
                 <a href="thi-sw.html?test=test%202" class="test-card"><span class="test-number">Test 2</span><span class="test-tag">S&W</span></a>
