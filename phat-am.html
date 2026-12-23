@@ -872,12 +872,16 @@
         }
         .btn-nav-next:hover:not(:disabled) { opacity: 0.92; color: #fff; }
 
+        .lbl-short { display: none; }
         /* RESPONSIVE */
         @media (max-width: 720px) {
-            .top-header { padding: 11px 14px; }
-            .header-title { font-size: 15px; }
-            .btn-hdr { padding: 7px 11px; font-size: 13px; }
-            .btn-help { width: 34px; height: 34px; }
+            .top-header { padding: 10px 12px; gap: 8px; }
+            .header-brand img { width: 32px; height: 32px; }
+            .header-title { font-size: 14px; }
+            .lbl-full { display: none; }
+            .lbl-short { display: inline; }
+            .btn-hdr { padding: 6px 9px; font-size: 12.5px; }
+            .btn-help { width: 32px; height: 32px; font-size: 14px; }
             .help-tooltip {
                 position: fixed;
                 top: 64px;
@@ -907,9 +911,10 @@
     <header class="top-header">
         <div class="header-brand">
             <img src="logo.png" alt="Windy TOEIC">
-            <div class="header-title">WINDY TOEIC — Luyện Phát Âm IPA</div>
+            <div class="header-title"><span class="lbl-full">WINDY TOEIC — Luyện Phát Âm IPA</span><span class="lbl-short">IPA</span></div>
         </div>
         <div class="header-actions">
+            <a href="giao-tiep.html" class="btn-hdr">Giao tiếp</a>
             <div class="help-wrap" id="help-wrap">
                 <button type="button" class="btn-hdr btn-help" id="btn-help" aria-label="Phím tắt" title="Phím tắt">?</button>
                 <div class="help-tooltip" role="tooltip">
@@ -920,7 +925,7 @@
                 </div>
             </div>
             <button type="button" class="btn-hdr" id="btn-dark" onclick="toggleDarkMode()" title="Bật/Tắt chế độ tối" aria-label="Bật/Tắt chế độ tối">🌙</button>
-            <a href="index.html" class="btn-hdr btn-hdr-home">← Về Trang Chủ</a>
+            <a href="index.html" class="btn-hdr btn-hdr-home"><span class="lbl-full">← Về Trang Chủ</span><span class="lbl-short">← Home</span></a>
         </div>
     </header>
 
