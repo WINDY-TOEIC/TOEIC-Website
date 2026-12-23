@@ -276,7 +276,7 @@
         .quota-pill.low { background: var(--warn-bg); color: var(--warn); border-color: var(--warn-bd); }
         .quota-pill.empty { background: var(--bad-bg); color: var(--bad); border-color: var(--bad-bd); }
 
-        /* CLEAN "Hiện dịch" TOGGLE */
+        /* CLEAN "Hiện tiếng Việt" TOGGLE */
         .vi-toggle {
             display: inline-flex;
             align-items: center;
@@ -323,9 +323,10 @@
         .turn-card {
             position: relative;
             border: 2px solid var(--border);
+            border-left: 5px solid var(--border);
             background: var(--surface-soft);
             border-radius: 16px;
-            padding: 18px 22px;
+            padding: 20px 24px;
             cursor: pointer;
             transition: border-color 0.16s ease, background 0.16s ease, box-shadow 0.16s ease;
             display: flex;
@@ -335,48 +336,10 @@
         .turn-card:hover { border-color: #93c5fd; }
         .turn-card.active {
             border-color: var(--primary);
+            border-left-color: var(--primary);
             background: var(--surface);
             box-shadow: 0 6px 20px rgba(2, 132, 199, 0.12);
         }
-        .turn-top {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 10px;
-            flex-wrap: wrap;
-        }
-        .turn-meta {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            flex-wrap: wrap;
-        }
-        .role-badge {
-            font-size: 12.5px;
-            font-weight: 700;
-            padding: 3px 10px;
-            border-radius: 999px;
-            background: var(--border);
-            color: var(--text);
-            text-transform: uppercase;
-            letter-spacing: 0.3px;
-        }
-        .turn-card.active .role-badge {
-            background: #0284c7;
-            color: #fff;
-        }
-        .inton-cue {
-            font-size: 13px;
-            font-weight: 700;
-            color: var(--text-muted);
-        }
-        .active-tag {
-            font-size: 12px;
-            font-weight: 700;
-            color: var(--primary);
-            display: none;
-        }
-        .turn-card.active .active-tag { display: inline; }
 
         .turn-en-row {
             display: flex;
@@ -416,13 +379,6 @@
             font-size: 17px;
             color: var(--text-muted);
         }
-        .turn-tip {
-            font-size: 14px;
-            color: var(--primary);
-            font-weight: 700;
-            display: none;
-        }
-        .turn-card.active .turn-tip:not(.hidden) { display: block; }
 
         /* MIC ZONE */
         .mic-zone {
@@ -781,7 +737,7 @@
                 </div>
                 <div class="toolbar-right">
                     <label class="vi-toggle">
-                        <span>Hiện dịch</span>
+                        <span>Hiện tiếng Việt</span>
                         <input type="checkbox" id="vi-toggle-input">
                         <span class="toggle-track"></span>
                     </label>
@@ -790,15 +746,8 @@
             </div>
 
             <div class="qa-stack">
-                <!-- CARD HỎI -->
+                <!-- CÂU HỎI -->
                 <div class="turn-card" id="card-q" role="button" tabindex="0">
-                    <div class="turn-top">
-                        <div class="turn-meta">
-                            <span class="role-badge">Hỏi</span>
-                            <span class="inton-cue" id="q-inton"></span>
-                        </div>
-                        <span class="active-tag">Đang chọn để đọc</span>
-                    </div>
                     <div class="turn-en-row">
                         <div class="turn-en" id="q-en">Đang tải...</div>
                         <button type="button" class="btn-speaker" id="btn-speak-q" aria-label="Nghe câu hỏi" title="Nghe câu hỏi">
@@ -810,18 +759,10 @@
                         </button>
                     </div>
                     <div class="turn-vi" id="q-vi"></div>
-                    <div class="turn-tip" id="q-tip"></div>
                 </div>
 
-                <!-- CARD ĐÁP -->
+                <!-- CÂU ĐÁP -->
                 <div class="turn-card active" id="card-a" role="button" tabindex="0">
-                    <div class="turn-top">
-                        <div class="turn-meta">
-                            <span class="role-badge">Đáp</span>
-                            <span class="inton-cue" id="a-inton"></span>
-                        </div>
-                        <span class="active-tag">Đang chọn để đọc</span>
-                    </div>
                     <div class="turn-en-row">
                         <div class="turn-en" id="a-en"></div>
                         <button type="button" class="btn-speaker" id="btn-speak-a" aria-label="Nghe câu trả lời" title="Nghe câu trả lời">
@@ -833,7 +774,6 @@
                         </button>
                     </div>
                     <div class="turn-vi" id="a-vi"></div>
-                    <div class="turn-tip" id="a-tip"></div>
                 </div>
             </div>
 
@@ -904,7 +844,7 @@
 
             <div class="inton-box" id="inton-box">
                 <div class="inton-head">
-                    <div class="section-lbl" style="margin:0;">Ngữ điệu &amp; đường cao độ</div>
+                    <div class="section-lbl" style="margin:0;">Nhận xét phát âm, trọng âm, ngữ điệu &amp; nối âm</div>
                     <span class="inton-badge" id="inton-badge"></span>
                 </div>
                 <div class="pitch-svg-wrap" id="pitch-svg-wrap"></div>
@@ -1084,8 +1024,8 @@
                 const p = getCurrentPair();
                 if (!p) return null;
                 return activeTurn === 'q'
-                    ? { text: p.q, intonation: p.qIntonation, label: 'Hỏi' }
-                    : { text: p.a, intonation: p.aIntonation, label: 'Đáp' };
+                    ? { text: p.q, intonation: p.qIntonation, tip: p.qTip }
+                    : { text: p.a, intonation: p.aIntonation, tip: p.aTip };
             }
 
             function applyViToggle(checked) {
@@ -1094,8 +1034,6 @@
                 el('vi-toggle-input').checked = showVi;
                 el('q-vi').classList.toggle('hidden', !showVi);
                 el('a-vi').classList.toggle('hidden', !showVi);
-                el('q-tip').classList.toggle('hidden', !showVi);
-                el('a-tip').classList.toggle('hidden', !showVi);
             }
 
             function setActiveTurn(turn) {
@@ -1135,10 +1073,6 @@
                 sel.value = String(pairIdx);
             }
 
-            function intonLabel(dir) {
-                return dir === 'rising' ? '↗ Lên giọng cuối câu' : '↘ Xuống giọng cuối câu';
-            }
-
             function renderPair() {
                 const t = getCurrentTopic();
                 const p = getCurrentPair();
@@ -1150,15 +1084,11 @@
                 el('btn-prev').disabled = pairIdx <= 0;
                 el('btn-next').disabled = pairIdx >= t.items.length - 1;
 
-                el('q-inton').textContent = intonLabel(p.qIntonation);
                 el('q-en').textContent = p.q;
                 el('q-vi').textContent = p.qVi;
-                el('q-tip').textContent = p.qTip;
 
-                el('a-inton').textContent = intonLabel(p.aIntonation);
                 el('a-en').textContent = p.a;
                 el('a-vi').textContent = p.aVi;
-                el('a-tip').textContent = p.aTip;
 
                 applyViToggle(showVi);
                 hideResultPanel();
@@ -1678,7 +1608,12 @@
 
                 const tipsEl = el('inton-tips');
                 tipsEl.innerHTML = '';
-                (Array.isArray(inton.tips) ? inton.tips : []).forEach((tip) => {
+                const allTips = Array.isArray(inton.tips) ? inton.tips.slice() : [];
+                const activeInfo = getActiveSentenceInfo();
+                if (activeInfo && activeInfo.tip) {
+                    allTips.push(`Gợi ý nhấn & nối âm: ${activeInfo.tip}`);
+                }
+                allTips.forEach((tip) => {
                     const li = document.createElement('li');
                     li.textContent = tip;
                     tipsEl.appendChild(li);
