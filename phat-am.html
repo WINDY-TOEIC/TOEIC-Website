@@ -921,7 +921,8 @@
         <!-- DECK & WORD CONTROLS -->
         <section class="card controls-card">
             <div class="deck-tabs" id="deck-tabs" role="tablist" aria-label="Chọn bộ từ">
-                <button type="button" class="deck-tab active" data-deck="vn-traps">🔥 Âm Khó Hay Sai</button>
+                <button type="button" class="deck-tab active" data-deck="ipa-lesson">📝 Bài Tập Bài IPA</button>
+                <button type="button" class="deck-tab" data-deck="vn-traps">🔥 Âm Khó Hay Sai</button>
                 <button type="button" class="deck-tab" data-deck="quizlet">📚 30 Chủ Đề</button>
                 <button type="button" class="deck-tab" data-deck="ets-2027">📘 ETS 2027</button>
                 <button type="button" class="deck-tab" data-deck="ets-2026">📗 ETS 2026</button>
@@ -1164,7 +1165,7 @@
 
             // STATE
             let wordBank = null;
-            let currentDeckId = 'vn-traps';
+            let currentDeckId = 'ipa-lesson';
             let currentSetIdx = 0;
             let currentTagFilter = 'all';
             let filteredWords = [];
@@ -1365,7 +1366,7 @@
                     } else {
                         el('word-tag').classList.add('hidden');
                     }
-                    if (setLabel && currentDeckId !== 'vn-traps') {
+                    if (setLabel && currentDeckId !== 'vn-traps' && currentDeckId !== 'ipa-lesson') {
                         el('word-set-badge').textContent = setLabel;
                         el('word-set-badge').classList.remove('hidden');
                     } else {
@@ -2345,14 +2346,14 @@
                 bindEvents();
 
                 const params = new URLSearchParams(window.location.search);
-                const initDeck = params.get('deck') || 'vn-traps';
+                const initDeck = params.get('deck') || 'ipa-lesson';
 
                 try {
                     const resp = await fetch('assets/pronunciation-words.json');
                     if (!resp.ok) throw new Error('HTTP ' + resp.status);
                     wordBank = await resp.json();
                     const validIds = new Set(wordBank.decks.map((d) => d.id).concat(['custom']));
-                    selectDeck(validIds.has(initDeck) ? initDeck : 'vn-traps', false);
+                    selectDeck(validIds.has(initDeck) ? initDeck : 'ipa-lesson', false);
                 } catch (err) {
                     showAlert('Không tải được kho từ vựng IPA (`assets/pronunciation-words.json`). Bạn vẫn có thể chọn tab <b>✏️ Tự Nhập Từ</b> để luyện nhé!', true);
                     selectDeck('custom', false);
