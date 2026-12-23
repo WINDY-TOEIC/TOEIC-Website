@@ -744,7 +744,7 @@
                         <input type="checkbox" id="vi-toggle-input">
                         <span class="toggle-track"></span>
                     </label>
-                    <span class="quota-pill" id="quota-pill" title="Lượt chấm miễn phí còn lại hôm nay">150/150</span>
+                    <span class="quota-pill" id="quota-pill" title="Thời lượng thu âm miễn phí còn lại hôm nay">05:00</span>
                 </div>
             </div>
 
@@ -867,7 +867,7 @@
             'use strict';
 
             const API_BASE = 'https://windy-lms.vercel.app';
-            const DAILY_LIMIT = 150;
+            const DAILY_LIMIT_SEC = 300; // 5 phút thu âm thật / ngày
             let isTeacherVerified = false;
             function getTeacherToken() {
                 try { return String(localStorage.getItem('win_teacherToken') || '').trim(); }
@@ -999,18 +999,25 @@
                 try { return new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Ho_Chi_Minh' }).format(new Date()); }
                 catch { return new Date().toISOString().slice(0, 10); }
             }
-            function getDailyUsed() {
+            function getDailyUsedSec() {
                 const today = getVnDateKey();
                 try {
-                    const obj = JSON.parse(localStorage.getItem('win_pron_quota_v1') || '{}');
-                    if (obj.date === today) return Math.max(0, Number(obj.used) || 0);
+                    const obj = JSON.parse(localStorage.getItem('win_pron_sec_quota_v1') || '{}');
+                    if (obj.date === today) return Math.max(0, Number(obj.sec) || 0);
                 } catch {}
                 return 0;
             }
-            function incDailyUsed() {
+            function addDailyUsedSec(sec) {
                 const today = getVnDateKey();
-                localStorage.setItem('win_pron_quota_v1', JSON.stringify({ date: today, used: getDailyUsed() + 1 }));
+                const add = Math.max(1, Math.round(Number(sec) || 0));
+                localStorage.setItem('win_pron_sec_quota_v1', JSON.stringify({ date: today, sec: getDailyUsedSec() + add }));
                 updateQuotaPill();
+            }
+            function formatMMSS(totalSec) {
+                const s = Math.max(0, Math.round(totalSec));
+                const mm = String(Math.floor(s / 60)).padStart(2, '0');
+                const ss = String(s % 60).padStart(2, '0');
+                return `${mm}:${ss}`;
             }
             function updateQuotaPill() {
                 const pill = el('quota-pill');
@@ -1021,11 +1028,11 @@
                     pill.classList.add('teacher');
                     return;
                 }
-                const left = Math.max(0, DAILY_LIMIT - getDailyUsed());
-                pill.textContent = `${left}/${DAILY_LIMIT}`;
-                pill.title = 'Lượt chấm miễn phí còn lại hôm nay';
-                if (left === 0) pill.classList.add('empty');
-                else if (left <= 10) pill.classList.add('low');
+                const leftSec = Math.max(0, DAILY_LIMIT_SEC - getDailyUsedSec());
+                pill.textContent = formatMMSS(leftSec);
+                pill.title = 'Thời lượng thu âm miễn phí còn lại hôm nay (5 phút/ngày)';
+                if (leftSec === 0) pill.classList.add('empty');
+                else if (leftSec <= 30) pill.classList.add('low');
             }
 
             function getCurrentTopic() {
@@ -1185,8 +1192,8 @@
             async function startRecording() {
                 const info = getActiveSentenceInfo();
                 if (!info) return;
-                if (!isTeacherVerified && getDailyUsed() >= DAILY_LIMIT) {
-                    showAlert('Bạn đã dùng hết <b>150 lượt chấm miễn phí hôm nay</b>. Quay lại vào ngày mai nhé!', false);
+                if (!isTeacherVerified && getDailyUsedSec() >= DAILY_LIMIT_SEC) {
+                    showAlert('Bạn đã dùng hết <b>5 phút thu âm miễn phí hôm nay</b>. Quay lại vào ngày mai nhé!', false);
                     return;
                 }
                 clearAlert();
@@ -1445,7 +1452,7 @@
                         return;
                     }
 
-                    if (!isTeacherVerified) incDailyUsed();
+                    if (!isTeacherVerified) addDailyUsedSec(Math.max(1, Math.round(Number(data.audioSeconds) || dur)));
                     lastResult = data;
                     setStatus('', '');
                     renderResult(data);
