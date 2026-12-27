@@ -1820,11 +1820,49 @@
                 return true;
             };
 
-            window.ensureVaultAnswersUnlocked = async function() {
+            window.hydratePartialVaultAnswers = function(partial) {
+                if (!partial || !Array.isArray(partial.answers)) return false;
+                let ansMap = new Map();
+                partial.answers.forEach(entry => {
+                    if (entry && entry.index !== undefined && entry.index !== null) {
+                        ansMap.set(String(entry.index).trim(), entry);
+                    }
+                });
+                let updated = 0;
+                (fullData || []).forEach(group => {
+                    if (group && Array.isArray(group.sub_questions)) {
+                        group.sub_questions.forEach(sq => {
+                            if (!sq) return;
+                            let entry = ansMap.get(String(sq.index).trim());
+                            if (!entry) return;
+                            sq.explanation = rewriteWindyMediaString(entry.explanation || '');
+                            if (Array.isArray(sq.choices)) {
+                                sq.choices.forEach(ch => {
+                                    if (ch) ch.choice_right_answer = (ch.choice === entry.rightChoice);
+                                });
+                            }
+                            updated++;
+                        });
+                    }
+                });
+                if (partial.groupPassage && partial.groupId !== undefined && partial.groupId !== null && String(partial.groupId).trim() !== '') {
+                    window.testPassages = window.testPassages || {};
+                    window.testPassages.groups = window.testPassages.groups || {};
+                    window.testPassages.groups[String(partial.groupId).trim()] = rewriteWindyMediaDeep(partial.groupPassage);
+                }
+                if (partial.listeningVocab && typeof partial.listeningVocab === 'object' && Object.keys(partial.listeningVocab).length > 0) {
+                    window.testPassages = window.testPassages || {};
+                    window.testPassages.listeningVocab = window.testPassages.listeningVocab || {};
+                    Object.assign(window.testPassages.listeningVocab, rewriteWindyMediaDeep(partial.listeningVocab));
+                }
+                return updated > 0;
+            };
+
+            window.ensureVaultAnswersUnlocked = async function(reason) {
                 if (!window.windyVaultStripped) return true;
                 if (!window.WindyVault) return false;
                 try {
-                    let unlocked = await window.WindyVault.unlockAnswers(window._vaultTestSlug);
+                    let unlocked = await window.WindyVault.unlockAnswers(window._vaultTestSlug, window._vaultExamToken, reason || '');
                     return window.hydrateUnlockedVaultData(unlocked);
                 } catch (e) {
                     return false;
@@ -1842,7 +1880,7 @@
                         return null;
                     })
                     .catch(err => {
-                        if (err && /quá nhanh|rate/i.test(String(err.message || ''))) throw err;
+                        if (err && /quá nhanh|rate|24 giờ|tối đa|Cloudflare|AdBlock|xác minh/i.test(String(err.message || ''))) throw err;
                         return null;
                     })
                 : Promise.resolve(null);
@@ -1935,7 +1973,8 @@
                 }
             })
             .catch(error => {
-                document.getElementById('loading-msg').innerHTML = `<span style="color:red">Lỗi tải dữ liệu: ${error.message}</span>`;
+                let errMsg = (error && error.message) ? String(error.message) : 'Không thể tải dữ liệu.';
+                document.getElementById('loading-msg').innerHTML = `<div style="color:#b91c1c; max-width:520px; margin:0 auto; line-height:1.5;"><strong>Không thể mở đề thi</strong><br>${errMsg.replace(/</g, '&lt;').replace(/>/g, '&gt;')}<br><button type="button" onclick="location.reload()" style="margin-top:12px; padding:8px 18px; border:none; border-radius:6px; background:#003366; color:#fff; font-weight:bold; cursor:pointer;">Tải lại trang</button></div>`;
             });
         }
 
@@ -2030,8 +2069,10 @@
             let isHistoryView = urlParams2.get('historyIndex');
             let partsSuffix = urlParams2.get('partsSuffix');
 
-            if (window.windyVaultStripped && (mode === 'practice' || isTeacherAccount() || isHistoryView !== null)) {
-                await window.ensureVaultAnswersUnlocked();
+            if (window.windyVaultStripped && isTeacherAccount()) {
+                await window.ensureVaultAnswersUnlocked('teacher');
+            } else if (window.windyVaultStripped && isHistoryView !== null) {
+                await window.ensureVaultAnswersUnlocked('history');
             }
 
             window.progressKey = `win_progress_${fileName}`;
@@ -2358,6 +2399,54 @@
                     }
                 }
                 const currentEvalSig = `${isSubmitted}|${(isTeacherAccount() && currentMode === 'practice') ? teacherRevealStep : ''}|${groupItems.map(gi => (window.practiceEvaluated && window.practiceEvaluated[gi.idx]) ? '1' : '0').join(',')}`;
+
+                // Lazy reveal for resumed Practice Mode questions whose answers are still stripped
+                if (window.windyVaultStripped && currentMode === 'practice' && !isTeacherAccount() && !isSubmitted && window.WindyVault && typeof window.WindyVault.revealQuestion === 'function') {
+                    let missingEvalItems = groupItems.filter(gi =>
+                        window.practiceEvaluated && window.practiceEvaluated[gi.idx] &&
+                        !(Array.isArray(gi.q.sq.choices) && gi.q.sq.choices.some(c => c.choice_right_answer))
+                    );
+                    if (missingEvalItems.length > 0) {
+                        let reqGroupId = currentGroupId;
+                        let sqIndices = missingEvalItems.map(gi => gi.q.sq.index);
+                        let reqKey = `${reqGroupId}|${sqIndices.join(',')}`;
+                        window._inflightRevealGroups = window._inflightRevealGroups || new Set();
+                        window._failedRevealGroups = window._failedRevealGroups || new Set();
+                        if (!window._inflightRevealGroups.has(reqKey) && !window._failedRevealGroups.has(reqKey)) {
+                            window._inflightRevealGroups.add(reqKey);
+                            window.WindyVault.revealQuestion(window._vaultTestSlug, window._vaultExamToken, sqIndices, reqGroupId)
+                                .then(partial => {
+                                    let ok = partial && window.hydratePartialVaultAnswers(partial);
+                                    if (!ok) {
+                                        window._failedRevealGroups.add(reqKey);
+                                        return;
+                                    }
+                                    if (currentGroupId === reqGroupId && !isSubmitted) {
+                                        let curAudio = document.getElementById('q-audio');
+                                        let savedTime = curAudio ? (curAudio.currentTime || 0) : 0;
+                                        let wasPlaying = curAudio ? !curAudio.paused : false;
+                                        refreshReadingGroupPreservingScroll();
+                                        let newAudio = document.getElementById('q-audio');
+                                        if (newAudio && savedTime > 0) {
+                                            let restoreAudio = function() {
+                                                try { newAudio.currentTime = savedTime; } catch (e) {}
+                                                if (wasPlaying) newAudio.play().catch(() => {});
+                                                else newAudio.pause();
+                                            };
+                                            if (newAudio.readyState >= 1) restoreAudio();
+                                            else newAudio.addEventListener('loadedmetadata', restoreAudio, { once: true });
+                                        }
+                                    }
+                                })
+                                .catch(() => {
+                                    window._failedRevealGroups.add(reqKey);
+                                })
+                                .finally(() => {
+                                    window._inflightRevealGroups.delete(reqKey);
+                                });
+                        }
+                    }
+                }
                 
                 // 1. RENDER BÊN TRÁI  (MEDIA)
                 let leftHtml = '';
@@ -3036,7 +3125,7 @@
         }
 
 
-        function evalPracticeAnswer(qIdx) {
+        async function evalPracticeAnswer(qIdx) {
             if (currentMode !== 'practice') return;
             if (!userAnswers[qIdx]) return; 
 
@@ -3053,6 +3142,79 @@
                 }
             } else {
                 indicesToEval.push(qIdx);
+            }
+
+            let needsServerReveal = Boolean(
+                window.windyVaultStripped &&
+                !isTeacherAccount() &&
+                indicesToEval.some(idx => !(Array.isArray(flatQuestions[idx].sq.choices) && flatQuestions[idx].sq.choices.some(c => c.choice_right_answer)))
+            );
+
+            if (needsServerReveal) {
+                if (!window.WindyVault || typeof window.WindyVault.revealQuestion !== 'function') {
+                    alert("Không thể kết nối máy chủ để tải đáp án. Vui lòng thử lại!");
+                    return;
+                }
+                let btnStates = [];
+                indicesToEval.forEach(idx => {
+                    let b = document.getElementById(`btn-prac-eval-${idx}`);
+                    if (b) {
+                        btnStates.push({ el: b, text: b.innerText, disabled: b.disabled });
+                        b.disabled = true;
+                        b.innerText = "Đang tải...";
+                    }
+                });
+                let restoreButtons = function() {
+                    btnStates.forEach(s => {
+                        s.el.disabled = s.disabled;
+                        s.el.innerText = s.text;
+                    });
+                };
+
+                let partial = null;
+                try {
+                    let sqIndices = indicesToEval.map(idx => flatQuestions[idx].sq.index);
+                    partial = await window.WindyVault.revealQuestion(
+                        window._vaultTestSlug,
+                        window._vaultExamToken,
+                        sqIndices,
+                        flatQuestions[qIdx].groupId
+                    );
+                } catch (err) {
+                    restoreButtons();
+                    alert((err && err.message) ? err.message : "Không thể tải đáp án từ máy chủ. Vui lòng thử lại!");
+                    return;
+                }
+
+                if (!partial || !window.hydratePartialVaultAnswers(partial)) {
+                    restoreButtons();
+                    alert("Không thể tải đáp án cho câu hỏi này. Vui lòng tải lại trang hoặc thử lại!");
+                    return;
+                }
+
+                indicesToEval.forEach(idx => {
+                    window.practiceEvaluated[idx] = true;
+                });
+
+                let curAudio = document.getElementById('q-audio');
+                let savedTime = curAudio ? (curAudio.currentTime || 0) : 0;
+                let wasPlaying = curAudio ? !curAudio.paused : false;
+
+                refreshReadingGroupPreservingScroll();
+
+                let newAudio = document.getElementById('q-audio');
+                if (newAudio && savedTime > 0) {
+                    let restoreAudio = function() {
+                        try { newAudio.currentTime = savedTime; } catch (e) {}
+                        if (wasPlaying) newAudio.play().catch(() => {});
+                        else newAudio.pause();
+                    };
+                    if (newAudio.readyState >= 1) restoreAudio();
+                    else newAudio.addEventListener('loadedmetadata', restoreAudio, { once: true });
+                }
+
+                manualSave(false);
+                return;
             }
 
             indicesToEval.forEach(idx => {
@@ -4117,6 +4279,7 @@
                 claimToken: window.windyLmsSyncCtx.claimToken
             } : null;
 
+            let submitErrMsg = '';
             if (window.WindyVault && typeof window.WindyVault.submitExam === 'function') {
                 try {
                     let submitRes = await window.WindyVault.submitExam({
@@ -4131,19 +4294,25 @@
                         answers: submitAnswersArr,
                         lmsSync: lmsSyncPayload
                     });
+                    if (submitRes && submitRes.answersWithheld) {
+                        alert("Vui lòng chọn ít nhất 1 đáp án hoặc chờ 10 giây trước khi nộp bài để mở khóa đáp án.");
+                        return;
+                    }
                     if (submitRes && Array.isArray(submitRes.flatAnswers)) {
                         window.hydrateUnlockedVaultData(submitRes);
                         window._vaultExamToken = '';
                         serverGraded = true;
                         lmsSyncedOk = Boolean(submitRes.verified && submitRes.verified.lmsSynced);
                     }
-                } catch (e) {}
+                } catch (e) {
+                    submitErrMsg = (e && e.message) ? String(e.message) : '';
+                }
             }
 
             if (!serverGraded && window.windyVaultStripped) {
                 let unlockedOk = await window.ensureVaultAnswersUnlocked();
                 if (!unlockedOk) {
-                    alert("Không thể kết nối máy chủ để chấm điểm. Vui lòng kiểm tra mạng rồi bấm Nộp Bài lại!");
+                    alert(submitErrMsg || "Không thể kết nối máy chủ để chấm điểm. Vui lòng kiểm tra mạng rồi bấm Nộp Bài lại!");
                     return;
                 }
             }

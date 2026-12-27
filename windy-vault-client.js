@@ -2,11 +2,29 @@
     'use strict';
 
     var VAULT_API_URL = window.WINDY_VAULT_URL || 'https://windy-lms.vercel.app/api/exam-vault';
+    var TURNSTILE_SITE_KEY = '0x4AAAAAAHDi1cqN5SQ_2mQW';
+    var TURNSTILE_ACTION = 'vault_access';
+    var HUMAN_PASS_KEY = 'wv_human_pass_v1';
+    var DEVICE_ID_KEY = 'wv_dev_id_v1';
     var SUPPORTS_GZIP = typeof DecompressionStream === 'function' && typeof Response === 'function';
     var CACHE_TTL_MS = 10 * 60 * 1000;
     var activeProbes = 0;
     var inflightCatalog = null;
+    var humanPassPromise = null;
+    var turnstileScriptPromise = null;
     var teacherVerifyCache = { token: '', valid: false, exp: 0 };
+
+    var HUMAN_PASS_ACTIONS = {
+        get_test: true,
+        reveal_question: true,
+        unlock_answers: true,
+        part5_batch: true,
+        get_grammar: true,
+        get_sw: true,
+        get_slides: true,
+        submit_exam: true,
+        submit_challenge: true
+    };
 
     function getStudentKey() {
         try {
@@ -17,6 +35,266 @@
         } catch (e) {
             return 'guest';
         }
+    }
+
+    function getTeacherToken() {
+        try {
+            return String(localStorage.getItem('win_teacherToken') || '').trim();
+        } catch (e) {
+            return '';
+        }
+    }
+
+    function getDeviceId() {
+        var stored = '';
+        try {
+            stored = String(localStorage.getItem(DEVICE_ID_KEY) || '').trim();
+            if (!stored) {
+                var arr = new Uint8Array(12);
+                if (window.crypto && typeof window.crypto.getRandomValues === 'function') {
+                    window.crypto.getRandomValues(arr);
+                } else {
+                    for (var i = 0; i < arr.length; i++) arr[i] = Math.floor(Math.random() * 256);
+                }
+                stored = Array.prototype.map.call(arr, function (b) {
+                    return b.toString(16).padStart(2, '0');
+                }).join('');
+                localStorage.setItem(DEVICE_ID_KEY, stored);
+            }
+        } catch (e) {
+            stored = 'nostore';
+        }
+        var tz = '';
+        try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (e) {}
+        var fp = [
+            screen.width + 'x' + screen.height,
+            tz,
+            navigator.language || '',
+            navigator.hardwareConcurrency || '',
+            navigator.platform || ''
+        ].join('|');
+        return (stored + ':' + fp).slice(0, 180);
+    }
+
+    function readHumanPass() {
+        try {
+            var raw = sessionStorage.getItem(HUMAN_PASS_KEY);
+            if (!raw) return '';
+            var parsed = JSON.parse(raw);
+            if (parsed && typeof parsed.token === 'string' && typeof parsed.exp === 'number' && parsed.exp > Date.now() + 60000) {
+                return parsed.token;
+            }
+            sessionStorage.removeItem(HUMAN_PASS_KEY);
+        } catch (e) {}
+        return '';
+    }
+
+    function writeHumanPass(token, exp) {
+        try {
+            sessionStorage.setItem(HUMAN_PASS_KEY, JSON.stringify({
+                token: String(token || ''),
+                exp: Number(exp) || (Date.now() + 90 * 60 * 1000)
+            }));
+        } catch (e) {}
+    }
+
+    function clearHumanPass() {
+        try { sessionStorage.removeItem(HUMAN_PASS_KEY); } catch (e) {}
+    }
+
+    function ensureTurnstileOverlay() {
+        var existing = document.getElementById('windy-turnstile-overlay');
+        if (existing) return existing;
+        var overlay = document.createElement('div');
+        overlay.id = 'windy-turnstile-overlay';
+        overlay.style.cssText = [
+            'position:fixed',
+            'left:-9999px',
+            'top:0',
+            'opacity:0',
+            'pointer-events:none',
+            'z-index:2147483000',
+            'display:flex',
+            'align-items:center',
+            'justify-content:center',
+            'background:rgba(15,23,42,0.58)',
+            'backdrop-filter:blur(3px)',
+            'padding:16px',
+            'font-family:Arial,sans-serif'
+        ].join(';');
+
+        var box = document.createElement('div');
+        box.style.cssText = [
+            'background:#ffffff',
+            'color:#0f172a',
+            'border-radius:14px',
+            'padding:20px 22px',
+            'box-shadow:0 20px 50px rgba(0,0,0,0.28)',
+            'max-width:360px',
+            'width:100%',
+            'text-align:center'
+        ].join(';');
+
+        var title = document.createElement('div');
+        title.style.cssText = 'font-size:15px;font-weight:700;margin-bottom:6px;color:#003366;';
+        title.textContent = 'Xác minh trình duyệt';
+
+        var desc = document.createElement('div');
+        desc.style.cssText = 'font-size:12.5px;color:#475569;margin-bottom:14px;line-height:1.45;';
+        desc.textContent = 'Vui lòng hoàn tất bước kiểm tra nhỏ bên dưới để tiếp tục mở đề thi.';
+
+        var slot = document.createElement('div');
+        slot.id = 'windy-turnstile-slot';
+        slot.style.cssText = 'display:flex;justify-content:center;min-height:66px;';
+
+        box.appendChild(title);
+        box.appendChild(desc);
+        box.appendChild(slot);
+        overlay.appendChild(box);
+        (document.body || document.documentElement).appendChild(overlay);
+        return overlay;
+    }
+
+    function setOverlayInteractive(visible) {
+        var overlay = document.getElementById('windy-turnstile-overlay');
+        if (!overlay) return;
+        if (visible) {
+            overlay.style.left = '0';
+            overlay.style.right = '0';
+            overlay.style.top = '0';
+            overlay.style.bottom = '0';
+            overlay.style.opacity = '1';
+            overlay.style.pointerEvents = 'auto';
+        } else {
+            overlay.style.left = '-9999px';
+            overlay.style.right = 'auto';
+            overlay.style.bottom = 'auto';
+            overlay.style.opacity = '0';
+            overlay.style.pointerEvents = 'none';
+        }
+    }
+
+    function loadTurnstileScript() {
+        if (window.turnstile && typeof window.turnstile.render === 'function') {
+            return Promise.resolve(true);
+        }
+        if (turnstileScriptPromise) return turnstileScriptPromise;
+        turnstileScriptPromise = new Promise(function (resolve) {
+            var done = false;
+            function finish(ok) {
+                if (done) return;
+                done = true;
+                if (!ok) turnstileScriptPromise = null;
+                resolve(ok);
+            }
+            var timer = setTimeout(function () { finish(false); }, 10000);
+            var existing = document.querySelector('script[data-windy-turnstile="1"]');
+            if (existing) {
+                existing.addEventListener('load', function () { clearTimeout(timer); finish(Boolean(window.turnstile)); });
+                existing.addEventListener('error', function () { clearTimeout(timer); finish(false); });
+                return;
+            }
+            var s = document.createElement('script');
+            s.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
+            s.async = true;
+            s.defer = true;
+            s.setAttribute('data-windy-turnstile', '1');
+            s.onload = function () { clearTimeout(timer); finish(Boolean(window.turnstile)); };
+            s.onerror = function () { clearTimeout(timer); finish(false); };
+            (document.head || document.documentElement).appendChild(s);
+        });
+        return turnstileScriptPromise;
+    }
+
+    async function ensureHumanPass(forceFresh) {
+        if (!forceFresh) {
+            var cached = readHumanPass();
+            if (cached) return cached;
+        }
+        if (humanPassPromise) return humanPassPromise;
+
+        humanPassPromise = (async function () {
+            var loaded = await loadTurnstileScript();
+            if (!loaded || !window.turnstile || typeof window.turnstile.render !== 'function') {
+                throw new Error('Không tải được Cloudflare Turnstile. Nếu bạn đang bật chặn quảng cáo (AdBlock), hãy tạm tắt rồi tải lại trang nhé.');
+            }
+
+            var overlay = ensureTurnstileOverlay();
+            var slot = document.getElementById('windy-turnstile-slot');
+            if (!slot) throw new Error('Không khởi tạo được khung xác minh bảo mật.');
+            slot.innerHTML = '';
+
+            var isDark = false;
+            try { isDark = Boolean(document.body && document.body.classList.contains('dark-mode')); } catch (e) {}
+
+            var widgetId = null;
+            var cfToken = await new Promise(function (resolve, reject) {
+                var finished = false;
+                var timer = setTimeout(function () {
+                    if (finished) return;
+                    finished = true;
+                    setOverlayInteractive(false);
+                    reject(new Error('Xác minh Cloudflare quá thời gian chờ. Vui lòng tải lại trang và thử lại.'));
+                }, 45000);
+
+                function settleOk(tok) {
+                    if (finished) return;
+                    finished = true;
+                    clearTimeout(timer);
+                    setOverlayInteractive(false);
+                    resolve(tok);
+                }
+                function settleErr(msg) {
+                    if (finished) return;
+                    finished = true;
+                    clearTimeout(timer);
+                    setOverlayInteractive(false);
+                    reject(new Error(msg));
+                }
+
+                try {
+                    widgetId = window.turnstile.render(slot, {
+                        sitekey: TURNSTILE_SITE_KEY,
+                        action: TURNSTILE_ACTION,
+                        appearance: 'interaction-only',
+                        theme: isDark ? 'dark' : 'light',
+                        callback: function (tok) { settleOk(tok); },
+                        'before-interactive-callback': function () { setOverlayInteractive(true); },
+                        'after-interactive-callback': function () { setOverlayInteractive(false); },
+                        'error-callback': function () {
+                            settleErr('Xác minh bảo mật không thành công. Hãy tạm tắt AdBlock/VPN hoặc tải lại trang.');
+                        },
+                        'expired-callback': function () {
+                            settleErr('Phiên xác minh đã hết hạn. Vui lòng thử lại.');
+                        }
+                    });
+                } catch (e) {
+                    settleErr('Không thể hiển thị bước xác minh Cloudflare.');
+                }
+            }).finally(function () {
+                setOverlayInteractive(false);
+                if (widgetId !== null && window.turnstile && typeof window.turnstile.remove === 'function') {
+                    try { window.turnstile.remove(widgetId); } catch (e) {}
+                }
+                if (overlay && slot) slot.innerHTML = '';
+            });
+
+            var res = await callVaultRaw({
+                action: 'verify_human',
+                cfToken: cfToken,
+                deviceId: getDeviceId()
+            }, 15000);
+
+            if (res.status === 200 && res.data && res.data.ok && res.data.humanPass) {
+                writeHumanPass(res.data.humanPass, res.data.expiresAt);
+                return res.data.humanPass;
+            }
+            throw new Error((res.data && res.data.message) || 'Xác minh bảo mật Cloudflare thất bại. Vui lòng thử lại.');
+        })().finally(function () {
+            humanPassPromise = null;
+        });
+
+        return humanPassPromise;
     }
 
     function readSessionCache(key, ttlMs) {
@@ -104,7 +382,12 @@
     async function callVaultRaw(payload, timeoutMs) {
         activeProbes++;
         try {
-            var body = Object.assign({ studentKey: getStudentKey(), gz: SUPPORTS_GZIP }, payload || {});
+            var body = Object.assign({
+                studentKey: getStudentKey(),
+                deviceId: getDeviceId(),
+                teacherToken: getTeacherToken() || undefined,
+                gz: SUPPORTS_GZIP
+            }, payload || {});
             var attempt = await callVaultOnce(body, timeoutMs);
 
             if (!attempt.ok || (attempt.res && isTransientStatus(attempt.res.status))) {
@@ -130,10 +413,23 @@
         }
     }
 
-    async function callVault(payload, timeoutMs) {
+    async function callVault(payload, timeoutMs, isRetryAfterChallenge) {
         activeProbes++;
         try {
-            var body = Object.assign({ studentKey: getStudentKey(), gz: SUPPORTS_GZIP }, payload || {});
+            var action = payload && payload.action;
+            var tTok = getTeacherToken();
+            var body = Object.assign({
+                studentKey: getStudentKey(),
+                deviceId: getDeviceId(),
+                teacherToken: tTok || undefined,
+                gz: SUPPORTS_GZIP
+            }, payload || {});
+
+            if (action && HUMAN_PASS_ACTIONS[action] && !tTok) {
+                var pass = await ensureHumanPass(false);
+                if (pass) body.humanPass = pass;
+            }
+
             var attempt = await callVaultOnce(body, timeoutMs);
 
             if (!attempt.ok || (attempt.res && isTransientStatus(attempt.res.status))) {
@@ -146,6 +442,18 @@
             }
 
             var res = attempt.res;
+            if (res.status === 403 && !isRetryAfterChallenge) {
+                var fErr = await res.json().catch(function () { return {}; });
+                if (fErr && fErr.error === 'human_verification_required') {
+                    clearHumanPass();
+                    var freshPass = await ensureHumanPass(true);
+                    if (freshPass) {
+                        var retryPayload = Object.assign({}, payload || {}, { humanPass: freshPass });
+                        return await callVault(retryPayload, timeoutMs, true);
+                    }
+                }
+                return null;
+            }
             if (res.status === 429) {
                 var rateErr = await res.json().catch(function () { return {}; });
                 throw new Error(rateErr.message || 'Bạn tải đề quá nhanh, vui lòng đợi vài phút rồi thử lại.');
@@ -156,7 +464,8 @@
             var rawJson = await res.json();
             return await unpackVault(rawJson);
         } catch (err) {
-            if (err && /quá nhanh|rate/i.test(String(err.message || ''))) {
+            var msg = String((err && err.message) || '');
+            if (/quá nhanh|rate|24 giờ|tối đa|Cloudflare|AdBlock|xác minh/i.test(msg)) {
                 throw err;
             }
             return null;
@@ -168,6 +477,9 @@
     window.WindyVault = {
         isUnavailable: function () {
             return false;
+        },
+        ensureHumanPass: function (forceFresh) {
+            return ensureHumanPass(Boolean(forceFresh));
         },
         getCatalog: async function () {
             var cached = readSessionCache('wv_cat_v2', CACHE_TTL_MS);
@@ -186,28 +498,42 @@
             return inflightCatalog;
         },
         getTest: async function (slug, mode) {
-            var normMode = String(mode || 'setup').toLowerCase();
-            if (normMode !== 'practice') {
-                var cached = readSessionCache('wv_last_test_v2', CACHE_TTL_MS);
-                if (cached && cached.slug === slug && cached.payload && cached.payload.data && cached.payload.examToken) {
+            var cached = readSessionCache('wv_last_test_v2', CACHE_TTL_MS);
+            var wantTeacher = Boolean(getTeacherToken());
+            if (cached && cached.slug === slug && cached.payload && cached.payload.data && cached.payload.examToken) {
+                if (!wantTeacher || cached.payload.stripped === false) {
                     return cached.payload;
                 }
             }
             var res = await callVault({ action: 'get_test', slug: slug, mode: mode || 'setup' }, 15000);
-            if (res && res.data && normMode !== 'practice' && res.stripped && res.examToken) {
+            if (res && res.data && res.examToken) {
                 writeSessionCache('wv_last_test_v2', { slug: slug, payload: res });
             }
             return res;
         },
-        unlockAnswers: function (slug) {
-            return callVault({ action: 'unlock_answers', slug: slug }, 15000);
+        revealQuestion: function (slug, examToken, indices, groupId) {
+            return callVault({
+                action: 'reveal_question',
+                slug: slug,
+                examToken: examToken || '',
+                indices: Array.isArray(indices) ? indices : [],
+                groupId: (groupId !== undefined && groupId !== null) ? String(groupId) : ''
+            }, 12000);
+        },
+        unlockAnswers: function (slug, examToken, reason) {
+            return callVault({
+                action: 'unlock_answers',
+                slug: slug,
+                examToken: examToken || '',
+                reason: reason || ''
+            }, 15000);
         },
         submitChallenge: function (payload) {
             return callVault(Object.assign({ action: 'submit_challenge' }, payload || {}), 15000);
         },
         submitExam: async function (payload) {
             var res = await callVault(Object.assign({ action: 'submit_exam' }, payload || {}), 18000);
-            if (res && Array.isArray(res.flatAnswers)) {
+            if (res && Array.isArray(res.flatAnswers) && res.flatAnswers.length > 0) {
                 try { sessionStorage.removeItem('wv_last_test_v2'); } catch (e) {}
             }
             return res;
@@ -273,7 +599,7 @@
             try {
                 cls = String(localStorage.getItem('win_classCode') || '').trim();
                 name = String(localStorage.getItem('win_studentName') || '').trim().toLowerCase();
-                token = String(localStorage.getItem('win_teacherToken') || '').trim();
+                token = getTeacherToken();
             } catch (e) {
                 teacherVerifyCache = { token: '', valid: false, exp: 0 };
                 return false;
@@ -300,10 +626,7 @@
             return isValid;
         },
         getAdminTraffic: async function (days) {
-            var token = '';
-            try {
-                token = String(localStorage.getItem('win_teacherToken') || '').trim();
-            } catch (e) {}
+            var token = getTeacherToken();
             var res = await callVaultRaw({ action: 'admin_traffic', teacherToken: token, days: days || 30 }, 15000);
             if (res.status === 200 && res.data && res.data.ok) {
                 return res.data;
