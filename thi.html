@@ -12,7 +12,7 @@
     <link rel="apple-touch-icon" sizes="180x180" href="https://windy-toeic.github.io/TOEIC-Website/apple-touch-icon.png">
     <link rel="preconnect" href="https://windy-lms.vercel.app" crossorigin>
     <script src="windy-protect.js"></script>
-    <script src="windy-vault-client.js"></script>
+    <script src="windy-vault-client.js?v=20261230b"></script>
     <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
     <style>
         @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
@@ -4262,83 +4262,96 @@
         });
 
         async function submitTest() {
-            if(isSubmitted) return;
+            if(isSubmitted || window._windySubmittingExam) return;
             if(answeredQuestions < totalQuestions) {
                 if(!confirm(`Bạn mới làm ${answeredQuestions}/${totalQuestions} câu. Xác nhận nộp bài?`)) return;
             }
 
-            // Chấm điểm & ghi nhận Bảng Vàng trực tiếp trên Server (chống F12 / bơm điểm giả 100%)
-            let submitAnswersArr = flatQuestions.map((_, idx) => userAnswers[idx] || '');
-            let setupTitleText = (document.getElementById('setup-title') && document.getElementById('setup-title').innerText.trim()) || '';
-            let serverGraded = false;
-            let lmsSyncedOk = false;
-            const lmsSyncPayload = window.windyLmsSyncCtx ? {
-                sessionId: window.windyLmsSyncCtx.sessionId,
-                taskId: window.windyLmsSyncCtx.taskId,
-                studentId: window.windyLmsSyncCtx.studentId,
-                claimToken: window.windyLmsSyncCtx.claimToken
-            } : null;
+            window._windySubmittingExam = true;
+            let submitBtnEl = document.getElementById('btn-submit');
+            let prevSubmitBtnDisabled = submitBtnEl ? submitBtnEl.disabled : false;
+            if (submitBtnEl) submitBtnEl.disabled = true;
 
-            let submitErrMsg = '';
-            if (window.WindyVault && typeof window.WindyVault.submitExam === 'function') {
-                try {
-                    let submitPayload = {
-                        slug: window._vaultTestSlug,
-                        examToken: window._vaultExamToken || '',
-                        classCode: String(classCode || (window.windyLmsSyncCtx && window.windyLmsSyncCtx.classCode) || ''),
-                        studentName: String(studentName || (window.windyLmsSyncCtx && window.windyLmsSyncCtx.studentName) || ''),
-                        testDisplayName: setupTitleText,
-                        mode: String(currentMode || 'practice'),
-                        selectedParts: g_selectedParts,
-                        wantLeaderboard: Boolean(isValidForLeaderboard),
-                        answers: submitAnswersArr,
-                        lmsSync: lmsSyncPayload
-                    };
-                    let submitRes = await window.WindyVault.submitExam(submitPayload);
-                    if (
-                        submitRes &&
-                        submitRes.answersWithheld &&
-                        submitRes.withholdReason === 'token_expired' &&
-                        typeof window.WindyVault.getTest === 'function'
-                    ) {
-                        if (typeof window.WindyVault.clearTestCache === 'function') {
-                            window.WindyVault.clearTestCache();
+            try {
+                // Chấm điểm & ghi nhận Bảng Vàng trực tiếp trên Server (chống F12 / bơm điểm giả 100%)
+                let submitAnswersArr = flatQuestions.map((_, idx) => userAnswers[idx] || '');
+                let setupTitleText = (document.getElementById('setup-title') && document.getElementById('setup-title').innerText.trim()) || '';
+                let serverGraded = false;
+                let lmsSyncedOk = false;
+                const lmsSyncPayload = window.windyLmsSyncCtx ? {
+                    sessionId: window.windyLmsSyncCtx.sessionId,
+                    taskId: window.windyLmsSyncCtx.taskId,
+                    studentId: window.windyLmsSyncCtx.studentId,
+                    claimToken: window.windyLmsSyncCtx.claimToken
+                } : null;
+
+                let submitErrMsg = '';
+                if (window.WindyVault && typeof window.WindyVault.submitExam === 'function') {
+                    try {
+                        let submitPayload = {
+                            slug: window._vaultTestSlug,
+                            examToken: window._vaultExamToken || '',
+                            classCode: String(classCode || (window.windyLmsSyncCtx && window.windyLmsSyncCtx.classCode) || ''),
+                            studentName: String(studentName || (window.windyLmsSyncCtx && window.windyLmsSyncCtx.studentName) || ''),
+                            testDisplayName: setupTitleText,
+                            mode: String(currentMode || 'practice'),
+                            selectedParts: g_selectedParts,
+                            wantLeaderboard: Boolean(isValidForLeaderboard),
+                            answers: submitAnswersArr,
+                            lmsSync: lmsSyncPayload
+                        };
+                        let submitRes = await window.WindyVault.submitExam(submitPayload);
+                        if (
+                            submitRes &&
+                            submitRes.answersWithheld &&
+                            submitRes.withholdReason === 'token_expired' &&
+                            typeof window.WindyVault.getTest === 'function'
+                        ) {
+                            if (typeof window.WindyVault.clearTestCache === 'function') {
+                                window.WindyVault.clearTestCache();
+                            }
+                            let refreshed = await window.WindyVault.getTest(window._vaultTestSlug, 'setup', true);
+                            if (refreshed && refreshed.examToken) {
+                                window._vaultExamToken = refreshed.examToken;
+                                submitPayload.examToken = refreshed.examToken;
+                                submitRes = await window.WindyVault.submitExam(submitPayload);
+                            }
                         }
-                        let refreshed = await window.WindyVault.getTest(window._vaultTestSlug, 'setup', true);
-                        if (refreshed && refreshed.examToken) {
-                            window._vaultExamToken = refreshed.examToken;
-                            submitPayload.examToken = refreshed.examToken;
-                            submitRes = await window.WindyVault.submitExam(submitPayload);
+                        if (submitRes && submitRes.answersWithheld) {
+                            if (submitRes.withholdReason === 'daily_quota_exceeded') {
+                                alert("Bạn đã mở đáp án tối đa 8 đề khác nhau trong 24 giờ qua. Hãy thử lại vào ngày mai nhé!");
+                            } else if (submitRes.withholdReason === 'token_expired') {
+                                alert("Phiên làm bài đã hết hạn hoặc mạng vừa đổi. Vui lòng bấm Lưu Bài, tải lại trang rồi bấm Làm tiếp để nộp bài nhé!");
+                            } else {
+                                alert("Vui lòng chọn ít nhất 1 đáp án hoặc chờ 10 giây trước khi nộp bài để mở khóa đáp án.");
+                            }
+                            return;
                         }
+                        if (submitRes && Array.isArray(submitRes.flatAnswers)) {
+                            window.hydrateUnlockedVaultData(submitRes);
+                            window._vaultExamToken = '';
+                            serverGraded = true;
+                            lmsSyncedOk = Boolean(submitRes.verified && submitRes.verified.lmsSynced);
+                        }
+                    } catch (e) {
+                        submitErrMsg = (e && e.message) ? String(e.message) : '';
                     }
-                    if (submitRes && submitRes.answersWithheld) {
-                        if (submitRes.withholdReason === 'token_expired') {
-                            alert("Phiên làm bài đã hết hạn hoặc mạng vừa đổi. Vui lòng bấm Lưu Bài, tải lại trang rồi bấm Làm tiếp để nộp bài nhé!");
-                        } else {
-                            alert("Vui lòng chọn ít nhất 1 đáp án hoặc chờ 10 giây trước khi nộp bài để mở khóa đáp án.");
-                        }
+                }
+
+                if (!serverGraded && window.windyVaultStripped) {
+                    let unlockedOk = await window.ensureVaultAnswersUnlocked();
+                    if (!unlockedOk) {
+                        alert(submitErrMsg || "Không thể kết nối máy chủ để chấm điểm. Vui lòng kiểm tra mạng rồi bấm Nộp Bài lại!");
                         return;
                     }
-                    if (submitRes && Array.isArray(submitRes.flatAnswers)) {
-                        window.hydrateUnlockedVaultData(submitRes);
-                        window._vaultExamToken = '';
-                        serverGraded = true;
-                        lmsSyncedOk = Boolean(submitRes.verified && submitRes.verified.lmsSynced);
-                    }
-                } catch (e) {
-                    submitErrMsg = (e && e.message) ? String(e.message) : '';
                 }
+                
+                isSubmitted = true;
+            } finally {
+                window._windySubmittingExam = false;
+                if (submitBtnEl && !isSubmitted) submitBtnEl.disabled = prevSubmitBtnDisabled;
             }
-
-            if (!serverGraded && window.windyVaultStripped) {
-                let unlockedOk = await window.ensureVaultAnswersUnlocked();
-                if (!unlockedOk) {
-                    alert(submitErrMsg || "Không thể kết nối máy chủ để chấm điểm. Vui lòng kiểm tra mạng rồi bấm Nộp Bài lại!");
-                    return;
-                }
-            }
-            
-            isSubmitted = true;
+            if (submitBtnEl) submitBtnEl.disabled = false;
 
             // Tự động mở khóa các công cụ trên Banner (Bút, Ghi chú...) sau khi nộp
             let practiceTools = document.getElementById('practice-tools');
