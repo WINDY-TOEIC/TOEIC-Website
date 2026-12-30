@@ -67,7 +67,6 @@
         var tz = '';
         try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (e) {}
         var fp = [
-            screen.width + 'x' + screen.height,
             tz,
             navigator.language || '',
             navigator.hardwareConcurrency || '',
@@ -497,8 +496,11 @@
                 });
             return inflightCatalog;
         },
-        getTest: async function (slug, mode) {
-            var cached = readSessionCache('wv_last_test_v2', CACHE_TTL_MS);
+        clearTestCache: function () {
+            try { sessionStorage.removeItem('wv_last_test_v2'); } catch (e) {}
+        },
+        getTest: async function (slug, mode, forceFresh) {
+            var cached = forceFresh ? null : readSessionCache('wv_last_test_v2', CACHE_TTL_MS);
             var wantTeacher = Boolean(getTeacherToken());
             if (cached && cached.slug === slug && cached.payload && cached.payload.data && cached.payload.examToken) {
                 if (!wantTeacher || cached.payload.stripped === false) {
@@ -533,7 +535,11 @@
         },
         submitExam: async function (payload) {
             var res = await callVault(Object.assign({ action: 'submit_exam' }, payload || {}), 18000);
-            if (res && Array.isArray(res.flatAnswers) && res.flatAnswers.length > 0) {
+            if (
+                res &&
+                ((Array.isArray(res.flatAnswers) && res.flatAnswers.length > 0) ||
+                    (res.answersWithheld && res.withholdReason === 'token_expired'))
+            ) {
                 try { sessionStorage.removeItem('wv_last_test_v2'); } catch (e) {}
             }
             return res;

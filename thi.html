@@ -4282,7 +4282,7 @@
             let submitErrMsg = '';
             if (window.WindyVault && typeof window.WindyVault.submitExam === 'function') {
                 try {
-                    let submitRes = await window.WindyVault.submitExam({
+                    let submitPayload = {
                         slug: window._vaultTestSlug,
                         examToken: window._vaultExamToken || '',
                         classCode: String(classCode || (window.windyLmsSyncCtx && window.windyLmsSyncCtx.classCode) || ''),
@@ -4293,9 +4293,30 @@
                         wantLeaderboard: Boolean(isValidForLeaderboard),
                         answers: submitAnswersArr,
                         lmsSync: lmsSyncPayload
-                    });
+                    };
+                    let submitRes = await window.WindyVault.submitExam(submitPayload);
+                    if (
+                        submitRes &&
+                        submitRes.answersWithheld &&
+                        submitRes.withholdReason === 'token_expired' &&
+                        typeof window.WindyVault.getTest === 'function'
+                    ) {
+                        if (typeof window.WindyVault.clearTestCache === 'function') {
+                            window.WindyVault.clearTestCache();
+                        }
+                        let refreshed = await window.WindyVault.getTest(window._vaultTestSlug, 'setup', true);
+                        if (refreshed && refreshed.examToken) {
+                            window._vaultExamToken = refreshed.examToken;
+                            submitPayload.examToken = refreshed.examToken;
+                            submitRes = await window.WindyVault.submitExam(submitPayload);
+                        }
+                    }
                     if (submitRes && submitRes.answersWithheld) {
-                        alert("Vui lòng chọn ít nhất 1 đáp án hoặc chờ 10 giây trước khi nộp bài để mở khóa đáp án.");
+                        if (submitRes.withholdReason === 'token_expired') {
+                            alert("Phiên làm bài đã hết hạn hoặc mạng vừa đổi. Vui lòng bấm Lưu Bài, tải lại trang rồi bấm Làm tiếp để nộp bài nhé!");
+                        } else {
+                            alert("Vui lòng chọn ít nhất 1 đáp án hoặc chờ 10 giây trước khi nộp bài để mở khóa đáp án.");
+                        }
                         return;
                     }
                     if (submitRes && Array.isArray(submitRes.flatAnswers)) {
